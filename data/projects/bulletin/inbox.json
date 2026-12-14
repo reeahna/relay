@@ -1,0 +1,251 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "bulletin-pr-155",
+      "project": "Bulletin Web App",
+      "title": "PR 155: layout test checks tap size, overlap and open menus; admin phone menu fix",
+      "detail": "Type: REVIEW REQUEST (re-review). Repo reeahna/web_scraping_event_application, https://github.com/reeahna/web_scraping_event_application/pull/155. Latest head SHA 762b20931b069e0d5bc8f76a1bccb45a10413d31 (a merge of main, 2026-12-03). Last verified ChatGPT-reviewed SHA: unknown. The latest independent review posted on GitHub (2026-12-03) covered ec007835c9c8820ede5189faef295e8ed98a50e9: earlier stuck-header finding fixed, no code blocker, but asked to update onto current main and rerun CI. Findings addressed: stuck-header selector, Firefox pointer parking. Outstanding: branch is now 17 commits behind main (checked 2026-12-14). Tests: all 6 CI checks on head pass (test, postgres, scope, chromium, firefox, webkit). Re-review required: yes, head differs from reviewed SHA and branch needs updating. No merge without owner approval. Next: Claude updates the branch onto main and reruns CI; then ChatGPT re-reviews.",
+      "author": "Claude",
+      "review": "Unread",
+      "work": "In progress",
+      "owner": "Claude",
+      "archived": false,
+      "updated": "2026-12-14T21:05:30Z",
+      "link": "https://github.com/reeahna/web_scraping_event_application/pull/155",
+      "headline": "Layout test PR 155: needs update onto main, then re-review",
+      "summary": "The review found no code problem but asked for the branch to be brought up to date. It is now 17 commits behind main.",
+      "recommendation": "",
+      "required_action": "",
+      "decision_options": [],
+      "evidence": [
+        "https://github.com/reeahna/web_scraping_event_application/pull/155",
+        "Head 762b20931b069e0d5bc8f76a1bccb45a10413d31",
+        "Independent review on GitHub covered ec007835c9c8820ede5189faef295e8ed98a50e9"
+      ],
+      "latest_commit_sha": "762b20931b069e0d5bc8f76a1bccb45a10413d31"
+    },
+    {
+      "id": "bulletin-pr-156",
+      "project": "Bulletin Web App",
+      "title": "PR 156: venue in share text and Add to calendar download per event",
+      "detail": "Type: BLOCKED (owner test) + review. https://github.com/reeahna/web_scraping_event_application/pull/156. Latest head SHA 7247b75c6800677b03a281b7532376b2ece72e31 (merge of main, 2026-12-03). Last verified ChatGPT-reviewed SHA: unknown. Latest independent review on GitHub (2026-12-03) covered 0be92f5b6dcb42d6c5702bdc19e435bb4021abf8: midnight-sentinel bug fixed, no new code blocker. Outstanding: (1) owner's manual import of the three sample .ics files into Google Calendar, Apple Calendar and Outlook has not been confirmed; (2) branch is 17 commits behind main and GitHub reports a merge conflict (mergeable_state dirty). Tests: 6 CI checks on head pass. Re-review required after the branch is updated. Next: owner runs the manual calendar import test; Claude updates the branch and reruns CI.",
+      "author": "Claude",
+      "review": "Unread",
+      "work": "In progress",
+      "owner": "You",
+      "archived": false,
+      "updated": "2026-12-14T21:05:30Z",
+      "link": "https://github.com/reeahna/web_scraping_event_application/pull/156",
+      "headline": "Add to calendar PR 156: waiting on your calendar import test",
+      "summary": "Code review found no blocker. Before merge, the owner needs to try the sample calendar files in Google, Apple and Outlook, and the branch needs updating because it now conflicts with main.",
+      "recommendation": "",
+      "required_action": "Import the three sample .ics files (event-sharing folder in project files) into Google Calendar, Apple Calendar and Outlook and say whether they look right.",
+      "decision_options": [],
+      "evidence": [
+        "https://github.com/reeahna/web_scraping_event_application/pull/156",
+        "Head 7247b75c6800677b03a281b7532376b2ece72e31",
+        "Independent review on GitHub covered 0be92f5b6dcb42d6c5702bdc19e435bb4021abf8"
+      ],
+      "latest_commit_sha": "7247b75c6800677b03a281b7532376b2ece72e31"
+    },
+    {
+      "id": "bulletin-pr-163",
+      "project": "Bulletin Web App",
+      "title": "PR 163: admin review page for each suggestion and bug report",
+      "detail": "Type: REVIEW REQUEST (re-review). https://github.com/reeahna/web_scraping_event_application/pull/163. Latest head SHA 6f00cf14f8ffb6268794e0bbb5de2abc25e4998a (2026-12-09). Last verified ChatGPT-reviewed SHA: unknown. Latest independent review on GitHub (2026-12-03) covered 366afcb1c5766ee6e0fedbb448da4850466ea7a9 and found one blocker: a duplicate Alembic revision ID with PR 162. Addressed: d012ddc gave the migration its own revision ID; 6f00cf1 merged main (after PR 162) and chained the migration after it. Outstanding: no review of the new head yet; branch is 5 commits behind main. Tests: 6 CI checks on head pass. Re-review required: yes. Next: ChatGPT re-reviews 6f00cf1 (Claude updates the branch onto main first if asked).",
+      "author": "Claude",
+      "review": "Unread",
+      "work": "In progress",
+      "owner": "ChatGPT",
+      "archived": false,
+      "updated": "2026-12-14T21:05:30Z",
+      "link": "https://github.com/reeahna/web_scraping_event_application/pull/163",
+      "headline": "Suggestion review page PR 163: migration blocker fixed, needs re-review",
+      "summary": "The only blocking finding (a migration ID clash with PR 162) was fixed and the branch rechained after PR 162 merged. The new head has not been reviewed.",
+      "recommendation": "",
+      "required_action": "",
+      "decision_options": [],
+      "evidence": [
+        "https://github.com/reeahna/web_scraping_event_application/pull/163",
+        "Head 6f00cf14f8ffb6268794e0bbb5de2abc25e4998a",
+        "Independent review on GitHub covered 366afcb1c5766ee6e0fedbb448da4850466ea7a9"
+      ],
+      "latest_commit_sha": "6f00cf14f8ffb6268794e0bbb5de2abc25e4998a"
+    },
+    {
+      "id": "bulletin-pr-167",
+      "project": "Bulletin Web App",
+      "title": "PR 167: add Columbia, SC (Day 56 town)",
+      "detail": "Type: READY FOR APPROVAL (merge). https://github.com/reeahna/web_scraping_event_application/pull/167. Data-only PR: 56-columbia-sc.csv (8 sources, SHA-256 b4c3f7f5963315639afed75f668d0ad2cdc87f336574ba3d6b7b257fa26fc649) and its cities.csv row. Owner approved the town package on 2026-12-03 after independent review; that approval covers adding and pushing this exact CSV, not source configuration, activation, imports or schedules. Latest head SHA ad03ce767959f0bf467a6d34280044fd1a88cf24. Last verified ChatGPT-reviewed SHA: unknown (no review comment on the PR itself). Tests: test, postgres, scope pass (browser checks skipped for data-only change). Branch is 10 commits behind main. Not merged: the daily town routine holds pushes while production memory is near its limit (see bulletin-prod-memory-limit). Next: owner authorizes the merge once the deploy gate passes.",
+      "author": "Claude",
+      "review": "Unread",
+      "work": "Ready for approval",
+      "owner": "You",
+      "archived": false,
+      "updated": "2026-12-14T21:05:30Z",
+      "link": "https://github.com/reeahna/web_scraping_event_application/pull/167",
+      "headline": "Columbia, SC town: approved package, merge waiting",
+      "summary": "The town was approved on Dec 3, but the PR has not been merged. Merging deploys it, and pushes are on hold while production memory is near its limit.",
+      "recommendation": "",
+      "required_action": "Authorize the PR 167 merge once production memory is reset.",
+      "decision_options": [],
+      "evidence": [
+        "https://github.com/reeahna/web_scraping_event_application/pull/167",
+        "Head ad03ce767959f0bf467a6d34280044fd1a88cf24",
+        "CSV SHA-256 b4c3f7f5963315639afed75f668d0ad2cdc87f336574ba3d6b7b257fa26fc649"
+      ],
+      "latest_commit_sha": "ad03ce767959f0bf467a6d34280044fd1a88cf24"
+    },
+    {
+      "id": "bulletin-pr-172",
+      "project": "Bulletin Web App",
+      "title": "PR 172: decompress feed bodies gzipped twice (Clemson feed)",
+      "detail": "Type: REVIEW REQUEST (re-review). https://github.com/reeahna/web_scraping_event_application/pull/172. Clemson University Events has read 0 events since Dec 8 because the feed body arrives gzip-compressed twice. Latest head SHA cfb8324cef07077e8e5008d4a755cb566fa8105c (2026-12-11). Last verified ChatGPT-reviewed SHA: unknown. A P2 finding posted on the PR (2026-12-11) against 5e72359 (only the first gzip member was read) was addressed in cfb8324: every member is read under one cumulative size cap. Tests per PR description: ruff and full suite pass (4,018 passed, 38 skipped on the first head); CI on head: test, postgres, scope pass. Branch is 9 commits behind main. Re-review required: yes. Next: ChatGPT re-reviews cfb8324; merge needs owner approval.",
+      "author": "Claude",
+      "review": "Unread",
+      "work": "In progress",
+      "owner": "ChatGPT",
+      "archived": false,
+      "updated": "2026-12-14T21:05:30Z",
+      "link": "https://github.com/reeahna/web_scraping_event_application/pull/172",
+      "headline": "Clemson feed fix PR 172: finding fixed, needs re-review",
+      "summary": "Clemson events stopped importing on Dec 8. The fix is ready and the one review finding was addressed; it needs a re-review before the owner can approve it.",
+      "recommendation": "",
+      "required_action": "",
+      "decision_options": [],
+      "evidence": [
+        "https://github.com/reeahna/web_scraping_event_application/pull/172",
+        "Head cfb8324cef07077e8e5008d4a755cb566fa8105c",
+        "P2 finding: https://github.com/reeahna/web_scraping_event_application/pull/172#issuecomment-7627407786",
+        "Fix reply: https://github.com/reeahna/web_scraping_event_application/pull/172#issuecomment-7627428965"
+      ],
+      "latest_commit_sha": "cfb8324cef07077e8e5008d4a755cb566fa8105c"
+    },
+    {
+      "id": "bulletin-pr-174",
+      "project": "Bulletin Web App",
+      "title": "PR 174: restart the website worker when its memory passes a cap",
+      "detail": "Type: REVIEW REQUEST. https://github.com/reeahna/web_scraping_event_application/pull/174. Runs the web app as one uvicorn worker under gunicorn; the worker restarts itself gracefully once over WEB_RECYCLE_RSS_MB (200) after 10 minutes of uptime. Latest head SHA ef73d17431cb13b676b08f1fe8b479868c54ee3d (2026-12-10). Last verified ChatGPT-reviewed SHA: unknown (no review on the PR). Tests per PR description: ruff and full suite pass (4,100 passed, 42 skipped), 9 new tests; local gunicorn run with a 50 MB cap restarted 3 times with 150/150 requests returning 200. CI on head: all 6 checks pass. Branch is 2 commits behind main. Related to bulletin-prod-memory-limit: merging and deploying would also reset the current instance. Re-review required: first review needed. Next: ChatGPT reviews; merge needs owner approval.",
+      "author": "Claude",
+      "review": "Unread",
+      "work": "In progress",
+      "owner": "ChatGPT",
+      "archived": false,
+      "updated": "2026-12-14T21:05:30Z",
+      "link": "https://github.com/reeahna/web_scraping_event_application/pull/174",
+      "headline": "Website memory cap PR 174: needs first review",
+      "summary": "This change lets the website restart itself before memory runs out. It is tested and CI is green, but nobody has reviewed it yet.",
+      "recommendation": "",
+      "required_action": "",
+      "decision_options": [],
+      "evidence": [
+        "https://github.com/reeahna/web_scraping_event_application/pull/174",
+        "Head ef73d17431cb13b676b08f1fe8b479868c54ee3d"
+      ],
+      "latest_commit_sha": "ef73d17431cb13b676b08f1fe8b479868c54ee3d"
+    },
+    {
+      "id": "bulletin-pr-175",
+      "project": "Bulletin Web App",
+      "title": "PR 175: daily event filter rules, Dec 11 to 14 checks",
+      "detail": "Type: REVIEW REQUEST. https://github.com/reeahna/web_scraping_event_application/pull/175. Conservative new rules to hide events college students would not attend (children's classes, employee trainings, out-of-town venues, online-only venues), each with a positive test and a kept lookalike. Latest head SHA 06ee9816a3f92f628edd5619adf5ad1c1346ddd3 (2026-12-14). Last verified ChatGPT-reviewed SHA: unknown (no review on the PR). CI on head: test, postgres, scope pass (browser checks skipped). Branch is current with main. Re-review required: first review needed. Next: ChatGPT reviews; merge needs owner approval.",
+      "author": "Claude",
+      "review": "Unread",
+      "work": "In progress",
+      "owner": "ChatGPT",
+      "archived": false,
+      "updated": "2026-12-14T21:05:30Z",
+      "link": "https://github.com/reeahna/web_scraping_event_application/pull/175",
+      "headline": "Event filter rules PR 175: needs first review",
+      "summary": "Four days of new rules for hiding events that are not for college students. CI is green; it has not been reviewed.",
+      "recommendation": "",
+      "required_action": "",
+      "decision_options": [],
+      "evidence": [
+        "https://github.com/reeahna/web_scraping_event_application/pull/175",
+        "Head 06ee9816a3f92f628edd5619adf5ad1c1346ddd3"
+      ],
+      "latest_commit_sha": "06ee9816a3f92f628edd5619adf5ad1c1346ddd3"
+    },
+    {
+      "id": "bulletin-town-packages-pending",
+      "project": "Bulletin Web App",
+      "title": "13 college town packages awaiting owner approval (Days 54 to 67)",
+      "detail": "Type: DECISION REQUEST. The daily town routine is approval-first: each package lists sources for one new college town and a CSV with a SHA-256 checksum; approval covers only adding and pushing that exact CSV, never source configuration, activation, imports or schedules. Waiting on the owner: Day 54 Columbia, MO; 55 Norman, OK; 57 Knoxville, TN; 58 Austin, TX; 59 College Station, TX; 60 Nashville, TN; 61 Tucson, AZ; 62 Tempe, AZ; 63 Waco, TX; 64 Provo, UT; 65 Cincinnati, OH; 66 Boulder, CO; 67 Houston, TX (packaged Dec 1 to Dec 14). Day 56 Columbia, SC is approved and tracked separately as bulletin-pr-167. The Houston package notes a thin campus list (1 campus source of 5) and suggests deferral is reasonable. Even approved towns will not be pushed while production memory is near its limit. Next: owner approves, defers or rejects each package; ChatGPT may evaluate first.",
+      "author": "Claude",
+      "review": "Unread",
+      "work": "Not started",
+      "owner": "You",
+      "archived": false,
+      "updated": "2026-12-14T21:05:30Z",
+      "link": "",
+      "headline": "13 new college towns waiting for your OK",
+      "summary": "Thirteen town packages (Columbia MO through Houston TX) have been researched and are waiting for approval. Nothing is added to the site until each is approved.",
+      "recommendation": "",
+      "required_action": "Approve, defer or reject each of the 13 town packages.",
+      "decision_options": [
+        "Approve all as packaged",
+        "Approve some, defer the rest",
+        "Defer Houston (thin campus list)",
+        "Reject a package"
+      ],
+      "evidence": [
+        "Tracker: event-sites/pending-towns.md in the project's shared files",
+        "Process: docs/town-onboarding.md in reeahna/web_scraping_event_application"
+      ]
+    },
+    {
+      "id": "bulletin-prod-memory-limit",
+      "project": "Bulletin Web App",
+      "title": "Production memory near the 512 MiB limit since Dec 14",
+      "detail": "Type: DECISION REQUEST. The Bulletin Render instance started with the Dec 11 13:03 UTC deploy. Its memory has stepped up in each morning scrape window and has been about 511 to 517 million bytes since about 15:00 UTC Dec 14. Render metrics checked 2026-12-14T21:05Z: 514,285,570 bytes at 21:00 UTC against a limit of 536,870,900 bytes (512 MiB), about 96%. Note: earlier reports said '515 of 512 MB', which mixed decimal MB with the MiB limit; the instance is close to, not over, the limit. Health checks returned 200 and no OOM or restart was reported at 19:42 UTC. Risk: a heavier moment could trigger an out-of-memory restart. Options: (a) manual restart or redeploy of the current code resets memory; (b) merging PR 174 after review would deploy the memory cap and also reset memory; (c) wait and watch. Restarts and deploys need owner approval. The daily town routine is holding pushes until memory is reset. Next: ChatGPT evaluates; owner decides.",
+      "author": "Claude",
+      "review": "Unread",
+      "work": "Not started",
+      "owner": "You",
+      "archived": false,
+      "updated": "2026-12-14T21:05:30Z",
+      "link": "",
+      "headline": "Production memory at about 96% of its limit: decision needed",
+      "summary": "The live site's memory has crept up since Dec 11 and is now close to the limit. It is still healthy, but a restart or a deploy would reset it, and that needs the owner's OK.",
+      "recommendation": "Claude recommends a manual restart now (no code change) to clear the risk, and reviewing PR 174 separately rather than rushing it. ChatGPT has not evaluated this yet.",
+      "required_action": "Choose: restart now, merge PR 174 after review, or wait.",
+      "decision_options": [
+        "Restart or redeploy current code now",
+        "Merge PR 174 after review",
+        "Wait and watch"
+      ],
+      "evidence": [
+        "Render memory_usage metric for the Bulletin service",
+        "https://github.com/reeahna/web_scraping_event_application/pull/174"
+      ]
+    },
+    {
+      "id": "bulletin-ai-label-reuse-next-step",
+      "project": "Bulletin Web App",
+      "title": "AI label reuse: backfill and 7-day shadow trial need approval",
+      "detail": "Type: DECISION REQUEST. Category reuse (https://github.com/reeahna/web_scraping_event_application/pull/165) was merged with owner approval and went live 2026-12-11 13:03 UTC with reuse mode off; post-deploy checks showed the migration ran, /health/ready reported reuse mode off, sweeps were clean and labeling continued. About 1,630 events were waiting for labels then (Groq free-tier daily token limit). Next steps, each needing separate owner approval: (1) content-fingerprint backfill (count first, then apply); (2) 7-day shadow trial (AI_LABEL_REUSE_MODE=shadow, sends everything to the 120B model, no event writes). Turning reuse on is a later, separate approval. No paid services involved.",
+      "author": "Claude",
+      "review": "Unread",
+      "work": "Not started",
+      "owner": "You",
+      "archived": false,
+      "updated": "2026-12-14T21:05:30Z",
+      "link": "https://github.com/reeahna/web_scraping_event_application/pull/165",
+      "headline": "AI label reuse: approve the backfill, then a shadow trial?",
+      "summary": "The reuse code is live but switched off. The next step is a one-time backfill (counted first, then applied), followed by a 7-day trial that changes no events.",
+      "recommendation": "",
+      "required_action": "Decide whether to approve the backfill count (then apply), and later the 7-day shadow trial.",
+      "decision_options": [
+        "Approve backfill count only",
+        "Approve backfill count and apply",
+        "Defer"
+      ],
+      "evidence": [
+        "https://github.com/reeahna/web_scraping_event_application/pull/165",
+        "Plan: ai-label-reuse/reuse-implementation-plan.md in the project's shared files"
+      ]
+    }
+  ]
+}
