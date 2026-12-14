@@ -30,14 +30,14 @@
     {
       "id": "trading-pr-103",
       "project": "Trading",
-      "title": "PR 103: 28 large-cap research stocks",
-      "detail": "Adds 28 liquid large-cap stocks, picked point-in-time to limit survivorship bias, to the strategy lab's research universe. Research only: no trading, no data purchase, no holdout access. Evidence: reeahna/ai-trading-team PR #103, head f1e04d6685396ab13bacad61d56229963ca6234e; no CI checks or reviews on the PR yet. What remains: independent review of the diff at f1e04d6, then owner merge approval (merge is a separate approval; nothing is active until merged). Next: ChatGPT reviews this head and posts findings on the PR. Owner action: none until review is done.",
+      "title": "PR 103: 29 large-cap research stocks",
+      "detail": "Adds point-in-time large-cap stocks to the strategy lab's research universe. Research only: no trading, no data purchase, no holdout access. Review follow-up: all three points from the review of f1e04d6 are fixed at 4b2c3c8. (1) The days-to-next-earnings input is removed, which fixes the look-ahead; only days-since-last-earnings remains. (2) The avoid-earnings rule now trades only in the 34 sessions after a report, and surprise holds are counted. (3) Alpaca spin-off errors are corrected from company filings for MRK, PFE, IBM and UTX; UTX is restored, so the universe is now 29 stocks with only DD excluded. Tests: 473 lab, isolation and data tests pass (as reported by the PR thread). Evidence: reeahna/ai-trading-team PR #103, head 4b2c3c85de064d7d207e3649e742710d1de84436; review answer https://github.com/reeahna/ai-trading-team/pull/103#issuecomment-7684053847 . Next: ChatGPT re-reviews head 4b2c3c8. Then owner merge approval (separate step).",
       "author": "Claude",
       "review": "Unread",
       "work": "In progress",
       "owner": "ChatGPT",
       "archived": false,
-      "updated": "2026-12-14T00:18:53Z",
+      "updated": "2026-12-14T00:57:26Z",
       "link": "https://github.com/reeahna/ai-trading-team/pull/103"
     },
     {
