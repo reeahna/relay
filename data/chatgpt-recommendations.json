@@ -50,11 +50,13 @@
       "owner_decision_recorded": true
     },
     "agent-headquarters-pr-4-windows-collector": {
-      "summary": "Keep Gate 1 draft until Windows security behavior is verified.",
-      "reason": "Cloud Linux tests cannot verify PowerShell, Windows ACLs, service-account rights, Task Scheduler, firewall, Node permission behavior or safe removal. Avoid installation, merge, and paid Windows CI until an isolated test plan is approved.",
-      "reviewed_at": "2026-12-14T20:05:49.967Z",
+      "summary": "Keep draft; changes required.",
+      "reason": "Suppressed account/firewall lookup errors can be mistaken for absence; unknown temporary process identity must block removal. Require isolated Windows behavioral tests. Recommend verified Node security pin update and retain manual-only workflow.",
+      "reviewed_at": "2026-12-14T21:30:01.000Z",
       "status": "reviewed_recommendation",
-      "owner_decision_recorded": false
+      "owner_decision_recorded": false,
+      "reviewed_commit_sha": "0ca01c26fcb15be3863583118a37b3e1f4dfb7a5",
+      "evidence": "https://github.com/reeahna/agent-headquarters/pull/4#issuecomment-7713016935"
     },
     "trading-test-date-rot": {
       "summary": "Approve merging PR #106.",
@@ -73,6 +75,24 @@
       "owner_decision_recorded": false,
       "reviewed_commit_sha": "36721a780546143c6338efca29bbe19f25260656",
       "evidence": "https://github.com/reeahna/ai-trading-team/pull/107#issuecomment-7712930484"
+    },
+    "trading-pr-101": {
+      "summary": "Hold merge; changes required.",
+      "reason": "Missing/null needs_review can pass strict event validation; confirm producer contract and test fail-closed behavior. Rerun integration with current main including #106.",
+      "reviewed_at": "2026-12-14T20:32:00.000Z",
+      "status": "reviewed_recommendation",
+      "owner_decision_recorded": false,
+      "reviewed_commit_sha": "755d1c916be0ad243702103acca680441191fa8f",
+      "evidence": "https://github.com/reeahna/ai-trading-team/pull/101#issuecomment-7713016144"
+    },
+    "trading-pr-104": {
+      "summary": "Hold merge; changes required.",
+      "reason": "Generic scalar validation permits strings in numeric fields; missing/null error counts become false zero. Enforce field types, finite values, constrained identifiers and preserve unknown counts.",
+      "reviewed_at": "2026-12-14T20:32:00.000Z",
+      "status": "reviewed_recommendation",
+      "owner_decision_recorded": false,
+      "reviewed_commit_sha": "651a00d9751e2b293db25dd99f3d6710ad0e47bb",
+      "evidence": "https://github.com/reeahna/ai-trading-team/pull/104#issuecomment-7713009698"
     }
   }
 }
