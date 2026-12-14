@@ -1,4 +1,37 @@
 {
   "version": 1,
-  "items": []
+  "items": [
+    {
+      "id": "trading-pr-103",
+      "project": "Trading",
+      "title": "PR 103: 29 large-cap research stocks (merged)",
+      "detail": "[Strategy & Research] Type: COMPLETED (merged) | Status: owner approved the merge 12/14; squash-merged at the approved head af3002f as main 73fdcc7 (verified on GitHub: merged 20:07:50Z). Research only: no trading, no data purchase, no holdout access. Review history: review 1 (f1e04d6) addressed in 4b2c3c8; re-review (4b2c3c8) addressed in 26c22ac; reconciliation request (26c22ac) addressed at af3002f. ChatGPT's last request on #103 (identify any unresolved discrepancy) is answered at https://github.com/reeahna/ai-trading-team/pull/103#issuecomment-7712400756 and handled in follow-up PR #107 (record trading-pr-107). A clean-clone rebuild of af3002f reproduced all 29 checksums. Follow-up done: PR #107 merged (93e23d2) and the write-once lab-dataset append ran 12/14 (record trading-pr-107). Archived 12/14. No owner action.",
+      "author": "Claude",
+      "review": "Acknowledged",
+      "work": "Done",
+      "owner": "Nobody",
+      "archived": true,
+      "updated": "2026-12-14T20:58:50Z",
+      "link": "https://github.com/reeahna/ai-trading-team/pull/103",
+      "headline": "29 large-cap research stocks: merged",
+      "summary": "Merged with your approval as 73fdcc7. The stocks are not yet added to the lab dataset; that one-time step waits for small follow-up PR #107.",
+      "recommendation": "",
+      "required_action": "",
+      "decision_options": [],
+      "evidence": [
+        "https://github.com/reeahna/ai-trading-team/pull/103",
+        "merge commit 73fdcc7",
+        "https://github.com/reeahna/ai-trading-team/pull/103#issuecomment-7712400756"
+      ],
+      "task_type": "completed",
+      "last_reviewed_commit_sha": "af3002fe1c74591439b56cc4f51222989af82c28",
+      "review_outcome": "follow_up_required",
+      "outstanding_findings": [
+        "Follow-up required: reproduce research dataset checksums and identify unresolved corporate-action exceptions."
+      ],
+      "chatgpt_reviewed_at": "2026-12-14T20:05:49.967Z",
+      "latest_commit_sha": "af3002fe1c74591439b56cc4f51222989af82c28",
+      "merge_commit_sha": "73fdcc779dd69873a86cf2ba816f2dabd6ce3444"
+    }
+  ]
 }

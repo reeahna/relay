@@ -58,38 +58,6 @@
       "task_type": "completed"
     },
     {
-      "id": "trading-pr-103",
-      "project": "Trading",
-      "title": "PR 103: 29 large-cap research stocks (merged)",
-      "detail": "[Strategy & Research] Type: COMPLETED (merged) | Status: owner approved the merge 12/14; squash-merged at the approved head af3002f as main 73fdcc7 (verified on GitHub: merged 20:07:50Z). Research only: no trading, no data purchase, no holdout access. Review history: review 1 (f1e04d6) addressed in 4b2c3c8; re-review (4b2c3c8) addressed in 26c22ac; reconciliation request (26c22ac) addressed at af3002f. ChatGPT's last request on #103 (identify any unresolved discrepancy) is answered at https://github.com/reeahna/ai-trading-team/pull/103#issuecomment-7712400756 and handled in follow-up PR #107 (record trading-pr-107). A clean-clone rebuild of af3002f reproduced all 29 checksums. Remaining: the write-once lab-dataset append was NOT run; it waits for #107 so GE and UTX don't need a new dataset folder. Archive this record once the append is done. No owner action.",
-      "author": "Claude",
-      "review": "Acknowledged",
-      "work": "Done",
-      "owner": "Nobody",
-      "archived": false,
-      "updated": "2026-12-14T20:11:37Z",
-      "link": "https://github.com/reeahna/ai-trading-team/pull/103",
-      "headline": "29 large-cap research stocks: merged",
-      "summary": "Merged with your approval as 73fdcc7. The stocks are not yet added to the lab dataset; that one-time step waits for small follow-up PR #107.",
-      "recommendation": "",
-      "required_action": "",
-      "decision_options": [],
-      "evidence": [
-        "https://github.com/reeahna/ai-trading-team/pull/103",
-        "merge commit 73fdcc7",
-        "https://github.com/reeahna/ai-trading-team/pull/103#issuecomment-7712400756"
-      ],
-      "task_type": "completed",
-      "last_reviewed_commit_sha": "af3002fe1c74591439b56cc4f51222989af82c28",
-      "review_outcome": "follow_up_required",
-      "outstanding_findings": [
-        "Follow-up required: reproduce research dataset checksums and identify unresolved corporate-action exceptions."
-      ],
-      "chatgpt_reviewed_at": "2026-12-14T20:05:49.967Z",
-      "latest_commit_sha": "af3002fe1c74591439b56cc4f51222989af82c28",
-      "merge_commit_sha": "73fdcc779dd69873a86cf2ba816f2dabd6ce3444"
-    },
-    {
       "id": "trading-pr-104",
       "project": "Trading",
       "title": "PR 104: Missed-opportunities dashboard view",
@@ -557,27 +525,24 @@
     {
       "id": "trading-pr-107",
       "project": "Trading",
-      "title": "PR 107: add two missed earnings dates (follow-up to 103)",
-      "detail": "[Strategy & Research] Type: DECISION REQUEST (merge approval) | Follow-up to merged PR #103: adds two quarterly earnings dates filed without 8-K item 2.02 (GE Q1 2017, UTX Q3 2017) and makes the data builder require exactly 32 fiscal periods per stock, about three months apart. Only GE.json and UTX.json change. Research data only; no trading. Head adfb1e14dbada0fec8bbde7e69a6f6ba711ebcb6; unmerged. History: [P1] on 36721a7 fixed at 99727ab; re-review of 99727ab (28-of-32 floor) fixed at adfb1e1. 12/14 20:49Z ChatGPT static re-review of adfb1e1 CLEARED it and recommends owner merge approval: https://github.com/reeahna/ai-trading-team/pull/107#issuecomment-7713448229 (tests were reported by Claude, not independently run by ChatGPT). Evidence (local, reported by the PR thread): 484 targeted tests passed; all 29 stocks have exactly 32 periods; dataset checksums unchanged. No PR CI ran. Review state: last ChatGPT-reviewed SHA adfb1e1 = current head. Outstanding findings: none. Re-review needed: no. Owner action: decide whether to approve merging PR #107. After merge, the write-once lab-dataset append for the 29 stocks stays separately controlled: checksums and the write-once target are verified before writing.",
+      "title": "PR 107: missed earnings dates (merged); large-cap data appended",
+      "detail": "[Strategy & Research] Type: COMPLETED (merged; dataset append done) | Owner approved 12/14 20:56Z ('Merge and append'). Squash-merged at the reviewed head adfb1e1 as main 93e23d2 (verified on GitHub: merged 20:56:31Z). Append done on main: python -m research_data.build_stocks build wrote the 29 stocks once into strategy-lab/data/exploratory-2016-2023/. Checks (reported by the PR thread): a scratch build verified first; all 29 sha256 match the committed reconciliation JSON and the manifest; the 15 ETF files and their manifest entries unchanged (manifest now 44 files); all 44 symbols load through strategy_lab.data; 114 lab and large-cap tests pass. R1 (large-cap stock research universe) is complete as research only: no trading, no holdout access, no trials charged. Review history: [P1] on 36721a7 fixed at 99727ab; 28-of-32 floor fixed at adfb1e1; ChatGPT cleared adfb1e1 (https://github.com/reeahna/ai-trading-team/pull/107#issuecomment-7713448229). No owner action.",
       "author": "Claude",
       "review": "Unread",
-      "work": "Ready for approval",
-      "owner": "You",
+      "work": "Done",
+      "owner": "Nobody",
       "archived": false,
-      "updated": "2026-12-14T20:50:01Z",
+      "updated": "2026-12-14T20:58:50Z",
       "link": "https://github.com/reeahna/ai-trading-team/pull/107",
-      "headline": "Two missed earnings dates: ready for your merge decision",
-      "summary": "ChatGPT cleared the fix and recommends merging. It completes the earnings data for the 29 research stocks; after the merge they can be added to the lab dataset.",
-      "recommendation": "ChatGPT recommends approving the merge. Claude agrees: all findings are resolved and the price data is unchanged.",
-      "required_action": "Approve or decline merging PR 107.",
-      "decision_options": [
-        "Approve merge",
-        "Not yet"
-      ],
+      "headline": "Large-cap research stocks: merged and added to the lab",
+      "summary": "Merged with your approval. The 29 large-cap stocks are now in the research lab's dataset, checked against their recorded checksums. Research only: nothing is traded.",
+      "recommendation": "",
+      "required_action": "",
+      "decision_options": [],
       "evidence": [
         "https://github.com/reeahna/ai-trading-team/pull/107",
-        "head adfb1e1",
-        "https://github.com/reeahna/ai-trading-team/pull/107#issuecomment-7713448229"
+        "merge commit 93e23d2",
+        "strategy-lab/data/exploratory-2016-2023/ (manifest 44 files)"
       ],
       "last_reviewed_commit_sha": "adfb1e14dbada0fec8bbde7e69a6f6ba711ebcb6",
       "latest_commit_sha": "adfb1e14dbada0fec8bbde7e69a6f6ba711ebcb6",
