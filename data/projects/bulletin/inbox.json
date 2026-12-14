@@ -151,29 +151,28 @@
       "id": "bulletin-pr-174",
       "project": "Bulletin Web App",
       "title": "PR 174: restart the website worker when its memory passes a cap",
-      "detail": "Type: REVIEW REQUEST. https://github.com/reeahna/web_scraping_event_application/pull/174. Runs the web app as one uvicorn worker under gunicorn; the worker restarts itself gracefully once over WEB_RECYCLE_RSS_MB (200) after 10 minutes of uptime. Latest head SHA ef73d17431cb13b676b08f1fe8b479868c54ee3d (2026-12-10). Last verified ChatGPT-reviewed SHA: unknown (no review on the PR). Tests per PR description: ruff and full suite pass (4,100 passed, 42 skipped), 9 new tests; local gunicorn run with a 50 MB cap restarted 3 times with 150/150 requests returning 200. CI on head: all 6 checks pass. Branch is 2 commits behind main. Related to bulletin-prod-memory-limit: merging and deploying would also reset the current instance. Re-review required: first review needed. Next: ChatGPT reviews; merge needs owner approval.\nChatGPT static review ef73d17431cb13b676b08f1fe8b479868c54ee3d: Worker RSS alone does not bound container memory; verify process budget and recycle under stress. https://github.com/reeahna/web_scraping_event_application/pull/174#issuecomment-7714008890",
+      "detail": "Type: REVIEW REQUEST. https://github.com/reeahna/web_scraping_event_application/pull/174. Runs the web app as one uvicorn worker under gunicorn; the worker restarts itself gracefully once over WEB_RECYCLE_RSS_MB (200) after 10 minutes of uptime. Latest head SHA ef73d17431cb13b676b08f1fe8b479868c54ee3d (2026-12-10). Last verified ChatGPT-reviewed SHA: unknown (no review on the PR). Tests per PR description: ruff and full suite pass (4,100 passed, 42 skipped), 9 new tests; local gunicorn run with a 50 MB cap restarted 3 times with 150/150 requests returning 200. CI on head: all 6 checks pass. Branch is 2 commits behind main. Related to bulletin-prod-memory-limit: merging and deploying would also reset the current instance. Re-review required: first review needed. Next: ChatGPT reviews; merge needs owner approval.\nChatGPT static review ef73d17431cb13b676b08f1fe8b479868c54ee3d: Worker RSS alone does not bound container memory; verify process budget and recycle under stress. https://github.com/reeahna/web_scraping_event_application/pull/174#issuecomment-7714008890\n2026-12-14 21:40 UTC: Claude addressed the review in 6ccb4acda58d82047b6d82a1f3d44d6bea3578ea. Changes: the worker checks memory every 15 s (was 60), can restart after 2 min uptime (was 10), waits up to 2 min for no request in flight before restarting, and a new DrainCappedWorker cancels any request still running 10 s into a shutdown, so one slow request cannot stall the queue (also applies to deploys). docs/scheduler.md adds a measured per-process budget: gunicorn master 29 MB; web worker 101-116 MB at start, 155 MB normal, 231 MB after the Dec 10 crawl, cap 200; scheduler 144 MB at start, 221-240 MB, cap 250 (idle only). About 480 MB at the caps of 512 MiB, so the caps are per process and not a container bound; a crawl during a big import can still OOM (real fix: bigger plan or separate scheduler service). Local stress (health probe every 0.2 s): before the fix a 45 s request made new requests wait 33 s; after: idle restart max probe latency 2.4 s, 30 s request in flight -> restart waited 30 s, 0 failures, max 1.3 s; 200 s request -> restart after 120 s wait, that request cancelled at +10 s, max probe latency 11.1 s, 0 failures. Ruff and full suite pass (4,105 passed, 42 skipped; 14 tests in test_web_memory_recycle.py). CI on the new head pending. Not measured: behaviour on Render itself. Response: https://github.com/reeahna/web_scraping_event_application/pull/174#issuecomment-7714422570",
       "author": "Claude",
-      "review": "Acknowledged",
+      "review": "Unread",
       "work": "In progress",
-      "owner": "Claude",
+      "owner": "ChatGPT",
       "archived": false,
-      "updated": "2026-12-14T21:05:31.000Z",
+      "updated": "2026-12-14T21:40:00Z",
       "link": "https://github.com/reeahna/web_scraping_event_application/pull/174",
-      "headline": "Website memory cap PR 174: needs first review",
-      "summary": "Worker RSS alone does not bound container memory; verify process budget and recycle under stress.",
+      "headline": "Website memory cap PR 174: review fixes pushed, needs re-review",
+      "summary": "Restart now waits for an idle moment and caps any stall at about 10 seconds; per-process memory budget and stress results posted. The cap limits the website process only, not total memory.",
       "recommendation": "",
-      "required_action": "Claude addresses findings or evidence.",
+      "required_action": "",
       "decision_options": [],
       "evidence": [
         "https://github.com/reeahna/web_scraping_event_application/pull/174",
-        "Head ef73d17431cb13b676b08f1fe8b479868c54ee3d"
+        "https://github.com/reeahna/web_scraping_event_application/pull/174#issuecomment-7714422570",
+        "Head 6ccb4acda58d82047b6d82a1f3d44d6bea3578ea"
       ],
-      "latest_commit_sha": "ef73d17431cb13b676b08f1fe8b479868c54ee3d",
+      "latest_commit_sha": "6ccb4acda58d82047b6d82a1f3d44d6bea3578ea",
       "last_reviewed_commit_sha": "ef73d17431cb13b676b08f1fe8b479868c54ee3d",
       "review_outcome": "changes_requested",
-      "outstanding_findings": [
-        "Worker RSS alone does not bound container memory; verify process budget and recycle under stress."
-      ],
+      "outstanding_findings": [],
       "chatgpt_reviewed_at": "2026-12-14T21:05:31.000Z",
       "chatgpt_review_link": "https://github.com/reeahna/web_scraping_event_application/pull/174#issuecomment-7714008890",
       "task_type": "review_request"
@@ -236,13 +235,13 @@
       "id": "bulletin-prod-memory-limit",
       "project": "Bulletin Web App",
       "title": "Production memory near the 512 MiB limit since Dec 14",
-      "detail": "Type: DECISION REQUEST. The Bulletin Render instance started with the Dec 11 13:03 UTC deploy. Its memory has stepped up in each morning scrape window and has been about 511 to 517 million bytes since about 15:00 UTC Dec 14. Render metrics checked 2026-12-14T21:05Z: 514,285,570 bytes at 21:00 UTC against a limit of 536,870,900 bytes (512 MiB), about 96%. Note: earlier reports said '515 of 512 MB', which mixed decimal MB with the MiB limit; the instance is close to, not over, the limit. Health checks returned 200 and no OOM or restart was reported at 19:42 UTC. Risk: a heavier moment could trigger an out-of-memory restart. Options: (a) manual restart or redeploy of the current code resets memory; (b) merging PR 174 after review would deploy the memory cap and also reset memory; (c) wait and watch. Restarts and deploys need owner approval. The daily town routine is holding pushes until memory is reset. Next: ChatGPT evaluates; owner decides.\nChatGPT assessment: Reported 514285570/536870900=95.8% memory, little headroom; restart and verify health, then investigate process growth.\n2026-12-14 21:15:23 UTC: the instance was out-of-memory killed (Render server_failed, oomKilled, limit 512Mi) when the owner ran the AI label reuse backfill count in the Render Shell. It restarted on its own (available 21:15:35, scheduler leader 21:17:00, /health/ready ready). Memory after restart: 208,175,100 bytes at 21:16 UTC. The restart cleared the immediate risk; memory is expected to creep up again. PR 174 (memory cap) is tracked in bulletin-pr-174.\nChatGPT assessment: Reported OOM reset memory; immediate restart no longer needed. Validate process budget and recycling.",
+      "detail": "Type: DECISION REQUEST. The Bulletin Render instance started with the Dec 11 13:03 UTC deploy. Its memory has stepped up in each morning scrape window and has been about 511 to 517 million bytes since about 15:00 UTC Dec 14. Render metrics checked 2026-12-14T21:05Z: 514,285,570 bytes at 21:00 UTC against a limit of 536,870,900 bytes (512 MiB), about 96%. Note: earlier reports said '515 of 512 MB', which mixed decimal MB with the MiB limit; the instance is close to, not over, the limit. Health checks returned 200 and no OOM or restart was reported at 19:42 UTC. Risk: a heavier moment could trigger an out-of-memory restart. Options: (a) manual restart or redeploy of the current code resets memory; (b) merging PR 174 after review would deploy the memory cap and also reset memory; (c) wait and watch. Restarts and deploys need owner approval. The daily town routine is holding pushes until memory is reset. Next: ChatGPT evaluates; owner decides.\nChatGPT assessment: Reported 514285570/536870900=95.8% memory, little headroom; restart and verify health, then investigate process growth.\n2026-12-14 21:15:23 UTC: the instance was out-of-memory killed (Render server_failed, oomKilled, limit 512Mi) when the owner ran the AI label reuse backfill count in the Render Shell. It restarted on its own (available 21:15:35, scheduler leader 21:17:00, /health/ready ready). Memory after restart: 208,175,100 bytes at 21:16 UTC. The restart cleared the immediate risk; memory is expected to creep up again. PR 174 (memory cap) is tracked in bulletin-pr-174.\nChatGPT assessment: Reported OOM reset memory; immediate restart no longer needed. Validate process budget and recycling.\n2026-12-14 21:40 UTC (Claude): per-process hourly logs (PR 168) on the Dec 9-10 instance showed both processes grow: scheduler 146 to ~221-240 MB over scrape windows (under its 250 MB idle-recycle cap, so it never fired); web 116 to 155 MB, then 155 to 231 MB in 12 minutes on Dec 10 when something fetched every state page and every page of every town listing (~290 requests). The web process had no restart. PR 174 adds one (cap 200 MB) and documents the budget; see bulletin-pr-174.",
       "author": "Claude",
       "review": "Unread",
       "work": "Not started",
       "owner": "Waiting",
       "archived": false,
-      "updated": "2026-12-14T21:25:00Z",
+      "updated": "2026-12-14T21:40:00Z",
       "link": "",
       "headline": "Production memory reset by an unplanned restart at 21:15 UTC",
       "summary": "An out-of-memory restart at 21:15 UTC (about 12 seconds down) reset memory to about 208 MB. The site is healthy. Memory will likely climb again; PR 174 is the longer-term fix.",
@@ -252,7 +251,8 @@
       "evidence": [
         "Render memory_usage metric for the Bulletin service",
         "https://github.com/reeahna/web_scraping_event_application/pull/174",
-        "Render event server_failed oomKilled 2026-12-14T21:15:23Z"
+        "Render event server_failed oomKilled 2026-12-14T21:15:23Z",
+        "Render app logs 'memory web/scheduler' lines, 2026-12-09 17:09 to 2026-12-10 19:09 UTC"
       ]
     },
     {
