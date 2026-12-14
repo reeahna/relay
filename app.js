@@ -2,7 +2,7 @@
 const ROOT='https://api.github.com/repos/reeahna/relay/contents/';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let records=[],projects=[],view='Needs me',filters={project:'all',status:'all',owner:'all',sort:'newest',workstream:'all'},lastError='';
+let recommendations={},records=[],projects=[],view='Needs me',filters={project:'all',status:'all',owner:'all',sort:'newest',workstream:'all'},lastError='';
 const views=['Needs me','Needs review','Claude working','Inbox','Projects','Activity','Archive'];
 const validLink=s=>{try{const u=new URL(s);return u.protocol==='https:'&&u.hostname==='github.com'?u.href:null}catch{return null}};
 async function read(path){const r=await fetch(ROOT+path+'?ref=main&_='+Date.now(),{cache:'no-store',headers:{Accept:'application/vnd.github.raw+json'}});if(!r.ok)throw Error(path+' HTTP '+r.status);return r.json()}
@@ -62,10 +62,12 @@ function presentation(x){
 }
 function decisionPanel(x,p){
  if(x.owner!=='You')return '';
- const recommendation=p.rec?'<div class="decision-line"><strong>Recommendation</strong><p>'+esc(p.rec)+'</p></div>':'';
+ const independent=recommendations[x.id];
+ const chatgpt=independent?'<div class="decision-line"><strong>ChatGPT recommendation</strong><p>'+esc(independent.summary)+'</p><p class="muted">'+esc(independent.reason||'')+'</p></div>':'<div class="decision-line"><strong>ChatGPT recommendation</strong><p>Not yet recorded. Claude\'s recommendation is not an independent ChatGPT review.</p></div>';
+ const recommendation=p.rec?'<div class="decision-line"><strong>Claude recommendation</strong><p>'+esc(p.rec)+'</p></div>':'';
  const action=p.action?'<div class="decision-line"><strong>What you need to decide</strong><p>'+esc(p.action)+'</p></div>':'';
  const options=x.decision_options.length?'<div class="decision-line"><strong>Options</strong><ul>'+x.decision_options.map(o=>'<li>'+esc(o)+'</li>').join('')+'</ul></div>':'';
- return recommendation+action+options||'<p class="short">Decision details are in the full report. No recommendation has been verified for this summary.</p>';
+ return chatgpt+recommendation+action+options;
 }
 function optionList(id,values,current){const el=$(id);el.innerHTML=values.map(([v,t])=>'<option value="'+esc(v)+'">'+esc(t)+'</option>').join('');el.value=current;if(el.value!==current){el.value='all';filters[id.slice(7)]='all'}}
 function filtered(){
@@ -97,9 +99,9 @@ function render(){
 async function load(){
  $('refresh').disabled=true;$('notice').textContent='Refreshing GitHub reports…';
  try{const registry=await read('data/projects.json');if(!Array.isArray(registry.projects))throw Error('Invalid registry');
- const [legacy,...res]=await Promise.allSettled([read('data/inbox.json'),...registry.projects.map(async p=>{const [inbox,archive,tasks]=await Promise.allSettled([read(p.inbox),read(p.archive),read(p.tasks||'data/projects/'+p.id+'/tasks.json')]);return {inbox:inbox.status==='fulfilled'?inbox.value:null,archive:archive.status==='fulfilled'?archive.value:null,tasks:tasks.status==='fulfilled'?tasks.value:null}})]);
+ const [recommendationResult,legacy,...res]=await Promise.allSettled([read('data/chatgpt-recommendations.json'),read('data/inbox.json'),...registry.projects.map(async p=>{const [inbox,archive,tasks]=await Promise.allSettled([read(p.inbox),read(p.archive),read(p.tasks||'data/projects/'+p.id+'/tasks.json')]);return {inbox:inbox.status==='fulfilled'?inbox.value:null,archive:archive.status==='fulfilled'?archive.value:null,tasks:tasks.status==='fulfilled'?tasks.value:null}})]);
  const combined=collect(registry,res.map(x=>x.status==='fulfilled'?x.value:{inbox:null,archive:null}),legacy.status==='fulfilled'?legacy.value:{items:[]});
- records=combined.records;projects=registry.projects;
+ records=combined.records;projects=registry.projects;recommendations=recommendationResult.status==='fulfilled'&&recommendationResult.value?.recommendations?recommendationResult.value.recommendations:{};
  $('notice').textContent='Synced from GitHub · '+new Date().toLocaleTimeString()+(combined.errors.length?' · Some sources unavailable':'');
  }catch(e){$('notice').textContent='Refresh failed: '+e.message+'. Showing last loaded data.'}
  finally{$('refresh').disabled=false;render()}
