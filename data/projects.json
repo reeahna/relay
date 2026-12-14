@@ -5,7 +5,8 @@
       "id": "trading",
       "name": "Trading",
       "inbox": "data/projects/trading/inbox.json",
-      "archive": "data/projects/trading/archive.json"
+      "archive": "data/projects/trading/archive.json",
+      "tasks": "data/projects/trading/tasks.json"
     }
   ]
 }
