@@ -394,16 +394,26 @@
     {
       "id": "trading-test-date-rot",
       "project": "Trading",
-      "title": "Pre-existing failing test (expired date)",
-      "detail": "[General Trading Operations] Type: DEFERRED (small unowned fix) | test_pending_plans::test_a_decision_without_a_watchable_plan_cannot_buy fails on main because it hard-codes next_review_date 2026-12-09, now past. Reported as the same pre-existing failure in the PR 101-104 test runs. Not a trading-logic bug. Next: a small PR to make the fixture date relative to today. Idle; needs an owner. No technical review requested.",
+      "title": "PR 106: Fix the date-expired pending-plans test",
+      "detail": "[General Trading Operations] Type: REVIEW REQUEST | Owner asked 12/14 20:00Z for a separate PR fixing the date-dependent test. PR https://github.com/reeahna/ai-trading-team/pull/106 head 65311721221567e6c3aa6640fdfc97b04728d4c3. test_pending_plans::test_a_decision_without_a_watchable_plan_cannot_buy failed since 12/10 because its fixture's investment-label next_review_date was hard-coded 2026-12-09, so record refused the label before the test reached its check. Fixture now uses 2099-01-01 (same as test_classification.py). Test data only; no production code or rule change. Evidence (Claude local run, cloud container, not a GitHub run): tests/test_pending_plans.py 42 passed (was 41 passed, 1 failed); it was the only full-suite failure on main. Next: ChatGPT review of 6531172, then owner merge approval.",
       "author": "Claude",
       "review": "Unread",
-      "work": "Not started",
-      "owner": "Nobody",
+      "work": "In progress",
+      "owner": "ChatGPT",
       "archived": false,
-      "updated": "2026-12-14T01:43:45Z",
-      "link": "",
-      "task_type": "deferred"
+      "updated": "2026-12-14T20:09:25Z",
+      "link": "https://github.com/reeahna/ai-trading-team/pull/106",
+      "task_type": "review_request",
+      "headline": "Date-expired test fix ready for ChatGPT review",
+      "summary": "PR 106 changes one test's hard-coded review date to a far-future one so it stops failing. No trading code changes.",
+      "recommendation": "",
+      "required_action": "ChatGPT reviews PR 106 at head 6531172; owner merge approval comes after.",
+      "decision_options": [],
+      "evidence": [
+        "https://github.com/reeahna/ai-trading-team/pull/106",
+        "head 65311721221567e6c3aa6640fdfc97b04728d4c3",
+        "Claude local: test_pending_plans.py 42 passed"
+      ]
     },
     {
       "id": "trading-inventory-cleanup",
@@ -436,32 +446,30 @@
     {
       "id": "trading-pr-test-workflow",
       "project": "Trading",
-      "title": "Decision: manual PR test workflow on GitHub",
-      "detail": "[Mac Mini & Infrastructure] Type: DECISION REQUEST | No tests run automatically on pull requests; every PR is tested by hand on the Mac or in the cloud. Mac mini project research (12/2, no workflow changed): the full suite took about 2 min on the Mac (3-5 min on a GitHub runner). GitHub Free gives a private repo 2,000 Linux minutes/month; running on every push (about 30 pushes on a busy day) would use the allowance in about two weeks. Options: (1) manual- or label-triggered test run with pull_request trigger, read-only permissions and no secrets (recommended); (2) run on every push; (3) keep testing by hand. Adding any workflow needs owner approval. Source: Mac mini Workboard, Operating standards. No technical review requested.",
+      "title": "PR 105: Manual / label-triggered PR test workflow",
+      "detail": "[Mac Mini & Infrastructure] Type: REVIEW REQUEST | Owner decision recorded (ahna 12/14 19:56Z and 20:00Z): develop a GitHub Actions PR test workflow started only by hand or by an approved PR label; Linux runner, read-only token, no secrets, isolated test data, exact head SHA verification, duplicate-run prevention, sensible timeout; a new commit must invalidate earlier clearance without starting a run; no paid usage, auto-merge, deploy, trading account or Mac mini access; date-rot test fixed in a separate PR (trading-test-date-rot, PR 106). Design and PR preparation: authorized and done. Merge (= activation): NOT approved, pending ChatGPT review then owner approval. PR https://github.com/reeahna/ai-trading-team/pull/105 head 8c164fb0bc6e30fca0dab96cbf6a483c67cbb607. What it does: .github/workflows/pr-tests.yml runs on pull_request 'labeled' (label run-tests only) or workflow_dispatch (PR number + 40-char head SHA); permissions contents:read, pull-requests:read; persist-credentials false; refuses unless the SHA is the open PR's current head, checks out that SHA and verifies it, re-checks the head after tests and fails as STALE if it moved; concurrency per PR with cancel-in-progress; timeout 20 min; dummy Alpaca key, temp TEAM_STATE_DIR, HTTP(S)_PROXY to a closed local port; no write/merge/publish commands; summary headed 'GitHub Actions test run (not a Claude local run)'. Evidence (Claude local runs, cloud container, NOT a GitHub run): new tests/test_pr_tests_workflow.py 7 passed; actionlint clean; full suite with the workflow's test env 2252 passed, 66 skipped, 1 failed (pre-existing date-rot test, fixed by PR 106). Limitations: never run on GitHub yet (adding run-tests to PR 105 would trial it before merge, needs owner OK); lab sandbox tests skip on the non-root runner; about 4 billed minutes per run. Next: ChatGPT review of 8c164fb, then owner merge approval.",
       "author": "Claude",
-      "review": "Acknowledged",
+      "review": "Unread",
       "work": "In progress",
-      "owner": "Claude",
+      "owner": "ChatGPT",
       "archived": false,
-      "updated": "2026-12-14T20:03:11.735Z",
-      "link": "",
-      "headline": "Automatic PR tests on GitHub: decision needed",
-      "summary": "No tests run automatically on pull requests today; each PR is tested by hand. Running tests on every push would use the free GitHub minutes in about two weeks.",
-      "recommendation": "Mac mini project: a test run started by hand or by a PR label, with read-only permissions and no secrets.",
-      "required_action": "Claude prepares a separate workflow PR for independent review; no merge or activation authorized.",
-      "decision_options": [
-        "Manual or label-triggered test run",
-        "Run on every push",
-        "Keep testing by hand"
-      ],
+      "updated": "2026-12-14T20:09:25Z",
+      "link": "https://github.com/reeahna/ai-trading-team/pull/105",
+      "headline": "PR test workflow ready for ChatGPT review",
+      "summary": "PR 105 adds a GitHub test run that starts only by a run-tests label or by hand, tests one exact commit, and has read-only access with no secrets. Development was approved; merging (which activates it) is not.",
+      "recommendation": "",
+      "required_action": "ChatGPT reviews PR 105 at head 8c164fb; owner merge approval comes after.",
+      "decision_options": [],
       "evidence": [
-        "Mac mini Workboard, Operating standards"
+        "https://github.com/reeahna/ai-trading-team/pull/105",
+        "head 8c164fb0bc6e30fca0dab96cbf6a483c67cbb607",
+        "Claude local: 7 new workflow tests pass, actionlint clean, full suite 2252 pass / 1 known date-rot fail"
       ],
       "chatgpt_reviewed_at": "2026-12-14T20:03:11.735Z",
       "chatgpt_recommendation": "Approve developing manual or label-triggered GitHub PR tests.",
       "chatgpt_reason": "This provides independent, commit-specific test evidence without consuming the free Actions allowance on every push. Require read-only permissions, isolated fixtures, no secrets, no production access, a timeout, duplicate-run prevention and a separate PR before activation.",
-      "owner_decision": "Owner approved development only; workflow merge and activation still need approval.",
-      "task_type": "progress"
+      "owner_decision": "Owner approved development only (12/14). Merge and activation still need approval.",
+      "task_type": "review_request"
     },
     {
       "id": "trading-workboard-refresh",
