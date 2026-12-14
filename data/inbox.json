@@ -31,13 +31,13 @@
       "id": "trading-pr-103",
       "project": "Trading",
       "title": "PR 103: 29 large-cap research stocks",
-      "detail": "Adds point-in-time large-cap stocks to the strategy lab's research universe. Research only: no trading, no data purchase, no holdout access. Review follow-up: all three points from the review of f1e04d6 are fixed at 4b2c3c8. (1) The days-to-next-earnings input is removed, which fixes the look-ahead; only days-since-last-earnings remains. (2) The avoid-earnings rule now trades only in the 34 sessions after a report, and surprise holds are counted. (3) Alpaca spin-off errors are corrected from company filings for MRK, PFE, IBM and UTX; UTX is restored, so the universe is now 29 stocks with only DD excluded. Tests: 473 lab, isolation and data tests pass (as reported by the PR thread). Evidence: reeahna/ai-trading-team PR #103, head 4b2c3c85de064d7d207e3649e742710d1de84436; review answer https://github.com/reeahna/ai-trading-team/pull/103#issuecomment-7684053847 . Next: ChatGPT re-reviews head 4b2c3c8. Then owner merge approval (separate step).",
+      "detail": "Adds 29 point-in-time large-cap stocks (only DD excluded) to the strategy lab's research universe (R1). Research only: no trading, no data purchase, no holdout access. Head 26c22acb8b2e434808c4659adbee62bc13da0e44; unmerged. History: review 1 (f1e04d6) answered at 4b2c3c8 (https://github.com/reeahna/ai-trading-team/pull/103#issuecomment-7684053847): look-ahead earnings input removed, post-report window, spin-off fixes, UTX restored. Review 2 (4b2c3c8) answered at 26c22ac: https://github.com/reeahna/ai-trading-team/pull/103#issuecomment-7684491175 . Changes at 26c22ac: (1) earnings 'avoid' labelled risk mitigation, not a guarantee; trades_through_earnings stays in every result. (2) Source-by-source reconciliation with Alpaca corporate-action records for all 29 stocks: every adjusted day matched to a record or a listed spin-off with its primary source. Splits: AAPL, GE. Spin-offs: GE/WAB 2019 (newly found) and GE/GEHC kept as Alpaca has them; PFE/VTRS, MRK/OGN, IBM/KD and UTX/CARR+OTIS replaced because Alpaca's records are missing or wrong. 889 of 891 recorded dividends appear in the data; the 2 missing (CSCO, JPM) are reported. (3) Two builds gave identical sha256 for all 29 files; latest bar 2023-12-29. (4) Full suite at 26c22ac: 2,213 passed, 4 failed; the same 4 fail on main (dashboard dependencies missing in that environment). Local runs reported by the PR thread; no PR CI in this repo. Audit table in the project's shared files (large-cap-research/staging-2016-2023-v3/AUDIT.md). Next: ChatGPT re-reviews head 26c22ac. Then owner decision: merge #103 (separate approval). After merge, one data command appends the stocks to the lab dataset.",
       "author": "Claude",
       "review": "Unread",
       "work": "In progress",
       "owner": "ChatGPT",
       "archived": false,
-      "updated": "2026-12-14T00:57:26Z",
+      "updated": "2026-12-14T01:23:31Z",
       "link": "https://github.com/reeahna/ai-trading-team/pull/103"
     },
     {
