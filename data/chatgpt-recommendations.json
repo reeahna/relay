@@ -126,19 +126,20 @@
       "reviewed_commit_sha": "a339286bb0b7ee37ee2702466f33fea2ab5e9568",
       "evidence": "https://github.com/reeahna/web_scraping_event_application/pull/172#issuecomment-7714299153",
       "status": "reviewed_recommendation",
-      "owner_decision_recorded": false
+      "owner_decision_recorded": true,
+      "owner_decision": "Merge verified; prior CI gate not independently verified."
     },
     "bulletin-pr-174": {
-      "summary": "Hold merge.",
-      "reason": "Worker RSS alone does not bound container memory; verify process budget and recycle under stress.",
-      "reviewed_commit_sha": "ef73d17431cb13b676b08f1fe8b479868c54ee3d",
-      "evidence": "https://github.com/reeahna/web_scraping_event_application/pull/174#issuecomment-7714008890",
+      "summary": "Controlled rollout only after deployment gates.",
+      "reason": "Process budget and stress evidence address prior findings; confirm exact-head CI and Render health timeout against 11.1s stall, accept long-request cancellation before rollout.",
+      "reviewed_commit_sha": "6ccb4acda58d82047b6d82a1f3d44d6bea3578ea",
+      "evidence": "https://github.com/reeahna/web_scraping_event_application/pull/174#issuecomment-7714493739",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false
     },
     "bulletin-pr-175": {
-      "summary": "Code findings addressed; hold merge pending CI.",
-      "reason": "RCR removed, Money Smart scoped and student exceptions added; exact-head CI pending.",
+      "summary": "Approve merge once production deployment gate permits.",
+      "reason": "Static findings addressed; exact-head CI green per latest Relay report, not independently retrieved.",
       "reviewed_commit_sha": "37b6028d161bf5d20cfb8e4390106c2c2705ee07",
       "evidence": "https://github.com/reeahna/web_scraping_event_application/pull/175#issuecomment-7714299834",
       "status": "reviewed_recommendation",
@@ -174,7 +175,8 @@
       "summary": "Defer backfill and shadow trial; keep reuse off.",
       "reason": "Backlog reportedly 2, count-only scan caused OOM and 29547 count includes ineligible labels. No current benefit justifies risk.",
       "status": "reviewed_recommendation",
-      "owner_decision_recorded": false
+      "owner_decision_recorded": true,
+      "owner_decision": "Owner deferred; reuse remains off."
     },
     "bulletin-pr-167": {
       "summary": "Hold merge until production memory gate clears.",
@@ -198,11 +200,18 @@
       "summary": "Approve one controlled run after checking free minutes and selecting exact SHA.",
       "reason": "Actual GitHub execution and Python 3.12 remain unverified.",
       "status": "reviewed_recommendation",
-      "owner_decision_recorded": false
+      "owner_decision_recorded": true,
+      "owner_decision": "One run approved per Relay; no paid use."
     },
     "bulletin-drexel-280-preview": {
       "summary": "Fix online-only wording gap D before approval; E cosmetic.",
       "reason": "18/25 physical venues and no leaked credentials in replay, but preview not exact stored output and 275 detail pages skipped. Test virtual-only exclusion and actual normalized output before approval.",
+      "status": "reviewed_recommendation",
+      "owner_decision_recorded": false
+    },
+    "bulletin-pr-172-import-verification": {
+      "summary": "Verify next scheduled import.",
+      "reason": "Merge alone does not establish production recovery.",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false
     }
