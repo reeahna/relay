@@ -10,12 +10,10 @@
       "owner_decision_recorded": true
     },
     "trading-200-transition-decisions": {
-      "summary": "Keep planning separate from implementation and activation.",
-      "reason": "Aligned trial timing is reasonable; account creation and capital changes remain separately gated.",
-      "reviewed_at": "2026-12-14T20:03:11.735Z",
+      "summary": "Approve G0 conditional on listed design safeguards.",
+      "reason": "Recommend conditional G0 approval for isolated development only: require E2-specific validation at $200 with fees and gap stress; $30–50 sizing is acceptable outcome, not reason to relax risk; floor latch persists across restarts and resume requires explicit owner authorization and verified equity/account; migration tested on copy, backup and atomic cutover with rollback; exact full Alpaca account ID and paper endpoint pin fail closed across all four credential locations, monitor freshness and mismatch block buys; reconcile PR A–E/F vs numbered phases and define E1 frozen ledger/period queries, separate evaluation baselines. Full private plan unavailable; assessment of Relay detailed plan only.",
       "status": "reviewed_recommendation",
-      "owner_decision": "Latest Relay records owner decision; no implementation authorized.",
-      "owner_decision_recorded": true
+      "owner_decision_recorded": false
     },
     "trading-readiness-1214": {
       "summary": "Defer trial until $200 experiment is ready.",
@@ -227,6 +225,36 @@
     "bulletin-pr-175-deploy-verification": {
       "summary": "Verify health before next deployment.",
       "reason": "Sequential deployment gate.",
+      "status": "reviewed_recommendation",
+      "owner_decision_recorded": false
+    },
+    "trading-derivatives-simulator": {
+      "summary": "Hold approval; changes required.",
+      "reason": "Staggered quote releases cause partial/duplicate decisions and reset daily loss stop; max hold exceeds limit; American expiry estimates must be excluded and assignment risk flagged.",
+      "reviewed_commit_sha": "9e09745bec232c3968fb92bb9ec5e3c7cf5cf70c",
+      "evidence": "https://github.com/reeahna/derivatives-research/pull/1#issuecomment-7715447955",
+      "status": "reviewed_recommendation",
+      "owner_decision_recorded": false
+    },
+    "trading-derivatives-data-collector": {
+      "summary": "Hold approval; changes required.",
+      "reason": "Unknown skip charges treated as zero; negative headers, initial reserve, concurrent caps, unbounded band requests and quote provenance require fail-closed fixes. Recommend pause live collection pending owner/Claude action.",
+      "reviewed_commit_sha": "6ce9af80d6986be9a9befb793575dbd766f717e3",
+      "evidence": "https://github.com/reeahna/derivatives-research/pull/1#issuecomment-7715447955",
+      "status": "reviewed_recommendation",
+      "owner_decision_recorded": false
+    },
+    "trading-derivatives-mtf-backlog": {
+      "summary": "Hold approval; changes required.",
+      "reason": "Impossible hit rates clipped to 100%, missing theta zero, infeasible holds, missing as-of cutoff and retroactive registration. Fix; daily-only backfill later with separate approval.",
+      "reviewed_commit_sha": "ef501b3da78d4b24016a23acb94867f4ee79670d",
+      "evidence": "https://github.com/reeahna/derivatives-research/pull/2#issuecomment-7715448646",
+      "status": "reviewed_recommendation",
+      "owner_decision_recorded": false
+    },
+    "trading-200-pr-f-monitor": {
+      "summary": "Include monitor account pin in G0 plan.",
+      "reason": "Require exact account match and fresh monitor heartbeat; mismatch or stale status blocks buys; floor enforcement in risk.py, alerts only in monitor.",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false
     }
