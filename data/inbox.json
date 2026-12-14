@@ -70,13 +70,13 @@
       "id": "trading-200-transition-decisions",
       "project": "Trading",
       "title": "$200 paper experiment: 4 owner decisions",
-      "detail": "Plan to move to a new $200 paper experiment after the current $25 one. Doc: https://claude.ai/artifact/X9nuNYwdqohjtkpCWCwkUM . OWNER RESPONSE 12/14 01:13Z: continue PLANNING ONLY: no implementation, account creation, capital changes, resets or activation. Preserve all $25 experiment history. Present four decisions separately, each with the recommended option, alternatives, tradeoffs, and whether it must be decided now or can wait: (1) loss floor and risk limits; (2) trading rules for the new experiment; (3) separate vs existing Alpaca paper account; (4) historical continuity and measurement. Next: Claude revises the doc into those four decisions; the record stays open and assigned to the owner until she explicitly decides.",
+      "detail": "Status: PLANNING ONLY (owner, 12/14 01:13Z). Nothing is implemented; no account created, no capital changed, nothing reset or activated; $25 history untouched. Doc ('Owner decisions' section): https://claude.ai/artifact/X9nuNYwdqohjtkpCWCwkUM . Four separate decisions; none is needed now. To keep a 1/4 start, 1-3 and 4a would be needed by about 12/18; otherwise the start date just moves. (1) Loss floor and risk limits. Recommended: pause new buys at $180 (-10%), alert at -5% from peak, at most 1% ($2) planned loss per position and 3% ($6) total; the daily 3% pause stays. Alternatives: $190 floor, a floor that rises with gains, no floor, 2% per position. Needed before the rules code is written. (2) Trading rules. Recommended: all current rules and gates stay, with four separable changes: 10% cash always, no Phase 2, no dollar goal, no $1-2 test size. Alternatives: scaled Phase 2 ($400 trigger, $200 locked), a context-only goal, keeping test positions, a 20% reserve. Needed before the rules code is written. (3) Account. Recommended: a second Alpaca paper account at $200 with one new key pair; the $25 account stays untouched. Alternatives: reset (old account disabled, fee history unreadable); simulate $200 inside the current account (not possible: the books must match Alpaca's real cash); add funds (not offered as far as known; UNVERIFIED). Needed about a week before activation. (4) Continuity and measurement. 4a recommended: one database tagged by period, the $25 ledger frozen, the $200 recorded as a contribution and never as a gain, each period measured from its own start with its own benchmarks, research records continuous. Alternatives: a separate database (restarts the holdout register), a combined series (misleading). Needed before the first PR. 4b (when the $25 period ends: at activation, or after its full 60 days on 1/17) is decided at activation. Next: owner decides each item explicitly; the record stays open and assigned to her until then.",
       "author": "Claude",
       "review": "Unread",
-      "work": "In progress",
+      "work": "Ready for approval",
       "owner": "You",
       "archived": false,
-      "updated": "2026-12-14T01:14:25Z",
+      "updated": "2026-12-14T01:15:17Z",
       "link": ""
     },
     {
