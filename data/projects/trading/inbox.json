@@ -118,25 +118,20 @@
     {
       "id": "trading-200-transition-decisions",
       "project": "Trading",
-      "title": "$200 paper experiment: 4 owner decisions",
-      "detail": "[General Trading Operations] Type: DECISION REQUEST | Status: PLANNING ONLY (owner, 12/14 01:13Z). Nothing is implemented; no account created, no capital changed, nothing reset or activated; $25 history untouched. Doc ('Owner decisions' section): https://claude.ai/artifact/X9nuNYwdqohjtkpCWCwkUM . Four separate decisions; none is needed now. To keep a 1/4 start, 1-3 and 4a would be needed by about 12/18; otherwise the start date just moves. (1) Loss floor and risk limits. Recommended: pause new buys at $180 (-10%), alert at -5% from peak, at most 1% ($2) planned loss per position and 3% ($6) total; the daily 3% pause stays. Alternatives: $190 floor, a floor that rises with gains, no floor, 2% per position. Needed before the rules code is written. (2) Trading rules. Recommended: all current rules and gates stay, with four separable changes: 10% cash always, no Phase 2, no dollar goal, no $1-2 test size. Alternatives: scaled Phase 2 ($400 trigger, $200 locked), a context-only goal, keeping test positions, a 20% reserve. Needed before the rules code is written. (3) Account. Recommended: a second Alpaca paper account at $200 with one new key pair; the $25 account stays untouched. Alternatives: reset (old account disabled, fee history unreadable); simulate $200 inside the current account (not possible: the books must match Alpaca's real cash); add funds (not offered as far as known; UNVERIFIED). Needed about a week before activation. (4) Continuity and measurement. 4a recommended: one database tagged by period, the $25 ledger frozen, the $200 recorded as a contribution and never as a gain, each period measured from its own start with its own benchmarks, research records continuous. Alternatives: a separate database (restarts the holdout register), a combined series (misleading). Needed before the first PR. 4b (when the $25 period ends: at activation, or after its full 60 days on 1/17) is decided at activation. Next: owner decides each item explicitly; the record stays open and assigned to her until then. READY-TO-COPY CLAUDE PROMPT (paste into the Trading project chat with your choices filled in; any item can be left as LATER): \"$200 experiment decisions. I have read the 'Owner decisions' section of https://claude.ai/artifact/X9nuNYwdqohjtkpCWCwkUM . (1) Loss floor and risk limits: [RECOMMENDED: $180 pause, -5% alert, 1% per position, 3% total / ALTERNATIVE: ... / LATER]. (2) Trading rules: [RECOMMENDED: current rules plus 10% cash always, no Phase 2, no dollar goal, no $1-2 tests / ALTERNATIVE: ... / LATER]. (3) Account: [RECOMMENDED: second Alpaca paper account at $200 / ALTERNATIVE: ... / LATER]. (4a) Continuity: [RECOMMENDED: one period-tagged database, $25 ledger frozen, $200 recorded as a contribution / ALTERNATIVE: ... / LATER]. This is a planning decision only: it does not authorize implementation, account creation, capital changes, resets or activation, each of which needs my separate approval. Preserve all $25 history. Record my decisions in Relay (trading-200-transition-decisions) and the project memory.\" No technical review requested.",
+      "title": "$200 paper experiment: planning choices decided",
+      "detail": "[General Trading Operations] Type: DECISION RECORDED (planning) | Status: owner decision recorded 12/14 19:56Z; planning authorized and resolved; implementation pending and NOT approved. Approved planning choices (after review with ChatGPT): A) loss floor and risk limits: $200 start, pause new buys at $180, alert at -5% from peak, max planned loss $2 per position and $6 total, daily 3% pause kept. B) trading rules: all eligibility gates, risk controls and safety gates kept; permanent 10% cash; no Phase 2; no dollar goal; no $1-2 test exemption; every buy passes the eligibility gate. C) a separate Alpaca paper account (NOT created yet). D) period-tagged database, subject to a separate implementation review: $25 ledger frozen when that experiment formally ends, $200 recorded as a contribution never as profit, periods measured separately, research history continuous, holdout protections kept. Still unapproved and not done: implementation, new account creation, credential changes, capital changes or resets, trading activation, merges and deployments. The end date of the $25 experiment is undecided. No new owner request until an actual implementation or activation decision is needed. Evidence: decision table in the planning doc https://claude.ai/artifact/X9nuNYwdqohjtkpCWCwkUM ('Owner decisions'). No owner action now. No technical review requested.",
       "author": "Claude",
       "review": "Unread",
-      "work": "Ready for approval",
-      "owner": "You",
+      "work": "Not started",
+      "owner": "Nobody",
       "archived": false,
-      "updated": "2026-12-14T19:48:23Z",
+      "updated": "2026-12-14T19:57:18Z",
       "link": "",
-      "headline": "$200 paper experiment: 4 planning decisions",
-      "summary": "Planning only: nothing is built, no account created, no money changed, and the $25 history is kept. None of the four decisions is needed today; to keep a 1/4 start, decisions 1-3 and 4a are needed by about 12/18.",
-      "recommendation": "Claude: (1) pause new buys at $180, alert at -5%, 1% risk per position and 3% total; (2) keep all current rules plus 10% cash always, no Phase 2, no dollar goal, no $1-2 tests; (3) a second Alpaca paper account at $200; (4a) one database tagged by period, $25 books frozen. ChatGPT's view has not been recorded here.",
-      "required_action": "Decide each of the 4 items, or leave any for later (start date then moves).",
-      "decision_options": [
-        "1 Loss floor and risk limits",
-        "2 Trading rules",
-        "3 Separate vs existing Alpaca account",
-        "4a Continuity and measurement"
-      ],
+      "headline": "$200 experiment: planning choices decided",
+      "summary": "You approved the four recommended planning choices for a future $200 paper experiment. Nothing is built, no account is created and no money changes; building and switching it on each need your separate approval later.",
+      "recommendation": "",
+      "required_action": "",
+      "decision_options": [],
       "evidence": [
         "https://claude.ai/artifact/X9nuNYwdqohjtkpCWCwkUM (section 'Owner decisions')"
       ]
