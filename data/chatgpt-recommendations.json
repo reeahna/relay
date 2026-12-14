@@ -2,10 +2,52 @@
   "version": 1,
   "recommendations": {
     "trading-r2-validation-proposal": {
-      "summary": "Keep R2 on hold for now.",
-      "reason": "The proposed low-trade thresholds still need a robust safeguard against weak strategies passing by chance. Do not change existing validation rules or retroactively reopen failed experiments.",
-      "reviewed_at": "2026-12-14",
-      "status": "recommendation_only"
+      "summary": "Keep R2 on hold.",
+      "reason": "The proposed thresholds still leave a material chance of a no-edge strategy passing with limited qualifying years. Preserve the 4-of-4 safeguard for future consideration; existing validation rules and previously failed experiments stay unchanged.",
+      "reviewed_at": "2026-12-14T20:03:11.735Z",
+      "status": "reviewed_recommendation",
+      "owner_decision": "Owner chose hold; no R2 implementation authorized.",
+      "owner_decision_recorded": true
+    },
+    "trading-200-transition-decisions": {
+      "summary": "Approve the four recommended planning choices, not implementation.",
+      "reason": "A $180 purchase-pause floor, $2 per-position planned risk, $6 aggregate risk, 10% cash reserve, separate paper account, and period-tagged accounting create a clearer experiment with preserved $25 history. The end date and all implementation, account creation and activation remain separately gated.",
+      "reviewed_at": "2026-12-14T20:03:11.735Z",
+      "status": "reviewed_recommendation",
+      "owner_decision": "Owner approved planning choices only; no account, code or activation authorization.",
+      "owner_decision_recorded": true
+    },
+    "trading-readiness-1214": {
+      "summary": "Wait for the Mac mini power-recovery retest before starting the 30-day trial.",
+      "reason": "The failed automatic-restart test is a material gap for a hands-off trial, despite the other 17 readiness criteria and working alerts. Start only after A1 passes and the owner explicitly authorizes the trial.",
+      "reviewed_at": "2026-12-14T20:03:11.735Z",
+      "status": "reviewed_recommendation",
+      "owner_decision": "Owner chose to wait; trial not started.",
+      "owner_decision_recorded": true
+    },
+    "trading-pr-test-workflow": {
+      "summary": "Approve developing manual or label-triggered GitHub PR tests.",
+      "reason": "This provides independent, commit-specific test evidence without consuming the free Actions allowance on every push. Require read-only permissions, isolated fixtures, no secrets, no production access, a timeout, duplicate-run prevention and a separate PR before activation.",
+      "reviewed_at": "2026-12-14T20:03:11.735Z",
+      "status": "reviewed_recommendation",
+      "owner_decision": "Owner approved development only; workflow merge and activation still need approval.",
+      "owner_decision_recorded": true
+    },
+    "trading-inventory-cleanup": {
+      "summary": "Approve documented archival cleanup, subject to safety checks.",
+      "reason": "Archiving verified obsolete artifacts reduces clutter while retaining recoverability. Do not permanently delete files, remove active dependencies, change live services or expand beyond the documented inventory.",
+      "reviewed_at": "2026-12-14T20:03:11.735Z",
+      "status": "reviewed_recommendation",
+      "owner_decision": "Owner approved safe archival of documented items; completion must be verified.",
+      "owner_decision_recorded": true
+    },
+    "trading-power-recovery-a1": {
+      "summary": "Complete the non-disruptive configuration check, then retest with the owner present.",
+      "reason": "The Mac must demonstrate automatic recovery before the hands-off trial starts. Do not initiate a disruptive outage test remotely or without explicit scheduling and physical availability.",
+      "reviewed_at": "2026-12-14T20:03:11.735Z",
+      "status": "reviewed_recommendation",
+      "owner_decision": "Retest not yet verified.",
+      "owner_decision_recorded": true
     }
   }
 }
