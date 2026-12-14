@@ -1,11 +1,11 @@
 'use strict';
-const ROOT='https://api.github.com/repos/reeahna/relay/contents/';
+const ROOT='./';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let recommendations={},records=[],projects=[],view='Needs me',filters={project:'all',status:'all',owner:'all',sort:'newest',workstream:'all'},lastError='';
 const views=['Needs me','Needs review','Claude working','Inbox','Projects','Activity','Archive'];
 const validLink=s=>{try{const u=new URL(s);return u.protocol==='https:'&&u.hostname==='github.com'?u.href:null}catch{return null}};
-async function read(path){const r=await fetch(ROOT+path+'?ref=main&_='+Date.now(),{cache:'no-store',headers:{Accept:'application/vnd.github.raw+json'}});if(!r.ok)throw Error(path+' HTTP '+r.status);return r.json()}
+async function read(path){const r=await fetch(ROOT+path+'?v='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error(path+' HTTP '+r.status);return r.json()}
 function classify(x){
  const text=(x.detail||'').toLowerCase(),title=(x.title||'').toLowerCase();
  if(x.task_type)return x.task_type;
