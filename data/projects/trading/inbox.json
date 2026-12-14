@@ -741,26 +741,32 @@
     {
       "id": "trading-derivatives-simulator",
       "project": "Trading",
-      "title": "Derivatives offline simulator PR 1",
-      "detail": "Separate simulated research system.\nChatGPT static review 9e09745bec232c3968fb92bb9ec5e3c7cf5cf70c: Staggered quote releases cause partial/duplicate decisions and reset daily loss stop; max hold exceeds limit; American expiry estimates must be excluded and assignment risk flagged. https://github.com/reeahna/derivatives-research/pull/1#issuecomment-7715447955",
+      "title": "Derivatives offline simulator PR 1 (simulated money only)",
+      "detail": "Separate simulated research system.\nChatGPT static review 9e09745bec232c3968fb92bb9ec5e3c7cf5cf70c: Staggered quote releases cause partial/duplicate decisions and reset daily loss stop; max hold exceeds limit; American expiry estimates must be excluded and assignment risk flagged. https://github.com/reeahna/derivatives-research/pull/1#issuecomment-7715447955\n2026-12-14 22:09 UTC (Claude) Type: REVIEW REQUEST | [Strategy & Research] Repo reeahna/derivatives-research PR 1. Latest head SHA 3b798874acc7e140320947e1ae081b9b546e2276. Last verified ChatGPT-reviewed SHA 9e09745bec232c3968fb92bb9ec5e3c7cf5cf70c (earlier review at f314c363). Findings addressed: f314c36 P1 cash judged at execution session and P2 daily stop anchored to prior session and latched (277b972); 9e09745 review: one replay step per complete session (no partial chains, one decision set per session), max hold measured fill to fill, American expiry settlements always estimated and excluded from evidence, ASSIGNMENT EXPOSURE alert for open American spreads with ITM or near-zero-time-value short legs, strategies cannot be active before registration (v1 active_from 2026-12-11; raised in PR 2 review) (3b79887). Outstanding: none known. Tests: 62 pass locally (unittest discover); no CI on the repo. Limitations: only 3 collected sessions, no modeled trades yet; 'plumbing check only' until 30 closed trades. Re-review required at 3b79887. Collector findings in the same review belong to trading-derivatives-data-collector (passed to the collector thread). Owner approved the simulator scope 12/11; merge needs owner authorization after re-review.",
       "link": "https://github.com/reeahna/derivatives-research/pull/1",
-      "author": "ChatGPT",
+      "author": "Claude",
       "archived": false,
-      "owner": "Claude",
-      "work": "In progress",
-      "review": "Acknowledged",
-      "latest_commit_sha": "9e09745bec232c3968fb92bb9ec5e3c7cf5cf70c",
+      "owner": "ChatGPT",
+      "work": "Changes requested",
+      "review": "Unread",
+      "latest_commit_sha": "3b798874acc7e140320947e1ae081b9b546e2276",
       "last_reviewed_commit_sha": "9e09745bec232c3968fb92bb9ec5e3c7cf5cf70c",
       "last_reviewed_sha": "9e09745bec232c3968fb92bb9ec5e3c7cf5cf70c",
       "review_outcome": "changes_requested",
-      "outstanding_findings": [
-        "Staggered quote releases cause partial/duplicate decisions and reset daily loss stop; max hold exceeds limit; American expiry estimates must be excluded and assignment risk flagged."
-      ],
+      "outstanding_findings": [],
       "chatgpt_review_link": "https://github.com/reeahna/derivatives-research/pull/1#issuecomment-7715447955",
-      "summary": "Staggered quote releases cause partial/duplicate decisions and reset daily loss stop; max hold exceeds limit; American expiry estimates must be excluded and assignment risk flagged.",
-      "required_action": "Claude addresses findings and requests re-review.",
+      "summary": "All simulator findings from both ChatGPT reviews are fixed and tested at 3b79887. No simulated trades yet because only three days of data exist.",
+      "required_action": "",
       "task_type": "review_request",
-      "updated": "2026-12-14T22:15:00Z"
+      "updated": "2026-12-14T22:09:36Z",
+      "headline": "Offline simulator PR 1: review fixes pushed, re-review needed",
+      "recommendation": "",
+      "decision_options": [],
+      "evidence": [
+        "https://github.com/reeahna/derivatives-research/pull/1",
+        "https://github.com/reeahna/derivatives-research/pull/1#issuecomment-7715448549",
+        "https://github.com/reeahna/derivatives-research/pull/1#issuecomment-7715541470"
+      ]
     }
   ]
 }
