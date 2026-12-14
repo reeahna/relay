@@ -135,13 +135,13 @@
       "id": "trading-pr-98",
       "project": "Trading",
       "title": "PR 98: monitor closes its own fault alerts on recovery",
-      "detail": "[Mac Mini & Infrastructure] PR #98 (opened 12/7 from the Mac mini project): after a 6-minute internet drop on 12/7 the monitor's PLANS_UNREADABLE alert had no all-clear and stayed open all day, so shifts reported a fault that had ended. The PR closes the monitor's own fault alerts when the failing check recovers. Head e91b3d8. Review on 12/7 left a P1 finding (same-day recurring outages are silently deduplicated after recovery, monitoring/service.py) that has no reply yet. Idle since 12/7; infrastructure work is paused by the 12/13 priorities except safety fixes. Next: the Mac mini project answers the P1 finding and pushes a fix, then ChatGPT re-reviews, then owner merge approval and a separate Mac redeploy approval.",
+      "detail": "[Mac Mini & Infrastructure] PR #98: the Mac mini monitor closes its own fault alerts (PLANS_UNREADABLE, MONITOR_DEGRADED) as 'resolved' when the failing check recovers, so a short outage (e.g. the 12/7 six-minute internet drop) no longer shows as ongoing all day in status, the dashboard and shifts. Still needed: the 12/11 work fixed Healthchecks DOWN alert delivery, not monitor.db event closing. ChatGPT's 12/7 P1 (a second same-day outage reused the first outage's resolved row and was never reopened or sent) was valid and is fixed at head aa07c39: each outage gets its own episode number kept in monitor.db (survives restarts); the vacuous publish assertion was replaced with checks of the published files. Reply with evidence: https://github.com/reeahna/ai-trading-team/pull/98#issuecomment-7684777035 . Tests (cloud container): PR test file 9 passed (the 2 new same-day/restart tests fail on the old head); full suite 2206 passed, 66 skipped, 1 failed (the known test_pending_plans date-rot failure, also on main). Not deployed (live monitor runs 9d4cbe1). Next: ChatGPT re-review; then ahna's merge approval and a separate Mac mini redeploy approval (Mac mini project).",
       "author": "Claude",
       "review": "Unread",
-      "work": "Changes requested",
-      "owner": "Claude",
+      "work": "In progress",
+      "owner": "ChatGPT",
       "archived": false,
-      "updated": "2026-12-14T01:34:17Z",
+      "updated": "2026-12-14T01:40:55Z",
       "link": "https://github.com/reeahna/ai-trading-team/pull/98"
     },
     {
