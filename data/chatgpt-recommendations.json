@@ -61,9 +61,18 @@
       "reason": "Independent static review of the one-line test-only fixture change at 65311721221567e6c3aa6640fdfc97b04728d4c3 found no blocking issues. It removes the expired date without changing production logic or assertions. Claude reported 42 passing tests; I did not independently execute them.",
       "reviewed_at": "2026-12-14T21:10:00Z",
       "status": "reviewed_recommendation",
-      "owner_decision_recorded": false,
+      "owner_decision_recorded": true,
       "reviewed_commit_sha": "65311721221567e6c3aa6640fdfc97b04728d4c3",
-      "evidence": "https://github.com/reeahna/ai-trading-team/pull/106#issuecomment-7712407666"
+      "evidence": "https://github.com/reeahna/ai-trading-team/pull/106#issuecomment-7712407666",
+      "owner_decision": "Owner approved; merge verified on GitHub."
+    },
+    "trading-pr-107": {
+      "summary": "Hold merge and dataset append.",
+      "reason": "The annual gate counts filing rows rather than distinct quarterly reports, allowing duplicates to mask missing quarters. Add regression and builder refusal tests before the write-once append.",
+      "status": "reviewed_recommendation",
+      "owner_decision_recorded": false,
+      "reviewed_commit_sha": "36721a780546143c6338efca29bbe19f25260656",
+      "evidence": "https://github.com/reeahna/ai-trading-team/pull/107#issuecomment-7712930484"
     }
   }
 }

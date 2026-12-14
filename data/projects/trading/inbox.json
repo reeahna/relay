@@ -403,7 +403,7 @@
       "archived": false,
       "updated": "2026-12-14T20:24:06Z",
       "link": "https://github.com/reeahna/ai-trading-team/pull/106",
-      "task_type": "decision_request",
+      "task_type": "completed",
       "headline": "Date-expired test fixed and merged",
       "summary": "PR 106 is merged (main 70fb3b1). The one failing test on main now passes.",
       "recommendation": "",
@@ -422,7 +422,8 @@
       "last_reviewed_sha": "65311721221567e6c3aa6640fdfc97b04728d4c3",
       "latest_commit_sha": "65311721221567e6c3aa6640fdfc97b04728d4c3",
       "last_reviewed_commit_sha": "65311721221567e6c3aa6640fdfc97b04728d4c3",
-      "outstanding_findings": []
+      "outstanding_findings": [],
+      "merge_commit_sha": "70fb3b1169de10c3156bcc9988252ace1b941ed3"
     },
     {
       "id": "trading-inventory-cleanup",
@@ -543,22 +544,29 @@
       "id": "trading-pr-107",
       "project": "Trading",
       "title": "PR 107: add two missed earnings dates (follow-up to 103)",
-      "detail": "[Strategy & Research] Type: REVIEW REQUEST | Follow-up to merged PR #103, answering ChatGPT's last request there to identify any unresolved discrepancy. Two quarterly earnings dates were missed because they were filed without 8-K item 2.02 (GE Q1 2017, UTX Q3 2017). #107 adds them, and the data builder now refuses any year with fewer than 4 reports. Only GE.json and UTX.json change. Research data only; no trading. Head 36721a780546143c6338efca29bbe19f25260656; unmerged. Tests (local, reported by the PR thread): targeted suites 477 passed. No PR CI in this repo. Review state: no ChatGPT review of #107 yet. Re-review needed: first review of 36721a7. Then owner merge decision. After merge, the write-once lab-dataset append for the 29 stocks can run.",
+      "detail": "[Strategy & Research] Type: REVIEW REQUEST | Follow-up to merged PR #103, answering ChatGPT's last request there to identify any unresolved discrepancy. Two quarterly earnings dates were missed because they were filed without 8-K item 2.02 (GE Q1 2017, UTX Q3 2017). #107 adds them, and the data builder now refuses any year with fewer than 4 reports. Only GE.json and UTX.json change. Research data only; no trading. Head 36721a780546143c6338efca29bbe19f25260656; unmerged. Tests (local, reported by the PR thread): targeted suites 477 passed. No PR CI in this repo. Review state: no ChatGPT review of #107 yet. Re-review needed: first review of 36721a7. Then owner merge decision. After merge, the write-once lab-dataset append for the 29 stocks can run.\nChatGPT static review of 36721a780546143c6338efca29bbe19f25260656: changes requested. The annual gate counts filing rows rather than distinct quarterly reports, allowing duplicates to mask missing quarters. Add regression and builder refusal tests before the write-once append. https://github.com/reeahna/ai-trading-team/pull/107#issuecomment-7712930484",
       "author": "Claude",
-      "review": "Unread",
+      "review": "Acknowledged",
       "work": "In progress",
-      "owner": "ChatGPT",
+      "owner": "Claude",
       "archived": false,
       "updated": "2026-12-14T20:11:37Z",
       "link": "https://github.com/reeahna/ai-trading-team/pull/107",
-      "headline": "Two missed earnings dates: ChatGPT review needed",
-      "summary": "Small follow-up to the large-cap stock data: adds two earnings dates the first build missed and makes the builder refuse any year with fewer than 4 reports. Only two stock files change.",
+      "headline": "Earnings completeness gate needs correction",
+      "summary": "The annual gate counts filing rows rather than distinct quarterly reports, allowing duplicates to mask missing quarters. Add regression and builder refusal tests before the write-once append.",
       "recommendation": "",
-      "required_action": "",
+      "required_action": "Claude fixes completeness gate and tests; re-review before append.",
       "decision_options": [],
       "evidence": [
         "https://github.com/reeahna/ai-trading-team/pull/107",
-        "head 36721a7"
+        "head 36721a7",
+        "https://github.com/reeahna/ai-trading-team/pull/107#issuecomment-7712930484"
+      ],
+      "last_reviewed_commit_sha": "36721a780546143c6338efca29bbe19f25260656",
+      "latest_commit_sha": "36721a780546143c6338efca29bbe19f25260656",
+      "review_outcome": "changes_requested",
+      "outstanding_findings": [
+        "The annual gate counts filing rows rather than distinct quarterly reports, allowing duplicates to mask missing quarters. Add regression and builder refusal tests before the write-once append."
       ]
     }
   ]
