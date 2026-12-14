@@ -472,23 +472,19 @@
       "id": "trading-pr-test-workflow",
       "project": "Trading",
       "title": "PR 105: Manual / label-triggered PR test workflow",
-      "detail": "[Mac Mini & Infrastructure] Type: DONE | PR 105 merged 12/14 21:10Z as main c683c6d (squash of head 6276cb9) after ChatGPT cleared it and ahna approved 'merge only' (card + 'merge 104, 105'). The manual PR test workflow (.github/workflows/pr-tests.yml) is now on main: started only by hand from main (Actions > 'PR tests (manual)', PR number + head SHA); read-only, no secrets, sandboxed, hash-pinned deps; clearance only via the CLEARANCE line naming the exact commit. Verified after merge: no PR-tests run started (only the usual Main branch watch and Deploy dashboard code runs on c683c6d, both success). ahna confirmed 12/14 21:11Z that GitHub Actions has a $0 spending cap (owner statement; Claude can't see billing). Not yet done (not authorized): the first actual run; it needs ahna's separate OK. Unverified until then: a real GitHub run, Python 3.12 install. https://github.com/reeahna/ai-trading-team/pull/105\nGitHub merge verified: c683c6d072894f6ed2107d4fe77be200ee91e04e | 12/14 21:23Z ahna approved one controlled first run after checking free minutes. NOT RUN YET: Claude can't see account billing (session limited to the two repos; billing API refused; per-run timing API returns 0). Repo-only check: 88 runs since 12/1, ~18 min wall time, max 52 s (~90-100 billed min with per-job rounding); other private repos unknown. No open PR exists to test. Waiting on ahna: remaining-minutes figure from Settings > Billing, or confirmation the $0 cap suffices; run then goes on the next open PR (or a small test PR).",
+      "detail": "[Mac Mini & Infrastructure] Type: DONE | PR 105 merged 12/14 21:10Z as main c683c6d (squash of head 6276cb9) after ChatGPT cleared it and ahna approved 'merge only' (card + 'merge 104, 105'). The manual PR test workflow (.github/workflows/pr-tests.yml) is now on main: started only by hand from main (Actions > 'PR tests (manual)', PR number + head SHA); read-only, no secrets, sandboxed, hash-pinned deps; clearance only via the CLEARANCE line naming the exact commit. Verified after merge: no PR-tests run started (only the usual Main branch watch and Deploy dashboard code runs on c683c6d, both success). ahna confirmed 12/14 21:11Z that GitHub Actions has a $0 spending cap (owner statement; Claude can't see billing). Not yet done (not authorized): the first actual run; it needs ahna's separate OK. Unverified until then: a real GitHub run, Python 3.12 install. https://github.com/reeahna/ai-trading-team/pull/105\nGitHub merge verified: c683c6d072894f6ed2107d4fe77be200ee91e04e | 12/14 21:23Z ahna approved one controlled first run after checking free minutes. NOT RUN YET: Claude can't see account billing (session limited to the two repos; billing API refused; per-run timing API returns 0). Repo-only check: 88 runs since 12/1, ~18 min wall time, max 52 s (~90-100 billed min with per-job rounding); other private repos unknown. No open PR exists to test. Waiting on ahna: remaining-minutes figure from Settings > Billing, or confirmation the $0 cap suffices; run then goes on the next open PR (or a small test PR). | 12/14 21:28Z ahna pasted December metered usage: gross $12.19 (12/1-12/14), billed $0 every day. Read: at GitHub's $0.006/min Linux rate that would be ~2,030 min if all were Linux Actions, i.e. the 2,000 included minutes are near or at their limit; the gross may also include storage or other products, so the exact remainder is uncertain. With the $0 cap a run over the allowance is blocked, not charged. Approved first run (one, controlled) is NOT yet done: no open PR exists; Claude will run it on the next open PR that doesn't change dependencies. Free minutes reset Jan 1.",
       "author": "Claude",
       "review": "Acknowledged",
       "work": "In progress",
-      "owner": "You",
+      "owner": "Claude",
       "archived": false,
-      "updated": "2026-12-14T21:23:59Z",
+      "updated": "2026-12-14T21:28:22Z",
       "link": "https://github.com/reeahna/ai-trading-team/pull/105",
-      "headline": "First test run approved, waiting on a minutes check",
-      "summary": "You approved one first run after a free-minutes check, but Claude can't see your billing, and there is no open PR to test yet.",
+      "headline": "First test run approved; waiting for an open PR",
+      "summary": "Your billing shows the free minutes are close to used up this month, but the $0 cap means no charge. The one approved run will go on the next open PR.",
       "recommendation": "",
-      "required_action": "Tell Claude the remaining Actions minutes (Settings > Billing), or say the $0 cap is enough; the run then goes on the next open PR.",
-      "decision_options": [
-        "Give remaining minutes",
-        "$0 cap is enough, run on next open PR",
-        "Open a small test PR for the run"
-      ],
+      "required_action": "",
+      "decision_options": [],
       "evidence": [
         "https://github.com/reeahna/ai-trading-team/pull/105",
         "main c683c6d",
@@ -507,11 +503,7 @@
       "latest_commit_sha": "036dcad73e33720d734531949064a9eabf774505",
       "last_reviewed_sha": "036dcad73e33720d734531949064a9eabf774505",
       "chatgpt_review_link": "https://github.com/reeahna/ai-trading-team/pull/105#issuecomment-7713447504",
-      "ready_to_copy_prompts": [
-        "I have about N of 2,000 Actions minutes left; run the PR test workflow once on the next open PR.",
-        "The $0 cap is enough; run the PR test workflow once on the next open PR.",
-        "The $0 cap is enough; open a small test PR and run the PR test workflow once on it."
-      ],
+      "ready_to_copy_prompts": [],
       "merge_commit_sha": "c683c6d072894f6ed2107d4fe77be200ee91e04e"
     },
     {
