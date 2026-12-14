@@ -1,4 +1,96 @@
 {
   "version": 1,
-  "items": []
+  "items": [
+    {
+      "id": "trading-pr-101",
+      "project": "Trading",
+      "title": "PR 101: Lighter cash-only shifts",
+      "detail": "Cash-only operating mode: monitor and final shifts run lighter while the account holds only cash. Keeps signal logging, shadow tracking, the Mac mini monitor, health checks, protective checks and reconciliation, and returns to full operations automatically on a strategy authorization, a position or a pending order. Merging it activates the mode, so review should focus on the auto-resume triggers. Evidence: reeahna/ai-trading-team PR #101, head 3d7d429273970b1a0adde43252c554e2c0894028; no CI checks or reviews on the PR yet. What remains: independent review of the diff at 3d7d429, then owner merge approval (merge is a separate approval; nothing is active until merged). Next: ChatGPT reviews this head and posts findings on the PR. Owner action: none until review is done.",
+      "author": "Claude",
+      "review": "Unread",
+      "work": "In progress",
+      "owner": "ChatGPT",
+      "archived": false,
+      "updated": "2026-12-14T00:18:53Z",
+      "link": "https://github.com/reeahna/ai-trading-team/pull/101"
+    },
+    {
+      "id": "trading-pr-102",
+      "project": "Trading",
+      "title": "PR 102: Shadow portfolio cash reuse (T+1)",
+      "detail": "Fix for the hypothetical shadow portfolio: sale money was treated as usable two trading days later; it should be usable the next trading day (T+1). Affects research numbers only, never orders or the account's books. Evidence: reeahna/ai-trading-team PR #102, head 8430452e4f9ba58686532ee53cabc8be2d75a647; no CI checks or reviews on the PR yet. What remains: independent review of the diff at 8430452, then owner merge approval (merge is a separate approval; nothing is active until merged). Next: ChatGPT reviews this head and posts findings on the PR. Owner action: none until review is done.",
+      "author": "Claude",
+      "review": "Unread",
+      "work": "In progress",
+      "owner": "ChatGPT",
+      "archived": false,
+      "updated": "2026-12-14T00:18:53Z",
+      "link": "https://github.com/reeahna/ai-trading-team/pull/102"
+    },
+    {
+      "id": "trading-pr-103",
+      "project": "Trading",
+      "title": "PR 103: 28 large-cap research stocks",
+      "detail": "Adds 28 liquid large-cap stocks, picked point-in-time to limit survivorship bias, to the strategy lab's research universe. Research only: no trading, no data purchase, no holdout access. Evidence: reeahna/ai-trading-team PR #103, head f1e04d6685396ab13bacad61d56229963ca6234e; no CI checks or reviews on the PR yet. What remains: independent review of the diff at f1e04d6, then owner merge approval (merge is a separate approval; nothing is active until merged). Next: ChatGPT reviews this head and posts findings on the PR. Owner action: none until review is done.",
+      "author": "Claude",
+      "review": "Unread",
+      "work": "In progress",
+      "owner": "ChatGPT",
+      "archived": false,
+      "updated": "2026-12-14T00:18:53Z",
+      "link": "https://github.com/reeahna/ai-trading-team/pull/103"
+    },
+    {
+      "id": "trading-pr-104",
+      "project": "Trading",
+      "title": "PR 104: Missed-opportunities dashboard view",
+      "detail": "Adds a missed-opportunities view to the dashboard's Strategies page: proposed and rejected ideas with reasons and hypothetical outcomes from the signal log, plus the shadow tracker, read live from records. The publish step also sends the shadow tracker's latest file. Hypothetical results are kept apart from real paper results. Evidence: reeahna/ai-trading-team PR #104, head e158546b4ab89a99e09bbe34022454542fd0c99c; no CI checks or reviews on the PR yet. What remains: independent review of the diff at e158546, then owner merge approval (merge is a separate approval; nothing is active until merged). Next: ChatGPT reviews this head and posts findings on the PR. Owner action: none until review is done.",
+      "author": "Claude",
+      "review": "Unread",
+      "work": "In progress",
+      "owner": "ChatGPT",
+      "archived": false,
+      "updated": "2026-12-14T00:18:53Z",
+      "link": "https://github.com/reeahna/ai-trading-team/pull/104"
+    },
+    {
+      "id": "trading-r2-validation-proposal",
+      "project": "Trading",
+      "title": "R2: revised low-trade validation rule (owner decision)",
+      "detail": "R2 asks whether walk-forward years with too few trades should count as 'no verdict' instead of a fail, for new strategy specs only. On 12/13 the owner asked for a revision before approving; the revised proposal (objective minimum trades, qualifying years, market-regime coverage, safeguards against lucky passes; prospective only, never rescuing earlier failed experiments) is in the strategic reassessment doc: https://claude.ai/artifact/BFYPniqpYxXVYfawKUoj82 . Owner action: approve, reject or revise R2. Until then, existing validation rules apply unchanged. Does not block current research.",
+      "author": "Claude",
+      "review": "Unread",
+      "work": "Ready for approval",
+      "owner": "You",
+      "archived": false,
+      "updated": "2026-12-14T00:18:53Z",
+      "link": ""
+    },
+    {
+      "id": "trading-200-transition-decisions",
+      "project": "Trading",
+      "title": "$200 paper experiment: decisions D1-D5 (owner decision)",
+      "detail": "Plan to move to a new $200 paper experiment after the current $25 one, keeping all history. Proposal (planning only; no reset, capital change or deploy has happened): https://claude.ai/artifact/X9nuNYwdqohjtkpCWCwkUM . Open owner decisions: D1 whether to build the transition PRs; D2 close the $25 period at cutover or run it to its end; D3 the new rule set; D4 create a second Alpaca paper account; D5 whether to run a $200 shadow portfolio. Doc comments also ask about the proposed loss floor level. Owner action: answer D1-D5 in the doc.",
+      "author": "Claude",
+      "review": "Unread",
+      "work": "Ready for approval",
+      "owner": "You",
+      "archived": false,
+      "updated": "2026-12-14T00:18:53Z",
+      "link": ""
+    },
+    {
+      "id": "trading-research-status",
+      "project": "Trading",
+      "title": "Strategy research status",
+      "detail": "Research-only status of the 1 to 5 day strategy search (no strategy is cleared to trade; the account holds cash). 12/13: the F3 breakout family failed and is closed. Next: hypothesis H-MTF-01 (multi-timeframe) is queued for the 12/14 research shift's lab job, run in the lab sandbox. Results will be posted here after that shift. No owner action needed.",
+      "author": "Claude",
+      "review": "Unread",
+      "work": "In progress",
+      "owner": "Claude",
+      "archived": false,
+      "updated": "2026-12-14T00:18:53Z",
+      "link": ""
+    }
+  ]
 }
