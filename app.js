@@ -19,7 +19,7 @@ function classify(x){
 }
 function normalize(x,project,archived=false){
  if(!x||typeof x.id!=='string'||typeof x.title!=='string')return null;
- const o={id:x.id,project:x.project||project,title:x.title,detail:String(x.detail||x.description||''),review:x.review||'Unread',work:x.work||'In progress',owner:x.owner||'Nobody',updated:String(x.updated||''),archived:archived||x.archived===true,link:validLink(x.link),workstream:x.workstream||((String(x.detail||'').match(/^\[([^\]]+)\]/)||[])[1])||'',updates:Array.isArray(x.updates)?x.updates:[],latest_commit_sha:x.latest_commit_sha||'',last_reviewed_commit_sha:x.last_reviewed_commit_sha||'',outstanding_findings:x.outstanding_findings||[]};
+ const o={id:x.id,project:x.project||project,title:x.title,detail:String(x.detail||x.description||''),review:x.review||'Unread',work:x.work||'In progress',owner:x.owner||'Nobody',updated:String(x.updated||''),archived:archived||x.archived===true,link:validLink(x.link),workstream:x.workstream||((String(x.detail||'').match(/^\[([^\]]+)\]/)||[])[1])||'',updates:Array.isArray(x.updates)?x.updates:[],latest_commit_sha:x.latest_commit_sha||'',last_reviewed_commit_sha:x.last_reviewed_commit_sha||'',outstanding_findings:x.outstanding_findings||[],headline:typeof x.headline==='string'?x.headline:'',summary_text:typeof x.summary==='string'?x.summary:'',recommendation:typeof x.recommendation==='string'?x.recommendation:'',required_action:typeof x.required_action==='string'?x.required_action:'',decision_options:Array.isArray(x.decision_options)?x.decision_options.filter(v=>typeof v==='string').slice(0,8):[],evidence:Array.isArray(x.evidence)?x.evidence.filter(v=>typeof v==='string').slice(0,12):[]};
  o.task_type=classify({...o,task_type:x.task_type});return o;
 }
 function collect(registry,results,legacy){
@@ -52,6 +52,21 @@ function outcome(x){
  return [x.owner==='Claude'?'Claude working':'In progress','No action required from you'];
 }
 function summary(x){const s=(x.detail||'').replace(/^\[[^\]]+\]\s*/,'').replace(/^Type:\s*\w+\s*/i,'');const first=s.split(/(?<=[.!?])\s+/)[0]||'';return first.length>190?first.slice(0,187)+'…':first}
+function presentation(x){
+ const raw=x.detail||'';
+ const rec=x.recommendation||((raw.match(/Recommendation:\s*([^\n.]{1,170})/i)||[])[1]||'').trim();
+ const action=x.required_action||((raw.match(/Owner action:\s*([^\n.]{1,160})/i)||[])[1]||'').trim();
+ const headline=x.headline||x.title;
+ const brief=x.summary_text||summary(x);
+ return {headline,brief,rec,action};
+}
+function decisionPanel(x,p){
+ if(x.owner!=='You')return '';
+ const recommendation=p.rec?'<div class="decision-line"><strong>Recommendation</strong><p>'+esc(p.rec)+'</p></div>':'';
+ const action=p.action?'<div class="decision-line"><strong>What you need to decide</strong><p>'+esc(p.action)+'</p></div>':'';
+ const options=x.decision_options.length?'<div class="decision-line"><strong>Options</strong><ul>'+x.decision_options.map(o=>'<li>'+esc(o)+'</li>').join('')+'</ul></div>':'';
+ return recommendation+action+options||'<p class="short">Decision details are in the full report. No recommendation has been verified for this summary.</p>';
+}
 function optionList(id,values,current){const el=$(id);el.innerHTML=values.map(([v,t])=>'<option value="'+esc(v)+'">'+esc(t)+'</option>').join('');el.value=current;if(el.value!==current){el.value='all';filters[id.slice(7)]='all'}}
 function filtered(){
  const q=$('search').value.trim().toLowerCase();
@@ -77,7 +92,7 @@ function render(){
  $('stats').innerHTML=counts.map(([label,n])=>'<div class="stat"><small>'+esc(label)+'</small><strong>'+n+'</strong></div>').join('');
  $('tabs').innerHTML=views.map(t=>'<button data-view="'+esc(t)+'" class="'+(view===t?'active':'')+'" aria-pressed="'+(view===t)+'">'+esc(t)+'</button>').join('');
  const rows=filtered();$('result-count').textContent=rows.length+' item'+(rows.length===1?'':'s');
- $('items').innerHTML=rows.length?rows.map(x=>{const [label,sub]=outcome(x);return '<article class="item"><div class="item-top"><span class="muted">'+esc(x.project)+(x.workstream?' · '+esc(x.workstream):'')+'</span><span class="state">'+esc(label)+'</span></div><h3>'+esc(x.title)+'</h3><p class="outcome">'+esc(sub)+'</p><p class="short">'+esc(summary(x))+'</p><div class="item-bottom"><span>'+esc(x.owner==='You'?'Needs you':x.owner==='Claude'?'With Claude':x.owner==='ChatGPT'?'With ChatGPT':'No action needed')+'</span><span>'+esc(x.updated.slice(0,10))+'</span></div><details><summary>Full report and technical details</summary><p class="detail">'+esc(x.detail)+'</p><p class="muted">Review: '+esc(x.review)+' · Work: '+esc(x.work)+' · Next: '+esc(x.owner)+'</p>'+(x.latest_commit_sha?'<p class="muted">Latest commit: '+esc(x.latest_commit_sha)+' · Last reviewed: '+esc(x.last_reviewed_commit_sha||'Not recorded')+'</p>':'')+(x.link?'<p><a target="_blank" rel="noopener noreferrer" href="'+esc(x.link)+'">Open GitHub evidence</a></p>':'')+'</details></article>'}).join(''):'<div class="item empty">Nothing needs attention in this view.</div>';
+ $('items').innerHTML=rows.length?rows.map(x=>{const [label,sub]=outcome(x),p=presentation(x);return '<article class="item"><div class="item-top"><span class="muted">'+esc(x.project)+(x.workstream?' · '+esc(x.workstream):'')+'</span><span class="state">'+esc(label)+'</span></div><h3>'+esc(p.headline)+'</h3><p class="outcome">'+esc(sub)+'</p><p class="short">'+esc(p.brief)+'</p>'+decisionPanel(x,p)+'<div class="item-bottom"><span>'+esc(x.owner==='You'?'Needs you':x.owner==='Claude'?'With Claude':x.owner==='ChatGPT'?'With ChatGPT':'No action needed')+'</span><span>'+esc(x.updated.slice(0,10))+'</span></div><details><summary>Full report and technical details</summary><p class="detail">'+esc(x.detail)+'</p><p class="muted">Review: '+esc(x.review)+' · Work: '+esc(x.work)+' · Next: '+esc(x.owner)+'</p>'+(x.latest_commit_sha?'<p class="muted">Latest commit: '+esc(x.latest_commit_sha)+' · Last reviewed: '+esc(x.last_reviewed_commit_sha||'Not recorded')+'</p>':'')+(x.link?'<p><a target="_blank" rel="noopener noreferrer" href="'+esc(x.link)+'">Open GitHub evidence</a></p>':'')+'</details></article>'}).join(''):'<div class="item empty">Nothing needs attention in this view.</div>';
 }
 async function load(){
  $('refresh').disabled=true;$('notice').textContent='Refreshing GitHub reports…';
