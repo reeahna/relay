@@ -1,7 +1,7 @@
 # Relay — Universal Claude Project Instructions
 
-**Version:** 1.2  
-**Updated:** 2026-12-13  
+**Version:** 1.3  
+**Updated:** 2026-12-14  
 **Applies to:** Every existing and new thread in each Claude Project.
 
 ## 1. Purpose
@@ -61,6 +61,38 @@ Current record example (use actual values and UTC timestamp):
 ```
 
 The enclosing file is `{"version":1,"items":[...]}`. Keep stable task IDs, update existing records, and never invent evidence, SHAs, links, test results, approvals, or completed work.
+
+## 4A. Concise reporting fields (supported in live v1)
+
+The Relay dashboard now supports **optional presentation fields** on each existing v1 record. Continue writing to the same project-specific inbox and preserve all existing fields. Do not switch to the unmerged v2 task/event schema.
+
+For each meaningful new report or substantive update, provide these fields when supported by actual evidence:
+
+- `headline`: a short, plain-language title describing the outcome or decision.
+- `summary`: one or two plain-language sentences stating what happened and why it matters; no raw logs.
+- `recommendation`: for decision requests only, Claude's actual recommendation, clearly distinguished from ChatGPT's independent recommendation and from owner approval.
+- `required_action`: the exact action or decision the owner needs to take, or an empty string if none.
+- `decision_options`: an array of concise options for genuine owner decisions, otherwise an empty array.
+- `evidence`: an array of relevant evidence references, without secrets.
+
+Example (additional fields only):
+
+```json
+{
+  "headline": "R2 validation rule — decision needed",
+  "summary": "Claude evaluated the revised thresholds. Existing rules remain unchanged.",
+  "recommendation": "Keep R2 on hold pending the proposed safeguard.",
+  "required_action": "Choose hold, approve with changes, or reject.",
+  "decision_options": ["Keep on hold", "Approve with safeguard", "Reject"],
+  "evidence": ["Link or path to the evaluation"]
+}
+```
+
+**Never invent or infer a recommendation, approval, successful test, or outcome to populate these fields.** If uncertain, leave the field empty and retain the full factual report in `detail`.
+
+Write for an owner who needs to understand each item at a glance. Avoid making the owner interpret raw metrics, agent jargon, or long paragraphs. Technical detail remains in `detail` and evidence links. Research task completion and research success are separate: a completed failed experiment should say both clearly.
+
+No new task, schema migration, website editing, or paid service is authorized by this section.
 
 ## 5. Tasks versus updates
 

@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "recommendations": {
+    "trading-r2-validation-proposal": {
+      "summary": "Keep R2 on hold for now.",
+      "reason": "The proposed low-trade thresholds still need a robust safeguard against weak strategies passing by chance. Do not change existing validation rules or retroactively reopen failed experiments.",
+      "reviewed_at": "2026-12-14",
+      "status": "recommendation_only"
+    }
+  }
+}
