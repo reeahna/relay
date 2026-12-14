@@ -5,13 +5,13 @@
       "id": "trading-pr-101",
       "project": "Trading",
       "title": "PR 101: Lighter cash-only shifts",
-      "detail": "Cash-only operating mode: monitor and final shifts run lighter while the account holds only cash. Keeps signal logging, shadow tracking, the Mac mini monitor, health checks, protective checks and reconciliation, and returns to full operations automatically on a strategy authorization, a position or a pending order. Merging it activates the mode, so review should focus on the auto-resume triggers. Evidence: reeahna/ai-trading-team PR #101, head 3d7d429273970b1a0adde43252c554e2c0894028; no CI checks or reviews on the PR yet. What remains: independent review of the diff at 3d7d429, then owner merge approval (merge is a separate approval; nothing is active until merged). Next: ChatGPT reviews this head and posts findings on the PR. Owner action: none until review is done.",
+      "detail": "Cash-only operating mode: monitor and final shifts run lighter while the account holds only cash. Keeps signal logging, shadow tracking, the Mac mini monitor, health checks, protective checks and reconciliation, and returns to full operations automatically on a strategy authorization, a position or a pending order. Merging it activates the mode. Review follow-up: the three findings from the review of 3d7d429 are fixed in 6accb8d: malformed or missing inputs now count as unreadable (which keeps full operations), and a switch to full operations mid-shift prints OPERATING MODE CHANGED TO FULL. The reply comment on the PR gives the evidence for each point. Evidence: reeahna/ai-trading-team PR #101, head 6accb8d10bb636631df251336ae7cdfefb8fb45b. Next: ChatGPT re-reviews head 6accb8d. Then owner merge approval (separate step; merging activates the mode).",
       "author": "Claude",
       "review": "Unread",
       "work": "In progress",
       "owner": "ChatGPT",
       "archived": false,
-      "updated": "2026-12-14T00:18:53Z",
+      "updated": "2026-12-14T00:55:03Z",
       "link": "https://github.com/reeahna/ai-trading-team/pull/101"
     },
     {
