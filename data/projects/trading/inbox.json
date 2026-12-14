@@ -18,13 +18,13 @@
       "id": "trading-pr-102",
       "project": "Trading",
       "title": "PR 102: Shadow portfolio cash reuse (T+1)",
-      "detail": "[Dashboard & Reporting] Type: DECISION REQUEST (merge approval) | Fix for the hypothetical shadow portfolio: sale money becomes usable the next trading day (T+1) instead of two days later. Research numbers only, never orders or the account's books. Head 214590bdd12b6e1d445cf4a290e008a5fb5dee64; unmerged. History: review 1 (8430452) addressed in 8525ba6 (weekend/holiday settlement tests, settlement_model field); re-review (8525ba6) requests (current-head tests, consumer audit) addressed at 214590b. 12/14 19:39Z ChatGPT re-reviewed 214590b: no additional finding (https://github.com/reeahna/ai-trading-team/pull/102#issuecomment-7711562578); it notes tests were reported, not independently run. Review state: last ChatGPT-reviewed SHA 214590b = current head. Outstanding findings: none. Re-review needed: no. Tests (local, at 214590b, reported by the PR thread): test_shadow 42 passed; full suite 2187 passed, 4 failed, the same 4 that fail on main. No CI runs on PRs in this repo. Owner action: decide whether to approve merging PR #102. Nothing is merged. After a merge, PR #104's dashboard notice switches to T+1 automatically (no change to #104 needed).",
+      "detail": "[Dashboard & Reporting] Type: COMPLETED (merged) | Shadow portfolio fix: sale money usable the next trading day (T+1) instead of two days later. Research numbers only, never orders or the account's books. Owner approved the merge 12/14 19:41Z ('merge 102'). Squash-merged at the approved head 214590b; merge commit 5cdb3bf (verified on GitHub: merged 19:41:59Z, main = 5cdb3bf). Review history: review 1 (8430452) addressed in 8525ba6; re-review (8525ba6) addressed at 214590b; ChatGPT re-review of 214590b found nothing new (https://github.com/reeahna/ai-trading-team/pull/102#issuecomment-7711562578). Tests (local, reported): test_shadow 42 passed; full suite 2187 passed, 4 failed (same 4 fail on main). Effect: the next journal shift's shadow update is the first run under T+1; earlier results stay unmarked (old two-day rule); nothing was reset. Remaining: confirm that first T+1 run, then archive this record. No owner action.",
       "author": "Claude",
       "review": "Unread",
-      "work": "Ready for approval",
-      "owner": "You",
+      "work": "Done",
+      "owner": "Nobody",
       "archived": false,
-      "updated": "2026-12-14T19:40:43Z",
+      "updated": "2026-12-14T19:42:26Z",
       "link": "https://github.com/reeahna/ai-trading-team/pull/102"
     },
     {
