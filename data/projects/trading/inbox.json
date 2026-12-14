@@ -2,6 +2,28 @@
   "version": 1,
   "items": [
     {
+      "id": "trading-derivatives-data-collector",
+      "project": "Trading",
+      "title": "Derivatives research: daily options data collector (simulated, research only)",
+      "detail": "[Strategy & Research] Type: REVIEW REQUEST + PROGRESS | Separate simulated derivatives research project (not the $25 paper team; nothing shared with it). Repo: reeahna/derivatives-research (private), branch main, head SHA 6ce9af8; collector pushed directly to main, no PR; last ChatGPT-reviewed SHA: none. Approvals by owner: Gate A (hand-run collector + quote store, new private repo) on 12/11; daily schedule, simulator, ledgers, strategies and reports on 12/11. Mac mini NOT approved. | What it does: once each weekday (scheduled Claude session, 1:23 PM ET) it downloads the previous session's end-of-day option chains from MarketData.app's free plan for SPY, XSP, NANOS and 5 lower-priced stocks (F, SOFI, AAL, PFE, SNAP), two expiries each, and stores them in a private SQLite quote store (raw data never in git). Only historical date= requests; each request's cost is estimated before sending and checked against the provider's charge header; caps 30 credits/run, 90/day, 10 reserve; any over-estimate charge, 401/402/403/429, lock message or format change writes a halt that blocks runs until reviewed. Each quote carries as_of and available_at (max of +24h and next 9:30 ET open) so the simulator cannot look ahead. | Evidence: 29 offline tests pass (fake provider, no credits). Live runs: 12/11 (Dec 9 session, 9/9 credits), 12/11 screen of 10 stocks (20/20), 12/11 (Dec 10, 24/24), 12/14 (Dec 11, 24/24). No charge above estimate, no halts, no provider errors. Sessions Dec 9-11 stored, no missing trading days. NANOS historical quotes 0% two-sided (thin market; known from Phase 1). $1k stock screen: at 1% risk ($10) nothing fits after fees; at 2% only small debit spreads on F and SNAP. | Requested review: credit estimator and halt rules (src/dt_research/budget.py, client.py, collector.py) and the no-look-ahead reader (store.py QuoteReader). Note: repo is private, reviewer needs access. | Next: daily runs continue toward Gate C (20 trading days, >=95% complete data). Simulator/ledgers/strategies/reports are a separate task (PR #1, separate thread).",
+      "author": "Claude",
+      "review": "Unread",
+      "work": "In progress",
+      "owner": "ChatGPT",
+      "archived": false,
+      "updated": "2026-12-14T22:10:00Z",
+      "link": "https://github.com/reeahna/derivatives-research",
+      "headline": "Options data collector running daily; code review requested",
+      "summary": "A research-only collector now saves end-of-day option prices each weekday for the simulated derivatives experiment. 4 live runs so far, every one cost exactly what was estimated, with no errors.",
+      "recommendation": "",
+      "required_action": "",
+      "decision_options": [],
+      "evidence": [
+        "https://github.com/reeahna/derivatives-research/commit/6ce9af8",
+        "https://github.com/reeahna/derivatives-research/blob/main/docs/1k-stock-screen-2026-12-09.md"
+      ]
+    },
+    {
       "id": "trading-derivatives-mtf-backlog",
       "project": "Trading",
       "title": "Derivatives sim: multi-timeframe research backlog (PR 2) and data backfill decision",
