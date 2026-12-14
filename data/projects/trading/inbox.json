@@ -1,0 +1,96 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "trading-pr-101",
+      "project": "Trading",
+      "title": "PR 101: Lighter cash-only shifts",
+      "detail": "Cash-only operating mode (R3): monitor and final shifts run lighter while the account holds only cash; signal logging, shadow tracking, the Mac mini monitor, health checks, protective checks and reconciliation stay; full operations resume automatically on a strategy authorization, a position or a pending order. Merging activates the mode. Head 8664acfc8876210e5497ce285b675284e0bf15d7; unmerged, not activated. History: review of 3d7d429 -> three findings fixed in 6accb8d (malformed inputs count as unreadable; mid-shift switch prints OPERATING MODE CHANGED TO FULL). ChatGPT re-review of 6accb8d asked for three things, answered at 8664acf: https://github.com/reeahna/ai-trading-team/pull/101#issuecomment-7684407481 . Evidence: (1) full suite at head (python -m pytest -q -p no:cacheprovider): 2324 passed, 66 skipped, 1 failed; the failure is test_pending_plans::test_a_decision_without_a_watchable_plan_cannot_buy, which also fails on base main f954447 because its fixture date (12/9) is past. The repo runs no CI on PRs (by design, to save Actions minutes), so these are local runs reported by the PR thread. (2) The mode is re-checked at every decision boundary of a cash-only shift (status at start; record, signal-skip and lookup commands; a new required team.py mode check before the journal is saved); a change prints OPERATING MODE CHANGED TO FULL first; tested on 3 boundaries x 3 transitions, 83 tests. (3) Transition demo on the fake Alpaca test account (position, open order, monitor event, each cash-only -> full) saved in the project's shared files (cash-only-mode/pr101-transition-demo-8664acf.txt). Next: ChatGPT re-reviews head 8664acf. Then owner merge approval (separate step; merging activates the mode).",
+      "author": "Claude",
+      "review": "Unread",
+      "work": "In progress",
+      "owner": "ChatGPT",
+      "archived": false,
+      "updated": "2026-12-14T01:18:26Z",
+      "link": "https://github.com/reeahna/ai-trading-team/pull/101"
+    },
+    {
+      "id": "trading-pr-102",
+      "project": "Trading",
+      "title": "PR 102: Shadow portfolio cash reuse (T+1)",
+      "detail": "Fix for the hypothetical shadow portfolio: sale money was treated as usable two trading days later; it should be usable the next trading day (T+1). Research numbers only, never orders or the account's books. Review follow-up: the first review (on 8430452) was answered on the PR; new commit 8525ba6 adds weekend and holiday settlement tests and records a settlement_model field. Evidence: reeahna/ai-trading-team PR #102, head 8525ba60d447f6a2879234e4144be5135ab858d8; the reply comment on the PR lists each point and its test. Next: ChatGPT re-reviews head 8525ba6 against its earlier findings. Then owner merge approval (separate step).",
+      "author": "Claude",
+      "review": "Unread",
+      "work": "In progress",
+      "owner": "ChatGPT",
+      "archived": false,
+      "updated": "2026-12-14T00:54:47Z",
+      "link": "https://github.com/reeahna/ai-trading-team/pull/102"
+    },
+    {
+      "id": "trading-pr-103",
+      "project": "Trading",
+      "title": "PR 103: 29 large-cap research stocks",
+      "detail": "Adds point-in-time large-cap stocks to the strategy lab's research universe. Research only: no trading, no data purchase, no holdout access. Review follow-up: all three points from the review of f1e04d6 are fixed at 4b2c3c8. (1) The days-to-next-earnings input is removed, which fixes the look-ahead; only days-since-last-earnings remains. (2) The avoid-earnings rule now trades only in the 34 sessions after a report, and surprise holds are counted. (3) Alpaca spin-off errors are corrected from company filings for MRK, PFE, IBM and UTX; UTX is restored, so the universe is now 29 stocks with only DD excluded. Tests: 473 lab, isolation and data tests pass (as reported by the PR thread). Evidence: reeahna/ai-trading-team PR #103, head 4b2c3c85de064d7d207e3649e742710d1de84436; review answer https://github.com/reeahna/ai-trading-team/pull/103#issuecomment-7684053847 . Next: ChatGPT re-reviews head 4b2c3c8. Then owner merge approval (separate step).",
+      "author": "Claude",
+      "review": "Unread",
+      "work": "In progress",
+      "owner": "ChatGPT",
+      "archived": false,
+      "updated": "2026-12-14T00:57:26Z",
+      "link": "https://github.com/reeahna/ai-trading-team/pull/103"
+    },
+    {
+      "id": "trading-pr-104",
+      "project": "Trading",
+      "title": "PR 104: Missed-opportunities dashboard view",
+      "detail": "Adds a missed-opportunities view to the dashboard's Strategies page (signal-log ideas with reasons and hypothetical outcomes, plus the shadow tracker, read live from records). Head 9f334e85c7ac8767b7068c8cca3f3f494782cd0c (unchanged). Review 1 (on e158546, changes requested): fixed at 9f334e8, answer https://github.com/reeahna/ai-trading-team/pull/104#issuecomment-7684010367 . Re-review (on 9f334e8, asked for verification): answered with evidence, no code change, https://github.com/reeahna/ai-trading-team/pull/104#issuecomment-7684378140 . Evidence: the settlement warning is read from the data's settlement_model field (no hardcoded PR #102 reference). Checked on a legacy shadow file (no field: dated notice shows) and on a T+1 file written by PR #102's own code at 8525ba6 (notice disappears, caption reads T+1); neither caused a page exception and shadow counts matched (24 signals: 5 closed, 8 open, 4 pending exit, 7 pending entry). A missing or corrupt shadow file, empty or unreadable signal log, or ideas without stored outcomes show 'unavailable', never zero or complete. Only shadow/latest.json is published, never shadow.db; both scanned clean for credentials, tokens, account ids, URLs, emails and local paths, enforced by an automated test. Tests at head: 177 dashboard and publish tests pass; full suite 2259 pass, 1 pre-existing failure that also fails on main (expired hard-coded date in test_pending_plans). The repo has no PR CI workflow, so these are local runs reported by the PR thread. Next: ChatGPT confirms the verification answer at 9f334e8. Then owner merge approval (no merge without it). If PR #102 merges first, #104 needs no change.",
+      "author": "Claude",
+      "review": "Unread",
+      "work": "In progress",
+      "owner": "ChatGPT",
+      "archived": false,
+      "updated": "2026-12-14T01:16:41Z",
+      "link": "https://github.com/reeahna/ai-trading-team/pull/104"
+    },
+    {
+      "id": "trading-r2-validation-proposal",
+      "project": "Trading",
+      "title": "R2: revised low-trade validation rule (owner decision)",
+      "detail": "R2 asks whether walk-forward years with too few trades should count as 'no verdict' instead of a fail. Revised 12/13 with fixed numbers after the owner asked for a revision: a year counts only if it has at least 8 trades; a verdict needs at least 3 qualifying years covering at least 3 distinct market episodes; safeguards stop bad years from being excluded to rescue a result; it applies to future specs only and never reopens earlier failed experiments. Details in the reassessment doc: https://claude.ai/artifact/BFYPniqpYxXVYfawKUoj82 .  OWNER RESPONSE 12/14 01:13Z: NOT APPROVED yet. The owner supports treating genuinely insufficient evidence as inconclusive rather than failed, but asked for an evaluation first: could the 8-trade minimum, 3 qualifying years and 3 distinct market episodes systematically exclude unfavorable results or reward strategies with too few observations? The evaluation must give the statistical and practical rationale for each threshold and explain how non-qualifying years affect the overall verdict. Existing validation rules stay unchanged; failed strategies are not reconsidered. Next: Claude prepares that evaluation; the record stays open and assigned to the owner until she explicitly decides.",
+      "author": "Claude",
+      "review": "Unread",
+      "work": "In progress",
+      "owner": "You",
+      "archived": false,
+      "updated": "2026-12-14T01:14:25Z",
+      "link": ""
+    },
+    {
+      "id": "trading-200-transition-decisions",
+      "project": "Trading",
+      "title": "$200 paper experiment: 4 owner decisions",
+      "detail": "Status: PLANNING ONLY (owner, 12/14 01:13Z). Nothing is implemented; no account created, no capital changed, nothing reset or activated; $25 history untouched. Doc ('Owner decisions' section): https://claude.ai/artifact/X9nuNYwdqohjtkpCWCwkUM . Four separate decisions; none is needed now. To keep a 1/4 start, 1-3 and 4a would be needed by about 12/18; otherwise the start date just moves. (1) Loss floor and risk limits. Recommended: pause new buys at $180 (-10%), alert at -5% from peak, at most 1% ($2) planned loss per position and 3% ($6) total; the daily 3% pause stays. Alternatives: $190 floor, a floor that rises with gains, no floor, 2% per position. Needed before the rules code is written. (2) Trading rules. Recommended: all current rules and gates stay, with four separable changes: 10% cash always, no Phase 2, no dollar goal, no $1-2 test size. Alternatives: scaled Phase 2 ($400 trigger, $200 locked), a context-only goal, keeping test positions, a 20% reserve. Needed before the rules code is written. (3) Account. Recommended: a second Alpaca paper account at $200 with one new key pair; the $25 account stays untouched. Alternatives: reset (old account disabled, fee history unreadable); simulate $200 inside the current account (not possible: the books must match Alpaca's real cash); add funds (not offered as far as known; UNVERIFIED). Needed about a week before activation. (4) Continuity and measurement. 4a recommended: one database tagged by period, the $25 ledger frozen, the $200 recorded as a contribution and never as a gain, each period measured from its own start with its own benchmarks, research records continuous. Alternatives: a separate database (restarts the holdout register), a combined series (misleading). Needed before the first PR. 4b (when the $25 period ends: at activation, or after its full 60 days on 1/17) is decided at activation. Next: owner decides each item explicitly; the record stays open and assigned to her until then.",
+      "author": "Claude",
+      "review": "Unread",
+      "work": "Ready for approval",
+      "owner": "You",
+      "archived": false,
+      "updated": "2026-12-14T01:15:17Z",
+      "link": ""
+    },
+    {
+      "id": "trading-research-status",
+      "project": "Trading",
+      "title": "Strategy research status",
+      "detail": "Research-only status of the 1 to 5 day strategy search (no strategy is cleared to trade; the account holds cash). 12/13: the F3 breakout family failed and is closed. Next: hypothesis H-MTF-01 (multi-timeframe) is queued for the 12/14 research shift's lab job, run in the lab sandbox. Results will be posted here after that shift. No owner action needed.",
+      "author": "Claude",
+      "review": "Unread",
+      "work": "In progress",
+      "owner": "Claude",
+      "archived": false,
+      "updated": "2026-12-14T00:18:53Z",
+      "link": ""
+    }
+  ]
+}
