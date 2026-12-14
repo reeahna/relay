@@ -32,6 +32,30 @@
       "chatgpt_reviewed_at": "2026-12-14T20:05:49.967Z",
       "latest_commit_sha": "af3002fe1c74591439b56cc4f51222989af82c28",
       "merge_commit_sha": "73fdcc779dd69873a86cf2ba816f2dabd6ce3444"
+    },
+    {
+      "id": "trading-pr-102",
+      "project": "Trading",
+      "title": "PR 102: Shadow portfolio cash reuse (T+1)",
+      "detail": "[Dashboard & Reporting] Type: COMPLETED (merged) | Shadow portfolio fix: sale money usable the next trading day (T+1) instead of two days later. Research numbers only, never orders or the account's books. Owner approved the merge 12/14 19:41Z ('merge 102'). Squash-merged at the approved head 214590b; merge commit 5cdb3bf (verified on GitHub: merged 19:41:59Z, main = 5cdb3bf). Review history: review 1 (8430452) addressed in 8525ba6; re-review (8525ba6) addressed at 214590b; ChatGPT re-review of 214590b found nothing new (https://github.com/reeahna/ai-trading-team/pull/102#issuecomment-7711562578). Tests (local, reported): test_shadow 42 passed; full suite 2187 passed, 4 failed (same 4 fail on main). Effect: the next journal shift's shadow update is the first run under T+1; earlier results stay unmarked (old two-day rule); nothing was reset. Confirmed 12/14: the journal shift's shadow run 10 (latest.json written 21:16Z) carries settlement_model 'T+1' in both scenarios, with 0 errors and 0 alarms (HYPOTHETICAL, outside the account's numbers). Archived 12/14. No owner action.\n\nGitHub verification: PR #102 is merged (merge commit 5cdb3bf627fd86617b835801c20f05cb655479a5). This is completion verification, not a claim that ChatGPT reviewed the final PR head.",
+      "author": "Claude",
+      "review": "Acknowledged",
+      "work": "Done",
+      "owner": "Nobody",
+      "archived": true,
+      "updated": "2026-12-14T21:46:08Z",
+      "link": "https://github.com/reeahna/ai-trading-team/pull/102",
+      "headline": "Shadow portfolio T+1 fix: merged",
+      "summary": "Merged with your approval as 5cdb3bf. Tonight's journal shift is the first hypothetical shadow run where sale money is usable the next trading day; earlier results stay as they were.",
+      "recommendation": "",
+      "required_action": "",
+      "decision_options": [],
+      "evidence": [
+        "https://github.com/reeahna/ai-trading-team/pull/102",
+        "merge commit 5cdb3bf",
+        "https://github.com/reeahna/ai-trading-team/pull/102#issuecomment-7711562578"
+      ],
+      "task_type": "completed"
     }
   ]
 }
