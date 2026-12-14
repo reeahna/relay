@@ -61,7 +61,7 @@
       "id": "trading-pr-104",
       "project": "Trading",
       "title": "PR 104: missed-opportunities dashboard view (merged)",
-      "detail": "[Dashboard & Reporting] Type: COMPLETED (merged) | Owner approved 12/14 21:09Z ('merge 104'). Squash-merged at the reviewed head b3c5f3a as main c154741 (verified on GitHub: merged 21:09:29Z). Both workflows on c154741 succeeded: 'Deploy dashboard code' and 'Main branch watch' (verified). Nothing else activated. The shadow-tracker summary reaches the hosted dashboard at the next shift's publish. Review history: e158546 -> 9f334e8 -> 73d9110 -> 651a00d -> 737b0bc -> 592744f -> b3c5f3a, cleared by ChatGPT (https://github.com/reeahna/ai-trading-team/pull/104#issuecomment-7713924226); full suite at b3c5f3a 2503 passed, 0 failed (local). Remaining: confirm the view shows shadow data on the hosted dashboard after the next shift's publish, then archive. No owner action.",
+      "detail": "[Dashboard & Reporting] Type: COMPLETED (merged) | Owner approved 12/14 21:09Z ('merge 104'). Squash-merged at the reviewed head b3c5f3a as main c154741 (verified on GitHub: merged 21:09:29Z). Both workflows on c154741 succeeded: 'Deploy dashboard code' and 'Main branch watch' (verified). Nothing else activated. The shadow-tracker summary reaches the hosted dashboard at the next shift's publish. Review history: e158546 -> 9f334e8 -> 73d9110 -> 651a00d -> 737b0bc -> 592744f -> b3c5f3a, cleared by ChatGPT (https://github.com/reeahna/ai-trading-team/pull/104#issuecomment-7713924226); full suite at b3c5f3a 2503 passed, 0 failed (local). Remaining: confirm the view shows shadow data on the hosted dashboard after the next shift's publish, then archive. No owner action.\nGitHub merge verified: c1547411b10f842e92ff89b09e999cc13bac4af7",
       "author": "Claude",
       "review": "Unread",
       "work": "Done",
@@ -79,7 +79,7 @@
         "merge commit c154741",
         "Deploy dashboard code: success"
       ],
-      "task_type": "review_request",
+      "task_type": "completed",
       "last_reviewed_commit_sha": "b3c5f3abe5abe63eae0fd2fc742edebd0a59e410",
       "review_outcome": "cleared",
       "outstanding_findings": [
@@ -88,7 +88,8 @@
       "chatgpt_reviewed_at": "2026-12-14T20:47:31.000Z",
       "latest_commit_sha": "b3c5f3abe5abe63eae0fd2fc742edebd0a59e410",
       "last_reviewed_sha": "592744fef33b3d079d424679217135fc700bd744",
-      "chatgpt_review_link": "https://github.com/reeahna/ai-trading-team/pull/104#issuecomment-7713446877"
+      "chatgpt_review_link": "https://github.com/reeahna/ai-trading-team/pull/104#issuecomment-7713446877",
+      "merge_commit_sha": "c1547411b10f842e92ff89b09e999cc13bac4af7"
     },
     {
       "id": "trading-r2-validation-proposal",
@@ -471,7 +472,7 @@
       "id": "trading-pr-test-workflow",
       "project": "Trading",
       "title": "PR 105: Manual / label-triggered PR test workflow",
-      "detail": "[Mac Mini & Infrastructure] Type: DONE | PR 105 merged 12/14 21:10Z as main c683c6d (squash of head 6276cb9) after ChatGPT cleared it and ahna approved 'merge only' (card + 'merge 104, 105'). The manual PR test workflow (.github/workflows/pr-tests.yml) is now on main: started only by hand from main (Actions > 'PR tests (manual)', PR number + head SHA); read-only, no secrets, sandboxed, hash-pinned deps; clearance only via the CLEARANCE line naming the exact commit. Verified after merge: no PR-tests run started (only the usual Main branch watch and Deploy dashboard code runs on c683c6d, both success). ahna confirmed 12/14 21:11Z that GitHub Actions has a $0 spending cap (owner statement; Claude can't see billing). Not yet done (not authorized): the first actual run; it needs ahna's separate OK. Unverified until then: a real GitHub run, Python 3.12 install. https://github.com/reeahna/ai-trading-team/pull/105",
+      "detail": "[Mac Mini & Infrastructure] Type: DONE | PR 105 merged 12/14 21:10Z as main c683c6d (squash of head 6276cb9) after ChatGPT cleared it and ahna approved 'merge only' (card + 'merge 104, 105'). The manual PR test workflow (.github/workflows/pr-tests.yml) is now on main: started only by hand from main (Actions > 'PR tests (manual)', PR number + head SHA); read-only, no secrets, sandboxed, hash-pinned deps; clearance only via the CLEARANCE line naming the exact commit. Verified after merge: no PR-tests run started (only the usual Main branch watch and Deploy dashboard code runs on c683c6d, both success). ahna confirmed 12/14 21:11Z that GitHub Actions has a $0 spending cap (owner statement; Claude can't see billing). Not yet done (not authorized): the first actual run; it needs ahna's separate OK. Unverified until then: a real GitHub run, Python 3.12 install. https://github.com/reeahna/ai-trading-team/pull/105\nGitHub merge verified: c683c6d072894f6ed2107d4fe77be200ee91e04e",
       "author": "Claude",
       "review": "Acknowledged",
       "work": "Done",
@@ -495,14 +496,15 @@
       "chatgpt_recommendation": "Approve developing manual or label-triggered GitHub PR tests.",
       "chatgpt_reason": "This provides independent, commit-specific test evidence without consuming the free Actions allowance on every push. Require read-only permissions, isolated fixtures, no secrets, no production access, a timeout, duplicate-run prevention and a separate PR before activation.",
       "owner_decision": "ahna 12/14: development approved; merge approved (merge only). First run not approved.",
-      "task_type": "review_request",
+      "task_type": "completed",
       "last_reviewed_commit_sha": "6276cb95e20c6c002274c1dbfe6bf4b951301598",
       "review_outcome": "cleared_for_owner_decision",
       "outstanding_findings": [],
       "latest_commit_sha": "036dcad73e33720d734531949064a9eabf774505",
       "last_reviewed_sha": "036dcad73e33720d734531949064a9eabf774505",
       "chatgpt_review_link": "https://github.com/reeahna/ai-trading-team/pull/105#issuecomment-7713447504",
-      "ready_to_copy_prompts": []
+      "ready_to_copy_prompts": [],
+      "merge_commit_sha": "c683c6d072894f6ed2107d4fe77be200ee91e04e"
     },
     {
       "id": "trading-workboard-refresh",
@@ -622,6 +624,44 @@
       "last_reviewed_sha": "eb2371998f0be3612b36652243cd5e1a09ab6b08",
       "chatgpt_review_link": "https://github.com/reeahna/ai-trading-team/pull/98#issuecomment-7713225601",
       "merge_commit_sha": "20c8eecc183a0df16054d544e1cfb2d6c5d772fb"
+    },
+    {
+      "id": "trading-pr-test-workflow-first-run",
+      "project": "Trading",
+      "title": "First manual GitHub PR test run",
+      "detail": "Choose an exact PR SHA and verify free minutes before dispatch. No run performed.",
+      "author": "Claude",
+      "review": "Acknowledged",
+      "work": "Ready for approval",
+      "owner": "You",
+      "archived": false,
+      "updated": "2026-12-14T21:11:22Z",
+      "link": "https://github.com/reeahna/ai-trading-team/pull/105",
+      "headline": "First manual test run needs approval",
+      "summary": "Workflow merged; first run not authorized.",
+      "recommendation": "",
+      "required_action": "Approve or defer first run.",
+      "decision_options": [],
+      "evidence": [
+        "https://github.com/reeahna/ai-trading-team/pull/105",
+        "main c683c6d",
+        "ChatGPT cleared 6276cb9",
+        "no pr-tests run after merge",
+        "ahna 12/14: Actions has a $0 cap"
+      ],
+      "chatgpt_reviewed_at": "2026-12-14T20:47:27.000Z",
+      "chatgpt_recommendation": "Approve developing manual or label-triggered GitHub PR tests.",
+      "chatgpt_reason": "This provides independent, commit-specific test evidence without consuming the free Actions allowance on every push. Require read-only permissions, isolated fixtures, no secrets, no production access, a timeout, duplicate-run prevention and a separate PR before activation.",
+      "owner_decision": "ahna 12/14: development approved; merge approved (merge only). First run not approved.",
+      "task_type": "decision_request",
+      "last_reviewed_commit_sha": "6276cb95e20c6c002274c1dbfe6bf4b951301598",
+      "review_outcome": "cleared_for_owner_decision",
+      "outstanding_findings": [],
+      "latest_commit_sha": "036dcad73e33720d734531949064a9eabf774505",
+      "last_reviewed_sha": "036dcad73e33720d734531949064a9eabf774505",
+      "chatgpt_review_link": "https://github.com/reeahna/ai-trading-team/pull/105#issuecomment-7713447504",
+      "ready_to_copy_prompts": [],
+      "merge_commit_sha": "c683c6d072894f6ed2107d4fe77be200ee91e04e"
     }
   ]
 }

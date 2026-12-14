@@ -31,7 +31,8 @@
       "reviewed_commit_sha": "6276cb95e20c6c002274c1dbfe6bf4b951301598",
       "evidence": "https://github.com/reeahna/ai-trading-team/pull/105#issuecomment-7713928328",
       "status": "reviewed_recommendation",
-      "owner_decision_recorded": false
+      "owner_decision_recorded": true,
+      "owner_decision": "Merge verified."
     },
     "trading-inventory-cleanup": {
       "summary": "Approve documented archival cleanup, subject to safety checks.",
@@ -92,7 +93,8 @@
       "reviewed_commit_sha": "b3c5f3abe5abe63eae0fd2fc742edebd0a59e410",
       "evidence": "https://github.com/reeahna/ai-trading-team/pull/104#issuecomment-7713924226",
       "status": "reviewed_recommendation",
-      "owner_decision_recorded": false
+      "owner_decision_recorded": true,
+      "owner_decision": "Merge verified."
     },
     "trading-pr-98": {
       "summary": "Approve merge; deployment separately gated.",
@@ -111,18 +113,18 @@
       "owner_decision_recorded": false
     },
     "bulletin-pr-163": {
-      "summary": "Hold merge.",
-      "reason": "Downgrade truncates notes; document or refuse loss and test. Update main.",
-      "reviewed_commit_sha": "6f00cf14f8ffb6268794e0bbb5de2abc25e4998a",
-      "evidence": "https://github.com/reeahna/web_scraping_event_application/pull/163#issuecomment-7714007572",
+      "summary": "Code findings addressed; hold merge pending CI.",
+      "reason": "Truncation removed, metadata loss documented; exact-head full CI/browser evidence pending.",
+      "reviewed_commit_sha": "0b13b3b10c88686da91c5fe2ac23a8b43cf925dd",
+      "evidence": "https://github.com/reeahna/web_scraping_event_application/pull/163#issuecomment-7714298578",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false
     },
     "bulletin-pr-172": {
-      "summary": "Hold merge.",
-      "reason": "Bound gzip member count or avoid quadratic suffix copying; test empty-member abuse.",
-      "reviewed_commit_sha": "cfb8324cef07077e8e5008d4a755cb566fa8105c",
-      "evidence": "https://github.com/reeahna/web_scraping_event_application/pull/172#issuecomment-7714008255",
+      "summary": "Code findings addressed; hold merge pending CI.",
+      "reason": "16-member limit and cumulative output cap address finding; exact-head CI pending.",
+      "reviewed_commit_sha": "a339286bb0b7ee37ee2702466f33fea2ab5e9568",
+      "evidence": "https://github.com/reeahna/web_scraping_event_application/pull/172#issuecomment-7714299153",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false
     },
@@ -135,10 +137,10 @@
       "owner_decision_recorded": false
     },
     "bulletin-pr-175": {
-      "summary": "Hold merge.",
-      "reason": "Broad title filters hide potentially relevant student events; scope and test counterexamples.",
-      "reviewed_commit_sha": "06ee9816a3f92f628edd5619adf5ad1c1346ddd3",
-      "evidence": "https://github.com/reeahna/web_scraping_event_application/pull/175#issuecomment-7714009591",
+      "summary": "Code findings addressed; hold merge pending CI.",
+      "reason": "RCR removed, Money Smart scoped and student exceptions added; exact-head CI pending.",
+      "reviewed_commit_sha": "37b6028d161bf5d20cfb8e4390106c2c2705ee07",
+      "evidence": "https://github.com/reeahna/web_scraping_event_application/pull/175#issuecomment-7714299834",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false
     },
@@ -152,11 +154,12 @@
       "summary": "Accept failed pilot; retain daily bars.",
       "reason": "41/48=85.4%, 46 required; stress pass 17/24 vs ordinary 24/24. Code thresholds match reported plan. Auction-print hypothesis unverified; no rerun. Raw files not accessible.",
       "status": "reviewed_recommendation",
-      "owner_decision_recorded": false
+      "owner_decision_recorded": true,
+      "owner_decision": "Owner accepted failure and daily-only method."
     },
     "bulletin-prod-memory-limit": {
-      "summary": "Approve controlled restart of existing code now, not unreviewed PR 174.",
-      "reason": "Reported 514285570/536870900=95.8% memory, little headroom; restart and verify health, then investigate process growth.",
+      "summary": "Keep town pushes paused; investigate memory growth.",
+      "reason": "Reported OOM reset memory; immediate restart no longer needed. Validate process budget and recycling.",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false
     },
@@ -164,11 +167,12 @@
       "summary": "Defer package approvals until individual source evidence is available and memory gate clears.",
       "reason": "13 packages listed but source CSVs/checksums not supplied in record; Houston thin campus coverage. No blanket approval.",
       "status": "reviewed_recommendation",
-      "owner_decision_recorded": false
+      "owner_decision_recorded": true,
+      "owner_decision": "Owner deferred packages and paused pushes."
     },
     "bulletin-ai-label-reuse-next-step": {
-      "summary": "Approve count-only backfill assessment first.",
-      "reason": "Review counts and collision/eligibility evidence before apply; shadow trial separately approved, no event writes or paid services.",
+      "summary": "Defer backfill and shadow trial; keep reuse off.",
+      "reason": "Backlog reportedly 2, count-only scan caused OOM and 29547 count includes ineligible labels. No current benefit justifies risk.",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false
     },
@@ -187,6 +191,18 @@
     "bulletin-pr-156": {
       "summary": "Complete calendar import tests and resolve merge conflict.",
       "reason": "Owner manual tests and Claude branch integration both outstanding.",
+      "status": "reviewed_recommendation",
+      "owner_decision_recorded": false
+    },
+    "trading-pr-test-workflow-first-run": {
+      "summary": "Approve one controlled run after checking free minutes and selecting exact SHA.",
+      "reason": "Actual GitHub execution and Python 3.12 remain unverified.",
+      "status": "reviewed_recommendation",
+      "owner_decision_recorded": false
+    },
+    "bulletin-drexel-280-preview": {
+      "summary": "Fix online-only wording gap D before approval; E cosmetic.",
+      "reason": "18/25 physical venues and no leaked credentials in replay, but preview not exact stored output and 275 detail pages skipped. Test virtual-only exclusion and actual normalized output before approval.",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false
     }
