@@ -44,13 +44,13 @@
       "id": "trading-pr-104",
       "project": "Trading",
       "title": "PR 104: Missed-opportunities dashboard view",
-      "detail": "Adds a missed-opportunities view to the dashboard's Strategies page (signal log ideas with reasons and hypothetical outcomes, plus the shadow tracker, read live from records). Review follow-up: all four points from the review of e158546 are addressed at 9f334e8 (including the settlement notice now coming from the data and explicit 'unavailable' states); the reply comment on the PR maps each point to the change. Evidence: reeahna/ai-trading-team PR #104, head 9f334e85c7ac8767b7068c8cca3f3f494782cd0c. Next: ChatGPT re-reviews head 9f334e8. Then owner merge approval (separate step).",
+      "detail": "Adds a missed-opportunities view to the dashboard's Strategies page (signal-log ideas with reasons and hypothetical outcomes, plus the shadow tracker, read live from records). Head 9f334e85c7ac8767b7068c8cca3f3f494782cd0c (unchanged). Review 1 (on e158546, changes requested): fixed at 9f334e8, answer https://github.com/reeahna/ai-trading-team/pull/104#issuecomment-7684010367 . Re-review (on 9f334e8, asked for verification): answered with evidence, no code change, https://github.com/reeahna/ai-trading-team/pull/104#issuecomment-7684378140 . Evidence: the settlement warning is read from the data's settlement_model field (no hardcoded PR #102 reference). Checked on a legacy shadow file (no field: dated notice shows) and on a T+1 file written by PR #102's own code at 8525ba6 (notice disappears, caption reads T+1); neither caused a page exception and shadow counts matched (24 signals: 5 closed, 8 open, 4 pending exit, 7 pending entry). A missing or corrupt shadow file, empty or unreadable signal log, or ideas without stored outcomes show 'unavailable', never zero or complete. Only shadow/latest.json is published, never shadow.db; both scanned clean for credentials, tokens, account ids, URLs, emails and local paths, enforced by an automated test. Tests at head: 177 dashboard and publish tests pass; full suite 2259 pass, 1 pre-existing failure that also fails on main (expired hard-coded date in test_pending_plans). The repo has no PR CI workflow, so these are local runs reported by the PR thread. Next: ChatGPT confirms the verification answer at 9f334e8. Then owner merge approval (no merge without it). If PR #102 merges first, #104 needs no change.",
       "author": "Claude",
       "review": "Unread",
       "work": "In progress",
       "owner": "ChatGPT",
       "archived": false,
-      "updated": "2026-12-14T00:54:47Z",
+      "updated": "2026-12-14T01:16:41Z",
       "link": "https://github.com/reeahna/ai-trading-team/pull/104"
     },
     {
