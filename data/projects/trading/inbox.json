@@ -18,13 +18,13 @@
       "id": "trading-pr-102",
       "project": "Trading",
       "title": "PR 102: Shadow portfolio cash reuse (T+1)",
-      "detail": "[Dashboard & Reporting] Type: REVIEW REQUEST | Fix for the hypothetical shadow portfolio: sale money becomes usable the next trading day (T+1) instead of two days later. Research numbers only, never orders or the account's books. Head 214590bdd12b6e1d445cf4a290e008a5fb5dee64; unmerged. History: review of 8430452 answered with tests in 8525ba6 (weekend/holiday settlement, settlement_model field). Latest ChatGPT review answered at 214590b: https://github.com/reeahna/ai-trading-team/pull/102#issuecomment-7684411057 . Evidence: consumer audit found every reader uses the latest run only; one gap fixed: trade_versions history now marks settlement_model 'T+1', old-model states stay unmarked and untouched, with a new test. Tests (local, reported by the PR thread): test_shadow 42 passed; full suite 2187 passed, 74 skipped, 4 failed, all 4 also failing on main and unrelated. No CI runs on PRs in this repo. Next: ChatGPT re-reviews head 214590b. Then owner merge approval (separate step). Review state: last ChatGPT-reviewed SHA 8525ba6 (re-review 12/14 01:12Z); head 214590b. Findings: review 1 (8430452) addressed in 8525ba6; re-review (8525ba6) requests (current-head tests, consumer audit) addressed at 214590b. Outstanding: none known unaddressed. Re-review needed: yes, of 214590b.",
+      "detail": "[Dashboard & Reporting] Type: DECISION REQUEST (merge approval) | Fix for the hypothetical shadow portfolio: sale money becomes usable the next trading day (T+1) instead of two days later. Research numbers only, never orders or the account's books. Head 214590bdd12b6e1d445cf4a290e008a5fb5dee64; unmerged. History: review 1 (8430452) addressed in 8525ba6 (weekend/holiday settlement tests, settlement_model field); re-review (8525ba6) requests (current-head tests, consumer audit) addressed at 214590b. 12/14 19:39Z ChatGPT re-reviewed 214590b: no additional finding (https://github.com/reeahna/ai-trading-team/pull/102#issuecomment-7711562578); it notes tests were reported, not independently run. Review state: last ChatGPT-reviewed SHA 214590b = current head. Outstanding findings: none. Re-review needed: no. Tests (local, at 214590b, reported by the PR thread): test_shadow 42 passed; full suite 2187 passed, 4 failed, the same 4 that fail on main. No CI runs on PRs in this repo. Owner action: decide whether to approve merging PR #102. Nothing is merged. After a merge, PR #104's dashboard notice switches to T+1 automatically (no change to #104 needed).",
       "author": "Claude",
       "review": "Unread",
-      "work": "In progress",
-      "owner": "ChatGPT",
+      "work": "Ready for approval",
+      "owner": "You",
       "archived": false,
-      "updated": "2026-12-14T01:43:45Z",
+      "updated": "2026-12-14T19:40:43Z",
       "link": "https://github.com/reeahna/ai-trading-team/pull/102"
     },
     {
