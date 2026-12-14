@@ -56,6 +56,40 @@
         "https://github.com/reeahna/ai-trading-team/pull/102#issuecomment-7711562578"
       ],
       "task_type": "completed"
+    },
+    {
+      "id": "trading-pr-104",
+      "project": "Trading",
+      "title": "PR 104: missed-opportunities dashboard view (merged)",
+      "detail": "[Dashboard & Reporting] Type: COMPLETED (merged) | Owner approved 12/14 21:09Z ('merge 104'). Squash-merged at the reviewed head b3c5f3a as main c154741 (verified on GitHub: merged 21:09:29Z). Both workflows on c154741 succeeded: 'Deploy dashboard code' and 'Main branch watch' (verified). Nothing else activated. The shadow-tracker summary reaches the hosted dashboard at the next shift's publish. Review history: e158546 -> 9f334e8 -> 73d9110 -> 651a00d -> 737b0bc -> 592744f -> b3c5f3a, cleared by ChatGPT (https://github.com/reeahna/ai-trading-team/pull/104#issuecomment-7713924226); full suite at b3c5f3a 2503 passed, 0 failed (local). Confirmed 12/14: the journal shift's publish put hosted_state/shadow/latest.json (run 10, settlement_model T+1) on claude/dashboard-data (6bb1d2f, 21:18Z), so the hosted page no longer shows the old settlement warning. Archived 12/14. No owner action.\nGitHub merge verified: c1547411b10f842e92ff89b09e999cc13bac4af7",
+      "author": "Claude",
+      "review": "Unread",
+      "work": "Done",
+      "owner": "Nobody",
+      "archived": true,
+      "updated": "2026-12-14T21:46:27Z",
+      "link": "https://github.com/reeahna/ai-trading-team/pull/104",
+      "headline": "Missed-opportunities dashboard: merged",
+      "summary": "Merged with your approval and deployed. The Strategies page now has the missed-opportunities view; its shadow-tracker numbers appear after the next shift publishes.",
+      "recommendation": "",
+      "required_action": "",
+      "decision_options": [],
+      "evidence": [
+        "https://github.com/reeahna/ai-trading-team/pull/104",
+        "merge commit c154741",
+        "Deploy dashboard code: success"
+      ],
+      "task_type": "completed",
+      "last_reviewed_commit_sha": "b3c5f3abe5abe63eae0fd2fc742edebd0a59e410",
+      "review_outcome": "cleared",
+      "outstanding_findings": [
+        "Hold merge; integrate current main and constrain identifiers to known vocabulary."
+      ],
+      "chatgpt_reviewed_at": "2026-12-14T20:47:31.000Z",
+      "latest_commit_sha": "b3c5f3abe5abe63eae0fd2fc742edebd0a59e410",
+      "last_reviewed_sha": "592744fef33b3d079d424679217135fc700bd744",
+      "chatgpt_review_link": "https://github.com/reeahna/ai-trading-team/pull/104#issuecomment-7713446877",
+      "merge_commit_sha": "c1547411b10f842e92ff89b09e999cc13bac4af7"
     }
   ]
 }
