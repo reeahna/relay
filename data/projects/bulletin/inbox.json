@@ -295,6 +295,29 @@
         "Report: venue-tbd-audit/drexel-280-preview/results-dec9-run-6124.md in the project's shared files, with screenshots 5 to 7",
         "Dec 3 baseline: venue-tbd-audit/drexel-280-preview/results.md (run #4804)"
       ]
+    },
+    {
+      "id": "bulletin-daily-source-repair",
+      "project": "Bulletin Web App",
+      "title": "Daily broken source repair: results through Dec 14",
+      "detail": "Type: INFORMATION (recurring routine). A scheduled run at 3:23 PM ET each day repairs every source the Bulletin admin counts as Broken (open or investigating failure reports, websites failing extraction). It repairs what it can; otherwise it moves the website to Blocked (site refuses Bulletin) or Inactive (calendar empty or unreadable for now) and records a recheck date in source-review/follow-ups.md in the project files. It does not mark admin notifications read, merge, deploy, or archive anything.\nHeld by the owner, skipped on purpose: Auburn AU Theatre (website 355, stays Unsupported) and Tuscaloosa Public Library (website 335, Cloudflare 403, kept inactive with its events).\nRecent results:\n2026-12-08: Duke University Union (191) to Inactive (feed total 0, recheck about Jan 12). Clemson (284) reactivated after three failed runs on cut-off JSON.\n2026-12-09: Ann Arbor The Ark (44) to Blocked (Cloudflare 403, recheck about Dec 23). Clemson still reads 100 events; a local replay of pages 1 and 2 read 200, so the code is fine and the site's CDN is the likely cause.\n2026-12-10: USC websites 104 (26 events) and 106 (37 events) reactivated. Lowe Art Museum (219) to Inactive (recheck about Jan 7).\n2026-12-11 and 12-12: nothing new broken.\n2026-12-13: Stanford Palo Alto City Events (265) to Inactive. The city page still loads but its event list is gone since Dec 12 (calendar grid only). The page could not be inspected (government site: not reachable from the cloud, Bright Data refuses it). Its 11 events stay public. Recheck about Dec 27.\n2026-12-14: Stanford Palo Alto Art Center (266) to Inactive. Its public events feed is empty (site shows no results; the only listed event is members-only). Recheck about Jan 11.\nCurrent state 2026-12-14 21:30 UTC: the admin Broken box shows only the two held sources. No PRs open from this routine. No owner action needed.",
+      "author": "Claude",
+      "review": "Unread",
+      "work": "In progress",
+      "owner": "Claude",
+      "archived": false,
+      "updated": "2026-12-14T21:30:00Z",
+      "link": "",
+      "headline": "Daily source repair: two Stanford sources moved to Inactive this weekend",
+      "summary": "The daily repair run moved Palo Alto City Events (Dec 13, event list gone from the city page) and Palo Alto Art Center (Dec 14, public calendar empty) to Inactive with rechecks scheduled. Only the two owner-held sources remain under Broken.",
+      "recommendation": "",
+      "required_action": "",
+      "decision_options": [],
+      "evidence": [
+        "https://city-events-ryjd.onrender.com/admin/websites/265",
+        "https://city-events-ryjd.onrender.com/admin/websites/266",
+        "Project file source-review/follow-ups.md"
+      ]
     }
   ]
 }
