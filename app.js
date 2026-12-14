@@ -2,77 +2,93 @@
 const ROOT='https://api.github.com/repos/reeahna/relay/contents/';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const views=['Needs me','Inbox','Projects','Activity','Archive'];
-let records=[],projects=[],view='Needs me',filter={project:'all',status:'all',owner:'all',sort:'newest'},lastSync='';
+let records=[],projects=[],view='Needs me',filters={project:'all',status:'all',owner:'all',sort:'newest',workstream:'all'},lastError='';
+const views=['Needs me','Needs review','Claude working','Inbox','Projects','Activity','Archive'];
 const validLink=s=>{try{const u=new URL(s);return u.protocol==='https:'&&u.hostname==='github.com'?u.href:null}catch{return null}};
-async function read(path){
- const response=await fetch(ROOT+path+'?ref=main&_='+Date.now(),{cache:'no-store',headers:{Accept:'application/vnd.github.raw+json'}});
- if(!response.ok)throw Error(path+': HTTP '+response.status);
- return response.json();
+async function read(path){const r=await fetch(ROOT+path+'?ref=main&_='+Date.now(),{cache:'no-store',headers:{Accept:'application/vnd.github.raw+json'}});if(!r.ok)throw Error(path+' HTTP '+r.status);return r.json()}
+function classify(x){
+ const text=(x.detail||'').toLowerCase(),title=(x.title||'').toLowerCase();
+ if(x.task_type)return x.task_type;
+ if(x.owner==='You'&&(/decision|approval|proposal|experiment|readiness/.test(title)||x.work==='Ready for approval'))return 'decision_request';
+ if(x.owner==='ChatGPT'&&(/pr\s*#?\d+|pr \d+/.test(title)||x.link?.includes('/pull/')))return 'review_request';
+ if(x.work==='Done')return 'completed';
+ if(/deferred|parked|idle|inactive/.test(title))return 'deferred';
+ if(/blocked|cannot reach|could not reach|failed/.test(title)&&x.work!=='Done')return 'blocked';
+ if(x.work==='In progress')return 'progress';
+ return 'information';
 }
-function normalize(x,project,archived){
+function normalize(x,project,archived=false){
  if(!x||typeof x.id!=='string'||typeof x.title!=='string')return null;
- return {id:x.id,project:x.project||project,title:x.title,detail:String(x.detail||''),review:x.review||'Unread',work:x.work||'In progress',owner:x.owner||'Nobody',updated:String(x.updated||''),archived:archived||x.archived===true,link:validLink(x.link)};
+ const o={id:x.id,project:x.project||project,title:x.title,detail:String(x.detail||x.description||''),review:x.review||'Unread',work:x.work||'In progress',owner:x.owner||'Nobody',updated:String(x.updated||''),archived:archived||x.archived===true,link:validLink(x.link),workstream:x.workstream||((String(x.detail||'').match(/^\[([^\]]+)\]/)||[])[1])||'',updates:Array.isArray(x.updates)?x.updates:[],latest_commit_sha:x.latest_commit_sha||'',last_reviewed_commit_sha:x.last_reviewed_commit_sha||'',outstanding_findings:x.outstanding_findings||[]};
+ o.task_type=classify({...o,task_type:x.task_type});return o;
 }
-function choose(a,b){return String(a.updated).localeCompare(String(b.updated))>=0?a:b}
 function collect(registry,results,legacy){
  const map=new Map(),errors=[];
- // Legacy records are kept visible during the transition; project-folder records win ties.
- for(const x of legacy.items||[]){const n=normalize(x,x.project||'Unassigned',false);if(n)map.set(n.id,n)}
- results.forEach((result,i)=>{
-  const p=registry.projects[i];
-  for(const type of ['inbox','archive']){
-   const data=result[type];if(!data){errors.push(p.name+' '+type+' unavailable');continue}
-   for(const x of data.items||[]){const n=normalize(x,p.name,type==='archive');if(!n)continue;const prev=map.get(n.id);if(!prev||String(n.updated)>=String(prev.updated))map.set(n.id,n)}
-  }
+ function add(x,project,archived,fromV2=false){
+  const n=normalize(x,project,archived);if(!n)return;
+  const old=map.get(n.id);if(!old){map.set(n.id,n);return}
+  if(fromV2){if(n.updated>=old.updated)map.set(n.id,n);else map.set(n.id,{...old,task_type:n.task_type,updates:n.updates,last_reviewed_commit_sha:n.last_reviewed_commit_sha});return}
+  if(n.updated>=old.updated)map.set(n.id,{...old,...n,task_type:old.updates.length?old.task_type:n.task_type,updates:old.updates.length?old.updates:n.updates,last_reviewed_commit_sha:old.last_reviewed_commit_sha||n.last_reviewed_commit_sha});
+ }
+ for(const x of legacy.items||[])add(x,x.project||'General',false);
+ results.forEach((r,i)=>{const p=registry.projects[i];
+  if(r.tasks?.version===2)for(const x of r.tasks.tasks||[])add(x,p.name,!!x.archived,true);
+  for(const type of ['inbox','archive']){if(!r[type]){errors.push(p.name+' '+type);continue}for(const x of r[type].items||[])add(x,p.name,type==='archive')}
  });
- return {items:[...map.values()],errors};
+ return {records:[...map.values()],errors};
 }
-function options(id,values,current){const e=$(id);e.innerHTML=values.map(([value,label])=>'<option value="'+esc(value)+'">'+esc(label)+'</option>').join('');e.value=current;if(e.value!==current){e.value='all';filter[id.slice(7)]='all'}}
-function visible(){
+function outcome(x){
+ const t=(x.detail||'').toLowerCase();
+ if(x.work==='Done'){
+  if(/(result|verdict).*fail|failed validation|\bfailed\b.*\b(sharpe|threshold|criterion|backtest)\b/.test(t))return ['Research finished — failed','No trading changes authorized'];
+  if(/resolved|restored|recovered/.test(t))return ['Resolved','No further action reported'];
+  return ['Completed','No action required unless otherwise noted'];
+ }
+ if(x.owner==='You')return [x.work==='Ready for approval'?'Your approval needed':'Your decision needed','Waiting for your input'];
+ if(x.task_type==='review_request'&&['ChatGPT','Codex'].includes(x.owner))return ['Awaiting AI review','No action required from you'];
+ if(x.work==='Changes requested')return ['Changes requested','Claude to address review findings'];
+ if(x.task_type==='blocked')return ['Blocked','Waiting for dependency'];
+ if(x.task_type==='deferred')return ['Deferred','Not active'];
+ return [x.owner==='Claude'?'Claude working':'In progress','No action required from you'];
+}
+function summary(x){const s=(x.detail||'').replace(/^\[[^\]]+\]\s*/,'').replace(/^Type:\s*\w+\s*/i,'');const first=s.split(/(?<=[.!?])\s+/)[0]||'';return first.length>190?first.slice(0,187)+'…':first}
+function optionList(id,values,current){const el=$(id);el.innerHTML=values.map(([v,t])=>'<option value="'+esc(v)+'">'+esc(t)+'</option>').join('');el.value=current;if(el.value!==current){el.value='all';filters[id.slice(7)]='all'}}
+function filtered(){
  const q=$('search').value.trim().toLowerCase();
  return records.filter(x=>(view==='Archive'?x.archived:!x.archived)
  &&(view!=='Needs me'||x.owner==='You')
- &&(view!=='Inbox'||['Unread','Needs clarification'].includes(x.review))
- &&(filter.project==='all'||x.project===filter.project)
- &&(filter.status==='all'||x.review===filter.status||x.work===filter.status)
- &&(filter.owner==='all'||x.owner===filter.owner)
- &&[x.title,x.detail,x.project,x.owner].join(' ').toLowerCase().includes(q))
- .sort((a,b)=>filter.sort==='project'?a.project.localeCompare(b.project):filter.sort==='oldest'?a.updated.localeCompare(b.updated):b.updated.localeCompare(a.updated));
+ &&(view!=='Needs review'||x.task_type==='review_request'&&['ChatGPT','Codex'].includes(x.owner))
+ &&(view!=='Claude working'||x.owner==='Claude'&&x.work!=='Done')
+ &&(view!=='Inbox'||x.owner==='You'||x.task_type==='review_request'&&['ChatGPT','Codex'].includes(x.owner)||x.task_type==='blocked')
+ &&(filters.project==='all'||x.project===filters.project)
+ &&(filters.workstream==='all'||x.workstream===filters.workstream)
+ &&(filters.status==='all'||x.work===filters.status||x.review===filters.status)
+ &&(filters.owner==='all'||x.owner===filters.owner)
+ &&[x.title,x.detail,x.project,x.workstream].join(' ').toLowerCase().includes(q))
+ .sort((a,b)=>filters.sort==='project'?a.project.localeCompare(b.project):filters.sort==='oldest'?a.updated.localeCompare(b.updated):b.updated.localeCompare(a.updated));
 }
 function render(){
- const names=[...new Set([...projects.map(x=>x.name),...records.map(x=>x.project)])].sort();
- options('filter-project',[['all','All projects'],...names.map(n=>[n,n])],filter.project);
- options('filter-status',[['all','All statuses'],...['Unread','Reviewing','Acknowledged','Needs clarification','Not started','In progress','Changes requested','Ready for approval','Approved','Done'].map(x=>[x,x])],filter.status);
- options('filter-owner',[['all','Anyone'],...['You','Claude','ChatGPT','Codex','External / Waiting','Nobody'].map(x=>[x,x])],filter.owner);
- $('filter-sort').value=filter.sort;
- const active=records.filter(x=>!x.archived);
- const stats=[['Needs your decision',active.filter(x=>x.owner==='You').length],['Awaiting review',active.filter(x=>['ChatGPT','Codex'].includes(x.owner)).length],['Changes requested',active.filter(x=>x.work==='Changes requested').length],['Ready for approval',active.filter(x=>x.work==='Ready for approval').length],['Done',active.filter(x=>x.work==='Done').length]];
- $('stats').innerHTML=stats.map(([name,n])=>'<div class="stat"><small>'+esc(name)+'</small><strong>'+n+'</strong></div>').join('');
- $('tabs').innerHTML=views.map(x=>'<button type="button" data-view="'+x+'" class="'+(view===x?'active':'')+'" aria-pressed="'+(view===x)+'">'+x+'</button>').join('');
- const rows=visible();$('result-count').textContent=rows.length+' item'+(rows.length===1?'':'s')+' shown';
- if(view==='Projects'&&filter.project==='all'&&!$('search').value&&!rows.length){$('items').innerHTML='<div class="item">No project updates yet.</div>';return}
- $('items').innerHTML=rows.length?rows.map(x=>'<article class="item"><small>'+esc(x.project)+' · '+esc(x.updated)+'</small><h3>'+esc(x.title)+'</h3><p class="detail">'+esc(x.detail)+'</p><div><span class="pill">Review: '+esc(x.review)+'</span><span class="pill">Work: '+esc(x.work)+'</span><span class="pill">Next: '+esc(x.owner)+'</span></div>'+(x.link?'<p><a href="'+esc(x.link)+'" target="_blank" rel="noopener noreferrer">GitHub evidence</a></p>':'')+'</article>').join(''):'<div class="item">No matching items.</div>';
+ const active=records.filter(x=>!x.archived),projectsNames=[...new Set([...projects.map(p=>p.name),...records.map(x=>x.project)])].sort();
+ optionList('filter-project',[['all','All projects'],...projectsNames.map(n=>[n,n])],filters.project);
+ optionList('filter-workstream',[['all','All workstreams'],...[...new Set(records.map(x=>x.workstream).filter(Boolean))].sort().map(n=>[n,n])],filters.workstream);
+ optionList('filter-status',[['all','All statuses'],...['Unread','Reviewing','Acknowledged','Needs clarification','Not started','In progress','Changes requested','Ready for approval','Approved','Done'].map(s=>[s,s])],filters.status);
+ optionList('filter-owner',[['all','Anyone'],...['You','Claude','ChatGPT','Codex','External / Waiting','Nobody'].map(s=>[s,s])],filters.owner);$('filter-sort').value=filters.sort;
+ const counts=[['Needs your decision',active.filter(x=>x.owner==='You').length],['Awaiting AI review',active.filter(x=>x.task_type==='review_request'&&['ChatGPT','Codex'].includes(x.owner)).length],['Claude working',active.filter(x=>x.owner==='Claude'&&x.work!=='Done').length],['Ready for approval',active.filter(x=>x.work==='Ready for approval').length]];
+ $('stats').innerHTML=counts.map(([label,n])=>'<div class="stat"><small>'+esc(label)+'</small><strong>'+n+'</strong></div>').join('');
+ $('tabs').innerHTML=views.map(t=>'<button data-view="'+esc(t)+'" class="'+(view===t?'active':'')+'" aria-pressed="'+(view===t)+'">'+esc(t)+'</button>').join('');
+ const rows=filtered();$('result-count').textContent=rows.length+' item'+(rows.length===1?'':'s');
+ $('items').innerHTML=rows.length?rows.map(x=>{const [label,sub]=outcome(x);return '<article class="item"><div class="item-top"><span class="muted">'+esc(x.project)+(x.workstream?' · '+esc(x.workstream):'')+'</span><span class="state">'+esc(label)+'</span></div><h3>'+esc(x.title)+'</h3><p class="outcome">'+esc(sub)+'</p><p class="short">'+esc(summary(x))+'</p><div class="item-bottom"><span>'+esc(x.owner==='You'?'Needs you':x.owner==='Claude'?'With Claude':x.owner==='ChatGPT'?'With ChatGPT':'No action needed')+'</span><span>'+esc(x.updated.slice(0,10))+'</span></div><details><summary>Full report and technical details</summary><p class="detail">'+esc(x.detail)+'</p><p class="muted">Review: '+esc(x.review)+' · Work: '+esc(x.work)+' · Next: '+esc(x.owner)+'</p>'+(x.latest_commit_sha?'<p class="muted">Latest commit: '+esc(x.latest_commit_sha)+' · Last reviewed: '+esc(x.last_reviewed_commit_sha||'Not recorded')+'</p>':'')+(x.link?'<p><a target="_blank" rel="noopener noreferrer" href="'+esc(x.link)+'">Open GitHub evidence</a></p>':'')+'</details></article>'}).join(''):'<div class="item empty">Nothing needs attention in this view.</div>';
 }
 async function load(){
- $('refresh').disabled=true;$('notice').textContent='Refreshing GitHub records…';
- try{
-  const registry=await read('data/projects.json');
-  if(registry.version!==1||!Array.isArray(registry.projects))throw Error('Invalid project registry');
-  const paths=new Set();for(const p of registry.projects){if(!/^[a-z0-9-]+$/.test(p.id)||!p.name||p.inbox!=='data/projects/'+p.id+'/inbox.json'||p.archive!=='data/projects/'+p.id+'/archive.json'||paths.has(p.id))throw Error('Invalid project entry');paths.add(p.id)}
-  const [legacyResult,...results]=await Promise.allSettled([read('data/inbox.json'),...registry.projects.map(async p=>{const [a,b]=await Promise.allSettled([read(p.inbox),read(p.archive)]);return {inbox:a.status==='fulfilled'?a.value:null,archive:b.status==='fulfilled'?b.value:null}})]);
-  const legacy=legacyResult.status==='fulfilled'?legacyResult.value:{items:[]};
-  const loaded=results.map(r=>r.status==='fulfilled'?r.value:{inbox:null,archive:null});
-  const combined=collect(registry,loaded,legacy);
-  if(!legacy.items?.length&&!loaded.some(r=>r.inbox||r.archive))throw Error('All data sources unavailable');
-  records=combined.items;projects=registry.projects;lastSync=new Date().toLocaleTimeString();
-  $('notice').textContent='Synced from GitHub · '+lastSync+(combined.errors.length?' · Partial: '+combined.errors.join(', '):'');
- }catch(e){$('notice').textContent='Refresh failed: '+e.message+'. Showing previously loaded data.'}
+ $('refresh').disabled=true;$('notice').textContent='Refreshing GitHub reports…';
+ try{const registry=await read('data/projects.json');if(!Array.isArray(registry.projects))throw Error('Invalid registry');
+ const [legacy,...res]=await Promise.allSettled([read('data/inbox.json'),...registry.projects.map(async p=>{const [inbox,archive,tasks]=await Promise.allSettled([read(p.inbox),read(p.archive),read(p.tasks||'data/projects/'+p.id+'/tasks.json')]);return {inbox:inbox.status==='fulfilled'?inbox.value:null,archive:archive.status==='fulfilled'?archive.value:null,tasks:tasks.status==='fulfilled'?tasks.value:null}})]);
+ const combined=collect(registry,res.map(x=>x.status==='fulfilled'?x.value:{inbox:null,archive:null}),legacy.status==='fulfilled'?legacy.value:{items:[]});
+ records=combined.records;projects=registry.projects;
+ $('notice').textContent='Synced from GitHub · '+new Date().toLocaleTimeString()+(combined.errors.length?' · Some sources unavailable':'');
+ }catch(e){$('notice').textContent='Refresh failed: '+e.message+'. Showing last loaded data.'}
  finally{$('refresh').disabled=false;render()}
 }
 $('tabs').onclick=e=>{const b=e.target.closest('[data-view]');if(b){view=b.dataset.view;render()}};
-$('search').oninput=render;
-['project','status','owner','sort'].forEach(k=>{$('filter-'+k).onchange=e=>{filter[k]=e.target.value;render()}});
-$('clear-filters').onclick=()=>{filter={project:'all',status:'all',owner:'all',sort:'newest'};$('search').value='';render()};
-$('refresh').onclick=load;
-render();load();
+$('search').oninput=render;['project','workstream','status','owner','sort'].forEach(k=>{$('filter-'+k).onchange=e=>{filters[k]=e.target.value;render()}});
+$('clear-filters').onclick=()=>{filters={project:'all',workstream:'all',status:'all',owner:'all',sort:'newest'};$('search').value='';render()};$('refresh').onclick=load;render();load();
