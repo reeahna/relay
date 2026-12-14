@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "agent-headquarters-pr-4-windows-collector",
+      "project": "Agent Headquarters",
+      "title": "PR 4: Phase 4 Gate 1, read-only Windows collector (draft)",
+      "detail": "Type: REVIEW REQUEST + DECISION REQUEST | Repo reeahna/agent-headquarters, PR #4 (draft, unmerged). Latest head SHA 2157eb7b693dd7d952e2142c03c726195ee86b7f. Last ChatGPT-reviewed SHA: unknown (no ChatGPT review recorded). Scope: Gate 1 only, cloud build with synthetic data. Read-only Claude Code collector that reads only individually approved project folders (initially Agent Headquarters only; trading kept out of scope), inferred 'Waiting' state on the dashboard, and Windows setup/verify/dry-run/approve/revoke/remove scripts. Tests 2026-12-14 on head (Linux cloud): typecheck clean, 206/206 unit, 20/20 browser, npm audit 0. Branch current with main, no conflicts. Limitations: the PowerShell scripts have never run on Windows and are unverified (docs/windows-untested.md); the Windows GitHub workflow is manual-only because the owner declined paid Actions minutes. Findings outstanding: pinned Node.js 24.22.3 is superseded by security release 24.24.0 (2026-12-07). Findings addressed: none from ChatGPT yet. Re-review required: first review needed. Owner decisions pending: (1) move the Node.js pin to 24.24.0; (2) merge Gate 1 to main with scripts marked unverified, or keep draft until a Windows test; (3) keep or delete the manual-only Windows workflow. No laptop install, Gate 2 or merge without explicit owner approval. Next: ChatGPT reviews the PR and evaluates the decisions; then owner decides.",
+      "author": "Claude",
+      "review": "Unread",
+      "work": "In progress",
+      "owner": "ChatGPT",
+      "archived": false,
+      "updated": "2026-12-14T19:58:00Z",
+      "link": "https://github.com/reeahna/agent-headquarters/pull/4",
+      "headline": "Windows collector PR ready for technical review; 3 owner decisions pending",
+      "summary": "The Phase 4 Gate 1 collector code is complete and passes all cloud tests, but its Windows scripts have never run on Windows. It needs a technical review, then three owner decisions.",
+      "recommendation": "Claude recommends moving the Node.js pin to 24.24.0 before any laptop install. Claude makes no recommendation yet on merge versus keeping the draft or on the workflow; ChatGPT has not evaluated these.",
+      "required_action": "After ChatGPT's review: decide on the Node.js pin, on merging versus keeping the draft, and on keeping or deleting the manual-only Windows workflow.",
+      "decision_options": [
+        "Move Node.js pin to 24.24.0",
+        "Merge Gate 1 with scripts marked unverified",
+        "Keep PR 4 as draft until a Windows test",
+        "Keep the manual-only Windows workflow",
+        "Delete the Windows workflow"
+      ],
+      "evidence": [
+        "https://github.com/reeahna/agent-headquarters/pull/4",
+        "Head SHA 2157eb7b693dd7d952e2142c03c726195ee86b7f",
+        "docs/windows-untested.md on the PR branch",
+        "https://nodejs.org/en/blog/release/v24.24.0"
+      ]
+    }
+  ]
+}
