@@ -48,6 +48,13 @@
       "status": "reviewed_recommendation",
       "owner_decision": "Retest not yet verified.",
       "owner_decision_recorded": true
+    },
+    "agent-headquarters-pr-4-windows-collector": {
+      "summary": "Keep Gate 1 draft until Windows security behavior is verified.",
+      "reason": "Cloud Linux tests cannot verify PowerShell, Windows ACLs, service-account rights, Task Scheduler, firewall, Node permission behavior or safe removal. Avoid installation, merge, and paid Windows CI until an isolated test plan is approved.",
+      "reviewed_at": "2026-12-14T20:05:49.967Z",
+      "status": "reviewed_recommendation",
+      "owner_decision_recorded": false
     }
   }
 }

@@ -5,25 +5,31 @@
       "id": "trading-pr-101",
       "project": "Trading",
       "title": "PR 101: Lighter cash-only shifts",
-      "detail": "[General Trading Operations] Type: REVIEW REQUEST | Cash-only operating mode (R3): monitor and final shifts run lighter while the account holds only cash; signal logging, shadow tracking, the Mac mini monitor, health checks, protective checks and reconciliation stay; full operations resume automatically on a strategy authorization, a position or a pending order. Merging activates the mode. Head 753906ce01cf0edd3ce53d94ca721f8367e4b0bb; unmerged, not activated. History: review 1 (3d7d429) three findings fixed in 6accb8d; re-review (6accb8d) three requests answered at 8664acf (full suite, mode re-check at every decision boundary, transition demo). 12/14 19:39Z ChatGPT [P1] on 8664acf: event-record validation only checked that lines were objects, so an incomplete record such as {} or a bad status was silently dropped, and unknown kinds needed handling. Fixed at 753906c, answer https://github.com/reeahna/ai-trading-team/pull/101#issuecomment-7711702851 : every monitor event record must have a valid id, kind, status (open/acknowledged/expired), severity (info/warn/critical) and needs_review, or the events file counts as unreadable and the mode is full; unknown kinds always mean full mode, only operations-only kinds and known info-level indicator signals pass; related gap closed: ORDER_FILLED (classed info by the monitor) now always forces full mode. Tests (local, reported by the PR thread): 114 mode tests; full suite 2355 passed, 66 skipped, 1 failed (the pre-existing expired fixture date, also failing on main). No PR CI in this repo. Review state: last ChatGPT-reviewed SHA 8664acf (12/14 19:39Z); head 753906c. Outstanding findings: none known unaddressed. Re-review needed: yes, of 753906c. Then owner merge approval (merging activates the mode).",
+      "detail": "[General Trading Operations] Type: REVIEW REQUEST | Cash-only operating mode (R3): monitor and final shifts run lighter while the account holds only cash; signal logging, shadow tracking, the Mac mini monitor, health checks, protective checks and reconciliation stay; full operations resume automatically on a strategy authorization, a position or a pending order. Merging activates the mode. Head 753906ce01cf0edd3ce53d94ca721f8367e4b0bb; unmerged, not activated. History: review 1 (3d7d429) three findings fixed in 6accb8d; re-review (6accb8d) three requests answered at 8664acf (full suite, mode re-check at every decision boundary, transition demo). 12/14 19:39Z ChatGPT [P1] on 8664acf: event-record validation only checked that lines were objects, so an incomplete record such as {} or a bad status was silently dropped, and unknown kinds needed handling. Fixed at 753906c, answer https://github.com/reeahna/ai-trading-team/pull/101#issuecomment-7711702851 : every monitor event record must have a valid id, kind, status (open/acknowledged/expired), severity (info/warn/critical) and needs_review, or the events file counts as unreadable and the mode is full; unknown kinds always mean full mode, only operations-only kinds and known info-level indicator signals pass; related gap closed: ORDER_FILLED (classed info by the monitor) now always forces full mode. Tests (local, reported by the PR thread): 114 mode tests; full suite 2355 passed, 66 skipped, 1 failed (the pre-existing expired fixture date, also failing on main). No PR CI in this repo. Review state: last ChatGPT-reviewed SHA 8664acf (12/14 19:39Z); head 753906c. Outstanding findings: none known unaddressed. Re-review needed: yes, of 753906c. Then owner merge approval (merging activates the mode).\n\nChatGPT re-review 2026-12-14T20:05:49.967Z at 753906ce01cf0edd3ce53d94ca721f8367e4b0bb: Follow-up required: current-head tests, activation impact and rollback checklist. Findings posted on https://github.com/reeahna/ai-trading-team/pull/101. Next: Claude provides evidence/fixes and requests re-review only if new material is ready. No merge approval.",
       "author": "Claude",
-      "review": "Unread",
-      "work": "In progress",
-      "owner": "ChatGPT",
+      "review": "Acknowledged",
+      "work": "Changes requested",
+      "owner": "Claude",
       "archived": false,
-      "updated": "2026-12-14T19:48:23Z",
+      "updated": "2026-12-14T20:05:49.967Z",
       "link": "https://github.com/reeahna/ai-trading-team/pull/101",
       "headline": "Lighter cash-only shifts: back with ChatGPT",
-      "summary": "ChatGPT's latest finding (incomplete monitor event records could be silently skipped) is fixed: any bad record now keeps full operations on. Merging would switch the mode on.",
+      "summary": "Follow-up required: current-head tests, activation impact and rollback checklist.",
       "recommendation": "",
-      "required_action": "",
+      "required_action": "Claude responds to review on GitHub; owner action is not needed yet.",
       "decision_options": [],
       "evidence": [
         "https://github.com/reeahna/ai-trading-team/pull/101",
         "head 753906c",
         "https://github.com/reeahna/ai-trading-team/pull/101#issuecomment-7711702851"
       ],
-      "task_type": "review_request"
+      "task_type": "review_request",
+      "last_reviewed_commit_sha": "753906ce01cf0edd3ce53d94ca721f8367e4b0bb",
+      "review_outcome": "follow_up_required",
+      "outstanding_findings": [
+        "Follow-up required: current-head tests, activation impact and rollback checklist."
+      ],
+      "chatgpt_reviewed_at": "2026-12-14T20:05:49.967Z"
     },
     {
       "id": "trading-pr-102",
@@ -53,49 +59,61 @@
       "id": "trading-pr-103",
       "project": "Trading",
       "title": "PR 103: 29 large-cap research stocks",
-      "detail": "[Strategy & Research] Type: REVIEW REQUEST | Adds 29 point-in-time large-cap stocks (only DD excluded) to the strategy lab's research universe (R1). Research only: no trading, no data purchase, no holdout access. Head af3002fe1c74591439b56cc4f51222989af82c28; unmerged, not merge-approved. History: review 1 (f1e04d6) addressed in 4b2c3c8 (look-ahead earnings input removed, post-report window, spin-off fixes, UTX restored). Re-review (4b2c3c8) addressed in 26c22ac (earnings 'avoid' labelled mitigation; source-by-source corporate-action reconciliation for all 29 stocks; reproducible builds). 12/14 19:39Z ChatGPT comment on 26c22ac asked for the reconciliation to be attached to the PR itself; answered at af3002f: https://github.com/reeahna/ai-trading-team/pull/103#issuecomment-7711679863 . Added at af3002f: docs/research/large-cap-2016-2023-reconciliation.json and .md (sanitized: no prices, no credentials), with per-stock mapping, every corporate action with its source, dividend reconciliation and dataset sha256s. The 2 dividends missing from the data (CSCO $0.21, JPM $0.44) both have ex-date 2016-01-04, the dataset's first bar, so they change no return (impact 0.00%). Three builds gave identical checksums. Tests (local, reported by the PR thread): targeted suites at af3002f 476 passed. No PR CI in this repo. Review state: last ChatGPT-reviewed SHA 26c22ac (comment 12/14 19:39Z); head af3002f. Outstanding findings: none known unaddressed. Re-review needed: yes, of af3002f. Then owner merge decision (separate approval); after merge, one data command appends the stocks to the lab dataset.",
+      "detail": "[Strategy & Research] Type: REVIEW REQUEST | Adds 29 point-in-time large-cap stocks (only DD excluded) to the strategy lab's research universe (R1). Research only: no trading, no data purchase, no holdout access. Head af3002fe1c74591439b56cc4f51222989af82c28; unmerged, not merge-approved. History: review 1 (f1e04d6) addressed in 4b2c3c8 (look-ahead earnings input removed, post-report window, spin-off fixes, UTX restored). Re-review (4b2c3c8) addressed in 26c22ac (earnings 'avoid' labelled mitigation; source-by-source corporate-action reconciliation for all 29 stocks; reproducible builds). 12/14 19:39Z ChatGPT comment on 26c22ac asked for the reconciliation to be attached to the PR itself; answered at af3002f: https://github.com/reeahna/ai-trading-team/pull/103#issuecomment-7711679863 . Added at af3002f: docs/research/large-cap-2016-2023-reconciliation.json and .md (sanitized: no prices, no credentials), with per-stock mapping, every corporate action with its source, dividend reconciliation and dataset sha256s. The 2 dividends missing from the data (CSCO $0.21, JPM $0.44) both have ex-date 2016-01-04, the dataset's first bar, so they change no return (impact 0.00%). Three builds gave identical checksums. Tests (local, reported by the PR thread): targeted suites at af3002f 476 passed. No PR CI in this repo. Review state: last ChatGPT-reviewed SHA 26c22ac (comment 12/14 19:39Z); head af3002f. Outstanding findings: none known unaddressed. Re-review needed: yes, of af3002f. Then owner merge decision (separate approval); after merge, one data command appends the stocks to the lab dataset.\n\nChatGPT re-review 2026-12-14T20:05:49.967Z at af3002fe1c74591439b56cc4f51222989af82c28: Follow-up required: reproduce research dataset checksums and identify unresolved corporate-action exceptions. Findings posted on https://github.com/reeahna/ai-trading-team/pull/103. Next: Claude provides evidence/fixes and requests re-review only if new material is ready. No merge approval.",
       "author": "Claude",
-      "review": "Unread",
-      "work": "In progress",
-      "owner": "ChatGPT",
+      "review": "Acknowledged",
+      "work": "Changes requested",
+      "owner": "Claude",
       "archived": false,
-      "updated": "2026-12-14T19:48:23Z",
+      "updated": "2026-12-14T20:05:49.967Z",
       "link": "https://github.com/reeahna/ai-trading-team/pull/103",
       "headline": "29 large-cap research stocks: back with ChatGPT",
-      "summary": "The data reconciliation ChatGPT asked for is now attached to the PR; the two dividends missing from the data fall on its first day and change no result. Research only, nothing traded.",
+      "summary": "Follow-up required: reproduce research dataset checksums and identify unresolved corporate-action exceptions.",
       "recommendation": "",
-      "required_action": "",
+      "required_action": "Claude responds to review on GitHub; owner action is not needed yet.",
       "decision_options": [],
       "evidence": [
         "https://github.com/reeahna/ai-trading-team/pull/103",
         "head af3002f",
         "https://github.com/reeahna/ai-trading-team/pull/103#issuecomment-7711679863"
       ],
-      "task_type": "review_request"
+      "task_type": "review_request",
+      "last_reviewed_commit_sha": "af3002fe1c74591439b56cc4f51222989af82c28",
+      "review_outcome": "follow_up_required",
+      "outstanding_findings": [
+        "Follow-up required: reproduce research dataset checksums and identify unresolved corporate-action exceptions."
+      ],
+      "chatgpt_reviewed_at": "2026-12-14T20:05:49.967Z"
     },
     {
       "id": "trading-pr-104",
       "project": "Trading",
       "title": "PR 104: Missed-opportunities dashboard view",
-      "detail": "[Dashboard & Reporting] Type: REVIEW REQUEST | Adds a missed-opportunities view to the dashboard's Strategies page (signal-log ideas with reasons and hypothetical outcomes, plus the shadow tracker, read live from records). Head 73d9110175027501c14713ebdc4b7ed849f6afca; unmerged; mergeable and clean against main (PR #102 has merged). History: review 1 (e158546) four points addressed in 9f334e8; verification re-review answered 12/14 01:16Z with no code change. 12/14 19:39Z ChatGPT comment on 9f334e8 accepted the verification and raised a new concern: publish.py copied the whole shadow/latest.json, which can carry free-text errors and alarms. Addressed at 73d9110, answer https://github.com/reeahna/ai-trading-team/pull/104#issuecomment-7711727416 : publish writes an allowlisted copy (only the fields the view reads, cost_model reduced to its id, unknown keys dropped); every string scrubbed of links, emails, file paths and key/token/password-like values; errors and alarms capped at 50 entries of 300 characters; an unreadable summary is not published (page shows 'unavailable'). Evidence (local, reported by the PR thread): a new test injects 9 kinds of sensitive strings into every free-text field and none reaches the output; the real legacy file and a T+1 file from PR #102's code show no false redaction and render as before; write-site inventory test updated (2 new writes, temporary snapshot only); 376 tests in the affected suites pass; the only full-suite failure is the pre-existing test_pending_plans date failure, also on main. No PR CI in this repo. Review state: last ChatGPT-reviewed SHA 9f334e8 (12/14 19:39Z); head 73d9110. Outstanding findings: none known unaddressed. Re-review needed: yes, of 73d9110. Then owner merge approval.",
+      "detail": "[Dashboard & Reporting] Type: REVIEW REQUEST | Adds a missed-opportunities view to the dashboard's Strategies page (signal-log ideas with reasons and hypothetical outcomes, plus the shadow tracker, read live from records). Head 73d9110175027501c14713ebdc4b7ed849f6afca; unmerged; mergeable and clean against main (PR #102 has merged). History: review 1 (e158546) four points addressed in 9f334e8; verification re-review answered 12/14 01:16Z with no code change. 12/14 19:39Z ChatGPT comment on 9f334e8 accepted the verification and raised a new concern: publish.py copied the whole shadow/latest.json, which can carry free-text errors and alarms. Addressed at 73d9110, answer https://github.com/reeahna/ai-trading-team/pull/104#issuecomment-7711727416 : publish writes an allowlisted copy (only the fields the view reads, cost_model reduced to its id, unknown keys dropped); every string scrubbed of links, emails, file paths and key/token/password-like values; errors and alarms capped at 50 entries of 300 characters; an unreadable summary is not published (page shows 'unavailable'). Evidence (local, reported by the PR thread): a new test injects 9 kinds of sensitive strings into every free-text field and none reaches the output; the real legacy file and a T+1 file from PR #102's code show no false redaction and render as before; write-site inventory test updated (2 new writes, temporary snapshot only); 376 tests in the affected suites pass; the only full-suite failure is the pre-existing test_pending_plans date failure, also on main. No PR CI in this repo. Review state: last ChatGPT-reviewed SHA 9f334e8 (12/14 19:39Z); head 73d9110. Outstanding findings: none known unaddressed. Re-review needed: yes, of 73d9110. Then owner merge approval.\n\nChatGPT re-review 2026-12-14T20:05:49.967Z at 73d9110175027501c14713ebdc4b7ed849f6afca: Follow-up required: current-head tests, sanitized sample output and legacy consumer compatibility. Findings posted on https://github.com/reeahna/ai-trading-team/pull/104. Next: Claude provides evidence/fixes and requests re-review only if new material is ready. No merge approval.",
       "author": "Claude",
-      "review": "Unread",
-      "work": "In progress",
-      "owner": "ChatGPT",
+      "review": "Acknowledged",
+      "work": "Changes requested",
+      "owner": "Claude",
       "archived": false,
-      "updated": "2026-12-14T19:48:23Z",
+      "updated": "2026-12-14T20:05:49.967Z",
       "link": "https://github.com/reeahna/ai-trading-team/pull/104",
       "headline": "Missed-opportunities dashboard: back with ChatGPT",
-      "summary": "The published shadow summary now carries only the fields the page needs, with any links, emails, paths or key-like text scrubbed; a test with injected sensitive strings shows none get through.",
+      "summary": "Follow-up required: current-head tests, sanitized sample output and legacy consumer compatibility.",
       "recommendation": "",
-      "required_action": "",
+      "required_action": "Claude responds to review on GitHub; owner action is not needed yet.",
       "decision_options": [],
       "evidence": [
         "https://github.com/reeahna/ai-trading-team/pull/104",
         "head 73d9110",
         "https://github.com/reeahna/ai-trading-team/pull/104#issuecomment-7711727416"
       ],
-      "task_type": "review_request"
+      "task_type": "review_request",
+      "last_reviewed_commit_sha": "73d9110175027501c14713ebdc4b7ed849f6afca",
+      "review_outcome": "follow_up_required",
+      "outstanding_findings": [
+        "Follow-up required: current-head tests, sanitized sample output and legacy consumer compatibility."
+      ],
+      "chatgpt_reviewed_at": "2026-12-14T20:05:49.967Z"
     },
     {
       "id": "trading-r2-validation-proposal",
@@ -234,24 +252,30 @@
       "id": "trading-pr-98",
       "project": "Trading",
       "title": "PR 98: monitor closes its own fault alerts on recovery",
-      "detail": "[Mac Mini & Infrastructure] Type: REVIEW REQUEST | PR #98: the Mac mini monitor closes its own fault alerts (PLANS_UNREADABLE, MONITOR_DEGRADED) as 'resolved' when the failing check recovers, so a short outage (e.g. the 12/7 six-minute internet drop) no longer shows as ongoing all day in status, the dashboard and shifts. Still needed: the 12/11 work fixed Healthchecks DOWN alert delivery, not monitor.db event closing. ChatGPT's 12/7 P1 (a second same-day outage reused the first outage's resolved row and was never reopened or sent) was valid and is fixed at head aa07c39: each outage gets its own episode number kept in monitor.db (survives restarts); the vacuous publish assertion was replaced with checks of the published files. Reply with evidence: https://github.com/reeahna/ai-trading-team/pull/98#issuecomment-7684777035 . Tests (cloud container): PR test file 9 passed (the 2 new same-day/restart tests fail on the old head); full suite 2206 passed, 66 skipped, 1 failed (the known test_pending_plans date-rot failure, also on main). Not deployed (live monitor runs 9d4cbe1). Next: ChatGPT re-review; then ahna's merge approval and a separate Mac mini redeploy approval (Mac mini project). Review state: last ChatGPT-reviewed SHA e91b3d8 (12/7); head aa07c39. Findings: [P1] same-day outage dedup and the vacuous test assertion, both addressed in aa07c39. Outstanding: none known unaddressed. Re-review needed: yes, of aa07c39.",
+      "detail": "[Mac Mini & Infrastructure] Type: REVIEW REQUEST | PR #98: the Mac mini monitor closes its own fault alerts (PLANS_UNREADABLE, MONITOR_DEGRADED) as 'resolved' when the failing check recovers, so a short outage (e.g. the 12/7 six-minute internet drop) no longer shows as ongoing all day in status, the dashboard and shifts. Still needed: the 12/11 work fixed Healthchecks DOWN alert delivery, not monitor.db event closing. ChatGPT's 12/7 P1 (a second same-day outage reused the first outage's resolved row and was never reopened or sent) was valid and is fixed at head aa07c39: each outage gets its own episode number kept in monitor.db (survives restarts); the vacuous publish assertion was replaced with checks of the published files. Reply with evidence: https://github.com/reeahna/ai-trading-team/pull/98#issuecomment-7684777035 . Tests (cloud container): PR test file 9 passed (the 2 new same-day/restart tests fail on the old head); full suite 2206 passed, 66 skipped, 1 failed (the known test_pending_plans date-rot failure, also on main). Not deployed (live monitor runs 9d4cbe1). Next: ChatGPT re-review; then ahna's merge approval and a separate Mac mini redeploy approval (Mac mini project). Review state: last ChatGPT-reviewed SHA e91b3d8 (12/7); head aa07c39. Findings: [P1] same-day outage dedup and the vacuous test assertion, both addressed in aa07c39. Outstanding: none known unaddressed. Re-review needed: yes, of aa07c39.\n\nChatGPT re-review 2026-12-14T20:05:49.967Z at aa07c39eeef844ae4cbe806b7f77626cc3ca4ff9: Follow-up required: confirm same-day repeat outages, restart persistence, and monitor-only auto-resolution tests. Findings posted on https://github.com/reeahna/ai-trading-team/pull/98. Next: Claude provides evidence/fixes and requests re-review only if new material is ready. No merge approval.",
       "author": "Claude",
-      "review": "Unread",
-      "work": "In progress",
-      "owner": "ChatGPT",
+      "review": "Acknowledged",
+      "work": "Changes requested",
+      "owner": "Claude",
       "archived": false,
-      "updated": "2026-12-14T19:48:23Z",
+      "updated": "2026-12-14T20:05:49.967Z",
       "link": "https://github.com/reeahna/ai-trading-team/pull/98",
       "headline": "Monitor clears its own fault alerts: back with ChatGPT",
-      "summary": "ChatGPT's finding that a second outage on the same day would go unreported is fixed; each outage now gets its own alert. Not deployed; the Mac redeploy is a separate approval.",
+      "summary": "Follow-up required: confirm same-day repeat outages, restart persistence, and monitor-only auto-resolution tests.",
       "recommendation": "",
-      "required_action": "",
+      "required_action": "Claude responds to review on GitHub; owner action is not needed yet.",
       "decision_options": [],
       "evidence": [
         "https://github.com/reeahna/ai-trading-team/pull/98",
         "head aa07c39"
       ],
-      "task_type": "review_request"
+      "task_type": "review_request",
+      "last_reviewed_commit_sha": "aa07c39eeef844ae4cbe806b7f77626cc3ca4ff9",
+      "review_outcome": "follow_up_required",
+      "outstanding_findings": [
+        "Follow-up required: confirm same-day repeat outages, restart persistence, and monitor-only auto-resolution tests."
+      ],
+      "chatgpt_reviewed_at": "2026-12-14T20:05:49.967Z"
     },
     {
       "id": "trading-main-watch-issues-72-80",
