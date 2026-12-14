@@ -549,7 +549,7 @@
       "updated": "2026-12-14T21:53:40Z",
       "link": "https://github.com/reeahna/ai-trading-team/pull/98",
       "headline": "PR 98 deployed to the Mac mini and verified",
-      "summary": "The monitor fix is live on the Mac mini. It now clears its own fault alerts when the problem goes away; everything else works as before.",
+      "summary": "PR 98 deployed to Mac mini; monitor health and recovery verified in deployment record.",
       "recommendation": "",
       "required_action": "",
       "decision_options": [],

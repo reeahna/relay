@@ -51,12 +51,12 @@
       "owner_decision_recorded": true
     },
     "agent-headquarters-pr-4-windows-collector": {
-      "summary": "Hold VM execution; fix runner.",
-      "reason": "Runner quotes parameter names as positional strings; resume exempts all profiles from credential checks; suppressed isolation lookup failures and network staging need correction.",
-      "reviewed_commit_sha": "030d2de53b3d8a33628cc359591c5334322856a1",
-      "evidence": "https://github.com/reeahna/agent-headquarters/pull/4#issuecomment-7715189400",
+      "summary": "Approve stage 2 VM creation after deciding environment and operator; do not conflate with approval to execute tests.",
+      "reason": "Static runner review finds the earlier issues addressed. Remaining runtime validation is what stage 2/3 are for.",
+      "reviewed_commit_sha": "7fe7fbca673d04ed262a46fce7b07db9d06e56ca",
       "status": "reviewed_recommendation",
-      "owner_decision_recorded": false
+      "owner_decision_recorded": false,
+      "evidence": "https://github.com/reeahna/agent-headquarters/pull/4#issuecomment-7715276460"
     },
     "trading-test-date-rot": {
       "summary": "Approve merging PR #106.",
@@ -107,10 +107,10 @@
       "owner_decision": "Owner approved merge; verified on GitHub."
     },
     "trading-pr-98-deployment": {
-      "summary": "Approve controlled deployment with verification.",
-      "reason": "Merged recovery fix addresses lingering alerts; verify monitor health and rollback after deployment.",
-      "status": "reviewed_recommendation",
-      "owner_decision_recorded": false
+      "summary": "Deployment reported complete.",
+      "reason": "Deployment record shows clean checkout, pre/post tests and heartbeat verification.",
+      "status": "owner_decision_recorded",
+      "owner_decision_recorded": true
     },
     "bulletin-pr-163": {
       "summary": "Approve merge when deployment gate permits.",
@@ -131,12 +131,12 @@
       "owner_decision": "Merge verified; prior CI gate not independently verified."
     },
     "bulletin-pr-174": {
-      "summary": "Choose faster restart rework; do not live-test current design.",
-      "reason": "Production boot reportedly 4–8s exceeds 5s health timeout; preloading may reduce startup but must avoid inherited DB connections and fork-unsafe state, and test combined drain plus startup. Keep merge held.",
-      "reviewed_commit_sha": "6ccb4acda58d82047b6d82a1f3d44d6bea3578ea",
-      "evidence": "https://github.com/reeahna/web_scraping_event_application/pull/174#issuecomment-7714493739",
+      "summary": "Hold merge pending full preload/fork-safety review.",
+      "reason": "Preloaded ASGI application may import SDKs and initialize globals. Prove these are safe before fork and correctly reinitialized in children; test shutdown/cancellation.",
+      "reviewed_commit_sha": "0053fc67f440daf19672d179d44ea1280f97d4fa",
       "status": "reviewed_recommendation",
-      "owner_decision_recorded": false
+      "owner_decision_recorded": false,
+      "evidence": "https://github.com/reeahna/web_scraping_event_application/pull/174"
     },
     "bulletin-pr-175": {
       "summary": "Approve merge once production deployment gate permits.",
