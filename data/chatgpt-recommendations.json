@@ -219,7 +219,7 @@
       "summary": "Approve plan and cloud-only runner development.",
       "reason": "Approve cloud-only runner development with synthetic data; require mandatory fail-closed tests reproduced before clearance, verify VM isolation (no shared folders/clipboard or host credentials), snapshot and cleanup. VM creation and execution separately gated.",
       "status": "reviewed_recommendation",
-      "owner_decision_recorded": false
+      "owner_decision_recorded": true
     }
   }
 }
