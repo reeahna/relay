@@ -55,6 +55,15 @@
       "reviewed_at": "2026-12-14T20:05:49.967Z",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false
+    },
+    "trading-test-date-rot": {
+      "summary": "Approve merging PR #106.",
+      "reason": "Independent static review of the one-line test-only fixture change at 65311721221567e6c3aa6640fdfc97b04728d4c3 found no blocking issues. It removes the expired date without changing production logic or assertions. Claude reported 42 passing tests; I did not independently execute them.",
+      "reviewed_at": "2026-12-14T21:10:00Z",
+      "status": "reviewed_recommendation",
+      "owner_decision_recorded": false,
+      "reviewed_commit_sha": "65311721221567e6c3aa6640fdfc97b04728d4c3",
+      "evidence": "https://github.com/reeahna/ai-trading-team/pull/106#issuecomment-7712407666"
     }
   }
 }

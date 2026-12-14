@@ -406,7 +406,7 @@
       "task_type": "decision_request",
       "headline": "PR 106 review cleared — merge approval needed",
       "summary": "PR 106 changes one test's hard-coded review date to a far-future one so it stops failing. No trading code changes.",
-      "recommendation": "Approve merge of the test-only fixture fix.",
+      "recommendation": "",
       "required_action": "Owner decides whether to merge PR 106.",
       "decision_options": [
         "Approve merge",
@@ -419,7 +419,10 @@
         "https://github.com/reeahna/ai-trading-team/pull/106#issuecomment-7712407666"
       ],
       "latest_head_sha": "65311721221567e6c3aa6640fdfc97b04728d4c3",
-      "last_reviewed_sha": "65311721221567e6c3aa6640fdfc97b04728d4c3"
+      "last_reviewed_sha": "65311721221567e6c3aa6640fdfc97b04728d4c3",
+      "latest_commit_sha": "65311721221567e6c3aa6640fdfc97b04728d4c3",
+      "last_reviewed_commit_sha": "65311721221567e6c3aa6640fdfc97b04728d4c3",
+      "outstanding_findings": []
     },
     {
       "id": "trading-inventory-cleanup",
