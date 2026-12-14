@@ -604,6 +604,25 @@
       "chatgpt_review_link": "https://github.com/reeahna/ai-trading-team/pull/105#issuecomment-7713447504",
       "ready_to_copy_prompts": [],
       "merge_commit_sha": "c683c6d072894f6ed2107d4fe77be200ee91e04e"
+    },
+    {
+      "id": "trading-relay-daily-sweep",
+      "project": "Trading",
+      "title": "Daily Relay sweep of Trading records",
+      "detail": "[General Trading Operations] Type: PROGRESS | Owner approved 12/14 4:01 PM ET a daily sweep so idle items don't go stale. A scheduled task runs weekdays at 4:47 PM ET (after the 4:15 journal shift), first run 12/14. It checks every open Trading record, idle and deferred included, against GitHub (PRs, issues, merges, reviews) and the owning threads, and fixes stale records under Relay v1.3. 12/14 21:46Z owner rule: every decision, update and new plan goes into Relay, so the sweep also scans the project chat and recent threads for any decision, update or plan not yet recorded and adds or updates the matching record. Report-only: no trading, merges, schedule or activation changes, and no Relay app or schema edits. Archiving 12/14: PRs 102, 103 and 104 moved to archive.json after their follow-ups were verified. No owner action. No technical review requested.",
+      "author": "Claude",
+      "review": "Unread",
+      "work": "In progress",
+      "owner": "Claude",
+      "archived": false,
+      "updated": "2026-12-14T21:46:53Z",
+      "link": "",
+      "headline": "Daily Relay sweep: running weekdays at 4:47 PM ET",
+      "summary": "Each weekday after the journal shift, Claude checks every Trading item against GitHub, the threads and the project chat, and records any decision, update or plan that's missing or out of date.",
+      "recommendation": "",
+      "required_action": "",
+      "decision_options": [],
+      "evidence": []
     }
   ]
 }
