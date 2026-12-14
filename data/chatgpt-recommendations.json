@@ -10,29 +10,29 @@
       "owner_decision_recorded": true
     },
     "trading-200-transition-decisions": {
-      "summary": "Approve the four recommended planning choices, not implementation.",
-      "reason": "A $180 purchase-pause floor, $2 per-position planned risk, $6 aggregate risk, 10% cash reserve, separate paper account, and period-tagged accounting create a clearer experiment with preserved $25 history. The end date and all implementation, account creation and activation remain separately gated.",
+      "summary": "Keep planning separate from implementation and activation.",
+      "reason": "Aligned trial timing is reasonable; account creation and capital changes remain separately gated.",
       "reviewed_at": "2026-12-14T20:03:11.735Z",
       "status": "reviewed_recommendation",
-      "owner_decision": "Owner approved planning choices only; no account, code or activation authorization.",
+      "owner_decision": "Latest Relay records owner decision; no implementation authorized.",
       "owner_decision_recorded": true
     },
     "trading-readiness-1214": {
-      "summary": "Wait for the Mac mini power-recovery retest before starting the 30-day trial.",
-      "reason": "The failed automatic-restart test is a material gap for a hands-off trial, despite the other 17 readiness criteria and working alerts. Start only after A1 passes and the owner explicitly authorizes the trial.",
+      "summary": "Defer trial until $200 experiment is ready.",
+      "reason": "Align evaluation periods; record manual recovery as an accepted exception, not a passed test.",
       "reviewed_at": "2026-12-14T20:03:11.735Z",
       "status": "reviewed_recommendation",
-      "owner_decision": "Owner chose to wait; trial not started.",
+      "owner_decision": "Latest Relay records owner decision; no implementation authorized.",
       "owner_decision_recorded": true
     },
     "trading-pr-test-workflow": {
-      "summary": "Hold merge and test runs.",
-      "reason": "PR-controlled dependencies install outside isolation with runner privileges; PR-controlled workflow cannot provide independent clearance. Use trusted dispatch and isolated or trusted dependencies.",
-      "reviewed_at": "2026-12-14T20:40:00.000Z",
+      "summary": "Hold merge.",
+      "reason": "Hold merge; protect harness directory and disable Actions command processing for untrusted test output.",
+      "reviewed_at": "2026-12-14T20:47:27.000Z",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false,
-      "reviewed_commit_sha": "e12453554e8adbded4aad4580687f386722f4965",
-      "evidence": "https://github.com/reeahna/ai-trading-team/pull/105#issuecomment-7713227771"
+      "reviewed_commit_sha": "036dcad73e33720d734531949064a9eabf774505",
+      "evidence": "https://github.com/reeahna/ai-trading-team/pull/105#issuecomment-7713447504"
     },
     "trading-inventory-cleanup": {
       "summary": "Approve documented archival cleanup, subject to safety checks.",
@@ -43,11 +43,11 @@
       "owner_decision_recorded": true
     },
     "trading-power-recovery-a1": {
-      "summary": "Complete the non-disruptive configuration check, then retest with the owner present.",
-      "reason": "The Mac must demonstrate automatic recovery before the hands-off trial starts. Do not initiate a disruptive outage test remotely or without explicit scheduling and physical availability.",
+      "summary": "Accept manual restart only with explicit residual risk.",
+      "reason": "Alerts mitigate detection, not downtime; manual recovery means unattended availability is not assured.",
       "reviewed_at": "2026-12-14T20:03:11.735Z",
       "status": "reviewed_recommendation",
-      "owner_decision": "Retest not yet verified.",
+      "owner_decision": "Latest Relay records owner decision; no implementation authorized.",
       "owner_decision_recorded": true
     },
     "agent-headquarters-pr-4-windows-collector": {
@@ -70,40 +70,48 @@
       "owner_decision": "Owner approved; merge verified on GitHub."
     },
     "trading-pr-107": {
-      "summary": "Hold merge and dataset append.",
-      "reason": "Completeness threshold accepts 28 rather than 32 reports for 2016–2023. Require expected period coverage and missing-report regression.",
-      "reviewed_at": "2026-12-14T20:40:00.000Z",
+      "summary": "Approve merge.",
+      "reason": "Approve merge: exact 32-period coverage and missing-quarter regressions address prior finding; verify write-once append separately.",
+      "reviewed_at": "2026-12-14T20:46:03.000Z",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false,
-      "reviewed_commit_sha": "99727ab666dd30f1a56501bdd586457d5aad5d38",
-      "evidence": "https://github.com/reeahna/ai-trading-team/pull/107#issuecomment-7713228470"
+      "reviewed_commit_sha": "adfb1e14dbada0fec8bbde7e69a6f6ba711ebcb6",
+      "evidence": "https://github.com/reeahna/ai-trading-team/pull/107#issuecomment-7713448229"
     },
     "trading-pr-101": {
       "summary": "Approve merge only if ready to activate lighter shifts.",
       "reason": "Required needs_review validation fixed; reported 2402 passed, 66 skipped, zero failures on current main.",
       "reviewed_at": "2026-12-14T20:40:12.000Z",
       "status": "reviewed_recommendation",
-      "owner_decision_recorded": false,
+      "owner_decision_recorded": true,
       "reviewed_commit_sha": "adfcc7900626eb09667fab75cc892ae0c8f88d18",
-      "evidence": "https://github.com/reeahna/ai-trading-team/pull/101#issuecomment-7713226383"
+      "evidence": "https://github.com/reeahna/ai-trading-team/pull/101#issuecomment-7713226383",
+      "owner_decision": "Owner approved merge; verified on GitHub."
     },
     "trading-pr-104": {
       "summary": "Hold merge.",
-      "reason": "Raw rejected values and keys can leak into logs; huge integers can cause uncaught OverflowError. Use safe diagnostics and regression tests.",
-      "reviewed_at": "2026-12-14T20:40:00.000Z",
+      "reason": "Hold merge; integrate current main and constrain identifiers to known vocabulary.",
+      "reviewed_at": "2026-12-14T20:47:31.000Z",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false,
-      "reviewed_commit_sha": "737b0bcd1da019c85f22e578590796eb037ca20b",
-      "evidence": "https://github.com/reeahna/ai-trading-team/pull/104#issuecomment-7713227161"
+      "reviewed_commit_sha": "592744fef33b3d079d424679217135fc700bd744",
+      "evidence": "https://github.com/reeahna/ai-trading-team/pull/104#issuecomment-7713446877"
     },
     "trading-pr-98": {
       "summary": "Approve merge; deployment separately gated.",
       "reason": "Recovery closes matching open faults regardless of reset counters; restart and unrelated alert regression coverage. Local 12 targeted tests passed; known date fixture failure.",
       "reviewed_at": "2026-12-14T20:40:00.000Z",
       "status": "reviewed_recommendation",
-      "owner_decision_recorded": false,
+      "owner_decision_recorded": true,
       "reviewed_commit_sha": "eb2371998f0be3612b36652243cd5e1a09ab6b08",
-      "evidence": "https://github.com/reeahna/ai-trading-team/pull/98#issuecomment-7713225601"
+      "evidence": "https://github.com/reeahna/ai-trading-team/pull/98#issuecomment-7713225601",
+      "owner_decision": "Owner approved merge; verified on GitHub."
+    },
+    "trading-pr-98-deployment": {
+      "summary": "Approve controlled deployment with verification.",
+      "reason": "Merged recovery fix addresses lingering alerts; verify monitor health and rollback after deployment.",
+      "status": "reviewed_recommendation",
+      "owner_decision_recorded": false
     }
   }
 }
