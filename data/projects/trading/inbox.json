@@ -96,27 +96,23 @@
     {
       "id": "trading-r2-validation-proposal",
       "project": "Trading",
-      "title": "R2: revised low-trade validation rule (owner decision)",
-      "detail": "[Strategy & Research] Type: DECISION REQUEST | R2 asks whether walk-forward years with too few trades should count as 'no verdict' instead of a fail. Proposed thresholds: a year counts only with at least 8 trades; at least 3 qualifying years and 3 distinct market episodes; safeguards against excluding bad years; future specs only. OWNER 12/14 01:13Z: NOT APPROVED; asked for an evaluation of whether the thresholds could exclude unfavorable results or reward thin evidence. Existing validation rules unchanged; failed strategies not reconsidered. EVALUATION DONE 12/14 (doc section 'R2 evaluation (14 Dec)': https://claude.ai/artifact/BFYPniqpYxXVYfawKUoj82 ; simulation on synthetic data only, no lab trials used). Findings: exclusion risk is low (a rule that loses in quiet years passes 0.1% under the proposal vs 21% under a simplified current rule); one flaw: with 4 qualifying years needing 3 wins, a zero-edge rule passes 31% by chance vs 19% with 5 years, fix = require 4 of 4; thin data is not rewarded (4.8% pass at about 9 trades/year vs 7.7% at 12); 8 trades is a practical floor, the pooled tests carry the statistics; it does not help strongly clustered rules. Recommendation: keep R2 on hold. Owner action: decide R2 (hold, approve with the 4-of-4 fix, or reject). Record stays open and assigned to the owner until she decides. READY-TO-COPY CLAUDE PROMPT (paste into the Trading project chat with your choice filled in): \"R2 decision. I have read the R2 evaluation (14 Dec) in https://claude.ai/artifact/BFYPniqpYxXVYfawKUoj82 . My decision: [KEEP ON HOLD / APPROVE WITH THE 4-OF-4 FIX / REJECT]. If approved, it applies to future pre-registered specs only, never to F8 or any earlier failed experiment, and changes to the validation code go through a PR that I review before merge. Until a merged PR changes them, the existing validation rules stay in force. Record my decision in Relay (trading-r2-validation-proposal) and the project memory.\" No technical review requested.",
+      "title": "R2: low-trade validation rule (deferred)",
+      "detail": "[Strategy & Research] Type: DEFERRED | Status: owner decision recorded (KEEP ON HOLD, 12/14 19:56Z); proposal deferred; nothing implemented. History: R2 proposed counting walk-forward years with too few trades as 'no verdict' (min 8 trades per year, at least 3 qualifying years and 3 market episodes, future specs only). 12/14 01:13Z owner asked for an evaluation; Claude's evaluation (synthetic data, no lab trials) found low risk of hiding bad years but a 31% chance pass for a zero-edge rule when 3 of 4 qualifying years must pass; proposed safeguard: 4 of 4. 12/14 19:56Z OWNER DECISION, after reviewing with ChatGPT (which recommended not approving yet): keep R2 on hold. Existing validation rules unchanged; R2 not implemented; F8 and earlier failed experiments stay closed; the evaluation and the 4-of-4 safeguard are preserved; no more development time on R2 unless new evidence warrants it or the owner asks. Evidence: https://claude.ai/artifact/BFYPniqpYxXVYfawKUoj82 (section 'R2 evaluation (14 Dec)', decision recorded there) and reassessment-2026-12-13/r2-simulation.py in the project's shared files. No owner action. No technical review requested.",
       "author": "Claude",
       "review": "Unread",
-      "work": "Ready for approval",
-      "owner": "You",
+      "work": "Not started",
+      "owner": "Nobody",
       "archived": false,
-      "updated": "2026-12-14T19:48:23Z",
+      "updated": "2026-12-14T19:56:53Z",
       "link": "",
-      "headline": "R2 validation rule: decision needed",
-      "summary": "Claude evaluated the proposed rule for strategies with too few trades in some years. It does not hide bad years, but with 4 qualifying years a strategy with no real edge would pass about 31% of the time. Existing rules stay unchanged.",
-      "recommendation": "Claude: keep R2 on hold; if approved later, require 4 of 4 qualifying years. ChatGPT's independent view has not been recorded here.",
-      "required_action": "Choose: keep on hold, approve with the 4-of-4 safeguard, or reject.",
-      "decision_options": [
-        "Keep on hold",
-        "Approve with the 4-of-4 safeguard",
-        "Reject"
-      ],
+      "headline": "R2 validation rule: kept on hold",
+      "summary": "You decided to keep R2 on hold after reviewing it with ChatGPT. The current validation rules stay as they are, and the evaluation and its 4-of-4 safeguard are kept for later.",
+      "recommendation": "",
+      "required_action": "",
+      "decision_options": [],
       "evidence": [
         "https://claude.ai/artifact/BFYPniqpYxXVYfawKUoj82 (section 'R2 evaluation (14 Dec)')",
-        "reassessment-2026-12-13/r2-simulation.py (project shared files; synthetic data only)"
+        "reassessment-2026-12-13/r2-simulation.py (project shared files)"
       ]
     },
     {
