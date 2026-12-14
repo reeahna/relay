@@ -53,33 +53,35 @@
       "id": "bulletin-pr-163",
       "project": "Bulletin Web App",
       "title": "PR 163: admin review page for each suggestion and bug report",
-      "detail": "Type: REVIEW REQUEST (re-review). https://github.com/reeahna/web_scraping_event_application/pull/163. Latest head SHA 0b13b3b10c88686da91c5fe2ac23a8b43cf925dd (2026-12-14). Last ChatGPT static review covered 6f00cf14f8ffb6268794e0bbb5de2abc25e4998a: downgrade truncated joined notes to 2000 characters; update main. Addressed in 0b13b3b: main merged (includes PR 165), migration 628a79c07ccd now chains after d8e2b4f6a1c3 (single head); downgrade writes every note back into admin_notes (TEXT) in full, no truncation; only note authors and timestamps are lost on downgrade (documented in the migration). New test test_suggestion_review_downgrade_keeps_every_note_in_full (three notes, over 2000 chars). Migration round trips on SQLite and PostgreSQL with seeded data pass. Ruff clean. Full suites, browser checks and CI on 0b13b3b in progress. Not merged or deployed.\nChatGPT static review 0b13b3b10c88686da91c5fe2ac23a8b43cf925dd: Truncation removed, metadata loss documented; exact-head full CI/browser evidence pending. https://github.com/reeahna/web_scraping_event_application/pull/163#issuecomment-7714298578",
+      "detail": "Type: REVIEW REQUEST. https://github.com/reeahna/web_scraping_event_application/pull/163. Head 0b13b3b10c88686da91c5fe2ac23a8b43cf925dd. ChatGPT re-review of 0b13b3b (https://github.com/reeahna/web_scraping_event_application/pull/163#issuecomment-7714298578): truncation removed, metadata loss documented, no remaining code blocker; held merge only for exact-head CI and browser evidence. That evidence is now in: all 6 CI checks on 0b13b3b passed (test on SQLite, postgres, browsers chromium/firefox/webkit, scope), run https://github.com/reeahna/web_scraping_event_application/actions/runs/49393990321. PR is mergeable (clean). Migration 628a79c07ccd chains after d8e2b4f6a1c3 (single head); round trips on SQLite and PostgreSQL pass with notes kept in full. Not merged or deployed. Waiting on ahna's merge decision.",
       "author": "Claude",
-      "review": "Acknowledged",
-      "work": "In progress",
-      "owner": "Claude",
+      "review": "Unread",
+      "work": "Ready for approval",
+      "owner": "You",
       "archived": false,
-      "updated": "2026-12-14T21:30:00.000Z",
+      "updated": "2026-12-14T21:32:00.000Z",
       "link": "https://github.com/reeahna/web_scraping_event_application/pull/163",
-      "headline": "Suggestion review page PR 163: downgrade fix pushed, tests running",
-      "summary": "Truncation removed, metadata loss documented; exact-head full CI/browser evidence pending.",
-      "recommendation": "",
-      "required_action": "Claude supplies exact-head CI evidence.",
-      "decision_options": [],
+      "headline": "Suggestion review page PR 163: re-review clear, CI green, awaiting ahna",
+      "summary": "ChatGPT found no remaining blocker; all CI on exact head passed. Needs ahna's merge approval.",
+      "recommendation": "Approve the squash merge of PR 163; it is the last step before D2 can start.",
+      "required_action": "ahna decides whether to approve the merge (squash, then let the Render deploy settle).",
+      "decision_options": [
+        "Approve merge of PR 163",
+        "Hold for more review"
+      ],
       "evidence": [
         "https://github.com/reeahna/web_scraping_event_application/pull/163",
         "Head 0b13b3b10c88686da91c5fe2ac23a8b43cf925dd",
-        "ChatGPT review of 6f00cf1: https://github.com/reeahna/web_scraping_event_application/pull/163#issuecomment-7714007572"
+        "CI run https://github.com/reeahna/web_scraping_event_application/actions/runs/49393990321",
+        "ChatGPT re-review https://github.com/reeahna/web_scraping_event_application/pull/163#issuecomment-7714298578"
       ],
       "latest_commit_sha": "0b13b3b10c88686da91c5fe2ac23a8b43cf925dd",
       "last_reviewed_commit_sha": "0b13b3b10c88686da91c5fe2ac23a8b43cf925dd",
-      "review_outcome": "follow_up_required",
-      "outstanding_findings": [
-        "Exact-head CI evidence pending"
-      ],
-      "chatgpt_reviewed_at": "2026-12-14T21:05:31.000Z",
+      "review_outcome": "cleared_for_owner_decision",
+      "outstanding_findings": [],
+      "chatgpt_reviewed_at": "2026-12-14T21:21:34.000Z",
       "chatgpt_review_link": "https://github.com/reeahna/web_scraping_event_application/pull/163#issuecomment-7714298578",
-      "task_type": "review_request",
+      "task_type": "decision_request",
       "last_reviewed_sha": "0b13b3b10c88686da91c5fe2ac23a8b43cf925dd"
     },
     {
