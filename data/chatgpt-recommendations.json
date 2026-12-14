@@ -113,8 +113,8 @@
       "owner_decision_recorded": false
     },
     "bulletin-pr-163": {
-      "summary": "Code findings addressed; hold merge pending CI.",
-      "reason": "Truncation removed, metadata loss documented; exact-head full CI/browser evidence pending.",
+      "summary": "Approve merge when deployment gate permits.",
+      "reason": "Prior static blocker fixed; exact-head CI passed per Relay, not independently retrieved.",
       "reviewed_commit_sha": "0b13b3b10c88686da91c5fe2ac23a8b43cf925dd",
       "evidence": "https://github.com/reeahna/web_scraping_event_application/pull/163#issuecomment-7714298578",
       "status": "reviewed_recommendation",
@@ -130,8 +130,8 @@
       "owner_decision": "Merge verified; prior CI gate not independently verified."
     },
     "bulletin-pr-174": {
-      "summary": "Controlled rollout only after deployment gates.",
-      "reason": "Process budget and stress evidence address prior findings; confirm exact-head CI and Render health timeout against 11.1s stall, accept long-request cancellation before rollout.",
+      "summary": "Approve controlled rollout only with explicit acceptance of cancellation risk and health-check gate.",
+      "reason": "Reported green CI; Render tolerance of 11.1s stall still unverified. Confirm rollback and monitor; no total memory guarantee.",
       "reviewed_commit_sha": "6ccb4acda58d82047b6d82a1f3d44d6bea3578ea",
       "evidence": "https://github.com/reeahna/web_scraping_event_application/pull/174#issuecomment-7714493739",
       "status": "reviewed_recommendation",
@@ -212,6 +212,12 @@
     "bulletin-pr-172-import-verification": {
       "summary": "Verify next scheduled import.",
       "reason": "Merge alone does not establish production recovery.",
+      "status": "reviewed_recommendation",
+      "owner_decision_recorded": false
+    },
+    "agent-headquarters-windows-test-plan": {
+      "summary": "Approve plan and cloud-only runner development.",
+      "reason": "Approve cloud-only runner development with synthetic data; require mandatory fail-closed tests reproduced before clearance, verify VM isolation (no shared folders/clipboard or host credentials), snapshot and cleanup. VM creation and execution separately gated.",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false
     }

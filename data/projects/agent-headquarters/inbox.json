@@ -48,9 +48,29 @@
       ],
       "chatgpt_reviewed_at": "2026-12-14T21:20:01.000Z",
       "latest_commit_sha": "7f07e70dac1ef10dbef9ee3c46829d6f10aa25af",
-      "last_reviewed_sha": "ccf0cfcca4332a111854b7921d96a31f6c181700",
+      "last_reviewed_sha": "7f07e70dac1ef10dbef9ee3c46829d6f10aa25af",
       "chatgpt_review_link": "https://github.com/reeahna/agent-headquarters/pull/4#issuecomment-7714013482",
       "task_type": "review_request"
+    },
+    {
+      "id": "agent-headquarters-windows-test-plan",
+      "project": "Agent Headquarters",
+      "title": "Isolated Windows test plan approval",
+      "headline": "Windows test plan: owner decision",
+      "summary": "Approve cloud-only runner development with synthetic data; require mandatory fail-closed tests reproduced before clearance, verify VM isolation (no shared folders/clipboard or host credentials), snapshot and cleanup. VM creation and execution separately gated.",
+      "detail": "Approve cloud-only runner development with synthetic data; require mandatory fail-closed tests reproduced before clearance, verify VM isolation (no shared folders/clipboard or host credentials), snapshot and cleanup. VM creation and execution separately gated.",
+      "author": "ChatGPT",
+      "review": "Acknowledged",
+      "work": "Ready for approval",
+      "owner": "You",
+      "archived": false,
+      "updated": "2026-12-14T21:45:00Z",
+      "link": "https://github.com/reeahna/agent-headquarters/pull/4",
+      "task_type": "decision_request",
+      "required_action": "Approve cloud-only runner development or revise plan.",
+      "evidence": [
+        "https://claude.ai/artifact/2Hkww1VxY1vEgwqbNLEzaH"
+      ]
     }
   ]
 }
