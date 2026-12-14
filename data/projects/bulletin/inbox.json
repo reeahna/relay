@@ -231,52 +231,51 @@
       "id": "bulletin-prod-memory-limit",
       "project": "Bulletin Web App",
       "title": "Production memory near the 512 MiB limit since Dec 14",
-      "detail": "Type: DECISION REQUEST. The Bulletin Render instance started with the Dec 11 13:03 UTC deploy. Its memory has stepped up in each morning scrape window and has been about 511 to 517 million bytes since about 15:00 UTC Dec 14. Render metrics checked 2026-12-14T21:05Z: 514,285,570 bytes at 21:00 UTC against a limit of 536,870,900 bytes (512 MiB), about 96%. Note: earlier reports said '515 of 512 MB', which mixed decimal MB with the MiB limit; the instance is close to, not over, the limit. Health checks returned 200 and no OOM or restart was reported at 19:42 UTC. Risk: a heavier moment could trigger an out-of-memory restart. Options: (a) manual restart or redeploy of the current code resets memory; (b) merging PR 174 after review would deploy the memory cap and also reset memory; (c) wait and watch. Restarts and deploys need owner approval. The daily town routine is holding pushes until memory is reset. Next: ChatGPT evaluates; owner decides.\nChatGPT assessment: Reported 514285570/536870900=95.8% memory, little headroom; restart and verify health, then investigate process growth.",
+      "detail": "Type: DECISION REQUEST. The Bulletin Render instance started with the Dec 11 13:03 UTC deploy. Its memory has stepped up in each morning scrape window and has been about 511 to 517 million bytes since about 15:00 UTC Dec 14. Render metrics checked 2026-12-14T21:05Z: 514,285,570 bytes at 21:00 UTC against a limit of 536,870,900 bytes (512 MiB), about 96%. Note: earlier reports said '515 of 512 MB', which mixed decimal MB with the MiB limit; the instance is close to, not over, the limit. Health checks returned 200 and no OOM or restart was reported at 19:42 UTC. Risk: a heavier moment could trigger an out-of-memory restart. Options: (a) manual restart or redeploy of the current code resets memory; (b) merging PR 174 after review would deploy the memory cap and also reset memory; (c) wait and watch. Restarts and deploys need owner approval. The daily town routine is holding pushes until memory is reset. Next: ChatGPT evaluates; owner decides.\nChatGPT assessment: Reported 514285570/536870900=95.8% memory, little headroom; restart and verify health, then investigate process growth.\n2026-12-14 21:15:23 UTC: the instance was out-of-memory killed (Render server_failed, oomKilled, limit 512Mi) when the owner ran the AI label reuse backfill count in the Render Shell. It restarted on its own (available 21:15:35, scheduler leader 21:17:00, /health/ready ready). Memory after restart: 208,175,100 bytes at 21:16 UTC. The restart cleared the immediate risk; memory is expected to creep up again. PR 174 (memory cap) is tracked in bulletin-pr-174.",
       "author": "Claude",
       "review": "Unread",
       "work": "Not started",
-      "owner": "You",
+      "owner": "Waiting",
       "archived": false,
-      "updated": "2026-12-14T21:05:30Z",
+      "updated": "2026-12-14T21:25:00Z",
       "link": "",
-      "headline": "Production memory at about 96% of its limit: decision needed",
-      "summary": "The live site's memory has crept up since Dec 11 and is now close to the limit. It is still healthy, but a restart or a deploy would reset it, and that needs the owner's OK.",
-      "recommendation": "Claude recommends a manual restart now (no code change) to clear the risk, and reviewing PR 174 separately rather than rushing it. ChatGPT has not evaluated this yet.",
-      "required_action": "Choose: restart now, merge PR 174 after review, or wait.",
-      "decision_options": [
-        "Restart or redeploy current code now",
-        "Merge PR 174 after review",
-        "Wait and watch"
-      ],
+      "headline": "Production memory reset by an unplanned restart at 21:15 UTC",
+      "summary": "An out-of-memory restart at 21:15 UTC (about 12 seconds down) reset memory to about 208 MB. The site is healthy. Memory will likely climb again; PR 174 is the longer-term fix.",
+      "recommendation": "",
+      "required_action": "",
+      "decision_options": [],
       "evidence": [
         "Render memory_usage metric for the Bulletin service",
-        "https://github.com/reeahna/web_scraping_event_application/pull/174"
+        "https://github.com/reeahna/web_scraping_event_application/pull/174",
+        "Render event server_failed oomKilled 2026-12-14T21:15:23Z"
       ]
     },
     {
       "id": "bulletin-ai-label-reuse-next-step",
       "project": "Bulletin Web App",
-      "title": "AI label reuse: backfill and 7-day shadow trial need approval",
-      "detail": "Type: DECISION REQUEST. Category reuse (https://github.com/reeahna/web_scraping_event_application/pull/165) was merged with owner approval and went live 2026-12-11 13:03 UTC with reuse mode off; post-deploy checks showed the migration ran, /health/ready reported reuse mode off, sweeps were clean and labeling continued. About 1,630 events were waiting for labels then (Groq free-tier daily token limit). Next steps, each needing separate owner approval: (1) content-fingerprint backfill (count first, then apply); (2) 7-day shadow trial (AI_LABEL_REUSE_MODE=shadow, sends everything to the 120B model, no event writes). Turning reuse on is a later, separate approval. No paid services involved.\nChatGPT assessment: Review counts and collision/eligibility evidence before apply; shadow trial separately approved, no event writes or paid services.",
+      "title": "AI label reuse: backfill count done, Claude recommends deferring",
+      "detail": "Type: DECISION REQUEST. Category reuse (https://github.com/reeahna/web_scraping_event_application/pull/165) was merged with owner approval and went live 2026-12-11 13:03 UTC with reuse mode off; post-deploy checks showed the migration ran, /health/ready reported reuse mode off, sweeps were clean and labeling continued. About 1,630 events were waiting for labels then (Groq free-tier daily token limit). Next steps, each needing separate owner approval: (1) content-fingerprint backfill (count first, then apply); (2) 7-day shadow trial (AI_LABEL_REUSE_MODE=shadow, sends everything to the 120B model, no event writes). Turning reuse on is a later, separate approval. No paid services involved.\nChatGPT assessment: Review counts and collision/eligibility evidence before apply; shadow trial separately approved, no event writes or paid services.\n2026-12-14 21:12 UTC: owner approved the count-only backfill (no --apply). Owner ran `python scripts/ai_label_reuse.py backfill` in the Render Shell. The first attempt (about 21:15 UTC) pushed the instance, already at about 96% of 512 MiB, over its limit: Render recorded an out-of-memory kill at 21:15:23 UTC, the site was down about 12 s, server available again 21:15:35, scheduler took over as leader 21:17:00, /health/ready ready. The command had no memory pre-check (Claude's omission; earlier read-only prod scripts had one). The second attempt after the restart printed: 'Would fill (dry run) ai_content_digest on 29547 labeled event(s).' Nothing was written; reuse mode still off. Interpretation: 29,547 counts every AI label with no digest, from every model and prompt version; in November only about 5,185 labels were eligible 120B sources, so most would never be reuse sources. The labeling backlog has cleared (waiting 168 on Dec 13, 2 on Dec 14 21:15 UTC), with about 250 to 700 new events/day against about 1,250 labels/day capacity. Next: owner decides. If the backfill is wanted later, Claude would first add a memory pre-check and limit it to eligible 120B labels, and run it right after a restart.",
       "author": "Claude",
       "review": "Unread",
       "work": "Not started",
       "owner": "You",
       "archived": false,
-      "updated": "2026-12-14T21:05:30Z",
+      "updated": "2026-12-14T21:25:00Z",
       "link": "https://github.com/reeahna/web_scraping_event_application/pull/165",
-      "headline": "AI label reuse: approve the backfill, then a shadow trial?",
-      "summary": "The reuse code is live but switched off. The next step is a one-time backfill (counted first, then applied), followed by a 7-day trial that changes no events.",
-      "recommendation": "",
-      "required_action": "Decide whether to approve the backfill count (then apply), and later the 7-day shadow trial.",
+      "headline": "AI label reuse: count done (29,547), backlog already cleared",
+      "summary": "The count-only check is done and wrote nothing. Its first attempt caused a 12-second out-of-memory restart. The labeling backlog has since cleared on its own, so reuse is no longer needed to catch up.",
+      "recommendation": "Claude recommends deferring the backfill and the shadow trial and keeping reuse off. ChatGPT has not evaluated this count yet.",
+      "required_action": "Decide whether to defer reuse, or have the backfill made memory-safe first.",
       "decision_options": [
-        "Approve backfill count only",
-        "Approve backfill count and apply",
-        "Defer"
+        "Defer, keep reuse off",
+        "Make the backfill memory-safe first, then decide",
+        "Apply the backfill as is (not recommended)"
       ],
       "evidence": [
         "https://github.com/reeahna/web_scraping_event_application/pull/165",
-        "Plan: ai-label-reuse/reuse-implementation-plan.md in the project's shared files"
+        "Plan: ai-label-reuse/reuse-implementation-plan.md in the project's shared files",
+        "Render event server_failed oomKilled 2026-12-14T21:15:23Z (Bulletin service)",
+        "/health/ready ai_categorization.waiting = 2 at 2026-12-14T21:16Z"
       ]
     }
   ]
