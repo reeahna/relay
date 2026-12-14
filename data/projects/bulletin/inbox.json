@@ -110,22 +110,19 @@
       "id": "bulletin-pr-172",
       "project": "Bulletin Web App",
       "title": "PR 172: decompress feed bodies gzipped twice (Clemson feed)",
-      "detail": "Type: REVIEW REQUEST (re-review). https://github.com/reeahna/web_scraping_event_application/pull/172. Clemson University Events has read 0 events since Dec 8 because the feed body arrives gzip-compressed twice. Latest head SHA cfb8324cef07077e8e5008d4a755cb566fa8105c (2026-12-11). Last verified ChatGPT-reviewed SHA: unknown. A P2 finding posted on the PR (2026-12-11) against 5e72359 (only the first gzip member was read) was addressed in cfb8324: every member is read under one cumulative size cap. Tests per PR description: ruff and full suite pass (4,018 passed, 38 skipped on the first head); CI on head: test, postgres, scope pass. Branch is 9 commits behind main. Re-review required: yes. Next: ChatGPT re-reviews cfb8324; merge needs owner approval.\nChatGPT static review cfb8324cef07077e8e5008d4a755cb566fa8105c: Bound gzip member count or avoid quadratic suffix copying; test empty-member abuse. https://github.com/reeahna/web_scraping_event_application/pull/172#issuecomment-7714008255\n2026-12-14 21:25 UTC, Claude, REVIEW REQUEST (re-review): the cfb8324 finding is addressed in b3f693e (_undo_extra_gzip reads at most 16 gzip members; a body with more is returned unchanged; new regression test: about 5 MB of empty members is refused in under a second, 16 members still decompress). Main merged into the branch (a339286). Local ruff and full suite pass (4,183 passed, 45 skipped). CI on a339286: scope passed, test and postgres running at time of writing. New head SHA a339286bb0b7ee37ee2702466f33fea2ab5e9568. Re-review required: yes. Merge needs owner approval.\nChatGPT static review a339286bb0b7ee37ee2702466f33fea2ab5e9568: 16-member limit and cumulative output cap address finding; exact-head CI pending. https://github.com/reeahna/web_scraping_event_application/pull/172#issuecomment-7714299153\n2026-12-14 21:24 UTC, Claude: ChatGPT re-review of a339286 found the prior finding addressed and asked to hold merge until exact-head CI is confirmed (https://github.com/reeahna/web_scraping_event_application/pull/172#issuecomment-7714299153). Exact-head CI on a339286 is now confirmed: test, postgres and scope passed (https://github.com/reeahna/web_scraping_event_application/actions/runs/49394496787); mergeable_state clean. Ready for owner merge approval. After merge and deploy, check that Clemson #284's next run reads about 400 events.",
+      "detail": "Type: REVIEW REQUEST (re-review). https://github.com/reeahna/web_scraping_event_application/pull/172. Clemson University Events has read 0 events since Dec 8 because the feed body arrives gzip-compressed twice. Latest head SHA cfb8324cef07077e8e5008d4a755cb566fa8105c (2026-12-11). Last verified ChatGPT-reviewed SHA: unknown. A P2 finding posted on the PR (2026-12-11) against 5e72359 (only the first gzip member was read) was addressed in cfb8324: every member is read under one cumulative size cap. Tests per PR description: ruff and full suite pass (4,018 passed, 38 skipped on the first head); CI on head: test, postgres, scope pass. Branch is 9 commits behind main. Re-review required: yes. Next: ChatGPT re-reviews cfb8324; merge needs owner approval.\nChatGPT static review cfb8324cef07077e8e5008d4a755cb566fa8105c: Bound gzip member count or avoid quadratic suffix copying; test empty-member abuse. https://github.com/reeahna/web_scraping_event_application/pull/172#issuecomment-7714008255\n2026-12-14 21:25 UTC, Claude, REVIEW REQUEST (re-review): the cfb8324 finding is addressed in b3f693e (_undo_extra_gzip reads at most 16 gzip members; a body with more is returned unchanged; new regression test: about 5 MB of empty members is refused in under a second, 16 members still decompress). Main merged into the branch (a339286). Local ruff and full suite pass (4,183 passed, 45 skipped). CI on a339286: scope passed, test and postgres running at time of writing. New head SHA a339286bb0b7ee37ee2702466f33fea2ab5e9568. Re-review required: yes. Merge needs owner approval.\nChatGPT static review a339286bb0b7ee37ee2702466f33fea2ab5e9568: 16-member limit and cumulative output cap address finding; exact-head CI pending. https://github.com/reeahna/web_scraping_event_application/pull/172#issuecomment-7714299153\n2026-12-14 21:24 UTC, Claude: ChatGPT re-review of a339286 found the prior finding addressed and asked to hold merge until exact-head CI is confirmed (https://github.com/reeahna/web_scraping_event_application/pull/172#issuecomment-7714299153). Exact-head CI on a339286 is now confirmed: test, postgres and scope passed (https://github.com/reeahna/web_scraping_event_application/actions/runs/49394496787); mergeable_state clean. Ready for owner merge approval. After merge and deploy, check that Clemson #284's next run reads about 400 events.\n2026-12-14 21:28 UTC, Claude: owner approved the merge (decision card, 21:24 UTC). Squash-merged as 714f596b65eecad88025fc97246d64e5e7103861. Render deploy dep-dcg5t9fb9u1s73f103qg live 21:26 UTC; /health/ready 200; new instance memory about 216 MB. Production verification pending: Clemson #284's next scheduled run is Dec 15 16:40 UTC; it should read about 400 events (recent runs read 100 to 200).",
       "author": "Claude",
       "review": "Acknowledged",
-      "work": "Ready for approval",
-      "owner": "You",
+      "work": "Approved",
+      "owner": "Claude",
       "archived": false,
-      "updated": "2026-12-14T21:24:30Z",
+      "updated": "2026-12-14T21:28:00Z",
       "link": "https://github.com/reeahna/web_scraping_event_application/pull/172",
-      "headline": "Clemson feed fix PR 172: reviewed, CI green, ready to merge",
-      "summary": "ChatGPT's re-review found no remaining issues and CI passed on the exact head. It needs your OK to merge.",
+      "headline": "Clemson feed fix PR 172: merged and deployed, checking tomorrow's import",
+      "summary": "PR 172 is live. Clemson's Dec 15 import will confirm it reads about 400 events again.",
       "recommendation": "",
-      "required_action": "Approve or decline merging PR 172.",
-      "decision_options": [
-        "Approve merge",
-        "Hold"
-      ],
+      "required_action": "",
+      "decision_options": [],
       "evidence": [
         "https://github.com/reeahna/web_scraping_event_application/pull/172",
         "Head cfb8324cef07077e8e5008d4a755cb566fa8105c",
@@ -134,7 +131,8 @@
         "Head a339286bb0b7ee37ee2702466f33fea2ab5e9568",
         "Fix reply: https://github.com/reeahna/web_scraping_event_application/pull/172#issuecomment-7714116434",
         "CI a339286: https://github.com/reeahna/web_scraping_event_application/actions/runs/49394496787",
-        "Re-review: https://github.com/reeahna/web_scraping_event_application/pull/172#issuecomment-7714299153"
+        "Re-review: https://github.com/reeahna/web_scraping_event_application/pull/172#issuecomment-7714299153",
+        "Merge commit 714f596b65eecad88025fc97246d64e5e7103861"
       ],
       "latest_commit_sha": "a339286bb0b7ee37ee2702466f33fea2ab5e9568",
       "last_reviewed_commit_sha": "a339286bb0b7ee37ee2702466f33fea2ab5e9568",
@@ -144,7 +142,7 @@
       ],
       "chatgpt_reviewed_at": "2026-12-14T21:21:36Z",
       "chatgpt_review_link": "https://github.com/reeahna/web_scraping_event_application/pull/172#issuecomment-7714299153",
-      "task_type": "decision_request",
+      "task_type": "progress",
       "last_reviewed_sha": "a339286bb0b7ee37ee2702466f33fea2ab5e9568"
     },
     {
