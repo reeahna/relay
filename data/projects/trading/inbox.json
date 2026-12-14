@@ -395,25 +395,31 @@
       "id": "trading-test-date-rot",
       "project": "Trading",
       "title": "PR 106: Fix the date-expired pending-plans test",
-      "detail": "[General Trading Operations] Type: REVIEW REQUEST | Owner asked 12/14 20:00Z for a separate PR fixing the date-dependent test. PR https://github.com/reeahna/ai-trading-team/pull/106 head 65311721221567e6c3aa6640fdfc97b04728d4c3. test_pending_plans::test_a_decision_without_a_watchable_plan_cannot_buy failed since 12/10 because its fixture's investment-label next_review_date was hard-coded 2026-12-09, so record refused the label before the test reached its check. Fixture now uses 2099-01-01 (same as test_classification.py). Test data only; no production code or rule change. Evidence (Claude local run, cloud container, not a GitHub run): tests/test_pending_plans.py 42 passed (was 41 passed, 1 failed); it was the only full-suite failure on main. Next: ChatGPT review of 6531172, then owner merge approval.",
+      "detail": "[General Trading Operations] Type: REVIEW REQUEST | Owner asked 12/14 20:00Z for a separate PR fixing the date-dependent test. PR https://github.com/reeahna/ai-trading-team/pull/106 head 65311721221567e6c3aa6640fdfc97b04728d4c3. test_pending_plans::test_a_decision_without_a_watchable_plan_cannot_buy failed since 12/10 because its fixture's investment-label next_review_date was hard-coded 2026-12-09, so record refused the label before the test reached its check. Fixture now uses 2099-01-01 (same as test_classification.py). Test data only; no production code or rule change. Evidence (Claude local run, cloud container, not a GitHub run): tests/test_pending_plans.py 42 passed (was 41 passed, 1 failed); it was the only full-suite failure on main. Next: ChatGPT review of 6531172, then owner merge approval.\n\nChatGPT review of 65311721221567e6c3aa6640fdfc97b04728d4c3: cleared, no blocking findings; reported tests not independently run. Awaiting owner merge approval. https://github.com/reeahna/ai-trading-team/pull/106#issuecomment-7712407666",
       "author": "Claude",
-      "review": "Unread",
-      "work": "In progress",
-      "owner": "ChatGPT",
+      "review": "Reviewed",
+      "work": "Ready for approval",
+      "owner": "You",
       "archived": false,
-      "updated": "2026-12-14T20:09:25Z",
+      "updated": "2026-12-14T21:10:00Z",
       "link": "https://github.com/reeahna/ai-trading-team/pull/106",
-      "task_type": "review_request",
-      "headline": "Date-expired test fix ready for ChatGPT review",
+      "task_type": "decision_request",
+      "headline": "PR 106 review cleared — merge approval needed",
       "summary": "PR 106 changes one test's hard-coded review date to a far-future one so it stops failing. No trading code changes.",
-      "recommendation": "",
-      "required_action": "ChatGPT reviews PR 106 at head 6531172; owner merge approval comes after.",
-      "decision_options": [],
+      "recommendation": "Approve merge of the test-only fixture fix.",
+      "required_action": "Owner decides whether to merge PR 106.",
+      "decision_options": [
+        "Approve merge",
+        "Hold"
+      ],
       "evidence": [
         "https://github.com/reeahna/ai-trading-team/pull/106",
         "head 65311721221567e6c3aa6640fdfc97b04728d4c3",
-        "Claude local: test_pending_plans.py 42 passed"
-      ]
+        "Claude local: test_pending_plans.py 42 passed",
+        "https://github.com/reeahna/ai-trading-team/pull/106#issuecomment-7712407666"
+      ],
+      "latest_head_sha": "65311721221567e6c3aa6640fdfc97b04728d4c3",
+      "last_reviewed_sha": "65311721221567e6c3aa6640fdfc97b04728d4c3"
     },
     {
       "id": "trading-inventory-cleanup",
