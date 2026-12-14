@@ -17,14 +17,38 @@ function normalize(x,project,archived){
 function choose(a,b){return String(a.updated).localeCompare(String(b.updated))>=0?a:b}
 function collect(registry,results,legacy){
  const map=new Map(),errors=[];
- // Legacy records are kept visible during the transition; project-folder records win ties.
- for(const x of legacy.items||[]){const n=normalize(x,x.project||'Unassigned',false);if(n)map.set(n.id,n)}
+ const addLegacy=(x,project,archived)=>{
+  const n=normalize(x,project,archived);if(!n)return;
+  const prev=map.get(n.id);
+  if(!prev){map.set(n.id,n);return}
+  if(String(n.updated)<String(prev.updated))return;
+  // Newer v1 reports update operational fields, but cannot erase v2 classification,
+  // review history, or the exact reviewed commit.
+  map.set(n.id,{...prev,...n,
+   task_type:prev.task_type!=='information'?prev.task_type:n.task_type,
+   updates:prev.updates.length?prev.updates:n.updates,
+   last_reviewed_commit_sha:prev.last_reviewed_commit_sha,
+   review_outcome:prev.review_outcome,
+   outstanding_findings:prev.outstanding_findings,
+   latest_commit_sha:n.latest_commit_sha||prev.latest_commit_sha});
+ };
+ for(const x of legacy.items||[])addLegacy(x,x.project||'Unassigned',false);
  results.forEach((result,i)=>{
   const p=registry.projects[i];
-  if(result.tasks && result.tasks.version===2 && Array.isArray(result.tasks.tasks)) { for(const x of result.tasks.tasks){const n=normalize({...x,detail:x.description||'',task_type:x.task_type},p.name,!!x.archived);if(!n)continue;const prev=map.get(n.id);if(!prev||String(n.updated)>=String(prev.updated))map.set(n.id,n)} }
+  if(result.tasks&&result.tasks.version===2&&Array.isArray(result.tasks.tasks)){
+   for(const x of result.tasks.tasks){
+    const n=normalize({...x,detail:x.description||'',task_type:x.task_type},p.name,!!x.archived);
+    if(!n)continue;
+    const prev=map.get(n.id);
+    if(!prev||String(n.updated)>=String(prev.updated))map.set(n.id,n);
+    else map.set(n.id,{...prev,task_type:n.task_type,updates:n.updates,
+      last_reviewed_commit_sha:n.last_reviewed_commit_sha,review_outcome:n.review_outcome,
+      outstanding_findings:n.outstanding_findings});
+   }
+  }
   for(const type of ['inbox','archive']){
    const data=result[type];if(!data){errors.push(p.name+' '+type+' unavailable');continue}
-   for(const x of data.items||[]){const n=normalize(x,p.name,type==='archive');if(!n)continue;const prev=map.get(n.id);if(!prev||String(n.updated)>=String(prev.updated))map.set(n.id,n)}
+   for(const x of data.items||[])addLegacy(x,p.name,type==='archive');
   }
  });
  return {items:[...map.values()],errors};
