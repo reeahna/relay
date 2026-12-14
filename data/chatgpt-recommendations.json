@@ -51,13 +51,12 @@
       "owner_decision_recorded": true
     },
     "agent-headquarters-pr-4-windows-collector": {
-      "summary": "Keep draft; approve verified Node pin update and retain manual workflow.",
-      "reason": "Static fixes address previous findings; isolated Windows behavioral evidence still required. No paid run or install.",
-      "reviewed_at": "2026-12-14T21:50:01.000Z",
-      "status": "reviewed_recommendation",
-      "owner_decision_recorded": false,
+      "summary": "Keep PR #4 as draft; approve the Node.js security pin update and retain the manual-only workflow. Request a safe isolated Windows behavioral test plan before considering merge.",
+      "reason": "Static fixes address earlier findings, but installation, rollback, and removal behavior remain unverified on Windows. No paid testing or production laptop installation is authorized by this recommendation.",
+      "reviewed_at": "2026-12-14T21:03:35.473Z",
       "reviewed_commit_sha": "ccf0cfcca4332a111854b7921d96a31f6c181700",
-      "evidence": "https://github.com/reeahna/agent-headquarters/pull/4#issuecomment-7713229059"
+      "status": "reviewed_recommendation",
+      "review_link": "https://github.com/reeahna/agent-headquarters/pull/4#issuecomment-7713229059"
     },
     "trading-test-date-rot": {
       "summary": "Approve merging PR #106.",
