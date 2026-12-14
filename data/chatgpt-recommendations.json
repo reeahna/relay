@@ -26,12 +26,13 @@
       "owner_decision_recorded": true
     },
     "trading-pr-test-workflow": {
-      "summary": "Approve developing manual or label-triggered GitHub PR tests.",
-      "reason": "This provides independent, commit-specific test evidence without consuming the free Actions allowance on every push. Require read-only permissions, isolated fixtures, no secrets, no production access, a timeout, duplicate-run prevention and a separate PR before activation.",
-      "reviewed_at": "2026-12-14T20:03:11.735Z",
+      "summary": "Hold merge and test runs.",
+      "reason": "PR-controlled dependencies install outside isolation with runner privileges; PR-controlled workflow cannot provide independent clearance. Use trusted dispatch and isolated or trusted dependencies.",
+      "reviewed_at": "2026-12-14T20:40:00.000Z",
       "status": "reviewed_recommendation",
-      "owner_decision": "Owner approved development only; workflow merge and activation still need approval.",
-      "owner_decision_recorded": true
+      "owner_decision_recorded": false,
+      "reviewed_commit_sha": "e12453554e8adbded4aad4580687f386722f4965",
+      "evidence": "https://github.com/reeahna/ai-trading-team/pull/105#issuecomment-7713227771"
     },
     "trading-inventory-cleanup": {
       "summary": "Approve documented archival cleanup, subject to safety checks.",
@@ -50,13 +51,13 @@
       "owner_decision_recorded": true
     },
     "agent-headquarters-pr-4-windows-collector": {
-      "summary": "Keep draft; changes required.",
-      "reason": "Suppressed account/firewall lookup errors can be mistaken for absence; unknown temporary process identity must block removal. Require isolated Windows behavioral tests. Recommend verified Node security pin update and retain manual-only workflow.",
-      "reviewed_at": "2026-12-14T21:30:01.000Z",
+      "summary": "Keep draft; approve verified Node pin update and retain manual workflow.",
+      "reason": "Static fixes address previous findings; isolated Windows behavioral evidence still required. No paid run or install.",
+      "reviewed_at": "2026-12-14T21:50:01.000Z",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false,
-      "reviewed_commit_sha": "0ca01c26fcb15be3863583118a37b3e1f4dfb7a5",
-      "evidence": "https://github.com/reeahna/agent-headquarters/pull/4#issuecomment-7713016935"
+      "reviewed_commit_sha": "ccf0cfcca4332a111854b7921d96a31f6c181700",
+      "evidence": "https://github.com/reeahna/agent-headquarters/pull/4#issuecomment-7713229059"
     },
     "trading-test-date-rot": {
       "summary": "Approve merging PR #106.",
@@ -70,29 +71,39 @@
     },
     "trading-pr-107": {
       "summary": "Hold merge and dataset append.",
-      "reason": "The annual gate counts filing rows rather than distinct quarterly reports, allowing duplicates to mask missing quarters. Add regression and builder refusal tests before the write-once append.",
+      "reason": "Completeness threshold accepts 28 rather than 32 reports for 2016–2023. Require expected period coverage and missing-report regression.",
+      "reviewed_at": "2026-12-14T20:40:00.000Z",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false,
-      "reviewed_commit_sha": "36721a780546143c6338efca29bbe19f25260656",
-      "evidence": "https://github.com/reeahna/ai-trading-team/pull/107#issuecomment-7712930484"
+      "reviewed_commit_sha": "99727ab666dd30f1a56501bdd586457d5aad5d38",
+      "evidence": "https://github.com/reeahna/ai-trading-team/pull/107#issuecomment-7713228470"
     },
     "trading-pr-101": {
-      "summary": "Hold merge; changes required.",
-      "reason": "Missing/null needs_review can pass strict event validation; confirm producer contract and test fail-closed behavior. Rerun integration with current main including #106.",
-      "reviewed_at": "2026-12-14T20:32:00.000Z",
+      "summary": "Approve merge only if ready to activate lighter shifts.",
+      "reason": "Required needs_review validation fixed; reported 2402 passed, 66 skipped, zero failures on current main.",
+      "reviewed_at": "2026-12-14T20:40:12.000Z",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false,
-      "reviewed_commit_sha": "755d1c916be0ad243702103acca680441191fa8f",
-      "evidence": "https://github.com/reeahna/ai-trading-team/pull/101#issuecomment-7713016144"
+      "reviewed_commit_sha": "adfcc7900626eb09667fab75cc892ae0c8f88d18",
+      "evidence": "https://github.com/reeahna/ai-trading-team/pull/101#issuecomment-7713226383"
     },
     "trading-pr-104": {
-      "summary": "Hold merge; changes required.",
-      "reason": "Generic scalar validation permits strings in numeric fields; missing/null error counts become false zero. Enforce field types, finite values, constrained identifiers and preserve unknown counts.",
-      "reviewed_at": "2026-12-14T20:32:00.000Z",
+      "summary": "Hold merge.",
+      "reason": "Raw rejected values and keys can leak into logs; huge integers can cause uncaught OverflowError. Use safe diagnostics and regression tests.",
+      "reviewed_at": "2026-12-14T20:40:00.000Z",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false,
-      "reviewed_commit_sha": "651a00d9751e2b293db25dd99f3d6710ad0e47bb",
-      "evidence": "https://github.com/reeahna/ai-trading-team/pull/104#issuecomment-7713009698"
+      "reviewed_commit_sha": "737b0bcd1da019c85f22e578590796eb037ca20b",
+      "evidence": "https://github.com/reeahna/ai-trading-team/pull/104#issuecomment-7713227161"
+    },
+    "trading-pr-98": {
+      "summary": "Approve merge; deployment separately gated.",
+      "reason": "Recovery closes matching open faults regardless of reset counters; restart and unrelated alert regression coverage. Local 12 targeted tests passed; known date fixture failure.",
+      "reviewed_at": "2026-12-14T20:40:00.000Z",
+      "status": "reviewed_recommendation",
+      "owner_decision_recorded": false,
+      "reviewed_commit_sha": "eb2371998f0be3612b36652243cd5e1a09ab6b08",
+      "evidence": "https://github.com/reeahna/ai-trading-team/pull/98#issuecomment-7713225601"
     }
   }
 }
