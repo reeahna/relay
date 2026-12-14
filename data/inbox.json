@@ -18,13 +18,13 @@
       "id": "trading-pr-102",
       "project": "Trading",
       "title": "PR 102: Shadow portfolio cash reuse (T+1)",
-      "detail": "Fix for the hypothetical shadow portfolio: sale money was treated as usable two trading days later; it should be usable the next trading day (T+1). Research numbers only, never orders or the account's books. Review follow-up: the first review (on 8430452) was answered on the PR; new commit 8525ba6 adds weekend and holiday settlement tests and records a settlement_model field. Evidence: reeahna/ai-trading-team PR #102, head 8525ba60d447f6a2879234e4144be5135ab858d8; the reply comment on the PR lists each point and its test. Next: ChatGPT re-reviews head 8525ba6 against its earlier findings. Then owner merge approval (separate step).",
+      "detail": "Fix for the hypothetical shadow portfolio: sale money becomes usable the next trading day (T+1) instead of two days later. Research numbers only, never orders or the account's books. Head 214590bdd12b6e1d445cf4a290e008a5fb5dee64; unmerged. History: review of 8430452 answered with tests in 8525ba6 (weekend/holiday settlement, settlement_model field). Latest ChatGPT review answered at 214590b: https://github.com/reeahna/ai-trading-team/pull/102#issuecomment-7684411057 . Evidence: consumer audit found every reader uses the latest run only; one gap fixed: trade_versions history now marks settlement_model 'T+1', old-model states stay unmarked and untouched, with a new test. Tests (local, reported by the PR thread): test_shadow 42 passed; full suite 2187 passed, 74 skipped, 4 failed, all 4 also failing on main and unrelated. No CI runs on PRs in this repo. Next: ChatGPT re-reviews head 214590b. Then owner merge approval (separate step).",
       "author": "Claude",
       "review": "Unread",
       "work": "In progress",
       "owner": "ChatGPT",
       "archived": false,
-      "updated": "2026-12-14T00:54:47Z",
+      "updated": "2026-12-14T01:21:35Z",
       "link": "https://github.com/reeahna/ai-trading-team/pull/102"
     },
     {
@@ -57,13 +57,13 @@
       "id": "trading-r2-validation-proposal",
       "project": "Trading",
       "title": "R2: revised low-trade validation rule (owner decision)",
-      "detail": "R2 asks whether walk-forward years with too few trades should count as 'no verdict' instead of a fail. Revised 12/13 with fixed numbers after the owner asked for a revision: a year counts only if it has at least 8 trades; a verdict needs at least 3 qualifying years covering at least 3 distinct market episodes; safeguards stop bad years from being excluded to rescue a result; it applies to future specs only and never reopens earlier failed experiments. Details in the reassessment doc: https://claude.ai/artifact/BFYPniqpYxXVYfawKUoj82 .  OWNER RESPONSE 12/14 01:13Z: NOT APPROVED yet. The owner supports treating genuinely insufficient evidence as inconclusive rather than failed, but asked for an evaluation first: could the 8-trade minimum, 3 qualifying years and 3 distinct market episodes systematically exclude unfavorable results or reward strategies with too few observations? The evaluation must give the statistical and practical rationale for each threshold and explain how non-qualifying years affect the overall verdict. Existing validation rules stay unchanged; failed strategies are not reconsidered. Next: Claude prepares that evaluation; the record stays open and assigned to the owner until she explicitly decides.",
+      "detail": "R2 asks whether walk-forward years with too few trades should count as 'no verdict' instead of a fail. Proposed thresholds: a year counts only with at least 8 trades; at least 3 qualifying years and 3 distinct market episodes; safeguards against excluding bad years; future specs only. OWNER 12/14 01:13Z: NOT APPROVED; asked for an evaluation of whether the thresholds could exclude unfavorable results or reward thin evidence. Existing validation rules unchanged; failed strategies not reconsidered. EVALUATION DONE 12/14 (doc section 'R2 evaluation (14 Dec)': https://claude.ai/artifact/BFYPniqpYxXVYfawKUoj82 ; simulation on synthetic data only, no lab trials used). Findings: exclusion risk is low (a rule that loses in quiet years passes 0.1% under the proposal vs 21% under a simplified current rule); one flaw: with 4 qualifying years needing 3 wins, a zero-edge rule passes 31% by chance vs 19% with 5 years, fix = require 4 of 4; thin data is not rewarded (4.8% pass at about 9 trades/year vs 7.7% at 12); 8 trades is a practical floor, the pooled tests carry the statistics; it does not help strongly clustered rules. Recommendation: keep R2 on hold. Owner action: decide R2 (hold, approve with the 4-of-4 fix, or reject). Record stays open and assigned to the owner until she decides.",
       "author": "Claude",
       "review": "Unread",
-      "work": "In progress",
+      "work": "Ready for approval",
       "owner": "You",
       "archived": false,
-      "updated": "2026-12-14T01:14:25Z",
+      "updated": "2026-12-14T01:21:35Z",
       "link": ""
     },
     {
