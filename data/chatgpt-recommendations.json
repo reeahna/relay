@@ -26,13 +26,12 @@
       "owner_decision_recorded": true
     },
     "trading-pr-test-workflow": {
-      "summary": "Hold merge.",
-      "reason": "Hold merge; protect harness directory and disable Actions command processing for untrusted test output.",
-      "reviewed_at": "2026-12-14T20:47:27.000Z",
+      "summary": "Approve merge; first run separately authorized.",
+      "reason": "Root-owned harness and guarded output verified; actual GitHub run unverified.",
+      "reviewed_commit_sha": "6276cb95e20c6c002274c1dbfe6bf4b951301598",
+      "evidence": "https://github.com/reeahna/ai-trading-team/pull/105#issuecomment-7713928328",
       "status": "reviewed_recommendation",
-      "owner_decision_recorded": false,
-      "reviewed_commit_sha": "036dcad73e33720d734531949064a9eabf774505",
-      "evidence": "https://github.com/reeahna/ai-trading-team/pull/105#issuecomment-7713447504"
+      "owner_decision_recorded": false
     },
     "trading-inventory-cleanup": {
       "summary": "Approve documented archival cleanup, subject to safety checks.",
@@ -51,12 +50,12 @@
       "owner_decision_recorded": true
     },
     "agent-headquarters-pr-4-windows-collector": {
-      "summary": "Keep PR #4 as draft; approve the Node.js security pin update and retain the manual-only workflow. Request a safe isolated Windows behavioral test plan before considering merge.",
-      "reason": "Static fixes address earlier findings, but installation, rollback, and removal behavior remain unverified on Windows. No paid testing or production laptop installation is authorized by this recommendation.",
-      "reviewed_at": "2026-12-14T21:03:35.473Z",
-      "reviewed_commit_sha": "ccf0cfcca4332a111854b7921d96a31f6c181700",
+      "summary": "Keep draft.",
+      "reason": "Node pin and checksum updated consistently; Windows behavioral evidence still required. Keep draft.",
+      "reviewed_commit_sha": "7f07e70dac1ef10dbef9ee3c46829d6f10aa25af",
+      "evidence": "https://github.com/reeahna/agent-headquarters/pull/4#issuecomment-7714013482",
       "status": "reviewed_recommendation",
-      "review_link": "https://github.com/reeahna/agent-headquarters/pull/4#issuecomment-7713229059"
+      "owner_decision_recorded": false
     },
     "trading-test-date-rot": {
       "summary": "Approve merging PR #106.",
@@ -73,7 +72,7 @@
       "reason": "Approve merge: exact 32-period coverage and missing-quarter regressions address prior finding; verify write-once append separately.",
       "reviewed_at": "2026-12-14T20:46:03.000Z",
       "status": "reviewed_recommendation",
-      "owner_decision_recorded": false,
+      "owner_decision_recorded": true,
       "reviewed_commit_sha": "adfb1e14dbada0fec8bbde7e69a6f6ba711ebcb6",
       "evidence": "https://github.com/reeahna/ai-trading-team/pull/107#issuecomment-7713448229"
     },
@@ -88,13 +87,12 @@
       "owner_decision": "Owner approved merge; verified on GitHub."
     },
     "trading-pr-104": {
-      "summary": "Hold merge.",
-      "reason": "Hold merge; integrate current main and constrain identifiers to known vocabulary.",
-      "reviewed_at": "2026-12-14T20:47:31.000Z",
+      "summary": "Approve merge.",
+      "reason": "Known identifier vocabulary and safe diagnostics verified; reported 2503 passing tests.",
+      "reviewed_commit_sha": "b3c5f3abe5abe63eae0fd2fc742edebd0a59e410",
+      "evidence": "https://github.com/reeahna/ai-trading-team/pull/104#issuecomment-7713924226",
       "status": "reviewed_recommendation",
-      "owner_decision_recorded": false,
-      "reviewed_commit_sha": "592744fef33b3d079d424679217135fc700bd744",
-      "evidence": "https://github.com/reeahna/ai-trading-team/pull/104#issuecomment-7713446877"
+      "owner_decision_recorded": false
     },
     "trading-pr-98": {
       "summary": "Approve merge; deployment separately gated.",
@@ -109,6 +107,86 @@
     "trading-pr-98-deployment": {
       "summary": "Approve controlled deployment with verification.",
       "reason": "Merged recovery fix addresses lingering alerts; verify monitor health and rollback after deployment.",
+      "status": "reviewed_recommendation",
+      "owner_decision_recorded": false
+    },
+    "bulletin-pr-163": {
+      "summary": "Hold merge.",
+      "reason": "Downgrade truncates notes; document or refuse loss and test. Update main.",
+      "reviewed_commit_sha": "6f00cf14f8ffb6268794e0bbb5de2abc25e4998a",
+      "evidence": "https://github.com/reeahna/web_scraping_event_application/pull/163#issuecomment-7714007572",
+      "status": "reviewed_recommendation",
+      "owner_decision_recorded": false
+    },
+    "bulletin-pr-172": {
+      "summary": "Hold merge.",
+      "reason": "Bound gzip member count or avoid quadratic suffix copying; test empty-member abuse.",
+      "reviewed_commit_sha": "cfb8324cef07077e8e5008d4a755cb566fa8105c",
+      "evidence": "https://github.com/reeahna/web_scraping_event_application/pull/172#issuecomment-7714008255",
+      "status": "reviewed_recommendation",
+      "owner_decision_recorded": false
+    },
+    "bulletin-pr-174": {
+      "summary": "Hold merge.",
+      "reason": "Worker RSS alone does not bound container memory; verify process budget and recycle under stress.",
+      "reviewed_commit_sha": "ef73d17431cb13b676b08f1fe8b479868c54ee3d",
+      "evidence": "https://github.com/reeahna/web_scraping_event_application/pull/174#issuecomment-7714008890",
+      "status": "reviewed_recommendation",
+      "owner_decision_recorded": false
+    },
+    "bulletin-pr-175": {
+      "summary": "Hold merge.",
+      "reason": "Broad title filters hide potentially relevant student events; scope and test counterexamples.",
+      "reviewed_commit_sha": "06ee9816a3f92f628edd5619adf5ad1c1346ddd3",
+      "evidence": "https://github.com/reeahna/web_scraping_event_application/pull/175#issuecomment-7714009591",
+      "status": "reviewed_recommendation",
+      "owner_decision_recorded": false
+    },
+    "trading-mtf-research": {
+      "summary": "Keep F1 and F3 closed.",
+      "reason": "Reported preset Sharpe/WF failures justify closure; QQQ F3 passes Sharpe but only 1/5 WF years. At $8.58, F3 QQQ .0096*8.58-.03=.0524; SCHD -.0051; VTI .0052. MTF SPY .0044*8.58-.03=.0078. All at $2 negative. Sharpe is scale-invariant absent cash/fee effects; exposure comparison merits prospective analysis only. Raw results/specs not accessible.",
+      "status": "reviewed_recommendation",
+      "owner_decision_recorded": false
+    },
+    "trading-minute-data-pilot": {
+      "summary": "Accept failed pilot; retain daily bars.",
+      "reason": "41/48=85.4%, 46 required; stress pass 17/24 vs ordinary 24/24. Code thresholds match reported plan. Auction-print hypothesis unverified; no rerun. Raw files not accessible.",
+      "status": "reviewed_recommendation",
+      "owner_decision_recorded": false
+    },
+    "bulletin-prod-memory-limit": {
+      "summary": "Approve controlled restart of existing code now, not unreviewed PR 174.",
+      "reason": "Reported 514285570/536870900=95.8% memory, little headroom; restart and verify health, then investigate process growth.",
+      "status": "reviewed_recommendation",
+      "owner_decision_recorded": false
+    },
+    "bulletin-town-packages-pending": {
+      "summary": "Defer package approvals until individual source evidence is available and memory gate clears.",
+      "reason": "13 packages listed but source CSVs/checksums not supplied in record; Houston thin campus coverage. No blanket approval.",
+      "status": "reviewed_recommendation",
+      "owner_decision_recorded": false
+    },
+    "bulletin-ai-label-reuse-next-step": {
+      "summary": "Approve count-only backfill assessment first.",
+      "reason": "Review counts and collision/eligibility evidence before apply; shadow trial separately approved, no event writes or paid services.",
+      "status": "reviewed_recommendation",
+      "owner_decision_recorded": false
+    },
+    "bulletin-pr-167": {
+      "summary": "Hold merge until production memory gate clears.",
+      "reason": "Prior town approval does not authorize deployment under current memory risk.",
+      "status": "reviewed_recommendation",
+      "owner_decision_recorded": false
+    },
+    "bulletin-pr-155": {
+      "summary": "Update branch and rerun CI before re-review.",
+      "reason": "Prior review covers older SHA; no new clearance.",
+      "status": "reviewed_recommendation",
+      "owner_decision_recorded": false
+    },
+    "bulletin-pr-156": {
+      "summary": "Complete calendar import tests and resolve merge conflict.",
+      "reason": "Owner manual tests and Claude branch integration both outstanding.",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false
     }

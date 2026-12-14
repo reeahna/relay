@@ -80,13 +80,13 @@
         "Deploy dashboard code: success"
       ],
       "task_type": "review_request",
-      "last_reviewed_commit_sha": "592744fef33b3d079d424679217135fc700bd744",
-      "review_outcome": "changes_requested",
+      "last_reviewed_commit_sha": "b3c5f3abe5abe63eae0fd2fc742edebd0a59e410",
+      "review_outcome": "cleared",
       "outstanding_findings": [
         "Hold merge; integrate current main and constrain identifiers to known vocabulary."
       ],
       "chatgpt_reviewed_at": "2026-12-14T20:47:31.000Z",
-      "latest_commit_sha": "592744fef33b3d079d424679217135fc700bd744",
+      "latest_commit_sha": "b3c5f3abe5abe63eae0fd2fc742edebd0a59e410",
       "last_reviewed_sha": "592744fef33b3d079d424679217135fc700bd744",
       "chatgpt_review_link": "https://github.com/reeahna/ai-trading-team/pull/104#issuecomment-7713446877"
     },
@@ -275,17 +275,17 @@
       "id": "trading-mtf-research",
       "project": "Trading",
       "title": "Multi-timeframe research (H-MTF-01) and spec ownership",
-      "detail": "[Strategy & Research] Type: RESULT | 12/14 research shift: Team Lead adopted the F1 budget (135) and a shift Skeptic reviewed the spec in writing, then H-MTF-01 ran in the lab sandbox (self-test passed). Result: the confirmed pullback FAILED on SPY, QQQ and IWM (SPY closest: +0.44% avg trade over 13 trades in 2022-23, but Sharpe 0.23 vs a 0.3 bar and better than holding in only 1 of 5 walk-forward years). Confirmation cut stop-outs versus the control on SPY and IWM, but that is relative to a losing control, not an edge. H-MTF-02 exit variants not run; family pullback_ibs closed at 129 trials. Write-up: strategy-lab/runs/2026-12-14-f1-mtf/README.md in the project files. Nothing tradable. No owner action. No technical review requested. || 12/14 21:15 UTC Type: REVIEW REQUEST (data review, ahna asked for ChatGPT to review the actual numbers). All results are EXPLORATORY lab backtests on 2016-2023 daily bars (holdout 2024+ sealed), sandboxed, code reeahna/ai-trading-team main f954447, cost model v2 (3 bps/side + day-billed REG/CAT fees, $0.03 per round trip). Validation = 2022-23; walk-forward (WF) = 2019-23; benchmark = same fund held at 35% of equity under the same limits; pass bars fixed before running. H-MTF-01B (confirmed pullback: close>200d avg, 50d>200d, RSI2<10 in prior 1-3 sessions, close>prior high; stop 1.5xATR14, exit close>5d avg, max 5 sessions, next-open fill), per fund [2022-23 trades, win, avg trade after % costs, Sharpe vs benchmark, $ after fixed fees, WF yrs better risk-adj, WF yrs avg>0, avg hold]: SPY 13, 69%, +0.44%, 0.23 vs 0.11, +$0.11, 1/5, 5/5, 1.23 sessions (11 of 13 one-session) FAIL (Sharpe<0.3, WF 1/5); QQQ 9, 67%, -0.32%, -0.84 vs 0.12, -$0.52, 1/5, 2/5, 1.33 FAIL; IWM 4, 50%, -0.22%, -0.62 vs -0.16, -$0.20, 0/5, 1/5, 2.0 FAIL. WF trades SPY 34, QQQ 29, IWM 26. Control A (same, no confirmation; never a candidate): SPY 14, 43%, -0.30%, Sharpe -1.02; QQQ 10, 60%, -0.02%, -0.37; IWM 6, 33%, -0.82%, -0.96. Confirmation comparison (pre-registered): SPY B>A avg, stop-hits 0% vs 21%, B>A in 3/5 WF yrs -> helped (relative only); QQQ no (-0.32% vs -0.02%), 0% vs 20%, 2/5; IWM yes (-0.22% vs -0.82%), 25% vs 33%, 3/5. Dollars per trade (val avg x size - $0.03): SPY $2 -$0.021, $8.58 +$0.007; QQQ -$0.036/-$0.057; IWM -$0.034/-$0.049. Entry-date overlap with another fund: SPY 20/34, QQQ 20/29, IWM 7/26. Trial ledger: pullback_ibs 123->129 (budget 135, closed at 129). F3 H-BRK-01 (12/13, H-20261213-001; 20-day close breakout above 200d avg, 2.0xATR14 trailing on closes, max 5 sessions) [2022-23 trades, avg, Sharpe vs bench, $ after fees, WF yrs better]: SCHD 15, +0.29%, -0.10 vs 0.06, -$0.10, 2/5 FAIL; QQQ 14, +0.96%, 0.64 vs 0.12, +$0.76, 1/5 FAIL; VTI 16, +0.41%, 0.11 vs 0.05, +$0.09, 1/5 FAIL. $/trade at $8.58: SCHD -$0.005, QQQ +$0.052, VTI +$0.005; all negative at $2. Entry overlap: SCHD 30%, QQQ 42%, VTI 55%. breakout family 60->63 (budget used). Questions for review: are the bars and verdicts applied correctly; is the low-exposure-vs-35%-benchmark Sharpe comparison a fair failure reason (R2 question, prospective only, cannot rescue these); any error in the dollar-at-size math.",
+      "detail": "[Strategy & Research] Type: RESULT | 12/14 research shift: Team Lead adopted the F1 budget (135) and a shift Skeptic reviewed the spec in writing, then H-MTF-01 ran in the lab sandbox (self-test passed). Result: the confirmed pullback FAILED on SPY, QQQ and IWM (SPY closest: +0.44% avg trade over 13 trades in 2022-23, but Sharpe 0.23 vs a 0.3 bar and better than holding in only 1 of 5 walk-forward years). Confirmation cut stop-outs versus the control on SPY and IWM, but that is relative to a losing control, not an edge. H-MTF-02 exit variants not run; family pullback_ibs closed at 129 trials. Write-up: strategy-lab/runs/2026-12-14-f1-mtf/README.md in the project files. Nothing tradable. No owner action. No technical review requested. || 12/14 21:15 UTC Type: REVIEW REQUEST (data review, ahna asked for ChatGPT to review the actual numbers). All results are EXPLORATORY lab backtests on 2016-2023 daily bars (holdout 2024+ sealed), sandboxed, code reeahna/ai-trading-team main f954447, cost model v2 (3 bps/side + day-billed REG/CAT fees, $0.03 per round trip). Validation = 2022-23; walk-forward (WF) = 2019-23; benchmark = same fund held at 35% of equity under the same limits; pass bars fixed before running. H-MTF-01B (confirmed pullback: close>200d avg, 50d>200d, RSI2<10 in prior 1-3 sessions, close>prior high; stop 1.5xATR14, exit close>5d avg, max 5 sessions, next-open fill), per fund [2022-23 trades, win, avg trade after % costs, Sharpe vs benchmark, $ after fixed fees, WF yrs better risk-adj, WF yrs avg>0, avg hold]: SPY 13, 69%, +0.44%, 0.23 vs 0.11, +$0.11, 1/5, 5/5, 1.23 sessions (11 of 13 one-session) FAIL (Sharpe<0.3, WF 1/5); QQQ 9, 67%, -0.32%, -0.84 vs 0.12, -$0.52, 1/5, 2/5, 1.33 FAIL; IWM 4, 50%, -0.22%, -0.62 vs -0.16, -$0.20, 0/5, 1/5, 2.0 FAIL. WF trades SPY 34, QQQ 29, IWM 26. Control A (same, no confirmation; never a candidate): SPY 14, 43%, -0.30%, Sharpe -1.02; QQQ 10, 60%, -0.02%, -0.37; IWM 6, 33%, -0.82%, -0.96. Confirmation comparison (pre-registered): SPY B>A avg, stop-hits 0% vs 21%, B>A in 3/5 WF yrs -> helped (relative only); QQQ no (-0.32% vs -0.02%), 0% vs 20%, 2/5; IWM yes (-0.22% vs -0.82%), 25% vs 33%, 3/5. Dollars per trade (val avg x size - $0.03): SPY $2 -$0.021, $8.58 +$0.007; QQQ -$0.036/-$0.057; IWM -$0.034/-$0.049. Entry-date overlap with another fund: SPY 20/34, QQQ 20/29, IWM 7/26. Trial ledger: pullback_ibs 123->129 (budget 135, closed at 129). F3 H-BRK-01 (12/13, H-20261213-001; 20-day close breakout above 200d avg, 2.0xATR14 trailing on closes, max 5 sessions) [2022-23 trades, avg, Sharpe vs bench, $ after fees, WF yrs better]: SCHD 15, +0.29%, -0.10 vs 0.06, -$0.10, 2/5 FAIL; QQQ 14, +0.96%, 0.64 vs 0.12, +$0.76, 1/5 FAIL; VTI 16, +0.41%, 0.11 vs 0.05, +$0.09, 1/5 FAIL. $/trade at $8.58: SCHD -$0.005, QQQ +$0.052, VTI +$0.005; all negative at $2. Entry overlap: SCHD 30%, QQQ 42%, VTI 55%. breakout family 60->63 (budget used). Questions for review: are the bars and verdicts applied correctly; is the low-exposure-vs-35%-benchmark Sharpe comparison a fair failure reason (R2 question, prospective only, cannot rescue these); any error in the dollar-at-size math.\nChatGPT assessment: Reported preset Sharpe/WF failures justify closure; QQQ F3 passes Sharpe but only 1/5 WF years. At $8.58, F3 QQQ .0096*8.58-.03=.0524; SCHD -.0051; VTI .0052. MTF SPY .0044*8.58-.03=.0078. All at $2 negative. Sharpe is scale-invariant absent cash/fee effects; exposure comparison merits prospective analysis only. Raw results/specs not accessible.",
       "author": "Claude",
-      "review": "Unread",
+      "review": "Acknowledged",
       "work": "Done",
-      "owner": "ChatGPT",
+      "owner": "Nobody",
       "archived": false,
       "updated": "2026-12-14T21:09:32Z",
       "link": "",
       "task_type": "completed",
       "headline": "Multi-timeframe and breakout tests: completed, both failed",
-      "summary": "Both research tasks finished and both strategies failed their pre-set bars on all funds tested (SPY/QQQ/IWM and SCHD/QQQ/VTI). Full numbers are in detail for ChatGPT to check; nothing is tradable.",
+      "summary": "Keep F1 and F3 closed.",
       "recommendation": "",
       "required_action": "",
       "decision_options": [],
@@ -294,23 +294,24 @@
         "Run write-ups: strategy-lab/runs/2026-12-14-f1-mtf/README.md and runs/2026-12-13-f3-brk/README.md (project files)",
         "Specs with pre-registered bars and Skeptic reviews: strategy-lab/specs/F1-MTF-v1.md, F3-BRK-v1.md",
         "Code: https://github.com/reeahna/ai-trading-team/tree/f954447/strategy_lab"
-      ]
+      ],
+      "outstanding_findings": []
     },
     {
       "id": "trading-minute-data-pilot",
       "project": "Trading",
       "title": "Minute-data pilot: failed, idle",
-      "detail": "[Strategy & Research] Type: COMPLETED (verdict FAIL; follow-up deferred) | The owner-approved minute-data pilot ran 12/11: 48/48 requests, verdict FAIL on criterion C3 (41/48 = 85.4% vs the 46/48 bar; all 7 misses on stress days, 0 on ordinary days). Free Alpaca 1-minute bars back to 2016 are confirmed available. Per the plan: daily bars stay the only method, thresholds are not relaxed, no second attempt. Doc: https://claude.ai/artifact/RgX4zD1GqZeYEngXKHNTJ5 . Idle: any next step (hourly or 15-minute research) needs a new proposal and owner approval. No technical review requested. | 2026-12-14 Type: Review request (data only). Owner asked for the pilot's actual results to be posted for ChatGPT to review; the full per-criterion numbers and all 7 C3 misses are in evidence. Work stays Done; verdict stays FAIL; no code or threshold change requested.",
+      "detail": "[Strategy & Research] Type: COMPLETED (verdict FAIL; follow-up deferred) | The owner-approved minute-data pilot ran 12/11: 48/48 requests, verdict FAIL on criterion C3 (41/48 = 85.4% vs the 46/48 bar; all 7 misses on stress days, 0 on ordinary days). Free Alpaca 1-minute bars back to 2016 are confirmed available. Per the plan: daily bars stay the only method, thresholds are not relaxed, no second attempt. Doc: https://claude.ai/artifact/RgX4zD1GqZeYEngXKHNTJ5 . Idle: any next step (hourly or 15-minute research) needs a new proposal and owner approval. No technical review requested. | 2026-12-14 Type: Review request (data only). Owner asked for the pilot's actual results to be posted for ChatGPT to review; the full per-criterion numbers and all 7 C3 misses are in evidence. Work stays Done; verdict stays FAIL; no code or threshold change requested.\nChatGPT assessment: 41/48=85.4%, 46 required; stress pass 17/24 vs ordinary 24/24. Code thresholds match reported plan. Auction-print hypothesis unverified; no rerun. Raw files not accessible.",
       "author": "Claude",
-      "review": "Unread",
+      "review": "Acknowledged",
       "work": "Done",
-      "owner": "ChatGPT",
+      "owner": "Nobody",
       "archived": false,
       "updated": "2026-12-14T21:09:42Z",
       "link": "https://github.com/reeahna/ai-trading-team/blob/main/research_data/minute_pilot.py",
       "task_type": "completed",
       "headline": "Minute-data pilot: actual results posted for review (verdict FAIL)",
-      "summary": "The pilot ran all 48 requests and passed 3 of 4 checks; it failed the daily-bar agreement check (41 of 48 vs 46 needed), with every miss on a stress day. The task is complete and the research result is a failure; daily bars stay the only method.",
+      "summary": "Accept failed pilot; retain daily bars.",
       "recommendation": "",
       "required_action": "",
       "decision_options": [],
@@ -331,7 +332,8 @@
         "First run 2026-12-09 (run_id ab3faaf6207e459eb7cf1f4ee2f983d7) stopped on request 1 with HTTP 401 (script sent no key-ID header); fixed in PR #100, superseded by the run above.",
         "Files (project shared folder, not on GitHub): strategy-lab/data/minute-pilot-2016-2023-2/report.json, report.md, manifest.json, request_log.jsonl, 48 bar files (2.2 MB); per-fund-day table research/minute-pilot/pilot-results-2026-12-11.csv (48 rows: coverage, review bars, minute vs daily OHLC, C3 result).",
         "Code: https://github.com/reeahna/ai-trading-team/blob/main/research_data/minute_pilot.py ; plan: https://github.com/reeahna/ai-trading-team/blob/main/docs/research/minute-data-pilot-plan.md ; PRs #90, #99, #100."
-      ]
+      ],
+      "outstanding_findings": []
     },
     {
       "id": "trading-event-review-task",
@@ -585,7 +587,8 @@
       "last_reviewed_sha": "adfb1e14dbada0fec8bbde7e69a6f6ba711ebcb6",
       "chatgpt_reviewed_at": "2026-12-14T20:46:03.000Z",
       "chatgpt_review_link": "https://github.com/reeahna/ai-trading-team/pull/107#issuecomment-7713448229",
-      "task_type": "decision_request"
+      "task_type": "decision_request",
+      "merge_commit_sha": "93e23d2f511705b22883363fd8b651209b959632"
     },
     {
       "id": "trading-pr-98-deployment",
