@@ -624,6 +624,29 @@
       "required_action": "",
       "decision_options": [],
       "evidence": []
+    },
+    {
+      "id": "trading-200-pr-f-monitor",
+      "project": "Trading",
+      "title": "$200 transition: PR F monitor changes (proposed)",
+      "detail": "[Mac Mini & Infrastructure] Type: PROPOSAL (planning only) | 12/14 21:53Z: Mac mini project proposed PR F as part of the $200 transition (parent record trading-200-transition-decisions; Trading Original owns PRs A-E, so PR F covers only the Mac mini monitor to avoid duplicate work). Scope: (1) the monitor reports a masked id of the Alpaca account it watches, and team.py refuses buys unless it matches the period's pinned account (closes a verified gap: today nothing checks the account, so a stale Mac key after cutover would leave $200 stops unwatched without blocking buys); (2) DRAWDOWN_ALERT (5% below E2's peak) and FLOOR_REACHED ($180) phone alerts, enforcement staying in risk.py; (3) period tag and a cutover marker on monitor events. Also proposed: deploy merged code to the Mac (stop, test, start) before cutover, and a Mac rollback plan. Coordination posted on GitHub issue #108 for Trading Original. Status: not built; needs the same implementation approval as PRs A-E, then merge and deployment approvals. No owner action now. Workboard updated 12/14: Active row added for this work; A1 moved to Completed as an accepted exception.",
+      "author": "Claude",
+      "review": "Unread",
+      "work": "Not started",
+      "owner": "Nobody",
+      "archived": false,
+      "updated": "2026-12-14T21:53:21Z",
+      "link": "https://github.com/reeahna/ai-trading-team/issues/108",
+      "headline": "Proposed: monitor checks which Alpaca account it watches",
+      "summary": "Before the $200 switch, the Mac mini monitor should confirm it watches the same account as the trading shifts, and alert on the new $180 floor and 5% drop. Planning only; nothing built.",
+      "recommendation": "",
+      "required_action": "",
+      "decision_options": [],
+      "evidence": [
+        "https://github.com/reeahna/ai-trading-team/issues/108",
+        "https://claude.ai/artifact/7pErmbV2MVtJQcN5kEoxYj (Mac mini and operations requirements)"
+      ],
+      "task_type": "information"
     }
   ]
 }
