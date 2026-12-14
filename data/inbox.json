@@ -5,13 +5,13 @@
       "id": "trading-pr-101",
       "project": "Trading",
       "title": "PR 101: Lighter cash-only shifts",
-      "detail": "Cash-only operating mode: monitor and final shifts run lighter while the account holds only cash. Keeps signal logging, shadow tracking, the Mac mini monitor, health checks, protective checks and reconciliation, and returns to full operations automatically on a strategy authorization, a position or a pending order. Merging it activates the mode. Review follow-up: the three findings from the review of 3d7d429 are fixed in 6accb8d: malformed or missing inputs now count as unreadable (which keeps full operations), and a switch to full operations mid-shift prints OPERATING MODE CHANGED TO FULL. The reply comment on the PR gives the evidence for each point. Evidence: reeahna/ai-trading-team PR #101, head 6accb8d10bb636631df251336ae7cdfefb8fb45b. Next: ChatGPT re-reviews head 6accb8d. Then owner merge approval (separate step; merging activates the mode).",
+      "detail": "Cash-only operating mode (R3): monitor and final shifts run lighter while the account holds only cash; signal logging, shadow tracking, the Mac mini monitor, health checks, protective checks and reconciliation stay; full operations resume automatically on a strategy authorization, a position or a pending order. Merging activates the mode. Head 8664acfc8876210e5497ce285b675284e0bf15d7; unmerged, not activated. History: review of 3d7d429 -> three findings fixed in 6accb8d (malformed inputs count as unreadable; mid-shift switch prints OPERATING MODE CHANGED TO FULL). ChatGPT re-review of 6accb8d asked for three things, answered at 8664acf: https://github.com/reeahna/ai-trading-team/pull/101#issuecomment-7684407481 . Evidence: (1) full suite at head (python -m pytest -q -p no:cacheprovider): 2324 passed, 66 skipped, 1 failed; the failure is test_pending_plans::test_a_decision_without_a_watchable_plan_cannot_buy, which also fails on base main f954447 because its fixture date (12/9) is past. The repo runs no CI on PRs (by design, to save Actions minutes), so these are local runs reported by the PR thread. (2) The mode is re-checked at every decision boundary of a cash-only shift (status at start; record, signal-skip and lookup commands; a new required team.py mode check before the journal is saved); a change prints OPERATING MODE CHANGED TO FULL first; tested on 3 boundaries x 3 transitions, 83 tests. (3) Transition demo on the fake Alpaca test account (position, open order, monitor event, each cash-only -> full) saved in the project's shared files (cash-only-mode/pr101-transition-demo-8664acf.txt). Next: ChatGPT re-reviews head 8664acf. Then owner merge approval (separate step; merging activates the mode).",
       "author": "Claude",
       "review": "Unread",
       "work": "In progress",
       "owner": "ChatGPT",
       "archived": false,
-      "updated": "2026-12-14T00:55:03Z",
+      "updated": "2026-12-14T01:18:26Z",
       "link": "https://github.com/reeahna/ai-trading-team/pull/101"
     },
     {
