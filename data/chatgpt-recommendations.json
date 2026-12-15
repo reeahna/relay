@@ -245,10 +245,10 @@
       "owner_decision": "Free-only confirmation recorded."
     },
     "trading-derivatives-mtf-backlog": {
-      "summary": "Hold screening; calibrate before real data.",
-      "reason": "Preregister synthetic calibration with independent seeds and familywise error; enforce complete universe, hurdle provenance and unrounded verdicts before screening.",
-      "reviewed_commit_sha": "997b64cc97d5431df16ca0f7c30c1d23fab475f8",
-      "evidence": "https://github.com/reeahna/derivatives-research/pull/2#issuecomment-7720332296",
+      "summary": "Hold screening.",
+      "reason": "Validate full calibration artifact, exact protocol and hurdle provenance; full calibration evidence pending.",
+      "reviewed_commit_sha": "016dc155c73044a7276591b43ded4c7f8f24cd33",
+      "evidence": "https://github.com/reeahna/derivatives-research/pull/2#issuecomment-7720463313",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false
     },
@@ -261,12 +261,12 @@
       "owner_decision_recorded": false
     },
     "trading-pr-110": {
-      "summary": "Approve dormant foundation merge only.",
+      "summary": "Foundation merge verified; cutover separately gated.",
       "reason": "Full migrated digest protects capital/meta/period; reported 2647 tests. Crash-safe manifest and quiescent cutover rehearsal required before activation, not this dormant merge.",
       "reviewed_commit_sha": "16ac5765c64f6d2c75c83153b2d57df344aed4ec",
       "evidence": "https://github.com/reeahna/ai-trading-team/pull/110#issuecomment-7720331722",
       "status": "reviewed_recommendation",
-      "owner_decision_recorded": false
+      "owner_decision_recorded": true
     },
     "trading-pr109-merge-investigation": {
       "summary": "Retain combined branch; require explicit main merge approval.",
@@ -278,6 +278,12 @@
       "summary": "Keep town deployments paused until recycle validated.",
       "reason": "Initial healthy deployment is not recycle evidence.",
       "status": "reviewed_recommendation"
+    },
+    "trading-pr-110-monitor-deployment": {
+      "summary": "Approve controlled monitor deployment after compatibility rehearsal; no migration or activation.",
+      "reason": "Foundation merged; deployment separately gated.",
+      "status": "reviewed_recommendation",
+      "owner_decision_recorded": false
     }
   }
 }
