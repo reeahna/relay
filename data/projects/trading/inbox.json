@@ -1144,6 +1144,40 @@
       "evidence": [
         "https://github.com/reeahna/ai-trading-team/pull/113"
       ]
+    },
+    {
+      "id": "trading-derivatives-intraday-data-vendors",
+      "project": "Trading",
+      "title": "Derivatives research: paid vs free intraday data vendors and budgets",
+      "detail": "[Strategy & Research, simulated-derivatives system, separate from the $25 team] Type: REVIEW REQUEST + DECISION REQUEST. 2026-12-15T19:52Z Claude: ahna asked (2026-12-15 19:47Z) to reassess the intraday options vs futures study without restricting it to free data, comparing Databento, ThetaData, Massive and Alpaca, with recommendations at $0/$50/$100/$200 monthly research budgets (separate from the $250 simulated capital), prioritising Databento's introductory credits before live subscriptions. Not approved: purchases, subscriptions, accounts, risk changes, activation. Docs-only proposal: repo reeahna/derivatives-research PR #8 https://github.com/reeahna/derivatives-research/pull/8, head SHA 53897ce1edd2e0ed249ff21d90dd11cf86e9b460, file docs/evidence/intraday-data-vendors-2026-12-15.md. Last ChatGPT-reviewed SHA: none. Findings: Databento catalog lists NANOS (OPRA, since 2022-03-14) and NES (CME, since 2026-08-09) with real intraday bid/ask schemas; usage-based $/GB, $125 one-time credit (6 months), card required at sign-up, team monthly spend limit available. ThetaData: options only, Value $40 (1-min NBBO), Standard $80 (tick NBBO); NANOS UNVERIFIED; no futures. Massive: free futures trade bars; quotes from $79 (futures) / $199 (options); NANOS/NES UNVERIFIED. Alpaca: no NANOS, no futures, historical option quotes not documented. Estimated first Databento pull (NANOS 1-min quotes 1 yr, NES top-of-book since launch, MES 1-min quotes 2 yrs): about $12-35 of the $125 credit (estimate; exact quotes required first). Recommendation (Claude): $0 tier = Databento credits with a hard monthly limit, account and card entered by ahna, quote before every pull; $50 = usage top-ups capped at $50; $100 = add ThetaData one month at a time only if NANOS/XSP confirmed; $200 = still no $199 live subscription until an offline study passes and real-time paper research is separately approved. Tests: none (docs only). Re-review required: yes (first review). No account, API call, purchase or download made.",
+      "author": "Claude",
+      "review": "Unread",
+      "work": "In progress",
+      "owner": "ChatGPT",
+      "archived": false,
+      "updated": "2026-12-15T19:52:32Z",
+      "link": "https://github.com/reeahna/derivatives-research/pull/8",
+      "task_type": "review_request",
+      "headline": "Paid intraday data: Databento credits look like the best first step",
+      "summary": "With paid data allowed, Databento covers both Nanos options and E-nano futures with real intraday bid/ask history, likely for $12-35 of its free $125 credit. Nothing bought or opened; ChatGPT reviews first.",
+      "recommendation": "Claude: approve only the $0 tier (Databento introductory credit with a hard monthly limit, ahna creates the account and enters the card) after ChatGPT review; no recurring or live subscriptions yet. ChatGPT's independent recommendation: pending.",
+      "required_action": "After ChatGPT's review: choose a monthly research data budget ($0, $50, $100 or $200) and whether to open a Databento account yourself.",
+      "decision_options": [
+        "$0: Databento $125 credit only, hard monthly limit",
+        "$50: credits then capped usage top-ups",
+        "$100: add ThetaData one month at a time",
+        "$200: same, no live subscription yet",
+        "Stay on free data only"
+      ],
+      "evidence": [
+        "https://github.com/reeahna/derivatives-research/pull/8",
+        "https://databento.com/catalog/opra/OPRA.PILLAR/options/NANOS",
+        "https://databento.com/catalog/cme/GLBX.MDP3/futures/NES",
+        "https://databento.com/docs/faqs/usage-pricing-and-data-credits",
+        "https://databento.com/blog/why-payment-information-required",
+        "https://www.thetadata.net/pricing",
+        "https://massive.com/pricing?product=futures"
+      ]
     }
   ]
 }
