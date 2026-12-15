@@ -300,18 +300,18 @@
       "owner_decision_recorded": false
     },
     "trading-derivatives-mtf-screening": {
-      "summary": "Proceed after complete backfill and frozen hurdle; no additional approval for registered screen.",
-      "reason": "Collector clearance confirmed; holdout remains sealed.",
+      "summary": "Wait for remaining two symbols; then run registered screen.",
+      "reason": "PR3 merged; 36 credits and $0 reported, four symbols complete.",
       "status": "reviewed_recommendation",
       "evidence": "https://github.com/reeahna/derivatives-research/pull/2#issuecomment-7722228970"
     },
     "trading-derivatives-pr-3": {
-      "summary": "Approve offline merge.",
+      "summary": "Merge verified; use frozen hurdle for offline screening.",
       "reason": "Frozen hurdle cleared for offline screening; small sample and snapshot provenance caveat.",
       "reviewed_commit_sha": "3579b124247a5c2cd170eb40ed4a944498365949",
       "evidence": "https://github.com/reeahna/derivatives-research/pull/3#issuecomment-7722302914",
       "status": "reviewed_recommendation",
-      "owner_decision_recorded": false
+      "owner_decision_recorded": true
     },
     "trading-e2-cancel-working-buys": {
       "summary": "Approve cancellation of outstanding buys only.",
