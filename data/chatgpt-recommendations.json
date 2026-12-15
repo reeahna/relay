@@ -160,14 +160,15 @@
       "owner_decision": "Owner accepted failure and daily-only method."
     },
     "bulletin-prod-memory-limit": {
-      "summary": "Keep town pushes paused; investigate memory growth.",
-      "reason": "Reported OOM reset memory; immediate restart no longer needed. Validate process budget and recycling.",
+      "summary": "Approve gradual resumption of approved sources/towns, one at a time.",
+      "reason": "Reported two real production recycles 191/193→104 MB, container memory dropped 387→282 MB, all health checks 200, scheduled imports ran, scheduler below cap; initial validation satisfied on reported evidence. Continue monitoring, stop on errors/memory pressure, keep bulk/deferred sources gated. No independent Render access.",
       "status": "reviewed_recommendation",
-      "owner_decision_recorded": false
+      "owner_decision_recorded": false,
+      "evidence": "https://github.com/reeahna/relay/blob/main/data/projects/bulletin/inbox.json"
     },
     "bulletin-town-packages-pending": {
-      "summary": "Defer package approvals until individual source evidence is available and memory gate clears.",
-      "reason": "13 packages listed but source CSVs/checksums not supplied in record; Houston thin campus coverage. No blanket approval.",
+      "summary": "Keep deferred packages deferred pending individual source approval.",
+      "reason": "Reported memory gate satisfied, owner must lift hold and then consider each source list; Houston thin campus coverage; no blanket approval or bulk import.",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": true,
       "owner_decision": "Owner deferred packages and paused pushes."
@@ -180,8 +181,8 @@
       "owner_decision": "Owner deferred; reuse remains off."
     },
     "bulletin-pr-167": {
-      "summary": "Hold deployment; data diff cleared.",
-      "reason": "Prior package approval does not lift current memory hold. Verify first production memory recycle, current-main integration and CI, then obtain explicit merge authorization.",
+      "summary": "First eligible town after hold lifted and current-main checks.",
+      "reason": "Columbia SC data-only package approved earlier; memory validation reported, owner must explicitly clear hold and authorize controlled deployment after branch/CI checks.",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false,
       "reviewed_commit_sha": "ad03ce767959f0bf467a6d34280044fd1a88cf24",
@@ -254,12 +255,12 @@
       "owner_decision_recorded": true
     },
     "trading-derivatives-mtf-backlog": {
-      "summary": "Code and backfill milestones completed.",
-      "reason": "PR2 reviewed head 07e7e58 and PR3 reviewed head 3579b12 both merged. One-time backfill complete with gap. Screening decision tracked separately.",
-      "reviewed_commit_sha": "3579b124247a5c2cd170eb40ed4a944498365949",
-      "evidence": "https://github.com/reeahna/derivatives-research/pull/3#issuecomment-7722302914",
+      "summary": "Approve merge of PR4 results only.",
+      "reason": "All four settings fail; exact committed input artifact hashes verified and raw JSON checked against registered criteria. Timing and inference doc corrections verified; close family, no retuning, no holdout, H-INV-1 not run; new H-CONF-1 proposal separately approved.",
+      "reviewed_commit_sha": "1c7bda64166eb0c90a15c882c30d8538c87ea1db",
+      "evidence": "https://github.com/reeahna/derivatives-research/pull/4#issuecomment-7744936291",
       "status": "reviewed_recommendation",
-      "owner_decision_recorded": true
+      "owner_decision_recorded": false
     },
     "trading-200-pr-f-monitor": {
       "summary": "Monitor implementation cleared and incorporated into main via PR110; deployment separately gated.",
@@ -284,9 +285,12 @@
       "owner_decision_recorded": false
     },
     "bulletin-pr-174-recycle-verification": {
-      "summary": "Keep town deployments paused until recycle validated.",
-      "reason": "Initial healthy deployment is not recycle evidence.",
-      "status": "reviewed_recommendation"
+      "summary": "Recycle gate satisfied on reported production evidence.",
+      "reason": "Two real automatic recycles under load, no health-check errors or full service restart, normal scheduled imports; continue monitoring and separately approve gradual onboarding.",
+      "status": "reviewed_recommendation",
+      "reviewed_commit_sha": "cff47932bf0f9d4056c64ac045d46338d9831637",
+      "evidence": "https://github.com/reeahna/relay/blob/main/data/projects/bulletin/inbox.json",
+      "owner_decision_recorded": true
     },
     "trading-pr-110-monitor-deployment": {
       "summary": "Accept reported deployment.",
@@ -304,19 +308,20 @@
       "owner_decision_recorded": true
     },
     "trading-pr-112": {
-      "summary": "Hold merge; changes requested.",
-      "reason": "Completed-session gap fix addressed; owner approval for buys-only cancel recorded. New account-pin bypass and corruption/cancel-fill reconciliation findings. Manual workflow all jobs pass; Relay reports exact head clearance (2741/67), not independently read log. Owner-controlled resume separately required before activation.",
-      "reviewed_commit_sha": "8419aac2440eafe3a61542b7d94314cce3f2b343",
-      "evidence": "https://github.com/reeahna/ai-trading-team/pull/112#issuecomment-7744583849",
+      "summary": "Hold merge pending semantic latch and floor-reading fixes.",
+      "reason": "Same-run sync and fresh pin protect cancellation route; incomplete JSON record can still falsely authorize cancellation, and floor equity reading must match account pin. E2 dormant; owner-controlled resume remains activation gate.",
+      "reviewed_commit_sha": "203e77fc45f4440c32c9ab551e91004d306962e8",
+      "evidence": "https://github.com/reeahna/ai-trading-team/pull/112#issuecomment-7744908292",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false
     },
     "trading-derivatives-mtf-screening": {
-      "summary": "Approve the unchanged, preregistered v4 offline screen.",
-      "reason": "1,499/1,500 bars reported. The missing earliest SNAP bar is outside every registered 55-session signal lookback, including the first (index 1 onward). Keep all six symbols, gap record, frozen costs, fixed folds/calibration and sealed holdout; report all four sets, no activation.",
+      "summary": "Screen completed; preserve failed result and close family.",
+      "reason": "Owner approved one unchanged registered run, and reported run completed with all four FAIL. Data hashes and criteria reviewed; no holdout access or promotion.",
       "status": "reviewed_recommendation",
-      "evidence": "https://github.com/reeahna/derivatives-research/blob/86fea54b03519b759bb2ea45869ebab3502f4783/src/dt_research/research/mtf_screen.py",
-      "owner_decision_recorded": false
+      "evidence": "https://github.com/reeahna/derivatives-research/pull/4#issuecomment-7744936291",
+      "owner_decision_recorded": true,
+      "owner_decision": "Approve one registered screen with documented SNAP gap."
     },
     "trading-derivatives-pr-3": {
       "summary": "Merge completed; frozen hurdle ready.",
@@ -335,18 +340,18 @@
       "evidence": "https://github.com/reeahna/ai-trading-team/pull/112#issuecomment-7722490473"
     },
     "bulletin-pr-176": {
-      "summary": "Approve merge only after exact-head test/postgres pass.",
-      "reason": "All-ages/adult exceptions and age-restricted regression reviewed; reported dry run 6998 events, 27 targeted. Static code cleared, CI still pending; owner approval separately required.",
+      "summary": "Approve controlled PR176 merge and deploy.",
+      "reason": "Static code review cleared and exact-head required CI green. Recent reported recycle evidence improves confidence; deploy one item in queue, verify health, avoid concurrent onboarding.",
       "reviewed_commit_sha": "f111606f26bbcbe4adf086aeb5ba7ad0fcfde5ec",
-      "evidence": "https://github.com/reeahna/web_scraping_event_application/pull/176#issuecomment-7744648543",
+      "evidence": "https://github.com/reeahna/web_scraping_event_application/pull/176#issuecomment-7744919582",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false
     },
     "bulletin-pr-177": {
-      "summary": "Hold merge; changes requested.",
-      "reason": "Retain prior page-count evidence and flag wrong MIME/unreadable later JSON pages; verify actual event preservation. Exact-head test/postgres/scope green; browsers skipped. Clemson not restored.",
-      "reviewed_commit_sha": "0ddc954b722c03db486aac0f6f1ab6070921014b",
-      "evidence": "https://github.com/reeahna/web_scraping_event_application/pull/177#issuecomment-7744578427",
+      "summary": "Hold merge pending final-advertised-page preservation fix.",
+      "reason": "Prior regressions addressed, but empty last page without metadata still risks incorrectly marking unseen events missing. Clemson not confirmed restored.",
+      "reviewed_commit_sha": "580d0e9c45489462e7dbf2f6ec2ec63e1060869b",
+      "evidence": "https://github.com/reeahna/web_scraping_event_application/pull/177#issuecomment-7744906459",
       "owner_decision_recorded": false,
       "status": "reviewed_recommendation"
     }
