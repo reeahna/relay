@@ -398,10 +398,10 @@
       "owner_decision": "19:20Z approved merge subject to queue/health."
     },
     "bulletin-pr-179": {
-      "summary": "Exact head code cleared; integration and fresh sweep inventory before owner approval.",
-      "reason": "Claude integrates current main and reruns tests; re-review new SHA. Reconfirm exact production takedown IDs then present owner merge/sweep decision. Deploy sequentially; Drexel stays held.",
-      "evidence": "https://github.com/reeahna/web_scraping_event_application/pull/179#issuecomment-7747451495",
-      "reviewed_commit_sha": "28c583d59e6be7c7fbcaa82b379d0a6f2b94f6af",
+      "summary": "Current head integrates PR178 only; mergeable, four CI jobs green and test/postgres pending.",
+      "reason": "Wait for exact-head test/postgres success; owner separately decides merge and two reported past-event takedowns.",
+      "evidence": "https://github.com/reeahna/web_scraping_event_application/pull/179#issuecomment-7748330008",
+      "reviewed_commit_sha": "4f81bfa0d8ca20dca6c3f9d6765650b987f869a3",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false
     },
@@ -427,18 +427,19 @@
       "owner_decision_recorded": true
     },
     "trading-derivatives-intraday-feasibility": {
-      "summary": "Approve only bounded design/zero-cost data-access verification for isolated offline NES research, not trading.",
-      "reason": "CME confirms smaller contract; Massive documents free delayed trade bars, but actual NES coverage/execution not verified; modeled stops do not cap loss, margin and notional dwarf $250. No broker account, paid plan, capital/risk changes, strategies, holdout or trading; test preregistration and data budget separately.",
-      "evidence": "https://www.cmegroup.com/markets/equities/sp/e-nano-sandp-500/specs ; https://massive.com/docs/rest/futures/aggregates?assetClass=futures&license=personal&name=futures_basic",
+      "summary": "Event-time and holdout design improved; quote freshness and forced exits need precise rules.",
+      "reason": "Keep F1 blocked; Claude specifies quote age/size and unobservable exit handling, then re-review.",
+      "evidence": "https://github.com/reeahna/derivatives-research/pull/7#issuecomment-7748324959",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false,
-      "owner_decision": "Previous documentation-only feasibility study approved 19:30Z; new offline-design/free-account decision pending."
+      "owner_decision": "Previous documentation-only feasibility study approved 19:30Z; new offline-design/free-account decision pending.",
+      "reviewed_commit_sha": "aa70414ead459d5c98197f47d51834f6100806ba"
     },
     "trading-derivatives-exit-shadow-step": {
-      "summary": "Changes requested; do not merge PR6 yet.",
-      "reason": "Claude fixes input/config/output alignment, copy and sim success gates, stale output handling, adds wrapper tests and requests re-review. Owner merge approval after clearance.",
-      "reviewed_commit_sha": "87bb2cdbb53fbd175c4f3a4eee49016186ed9377",
-      "evidence": "https://github.com/reeahna/derivatives-research/pull/6#issuecomment-7747453213",
+      "summary": "SQLite snapshot and serialization improved; remaining publication failure paths need handling.",
+      "reason": "Do not merge; Claude fixes stale success on output/lock failures and tests unwritable research directory.",
+      "reviewed_commit_sha": "f36cd541b757c509595566bad4359384c5bb8fae",
+      "evidence": "https://github.com/reeahna/derivatives-research/pull/6#issuecomment-7748323932",
       "owner_decision_recorded": false,
       "status": "reviewed_recommendation"
     },
@@ -455,6 +456,22 @@
       "evidence": "https://github.com/reeahna/web_scraping_event_application/pull/177",
       "owner_decision_recorded": false,
       "status": "reviewed_recommendation"
+    },
+    "trading-pr-113": {
+      "summary": "Formal E2 validation now fails closed; malformed/missing risk metrics still need refusal.",
+      "reason": "Do not merge. Claude fixes missing/nonfinite planned/open-loss evidence and overflow, then requests re-review.",
+      "reviewed_commit_sha": "3e852d209c2fa507189ba9bc0b71d4332b9dca34",
+      "evidence": "https://github.com/reeahna/ai-trading-team/pull/113#issuecomment-7748322627",
+      "status": "reviewed_recommendation",
+      "owner_decision_recorded": false
+    },
+    "trading-derivatives-intraday-data-vendors": {
+      "summary": "Budget math and vendor facts corrected; $0 card/overage safety and licence still unverified.",
+      "reason": "Do not create accounts or buy data; Claude verifies terms and no-charge route.",
+      "reviewed_commit_sha": "1b1cce1681732b6cc3d08b9928f31c055afb2017",
+      "evidence": "https://github.com/reeahna/derivatives-research/pull/8#issuecomment-7748325780",
+      "status": "reviewed_recommendation",
+      "owner_decision_recorded": false
     }
   }
 }
