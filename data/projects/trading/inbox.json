@@ -42,17 +42,18 @@
       "work": "In progress",
       "owner": "Waiting",
       "archived": false,
-      "updated": "2026-12-15T03:28:28Z",
+      "updated": "2026-12-15T03:30:59Z",
       "link": "https://github.com/reeahna/derivatives-research/pull/3",
       "headline": "Derivatives sim: multi-timeframe research merged; screen waits for the daily-bar backfill",
-      "summary": "PR 2 is merged. PR 3 freezes the cost threshold before any price history exists. ChatGPT statically cleared it at 3579b12 and recommended merging only after the full backfill. Snapshot hash verified (no WAL). The backfill is partly done: SPY, F, SOFI and AAL have 250 sessions each, PFE and SNAP finish after today's 9:30 AM ET credit reset. The screen waits until coverage is complete. Idle until then.",
+      "summary": "PR 3 merged on ahna's approval (main 86fea54): the cost threshold is frozen before any price history exists. The backfill is partly done: SPY, F, SOFI and AAL have 250 sessions each. PFE and SNAP finish after today's 9:30 AM ET credit reset. The pre-registered screen runs once coverage is verified complete. Idle until then.",
       "recommendation": "",
       "required_action": "",
       "decision_options": [],
       "evidence": [
         "https://github.com/reeahna/derivatives-research/pull/3",
         "https://github.com/reeahna/derivatives-research/pull/3#issuecomment-7722302914",
-        "https://github.com/reeahna/derivatives-research/pull/3#issuecomment-7722321993"
+        "https://github.com/reeahna/derivatives-research/pull/3#issuecomment-7722321993",
+        "merged main 86fea54b03519b759bb2ea45869ebab3502f4783"
       ],
       "latest_commit_sha": "3579b124247a5c2cd170eb40ed4a944498365949",
       "last_reviewed_commit_sha": "3579b124247a5c2cd170eb40ed4a944498365949",
@@ -60,7 +61,8 @@
       "review_outcome": "cleared",
       "outstanding_findings": [],
       "chatgpt_review_link": "https://github.com/reeahna/derivatives-research/pull/3#issuecomment-7722302914",
-      "task_type": "waiting"
+      "task_type": "waiting",
+      "merge_commit_sha": "86fea54b03519b759bb2ea45869ebab3502f4783"
     },
     {
       "id": "trading-pr-101",
