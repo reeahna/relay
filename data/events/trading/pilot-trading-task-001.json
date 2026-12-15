@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "event_id": "pilot-trading-task-001",
+  "project_id": "trading",
+  "record_id": "pilot-task-001",
+  "source": "ChatGPT",
+  "event_type": "progress",
+  "created_at": "2026-12-14T23:00:00Z",
+  "payload": {
+    "summary": "Synthetic pilot event. Not a real PR review or approval."
+  }
+}
