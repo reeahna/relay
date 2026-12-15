@@ -40,15 +40,15 @@
       "work": "Ready for approval",
       "owner": "You",
       "archived": false,
-      "updated": "2026-12-15T19:26:03.189Z",
+      "updated": "2026-12-15T19:26:23Z",
       "link": "https://github.com/reeahna/derivatives-research/pull/5",
       "headline": "PR5 results reviewed: H-CONF-1 failed, ready for merge approval",
       "summary": "Single preregistered trial FAIL, 605 signals, score4−score2 −1.128 pp, p .51475, Brier .17142 vs climatology .16528; all revised results arithmetic independently verified. Exit shadow 0 eligible trades. Research-only; no strategy change.",
       "recommendation": "Approve recording the failed experiment, close H-CONF-1 v1 without tuning, keep H-EXIT-1 forward descriptive shadow; sealed holdout and no activation/spend.",
-      "required_action": "Owner approves or defers results-only PR5 merge. Claude updates stale PR body before merge, no code/protocol or strategy change; any new commit re-reviewed.",
+      "required_action": "ahna: approve merging PR 5 (H-CONF-1 FAIL results + forward exit shadow), research only.",
       "decision_options": [
-        "Approve results-only PR5 merge; keep forward shadow (recommended)",
-        "Defer merge"
+        "Approve merge",
+        "Hold"
       ],
       "evidence": [
         "https://github.com/reeahna/derivatives-research/pull/5",
@@ -67,7 +67,7 @@
       "review_outcome": "cleared",
       "outstanding_findings": [],
       "chatgpt_review_link": "https://github.com/reeahna/derivatives-research/pull/5#issuecomment-7747073460",
-      "task_type": "decision_request",
+      "task_type": "decision",
       "chatgpt_reviewed_at": "2026-12-15T19:26:03.189Z"
     },
     {
