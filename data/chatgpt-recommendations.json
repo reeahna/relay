@@ -236,13 +236,12 @@
       "status": "reviewed_recommendation"
     },
     "trading-derivatives-data-collector": {
-      "summary": "Proceed under existing conditional approval.",
-      "reason": "Owner confirmed no payment method; pricing and code checks previously cleared. Start one-bar probe, stop on unexpected charges or limits.",
-      "reviewed_commit_sha": "3b48417fcb458c7b467ebfe2642b1e06fced68a1",
-      "evidence": "https://github.com/reeahna/derivatives-research/pull/1#issuecomment-7719779828",
+      "summary": "Proceed now under existing approval; no further owner approval.",
+      "reason": "Current main re-reviewed; collector cleared, no-card confirmation recorded. Run explicit one-bar probe then approved daily backfill within caps; report actual coverage and gaps.",
+      "reviewed_commit_sha": "81a70d3fa39d805034d2aa4ced7b95de5562b335",
+      "evidence": "https://github.com/reeahna/derivatives-research/pull/2#issuecomment-7722228970",
       "status": "reviewed_recommendation",
-      "owner_decision_recorded": true,
-      "owner_decision": "Free-only confirmation recorded."
+      "owner_decision_recorded": true
     },
     "trading-derivatives-mtf-backlog": {
       "summary": "Merge verified; offline screening only after backfill.",
@@ -301,9 +300,10 @@
       "owner_decision_recorded": false
     },
     "trading-derivatives-mtf-screening": {
-      "summary": "Wait for complete backfill and frozen hurdle.",
-      "reason": "Merged code does not establish strategy evidence.",
-      "status": "reviewed_recommendation"
+      "summary": "Proceed after complete backfill and frozen hurdle; no additional approval for registered screen.",
+      "reason": "Collector clearance confirmed; holdout remains sealed.",
+      "status": "reviewed_recommendation",
+      "evidence": "https://github.com/reeahna/derivatives-research/pull/2#issuecomment-7722228970"
     }
   }
 }
