@@ -245,12 +245,12 @@
       "owner_decision": "Free-only confirmation recorded."
     },
     "trading-derivatives-mtf-backlog": {
-      "summary": "Approve offline research PR merge.",
+      "summary": "Merge verified; offline screening only after backfill.",
       "reason": "V4 calibration and runner cleared for offline screening using reviewed artifact after complete backfill and frozen hurdle; no holdout or activation.",
       "reviewed_commit_sha": "07e7e58c24b82d7f06b4e0d5e22817af86dc807a",
       "evidence": "https://github.com/reeahna/derivatives-research/pull/2#issuecomment-7721124562",
       "status": "reviewed_recommendation",
-      "owner_decision_recorded": false
+      "owner_decision_recorded": true
     },
     "trading-200-pr-f-monitor": {
       "summary": "Monitor implementation cleared and incorporated into main via PR110; deployment separately gated.",
@@ -290,6 +290,19 @@
     "trading-monitor-account-match-followup": {
       "summary": "Verify next shift account match.",
       "reason": "Deployment fingerprint matches E1; published match pending plans update.",
+      "status": "reviewed_recommendation"
+    },
+    "trading-pr-112": {
+      "summary": "Hold merge; risk safeguards require changes.",
+      "reason": "Reject nonfinite loss/stop inputs; latch confirmed floor breach despite missing readings; validate gap history; handle working buys and demonstrate owner-only resume.",
+      "reviewed_commit_sha": "d1f2f873c2b6ef572fba415bb93051222f807a1f",
+      "evidence": "https://github.com/reeahna/ai-trading-team/pull/112#issuecomment-7722137753",
+      "status": "reviewed_recommendation",
+      "owner_decision_recorded": false
+    },
+    "trading-derivatives-mtf-screening": {
+      "summary": "Wait for complete backfill and frozen hurdle.",
+      "reason": "Merged code does not establish strategy evidence.",
       "status": "reviewed_recommendation"
     }
   }
