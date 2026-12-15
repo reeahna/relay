@@ -255,9 +255,9 @@
     },
     "trading-derivatives-mtf-backlog": {
       "summary": "Code and backfill milestones completed.",
-      "reason": "PR2/3 merged; one-time backfill complete with documented gap. Screening decision tracked separately.",
-      "reviewed_commit_sha": "07e7e58c24b82d7f06b4e0d5e22817af86dc807a",
-      "evidence": "https://github.com/reeahna/derivatives-research/pull/2#issuecomment-7721124562",
+      "reason": "PR2 reviewed head 07e7e58 and PR3 reviewed head 3579b12 both merged. One-time backfill complete with gap. Screening decision tracked separately.",
+      "reviewed_commit_sha": "3579b124247a5c2cd170eb40ed4a944498365949",
+      "evidence": "https://github.com/reeahna/derivatives-research/pull/3#issuecomment-7722302914",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": true
     },
