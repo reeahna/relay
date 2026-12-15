@@ -387,10 +387,10 @@
       "owner_decision": "PR4 results-only merge approved."
     },
     "bulletin-pr-178": {
-      "summary": "Hold PR178 for same-site link safety fixes.",
-      "reason": "All six CI checks passed but URL validation remains unsafe/fragile. Fix exact output path and malformed input handling; keep TRUSTED_PROXY_HOPS=0 until separately verified; clarify hash retention.",
-      "evidence": "https://github.com/reeahna/web_scraping_event_application/pull/178#issuecomment-7746615460",
-      "reviewed_commit_sha": "7bc1762dfb50bbc9f166f5e1a747982fc046ca61",
+      "summary": "Code cleared; wait for exact-head CI before owner approval.",
+      "reason": "Prior link validation defects addressed with tests; retention cleanup added. Migration/deploy verification and separate proxy-chain approval remain.",
+      "evidence": "https://github.com/reeahna/web_scraping_event_application/pull/178#issuecomment-7746681665",
+      "reviewed_commit_sha": "c738b160f9b36571b42fff99ba81c6cb8e7452a8",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false
     },
