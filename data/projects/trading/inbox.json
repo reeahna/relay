@@ -40,15 +40,16 @@
       "work": "Ready for approval",
       "owner": "You",
       "archived": false,
-      "updated": "2026-12-15T18:09:18.330Z",
+      "updated": "2026-12-15T18:31:19Z",
       "link": "https://github.com/reeahna/derivatives-research/pull/4",
-      "headline": "Derivatives PR4: failed screen results cleared for merge",
-      "summary": "Owner-approved registered screen completed once. All four settings failed all three criteria; no missing data drops. Documentation corrections reviewed; no re-run, holdout remains sealed.",
+      "headline": "Derivatives sim: multi-timeframe screen FAILED; results merged; next step awaits ahna",
+      "summary": "PR 4 merged on ahna's approval (main c175b60): the H-MTF-1 results, all 4 sets FAIL, family closed, H-INV-1 not run, holdout sealed, nothing activated. Waiting on ahna to choose the next research step (H-CONF-1 single trial + H-EXIT-1 shadow, shadow exits only, or pause).",
       "recommendation": "",
-      "required_action": "Approve or decline merging PR4 results documentation only. H-CONF-1 proposal separately reviewed before any run.",
+      "required_action": "ahna: choose the next research step (card in thread).",
       "decision_options": [
-        "Merge PR4 results documentation (recommended)",
-        "Hold"
+        "H-CONF-1 + H-EXIT-1 shadow (recommended)",
+        "H-EXIT-1 shadow only",
+        "Pause research"
       ],
       "evidence": [
         "https://github.com/reeahna/derivatives-research/pull/4",
@@ -63,7 +64,8 @@
       "outstanding_findings": [],
       "chatgpt_review_link": "https://github.com/reeahna/derivatives-research/pull/4#issuecomment-7744936291",
       "task_type": "review_request",
-      "chatgpt_reviewed_at": "2026-12-15T18:09:06.122Z"
+      "chatgpt_reviewed_at": "2026-12-15T18:09:06.122Z",
+      "merge_commit_sha": "c175b607ac43ca3d57cf1f1f64645084c9e6ce69"
     },
     {
       "id": "trading-r2-validation-proposal",
