@@ -259,13 +259,12 @@
       "owner_decision_recorded": true
     },
     "trading-derivatives-mtf-backlog": {
-      "summary": "Static clearance for the already-approved single offline H-CONF-1 trial; results review and separate merge approval next.",
-      "reason": "Actual hurdle and calibration pins verified, all 10 referenced hashes independently match, universe/grid/model/seed/rate validation and shadow coverage/dependence addressed. Artifact alpha 0.02509749; validation 5.2% and sensitivities 4.2–6.0% under limits. No GitHub CI, reported 161 local tests and calibration not independently reproduced. Research only; no holdout, rerun, spend, activation or risk changes. Owner research direction previously approved, merge not authorized.",
-      "evidence": "https://github.com/reeahna/derivatives-research/pull/5#issuecomment-7746973992",
-      "reviewed_commit_sha": "f4449ad2503669467974561e22a98333646b999b",
+      "summary": "Approve results-only PR5 merge; close failed score, keep forward-only shadow.",
+      "reason": "Verified result-only diff, prior-fold counts and pooled arithmetic, Brier scores, reviewed hashes/pins and prior DB snapshot identifier. 605 signals: score 2 22.34%, score 3 22.03%, score 4 21.21%, delta −1.128pp vs +5pp and p .51475 vs alpha .02509749; minimums met, FAIL. 416 scored Brier .17142 vs climatology .16528. Zero eligible shadow trades, 30 minimum, no rule promotion. Fix stale PR description before merge; no holdout, new trial, spend, activation or risk change. Actual run/DB and bootstrap not independently reproduced.",
+      "evidence": "https://github.com/reeahna/derivatives-research/pull/5#issuecomment-7747073460",
+      "reviewed_commit_sha": "f7521f39fe028dcfec8bfaca7a27794d5d1cd165",
       "status": "reviewed_recommendation",
-      "owner_decision_recorded": true,
-      "owner_decision": "Owner approved one preregistered H-CONF-1 experiment and forward H-EXIT-1 shadow at 18:31 UTC; no merge approval yet."
+      "owner_decision_recorded": false
     },
     "trading-200-pr-f-monitor": {
       "summary": "Monitor implementation cleared and incorporated into main via PR110; deployment separately gated.",
