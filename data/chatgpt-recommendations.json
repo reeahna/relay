@@ -431,17 +431,20 @@
       "reason": "Design cleared; access gate still blocked",
       "evidence": "https://github.com/reeahna/derivatives-research/pull/7#issuecomment-7748561833",
       "status": "reviewed_recommendation",
-      "owner_decision_recorded": false,
-      "owner_decision": "Previous documentation-only feasibility study approved 19:30Z; new offline-design/free-account decision pending.",
-      "reviewed_commit_sha": "e583b1f85cad7ec6361da6d07b00b9f32bda2bd6"
+      "owner_decision_recorded": true,
+      "owner_decision": "Owner-approved docs-only merge or PR6 research-only merge verified on GitHub.",
+      "reviewed_commit_sha": "e583b1f85cad7ec6361da6d07b00b9f32bda2bd6",
+      "merge_commit_sha": "5016a1220a620c946553ed2397a0f4e950bdc9d2"
     },
     "trading-derivatives-exit-shadow-step": {
       "summary": "Approve PR6 research-only merge; exact-head static review cleared.",
       "reason": "Pre-lock publication race fixed at 99f840e; no shared latest/status writes without lock. Two-process regression covers prior finding. SQLite snapshot and simulator failure independence preserved. 179 local tests reported, not independently run; no CI. No activation or spending.",
       "reviewed_commit_sha": "99f840e31a5821feef59c073f80ebbe0bb8fde19",
       "evidence": "https://github.com/reeahna/derivatives-research/pull/6#pullrequestreview-6359489178",
-      "owner_decision_recorded": false,
-      "status": "reviewed_recommendation"
+      "owner_decision_recorded": true,
+      "status": "reviewed_recommendation",
+      "owner_decision": "Owner-approved docs-only merge or PR6 research-only merge verified on GitHub.",
+      "merge_commit_sha": "4dcad1e9587e80966feb2f6bf17a3786963b9b57"
     },
     "bulletin-pr-167-deploy-followup": {
       "summary": "Verify Columbia post-merge health before PR178.",
@@ -470,6 +473,16 @@
       "reason": "Five-vendor comparison including Alpha Vantage cleared",
       "reviewed_commit_sha": "f50adda1f93f1d263decadd0acc3fa1a93dfc4af",
       "evidence": "https://github.com/reeahna/derivatives-research/pull/8#issuecomment-7748562586",
+      "status": "reviewed_recommendation",
+      "owner_decision_recorded": true,
+      "owner_decision": "Owner-approved docs-only merge or PR6 research-only merge verified on GitHub.",
+      "merge_commit_sha": "2d6ceeecaee5d0d2b826a057e5414ce95076c29f"
+    },
+    "trading-derivatives-massive-terms-pr9": {
+      "summary": "Hold F1 until CME non-display rights and all fees are explicitly cleared.",
+      "reason": "CME historical definition >=8h does not waive the separate direct-licence requirement for non-display use (sections 4.2, 6.1(j)). Automated replay/simulated P&L may qualify. No-card and non-professional classification do not remove potential invoice exposure.",
+      "reviewed_commit_sha": "97aaff1ea1f54400687a9244d90476327d7b8f77",
+      "evidence": "https://github.com/reeahna/derivatives-research/pull/9#pullrequestreview-6359545768",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false
     }
