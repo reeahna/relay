@@ -229,26 +229,25 @@
       "owner_decision_recorded": false
     },
     "trading-derivatives-simulator": {
-      "summary": "Hold; changes required.",
-      "reason": "Run status ok does not establish complete expected universe/expiry coverage; require explicit validated manifest.",
-      "reviewed_commit_sha": "f06486c12617e1be19918088d96325a3b7552c3e",
-      "evidence": "https://github.com/reeahna/derivatives-research/pull/1#issuecomment-7718621262",
-      "status": "reviewed_recommendation",
-      "owner_decision_recorded": false
+      "summary": "Approved merge verified; offline simulator only.",
+      "reason": "Reviewed ab70e35; collection remains gated.",
+      "reviewed_commit_sha": "ab70e3552aab73d223dff685440645262c05c279",
+      "owner_decision_recorded": true,
+      "status": "reviewed_recommendation"
     },
     "trading-derivatives-data-collector": {
-      "summary": "Hold; changes required.",
-      "reason": "Reserve and identity fixes improved; enforce one-credit bootstrap and completeness contract before live collection.",
-      "reviewed_commit_sha": "1947168aa6d9a9593acda15a78ac24f6d672a692",
-      "evidence": "https://github.com/reeahna/derivatives-research/pull/1#issuecomment-7718621262",
+      "summary": "Static code cleared; verify actual free-only account before one-bar probe; report gaps as incomplete.",
+      "reason": "Static code cleared; verify actual free-only account before one-bar probe; report gaps as incomplete.",
+      "reviewed_commit_sha": "3b48417fcb458c7b467ebfe2642b1e06fced68a1",
+      "evidence": "https://github.com/reeahna/derivatives-research/pull/1#issuecomment-7719779828",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false
     },
     "trading-derivatives-mtf-backlog": {
-      "summary": "Static clearance; wait for PR1.",
-      "reason": "Prior cutoff and expiry findings fixed; dependency blocked.",
-      "reviewed_commit_sha": "7ff928909dca4f95654d5d46007a6f22e747fcfc",
-      "evidence": "https://github.com/reeahna/derivatives-research/pull/2#issuecomment-7715620208",
+      "summary": "Protocol cleared; clean integration and implementation tests before screening.",
+      "reason": "Protocol cleared; clean integration and implementation tests before screening.",
+      "reviewed_commit_sha": "4af2cdb111f6902c902f924ca6e5457e4a0266f9",
+      "evidence": "https://github.com/reeahna/derivatives-research/pull/2#issuecomment-7719777835",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false
     },
@@ -261,12 +260,23 @@
       "owner_decision_recorded": false
     },
     "trading-pr-110": {
-      "summary": "Hold; changes required.",
-      "reason": "Tail-only monitor identity incompatible with PR109; require HTTPS and safe SQLite WAL-aware backup/cutover.",
-      "reviewed_commit_sha": "a1bf47e334312946c9157da9fdae6bf7698ec0d1",
-      "evidence": "https://github.com/reeahna/ai-trading-team/pull/110#issuecomment-7718620714",
+      "summary": "Recovery must handle unreadable post-swap database and reject stale same-experiment backups.",
+      "reason": "Recovery must handle unreadable post-swap database and reject stale same-experiment backups.",
+      "reviewed_commit_sha": "34c642db253bc8474a01a284bb4153608994c78a",
+      "evidence": "https://github.com/reeahna/ai-trading-team/pull/110#issuecomment-7719777328",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false
+    },
+    "trading-pr109-merge-investigation": {
+      "summary": "Retain combined branch; require explicit main merge approval.",
+      "reason": "Reported branch push caused GitHub auto-closure; no production change reported. Require explicit approval before integrating PR branches in future.",
+      "status": "reviewed_recommendation",
+      "owner_decision_recorded": false
+    },
+    "bulletin-pr-174-recycle-verification": {
+      "summary": "Keep town deployments paused until recycle validated.",
+      "reason": "Initial healthy deployment is not recycle evidence.",
+      "status": "reviewed_recommendation"
     }
   }
 }
