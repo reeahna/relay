@@ -47,7 +47,7 @@
       "outstanding_findings": [],
       "chatgpt_reviewed_at": "2026-12-14T21:20:01.000Z",
       "latest_commit_sha": "7fe7fbca673d04ed262a46fce7b07db9d06e56ca",
-      "last_reviewed_sha": "030d2de53b3d8a33628cc359591c5334322856a1",
+      "last_reviewed_sha": "7fe7fbca673d04ed262a46fce7b07db9d06e56ca",
       "chatgpt_review_link": "https://github.com/reeahna/agent-headquarters/pull/4#issuecomment-7715189400",
       "task_type": "decision_request"
     },
