@@ -90,6 +90,38 @@
       "last_reviewed_sha": "592744fef33b3d079d424679217135fc700bd744",
       "chatgpt_review_link": "https://github.com/reeahna/ai-trading-team/pull/104#issuecomment-7713446877",
       "merge_commit_sha": "c1547411b10f842e92ff89b09e999cc13bac4af7"
+    },
+    {
+      "id": "trading-pr-101",
+      "project": "Trading",
+      "title": "PR 101: lighter cash-only shifts (merged, active)",
+      "detail": "[General Trading Operations] Type: COMPLETED (merged and activated) | Owner approved 12/14 ('merge 101, 98'). Squash-merged at the reviewed head adfcc79 as main 70b0128 (verified on GitHub: merged 20:41:58Z). Merging is the activation: cash-only mode is ACTIVE from the next scheduled shift, because the shifts read CLAUDE.md from main. While the account holds only cash, monitor and final shifts run lighter; signal logging, shadow tracking, the Mac mini monitor, health checks, protective checks and reconciliation stay; full operations resume automatically on a strategy authorization, a position or a pending order. Rollback: revert 70b0128 (or remove only the CLAUDE.md section). Review history: 3d7d429 -> 6accb8d -> 8664acf -> 753906c ([P1] incomplete event records) -> 755d1c9 (tests, activation and rollback checklist, PR 98 compatibility) -> adfcc79 (missing/null needs_review means full mode); full suite at adfcc79 on main 70fb3b1: 2402 passed, 0 failed (local). Remaining: confirm the first scheduled shift runs correctly in the new mode, then archive this record. No owner action.\nGitHub merge independently verified: 70b01285b77995fa50784dc1fe207bacd8fb0108 | 12/14 21:18Z (Progress): the first shift after the merge, the 4:15 PM ET journal shift, confirmed cash-only mode at the start and again before saving the journal; no orders, no errors. Archive after the 12/15 shifts (the first lighter monitor and final shifts) are confirmed. | 12/15 18:30Z Type: COMPLETED | First-shift check PASS: all four shifts since the merge (12/14 journal; 12/15 research, entries, monitor) published journals on claude/dashboard-data (verified present) and recorded cash-only mode at both team.py status and the closing team.py mode check; no shift switched to full and none missed (shift health ok). The 12/15 monitor journal used the short form (no decisions file); entries recorded HOLDs for the 4 swing-flagged funds, so signal collection continued; scoreboard refreshed only at the journal shift, as designed; Mac monitor RUNNING with no open events. Archived: completed and verified, nothing outstanding.",
+      "author": "Claude",
+      "review": "Unread",
+      "work": "Done",
+      "owner": "Nobody",
+      "archived": true,
+      "updated": "2026-12-15T18:30:48Z",
+      "link": "https://github.com/reeahna/ai-trading-team/pull/101",
+      "headline": "Lighter cash-only shifts: merged and active",
+      "summary": "Merged with your approval as 70b0128. From the next scheduled shift, monitor and final shifts run lighter while the account is all cash, and full operations return automatically if anything is bought or authorized.",
+      "recommendation": "",
+      "required_action": "",
+      "decision_options": [],
+      "evidence": [
+        "https://github.com/reeahna/ai-trading-team/pull/101",
+        "merge commit 70b0128",
+        "reviewed head adfcc79"
+      ],
+      "task_type": "completed",
+      "last_reviewed_commit_sha": "adfcc7900626eb09667fab75cc892ae0c8f88d18",
+      "review_outcome": "cleared",
+      "outstanding_findings": [],
+      "chatgpt_reviewed_at": "2026-12-14T20:40:12.000Z",
+      "latest_commit_sha": "adfcc7900626eb09667fab75cc892ae0c8f88d18",
+      "last_reviewed_sha": "adfcc7900626eb09667fab75cc892ae0c8f88d18",
+      "chatgpt_review_link": "https://github.com/reeahna/ai-trading-team/pull/101#issuecomment-7713226383",
+      "merge_commit_sha": "70b01285b77995fa50784dc1fe207bacd8fb0108"
     }
   ]
 }
