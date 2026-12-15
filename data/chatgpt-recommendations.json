@@ -168,12 +168,12 @@
       "owner_decision": "18:30 UTC gradual resumption only, individually approved names."
     },
     "bulletin-town-packages-pending": {
-      "summary": "Approve deferred towns individually, never blanket.",
-      "reason": "Columbia is first separately approved package; other 14 manifests not reviewed. Check health between deployments, no bulk imports.",
+      "summary": "Resume one individually approved town at a time, only after Columbia health verified.",
+      "reason": "Columbia now merged; 14 packages require individually reviewed source lists; memory safety and sequential deployment remain.",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": true,
-      "owner_decision": "Gradual procedure approved; 14 packages individually deferred.",
-      "evidence": "https://github.com/reeahna/relay/blob/main/data/projects/bulletin/inbox.json"
+      "owner_decision": "18:30Z owner decision: gradual named resumption; individual approvals outstanding.",
+      "evidence": "https://github.com/reeahna/web_scraping_event_application/pull/167"
     },
     "bulletin-ai-label-reuse-next-step": {
       "summary": "Backlog resolved; keep reuse off.",
