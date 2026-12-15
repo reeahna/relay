@@ -38,15 +38,18 @@
       "author": "Claude",
       "review": "Acknowledged",
       "work": "Done",
-      "owner": "Nobody",
+      "owner": "Waiting",
       "archived": false,
-      "updated": "2026-12-15T03:30:59Z",
+      "updated": "2026-12-15T14:42:19Z",
       "link": "https://github.com/reeahna/derivatives-research/pull/3",
-      "headline": "Derivatives sim: multi-timeframe research merged; screen waits for the daily-bar backfill",
-      "summary": "PR2 merged; screening tracked separately.",
+      "headline": "Derivatives sim: backfill complete; one SNAP gap reported, screen awaits ahna",
+      "summary": "The backfill is complete: SPY, F, SOFI, AAL and PFE have 250/250 sessions, and SNAP has 249/250 (Dec 15, 2025 aged out of the free plan's 1-year history). It used 62 credits, $0, with no halts. The gap is reported to ahna before screening, as required. It falls outside every 55-day lookback window, so it has no effect. Waiting on ahna's go to run the pre-registered screen.",
       "recommendation": "",
-      "required_action": "",
-      "decision_options": [],
+      "required_action": "ahna: confirm the pre-registered H-MTF-1 screen may run with the SNAP Dec 15, 2025 gap (recommended: run).",
+      "decision_options": [
+        "Run the screen as registered (recommended)",
+        "Hold the screen"
+      ],
       "evidence": [
         "https://github.com/reeahna/derivatives-research/pull/3",
         "https://github.com/reeahna/derivatives-research/pull/3#issuecomment-7722302914",
@@ -59,7 +62,7 @@
       "review_outcome": "cleared",
       "outstanding_findings": [],
       "chatgpt_review_link": "https://github.com/reeahna/derivatives-research/pull/3#issuecomment-7722302914",
-      "task_type": "completed",
+      "task_type": "decision",
       "merge_commit_sha": "86fea54b03519b759bb2ea45869ebab3502f4783"
     },
     {
