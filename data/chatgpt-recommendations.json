@@ -253,12 +253,12 @@
       "owner_decision_recorded": false
     },
     "trading-200-pr-f-monitor": {
-      "summary": "Hold; changes required.",
-      "reason": "Reject future/naive timestamps, invalidate failed account reads, unify exact fingerprint protocol with PR110.",
-      "reviewed_commit_sha": "de0bc683379b59e13beffa97f46e28baaf0c852f",
-      "evidence": "https://github.com/reeahna/ai-trading-team/pull/109#issuecomment-7718620225",
+      "summary": "Monitor implementation cleared and incorporated into main via PR110; deployment separately gated.",
+      "reason": "Reviewed 89a20a1 and combined foundation at 16ac576; verified PR110 merge.",
+      "reviewed_commit_sha": "89a20a1fee4bef5a63921cfb1f0a4b6d065331ed",
+      "evidence": "https://github.com/reeahna/ai-trading-team/pull/109#issuecomment-7718869223",
       "status": "reviewed_recommendation",
-      "owner_decision_recorded": false
+      "owner_decision_recorded": true
     },
     "trading-pr-110": {
       "summary": "Foundation merge verified; cutover separately gated.",
