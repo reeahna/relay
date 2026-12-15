@@ -1,75 +1,89 @@
-# Relay reliable synchronization — investigation and phased design
+# Relay reliable synchronization — GitHub Pages event-log design
 
-**Status:** Proposal, not deployed. **Owner approval required** before changing the live write protocol or enabling GitHub Actions.
+**Status:** Revised proposal (2026-12-14). No GitHub Actions, paid service, or production change authorized by this document.
 
-## 1. Evidence and root-cause limits
+## Decision
 
-- The current Relay implementation stores each project's tasks in a shared `inbox.json`, with ChatGPT's independent recommendations in `data/chatgpt-recommendations.json`. Multiple agents can write the same repository and sometimes the same files.
-- The ChatGPT connector exposes `create_blob`, `create_tree`, `create_commit`, `update_ref(expected_sha)`, `create_file`, and `fetch_file`. A compare-and-swap branch update fails when the branch head differs from `expected_sha`; a safe retry requires re-fetching the current head and rebuilding against it.
-- A connector-level `create_file` test **succeeded** on the isolated design branch, and a subsequent `fetch_file` verified the content. This establishes only that the current connector can create a uniquely named file in an existing branch; it does not prove all background automations have the same permissions.
-- Prior reported branch-update rejections were not accompanied here by a complete response body or request trace. **Concurrency is a plausible cause, not a proven universal root cause.** Other possibilities include permissions, connector failures, protection rules, stale references, and transient API errors.
-- GitHub Pages now reads published JSON directly. This avoids unauthenticated GitHub REST API rate limits for the viewer, but does not solve write contention.
+Use append-only GitHub event files and client-side materialization in the existing public GitHub Pages dashboard. Claude and ChatGPT submit events through their authenticated GitHub connectors. The dashboard reads and deterministically folds those events into the current state. There is no continuously running worker and no GitHub Actions dependency.
 
-## 2. Recommended protocol
+## Verified capabilities and limits
 
-**Phase A — append-only submission (no destructive overwrites):**
+- A connector `create_file` call on an isolated branch succeeded, and a subsequent `fetch_file` confirmed the exact file contents.
+- The connector can create unique files; it cannot guarantee every background automation has identical permissions. An authorization prompt or unavailable write tool must be surfaced as a failed/pending submission.
+- The existing GitHub Pages site serves public JSON directly. It can fetch a **known path** without GitHub API rate limits.
+- GitHub Pages cannot list arbitrary files in a directory. Therefore event discovery requires a published index or another enumerable structure. A naive `data/events/<id>.json` layout with no index is **not** discoverable from Pages. We must solve this without creating a shared write hotspot.
 
-Each agent writes a unique event file at `data/queue/<project>/<event-id>.json` using the authenticated GitHub `create_file` action. IDs must be globally unique and deterministic for retry of the same event. Include:
+## Proposed zero-Actions event discovery
+
+Partition events into append-only, **fixed-size numbered slots** per project and source, e.g. `data/events/trading/chatgpt/000001.json`, `000002.json`, etc. This requires a collision-safe allocation strategy; two concurrent writers of the same source must not guess the same slot. Prefer an event ID derived from source + stable task + commit + action and a deterministic bounded hash-bucket layout, but GitHub Pages still needs a discoverable manifest.
+
+**Recommended practical first release:** maintain a small per-project event index **only as a compatibility convenience**, and use a GitHub repository tree listing via authenticated agent calls for reconciliation, while the public dashboard reads a **versioned static manifest** committed with each batch. This reintroduces some index-write contention, so it is not a complete solution on its own.
+
+**Safer zero-index alternative for the pilot:** use GitHub's public Git Trees API to enumerate `data/events/` in one request (subject to unauthenticated rate limits), then fetch event content from GitHub Pages; cache the last successful manifest and display an explicit stale-sync warning on rate-limit or network failure. This must be measured before release, because the original dashboard had HTTP 403 rate-limit errors. If the rate limit remains unacceptable, use a small, predictable shard manifest written by agents with optimistic concurrency and bounded retries, without a single central writer.
+
+Do **not** claim that append-only files alone solve discoverability or browser-side conflict handling.
+
+## Event format
 
 ```json
 {
   "schema_version": 1,
-  "event_id": "agent-project-task-event-id",
+  "event_id": "stable-unique-event-id",
   "project_id": "trading",
   "record_id": "trading-pr-103",
   "source": "ChatGPT",
   "event_type": "review_result",
-  "created_at": "2026-12-15T00:00:00Z",
-  "commit_sha": "40-character-verified-PR-head-SHA",
+  "created_at": "2026-12-14T00:00:00Z",
+  "commit_sha": "full-40-character-reviewed-sha",
   "evidence_url": "https://github.com/owner/repo/pull/103",
-  "payload": {}
+  "payload": {
+    "review_outcome": "changes_requested",
+    "review_link": "https://github.com/owner/repo/pull/103#pullrequestreview-123",
+    "outstanding_findings": []
+  }
 }
 ```
 
-Do not include secrets or sensitive logs. `create_file` returns a commit SHA; read the event file back to confirm persistence. On an existing path, compare the content and treat an exact match as idempotent success, never overwrite an unrelated event.
+Event types include `review_request`, `review_result`, `decision_recommendation`, `owner_decision`, `progress`, `merge_verified`, `completed`, and `deferred`. Events are immutable, independently addressable, and idempotent by event ID. Never include secrets.
 
-**Phase B — coordinated materialization:**
+## Deterministic fold and safeguards
 
-A single GitHub Actions workflow (or another explicitly approved single writer) consumes queued events in deterministic order, validates their schema and source evidence, and applies updates to project records and `data/chatgpt-recommendations.json`. Configure workflow `concurrency` to prevent overlapping writers. Use read/write repository permissions only in this narrowly scoped workflow, and no trading credentials.
+- Fold per record by causal evidence, not just timestamps: an exact PR head SHA controls whether a review result applies. A review of an older head cannot clear a newer head.
+- GitHub verified merge evidence is authoritative for merge state, but not proof that a review was cleared; unresolved follow-ups persist.
+- Owner decisions are authoritative only when explicitly recorded with a verifiable owner source; an agent recommendation is never approval.
+- ChatGPT independent recommendations remain separate from Claude recommendations, keyed by stable Relay record ID.
+- Duplicate event IDs with identical content are ignored; conflicting content with the same ID is a visible error.
+- Missing or malformed event files must surface a partial-sync warning rather than silently disappear.
+- A successful event write requires fetching the exact path and comparing the content. If the write fails, do not report synchronization success.
 
-On non-fast-forward push, fetch the new `main`, recompute from unapplied events, and retry with bounded backoff. Never force push. Track applied `event_id` values in a durable ledger to make replay safe. Do not delete queue events until materialization and verification succeed; retention can be addressed later.
+## UI health indicator
 
-GitHub Actions trigger strategy needs validation: `push` to queue paths may trigger frequently, while workflow-created pushes generally do not trigger other workflows with the default `GITHUB_TOKEN`. A scheduled catch-up run plus manual dispatch can recover missed events. Determine actual GitHub Actions usage before enabling.
+Show last successful load, manifest/tree discovery method, number of events loaded, incomplete or malformed events, and any stale-sync warning. Do not show a healthy zero-item dashboard on a fetch failure. Cache last good data in browser memory for the current session; optional persistent caching must be separately assessed.
 
-**Phase C — reconciliation:**
+## Tests before production
 
-Periodically compare Relay's latest/reviewed SHAs and merge state with GitHub. A new unreviewed head returns to Needs ChatGPT Review; a cleared reviewed head awaiting owner merge decision becomes Needs Me; a verified merge is completed, while unresolved post-merge follow-ups remain separate. Never infer a successful review from a merge.
+1. Two agents submit different events concurrently.
+2. Same event is submitted twice.
+3. Two events reuse an ID with different payloads.
+4. New PR head arrives after clearance.
+5. Review is posted on GitHub but its event submission fails.
+6. GitHub merge occurs before review synchronization.
+7. Event discovery returns HTTP 403 or truncated tree.
+8. Browser loads partial or malformed events.
+9. Two Claude projects share Trading.
+10. Owner decisions and ChatGPT recommendations remain independent.
+11. Existing v1 data remains visible during migration.
+12. Event count grows beyond initial pilot size.
 
-A review result must contain exact SHA, outcome, findings, and review URL. Decision recommendation events must be independently authored by ChatGPT, keyed by stable record ID; Claude's recommendation must never be substituted. Owner approval must be represented by an explicit owner decision, not an agent inference.
+## Rollout
 
-**Phase D — visibility and audit:**
+1. Implement pure event validation/fold logic and tests on a feature branch.
+2. Build and measure an event discovery pilot without GitHub Actions. Do not switch existing writers yet.
+3. Run an isolated end-to-end canary (one project, ChatGPT review comment, event file, browser result).
+4. Add dashboard sync health and a fallback for unavailable discovery.
+5. After the canary succeeds, update canonical Claude Project Instructions and scheduled reviewer. Keep legacy writers until migrated.
+6. Verify each project and record, then retire legacy shared-file writes individually.
 
-Show last successful materialization, pending and failed event counts, oldest pending event age, and per-project sync health. The viewer should never show zero items as though healthy if the registry or data fetch failed. Provide a diagnostic view with event IDs and error details, but no secrets.
+## Budget and authority
 
-## 3. Failure handling and tests
-
-Test two agents submitting concurrently, duplicate event IDs, stale review SHAs, changed PR heads during review, partial commits, missing review evidence, owner-decision preservation, GitHub API/permission failures, interrupted workflow, bounded retries, replays, and a failed Pages refresh.
-
-A failed submission must be reported as pending; a failed materialization must remain visible and recoverable. Never mark a task cleared or completed until the applied data and GitHub evidence are verified.
-
-## 4. Rollout gates
-
-1. **Design and permission probe (this PR):** No production behavior changes. Confirm event-file creation on a non-production branch.
-2. **Queue implementation PR:** Schema, validators, fixture tests, and agent submission protocol. Do not switch writers yet.
-3. **Single-writer PR:** GitHub Action with manual dry-run, isolated test events, conflict tests, and cost review. Owner approves activation.
-4. **Canary:** Move one low-risk Claude project and ChatGPT review writer; verify end-to-end GitHub comment -> event -> materialized Relay status -> dashboard.
-5. **Gradual migration:** Update canonical Claude Project Instructions and scheduled reviewer only after canary passes. Keep existing v1 writers active until individually migrated.
-6. **Reconciliation and health dashboard:** Add automatic catch-up and status reporting; verify before relying on it.
-
-## 5. Decisions required before implementation
-
-- Approve using GitHub Actions as a single writer after verifying free-minute budget and repository permissions.
-- Approve the initial canary project and a non-production test branch.
-- Confirm that public queue metadata will not include confidential information.
-
-**No merge, deployment, trading activation, capital change, or paid service is authorized by this proposal.**
+No GitHub Actions workflow, paid service, third-party host, merge, deployment, trading change, or activation is authorized. Any discovery mechanism that relies on public GitHub API requests must be proven resilient to rate limits before adoption.
