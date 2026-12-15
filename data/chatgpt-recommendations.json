@@ -259,13 +259,13 @@
       "owner_decision_recorded": true
     },
     "trading-derivatives-mtf-backlog": {
-      "summary": "Hold real-data run pending frozen input and calibration safeguards.",
-      "reason": "Approved research direction remains. Exact input mismatch could change outcomes after preregistration; bind actual input bytes before DB access. Reported calibration/local results not independently reproduced; no shadow promotion before 30+ closed trades; no holdout, spending, activation.",
-      "reviewed_commit_sha": "39ef4931cda20f279f4f412a8ba047e31492c670",
-      "evidence": "https://github.com/reeahna/derivatives-research/pull/5#issuecomment-7746619640",
+      "summary": "Static clearance for the already-approved single offline H-CONF-1 trial; results review and separate merge approval next.",
+      "reason": "Actual hurdle and calibration pins verified, all 10 referenced hashes independently match, universe/grid/model/seed/rate validation and shadow coverage/dependence addressed. Artifact alpha 0.02509749; validation 5.2% and sensitivities 4.2–6.0% under limits. No GitHub CI, reported 161 local tests and calibration not independently reproduced. Research only; no holdout, rerun, spend, activation or risk changes. Owner research direction previously approved, merge not authorized.",
+      "evidence": "https://github.com/reeahna/derivatives-research/pull/5#issuecomment-7746973992",
+      "reviewed_commit_sha": "f4449ad2503669467974561e22a98333646b999b",
       "status": "reviewed_recommendation",
-      "owner_decision_recorded": false,
-      "owner_decision": "Owner approved results-only PR4 merge."
+      "owner_decision_recorded": true,
+      "owner_decision": "Owner approved one preregistered H-CONF-1 experiment and forward H-EXIT-1 shadow at 18:31 UTC; no merge approval yet."
     },
     "trading-200-pr-f-monitor": {
       "summary": "Monitor implementation cleared and incorporated into main via PR110; deployment separately gated.",
