@@ -215,10 +215,11 @@
       "evidence": "https://github.com/reeahna/ai-trading-team/actions/runs/49576775776"
     },
     "bulletin-drexel-280-preview": {
-      "summary": "Fix online-only wording gap D before approval; E cosmetic.",
-      "reason": "18/25 physical venues and no leaked credentials in replay, but preview not exact stored output and 275 detail pages skipped. Test virtual-only exclusion and actual normalized output before approval.",
+      "summary": "Hold Drexel draft v8 approval until gap D and normalized evidence are verified.",
+      "reason": "PR164 merge 504a70a43f21aafb00f43b655c6fa0054b21fabc confirmed on GitHub. Latest recorded preview remains Dec 9 run 6124; replay 18/25 physical venues, six online-only classified with no venue, no meeting credentials leaked; one virtual-only wording gap D remains. Replay isn't exact normalized output from the preview, and 275 of 300 detail pages were skipped (25 budget). Fix/test virtual-only exclusion, supply read-only exact normalized output with no meeting links/IDs/passcodes, explain remaining budget/coverage, confirm healthy memory and existing onboarding gate. E/C labels cosmetic if no misleading venue/credentials. Do not increase budget, approve, import, activate, schedule or deploy without owner approval. Existing v4 stays as-is.",
       "status": "reviewed_recommendation",
-      "owner_decision_recorded": false
+      "owner_decision_recorded": false,
+      "evidence": "https://github.com/reeahna/web_scraping_event_application/pull/164"
     },
     "bulletin-pr-172-import-verification": {
       "summary": "Verification complete; Clemson recovery failed.",
