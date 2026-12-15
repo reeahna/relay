@@ -129,12 +129,12 @@
       "owner_decision": "Merge verified; prior CI gate not independently verified."
     },
     "bulletin-pr-174": {
-      "summary": "Hold merge pending full preload/fork-safety review.",
-      "reason": "Preloaded ASGI application may import SDKs and initialize globals. Prove these are safe before fork and correctly reinitialized in children; test shutdown/cancellation.",
-      "reviewed_commit_sha": "0053fc67f440daf19672d179d44ea1280f97d4fa",
-      "status": "reviewed_recommendation",
-      "owner_decision_recorded": false,
-      "evidence": "https://github.com/reeahna/web_scraping_event_application/pull/174"
+      "summary": "Merge verified; deployment reported healthy. Validate first recycle.",
+      "reason": "Prior fork review cleared at cff4793; owner approved conditional deployment.",
+      "reviewed_commit_sha": "cff47932bf0f9d4056c64ac045d46338d9831637",
+      "evidence": "https://github.com/reeahna/web_scraping_event_application/pull/174#issuecomment-7715620870",
+      "owner_decision_recorded": true,
+      "status": "reviewed_recommendation"
     },
     "bulletin-pr-175": {
       "summary": "Approve merge once production deployment gate permits.",
