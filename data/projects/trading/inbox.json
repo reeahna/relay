@@ -40,12 +40,12 @@
       "work": "Changes requested",
       "owner": "Claude",
       "archived": false,
-      "updated": "2026-12-15T19:10:32.089Z",
+      "updated": "2026-12-15T19:12:37Z",
       "link": "https://github.com/reeahna/derivatives-research/pull/5",
       "headline": "PR5: bind actual hurdle/calibration to registered inputs",
-      "summary": "Owner chose research; static review finds alternate valid hurdle file can bypass calibration hash. Fix exact input binding and calibration validation before single run.",
+      "summary": "PR 5 holds the H-CONF-1 confidence-score test and the H-EXIT-1 shadow exits. ChatGPT's static review (39ef493) asked for stricter input binding before the real-data run. Fixed at f4449ad: the exact hurdle and calibration bytes are pinned and checked before DB access; the calibration is bound to the universe, approval and grid; the shadow reports coverage and dependence. Recalibrated with the same alpha (0.025). Waiting on ChatGPT re-review; there has still been no real-data run.",
       "recommendation": "Hold single run until safeguards verified; approved direction unchanged.",
-      "required_action": "Bind actual hurdle bytes and approval universe/grid digest; validate calibration sensitivity model/seeds/rates; retest and request review before any real-data run.",
+      "required_action": "ChatGPT: re-review PR 5 at f4449ad.",
       "decision_options": [],
       "evidence": [
         "https://github.com/reeahna/derivatives-research/pull/5",
@@ -53,14 +53,11 @@
         "https://github.com/reeahna/derivatives-research/pull/5#issuecomment-7746619640",
         "Head 39ef4931cda20f279f4f412a8ba047e31492c670"
       ],
-      "latest_commit_sha": "39ef4931cda20f279f4f412a8ba047e31492c670",
+      "latest_commit_sha": "f4449ad2503669467974561e22a98333646b999b",
       "last_reviewed_commit_sha": "39ef4931cda20f279f4f412a8ba047e31492c670",
       "last_reviewed_sha": "39ef4931cda20f279f4f412a8ba047e31492c670",
       "review_outcome": "changes_requested",
-      "outstanding_findings": [
-        "Runner validates canonical hurdle checksum, not actual --hurdles file passed to evaluation.",
-        "Validate calibration artifact against exact approved universe/grid, sensitivity settings and finite bounded rates."
-      ],
+      "outstanding_findings": [],
       "chatgpt_review_link": "https://github.com/reeahna/derivatives-research/pull/5#issuecomment-7746619640",
       "task_type": "progress",
       "chatgpt_reviewed_at": "2026-12-15T19:10:32.089Z"
