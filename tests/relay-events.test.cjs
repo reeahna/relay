@@ -1,0 +1,25 @@
+const assert=require('node:assert/strict');
+const {validate,normalizeManifest,discover,fold}=require('../src/relay-events.js');
+const shaA='a'.repeat(40),shaB='b'.repeat(40);
+const ev=(id,type,commit_sha=shaA,payload={})=>({schema_version:1,event_id:id,project_id:'trading',record_id:'task-1',source:'ChatGPT',event_type:type,created_at:'2026-12-14T23:00:00Z',commit_sha,payload});
+(async()=>{
+ assert.equal(normalizeManifest({version:1,paths:['data/events/trading/a.json']}).length,1);
+ assert.throws(()=>normalizeManifest({version:1,paths:['../secret.json']}));
+ assert.throws(()=>validate(ev('bad','review_result',shaA,{})));
+ assert.throws(()=>validate(ev('short','review_request','abc',{})));
+ const request=ev('request','review_request',shaB);
+ const stale=ev('stale','review_result',shaA,{review_link:'https://github.com/test/repo/pull/1'});
+ const result=fold([{id:'task-1',latest_commit_sha:shaA,owner:'Claude'}],[request,stale]);
+ assert.equal(result.tasks[0].owner,'ChatGPT');
+ assert.equal(result.tasks[0].latest_commit_sha,shaB);
+ assert.equal(result.tasks[0].review_evidence_pending,undefined);
+ assert(result.warnings.some(x=>x.includes('Stale review')));
+ const owner=fold([{id:'task-1',owner:'You'}],[ev('owner','owner_decision',shaA,{decision:'approve'})]);
+ assert.equal(owner.tasks[0].owner_decision_pending_verification,true);
+ const fakeFetch=async url=>({ok:true,json:async()=>url.endsWith('events-manifest.json')?{version:1,paths:['data/events/trading/a.json']}:ev('one','progress',shaA,{summary:'ok'})});
+ const loaded=await discover('./',fakeFetch);
+ assert.equal(loaded.events.length,1);assert.equal(loaded.healthy,true);
+ const fail=await discover('./',async url=>url.endsWith('events-manifest.json')?{ok:true,json:async()=>({version:1,paths:['data/events/trading/a.json']})}:{ok:false,status:404});
+ assert.equal(fail.healthy,false);
+ console.log('Relay event pilot tests passed');
+})().catch(e=>{console.error(e);process.exitCode=1});
