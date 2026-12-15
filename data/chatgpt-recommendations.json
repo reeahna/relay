@@ -292,10 +292,10 @@
       "status": "reviewed_recommendation"
     },
     "trading-pr-112": {
-      "summary": "Hold merge; risk safeguards require changes.",
-      "reason": "Reject nonfinite loss/stop inputs; latch confirmed floor breach despite missing readings; validate gap history; handle working buys and demonstrate owner-only resume.",
-      "reviewed_commit_sha": "d1f2f873c2b6ef572fba415bb93051222f807a1f",
-      "evidence": "https://github.com/reeahna/ai-trading-team/pull/112#issuecomment-7722137753",
+      "summary": "Hold merge; changes required.",
+      "reason": "Validate completed exchange sessions and owner resume boundary; decide cancellation of working buys.",
+      "reviewed_commit_sha": "c4c9f8021e8024a67e116566cb60ba4ff92e21df",
+      "evidence": "https://github.com/reeahna/ai-trading-team/pull/112#issuecomment-7722302324",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false
     },
@@ -304,6 +304,20 @@
       "reason": "Collector clearance confirmed; holdout remains sealed.",
       "status": "reviewed_recommendation",
       "evidence": "https://github.com/reeahna/derivatives-research/pull/2#issuecomment-7722228970"
+    },
+    "trading-derivatives-pr-3": {
+      "summary": "Approve offline merge.",
+      "reason": "Frozen hurdle cleared for offline screening; small sample and snapshot provenance caveat.",
+      "reviewed_commit_sha": "3579b124247a5c2cd170eb40ed4a944498365949",
+      "evidence": "https://github.com/reeahna/derivatives-research/pull/3#issuecomment-7722302914",
+      "status": "reviewed_recommendation",
+      "owner_decision_recorded": false
+    },
+    "trading-e2-cancel-working-buys": {
+      "summary": "Approve cancellation of outstanding buys only.",
+      "reason": "Prevent additional exposure after confirmed floor breach.",
+      "status": "reviewed_recommendation",
+      "owner_decision_recorded": false
     }
   }
 }
