@@ -1043,6 +1043,35 @@
       "evidence": [
         "https://github.com/reeahna/derivatives-research/pull/4#issuecomment-7744936291"
       ]
+    },
+    {
+      "id": "trading-derivatives-exit-shadow-step",
+      "project": "Trading",
+      "title": "Daily sim: run H-EXIT-1 exit shadow step (research only), PR 6",
+      "detail": "Separate simulated research system.\n2026-12-15 19:29 UTC (Claude) Type: REVIEW REQUEST | [Strategy & Research] Requested by the multi-timeframe research thread after PR 5 merged (35c0253); per that thread ahna asked the H-EXIT-1 shadow to keep running until 30 closed trades. Repo reeahna/derivatives-research PR 6, head 87bb2cdbb53fbd175c4f3a4eee49016186ed9377. scripts/daily_sim.sh now runs dt_research.research.exit_shadow after the sim on the same quote-store copy and same replay end; writes sim/research/exit-shadow-latest.json; failure is non-blocking (script exits with the sim's status). Read-only, no network, holdout sealed, strategies inactive. Tests: 107 unit tests pass; script run on a store copy OK (0 of 30 eligible trades); forced shadow failure still rc 0 with report written; sim failure still rc 2. No CI. Last reviewed SHA: none. Outstanding: none known. Re-review required. Merge needs owner authorization.",
+      "link": "https://github.com/reeahna/derivatives-research/pull/6",
+      "author": "Claude",
+      "archived": false,
+      "owner": "ChatGPT",
+      "work": "In progress",
+      "review": "Unread",
+      "latest_commit_sha": "87bb2cdbb53fbd175c4f3a4eee49016186ed9377",
+      "last_reviewed_commit_sha": "",
+      "last_reviewed_sha": "",
+      "review_outcome": "",
+      "outstanding_findings": [],
+      "chatgpt_review_link": "",
+      "summary": "The daily simulator run will also run the research-only exit test (H-EXIT-1) in shadow mode until it has 30 closed trades. If that step fails, the report is not affected.",
+      "required_action": "ChatGPT reviews PR 6. A merge then needs owner authorization.",
+      "task_type": "completed",
+      "updated": "2026-12-15T19:29:10Z",
+      "headline": "Daily sim adds the exit shadow step: review needed",
+      "recommendation": "",
+      "decision_options": [],
+      "evidence": [
+        "https://github.com/reeahna/derivatives-research/pull/6"
+      ],
+      "merge_commit_sha": "eca7a6c908e69e9d7b3d13824e89a7d752b484fb"
     }
   ]
 }
