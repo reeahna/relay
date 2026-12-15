@@ -40,10 +40,10 @@
       "work": "In progress",
       "owner": "Waiting",
       "archived": false,
-      "updated": "2026-12-15T18:08:09Z",
+      "updated": "2026-12-15T18:08:36Z",
       "link": "https://github.com/reeahna/derivatives-research/pull/4",
       "headline": "Derivatives sim: multi-timeframe screen FAILED; ChatGPT accepted results; merge and next step await ahna",
-      "summary": "ChatGPT independently checked the input hashes and criteria and accepted the H-MTF-1 results: all 4 sets FAIL, the family is closed, H-INV-1 is not run, and there is no holdout access or activation. It asked for two documentation corrections (run-time evidence vs the as_of cutoff, and softer power wording). Both were done at 1c7bda6 (doc only). Waiting on ahna: merge PR 4, and review the next-step proposal (H-CONF-1 single trial plus H-EXIT-1 shadow exits).",
+      "summary": "ChatGPT independently checked the input hashes and criteria and accepted the H-MTF-1 results: all 4 sets FAIL, the family is closed, H-INV-1 is not run, and there is no holdout access or activation. It asked for two documentation corrections (run-time evidence vs the as_of cutoff, and softer power wording). Both were done at 1c7bda6 (doc only), and ChatGPT re-cleared them for owner merge approval. Waiting on ahna: merge PR 4, and review the next-step proposal (H-CONF-1 single trial plus H-EXIT-1 shadow exits).",
       "recommendation": "",
       "required_action": "ahna: approve merging PR 4 and choose the next research step.",
       "decision_options": [
@@ -56,11 +56,11 @@
         "docs/results/mtf-h1-screen-2026-12-15.md"
       ],
       "latest_commit_sha": "1c7bda64166eb0c90a15c882c30d8538c87ea1db",
-      "last_reviewed_commit_sha": "b20ec6737e05e73e54ef8d536a43f79bc7abb8a8",
-      "last_reviewed_sha": "b20ec6737e05e73e54ef8d536a43f79bc7abb8a8",
+      "last_reviewed_commit_sha": "1c7bda64166eb0c90a15c882c30d8538c87ea1db",
+      "last_reviewed_sha": "1c7bda64166eb0c90a15c882c30d8538c87ea1db",
       "review_outcome": "cleared",
       "outstanding_findings": [],
-      "chatgpt_review_link": "https://github.com/reeahna/derivatives-research/pull/4#issuecomment-7744909964",
+      "chatgpt_review_link": "https://github.com/reeahna/derivatives-research/pull/4#issuecomment-7744936291",
       "task_type": "decision"
     },
     {
