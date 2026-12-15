@@ -57,7 +57,7 @@
       "author": "Claude",
       "review": "Acknowledged",
       "work": "Done",
-      "owner": "Claude",
+      "owner": "Nobody",
       "archived": false,
       "updated": "2026-12-14T22:09:00.000Z",
       "link": "https://github.com/reeahna/web_scraping_event_application/pull/163",
@@ -77,7 +77,7 @@
       "outstanding_findings": [],
       "chatgpt_reviewed_at": "2026-12-14T21:21:34.000Z",
       "chatgpt_review_link": "https://github.com/reeahna/web_scraping_event_application/pull/163#issuecomment-7714298578",
-      "task_type": "review_request",
+      "task_type": "completed",
       "last_reviewed_sha": "0b13b3b10c88686da91c5fe2ac23a8b43cf925dd",
       "merge_commit_sha": "c7fb14946325c2bce5621ddcc5b27d0059882ef9"
     },

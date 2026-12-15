@@ -244,10 +244,10 @@
       "owner_decision_recorded": false
     },
     "trading-derivatives-mtf-backlog": {
-      "summary": "Protocol cleared; clean integration and implementation tests before screening.",
-      "reason": "Protocol cleared; clean integration and implementation tests before screening.",
-      "reviewed_commit_sha": "4af2cdb111f6902c902f924ca6e5457e4a0266f9",
-      "evidence": "https://github.com/reeahna/derivatives-research/pull/2#issuecomment-7719777835",
+      "summary": "Hold; changes required.",
+      "reason": "Screening primitives improved; validated loader, fixed universe/calendar, full pass criteria and input validation remain before screening.",
+      "reviewed_commit_sha": "979e54b731bceac36cb1ee2e6662c9cff8831a78",
+      "evidence": "https://github.com/reeahna/derivatives-research/pull/2#issuecomment-7719912932",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false
     },
@@ -260,10 +260,10 @@
       "owner_decision_recorded": false
     },
     "trading-pr-110": {
-      "summary": "Recovery must handle unreadable post-swap database and reject stale same-experiment backups.",
-      "reason": "Recovery must handle unreadable post-swap database and reject stale same-experiment backups.",
-      "reviewed_commit_sha": "34c642db253bc8474a01a284bb4153608994c78a",
-      "evidence": "https://github.com/reeahna/ai-trading-team/pull/110#issuecomment-7719777328",
+      "summary": "Hold; changes required.",
+      "reason": "Recovery fixed; stale rollback comparison excludes capital_events and meta, risking loss of subsequent writes.",
+      "reviewed_commit_sha": "c757711cec722feadbaa9d189821ed8f99cad9a5",
+      "evidence": "https://github.com/reeahna/ai-trading-team/pull/110#issuecomment-7719912316",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false
     },
