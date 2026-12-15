@@ -436,10 +436,10 @@
       "reviewed_commit_sha": "e583b1f85cad7ec6361da6d07b00b9f32bda2bd6"
     },
     "trading-derivatives-exit-shadow-step": {
-      "summary": "Pre-lock shared output race",
-      "reason": "Pre-lock shared output race",
-      "reviewed_commit_sha": "f02f92452509c75e9dccde1d22602ace44b20d8a",
-      "evidence": "https://github.com/reeahna/derivatives-research/pull/6#issuecomment-7748561126",
+      "summary": "Approve PR6 research-only merge; exact-head static review cleared.",
+      "reason": "Pre-lock publication race fixed at 99f840e; no shared latest/status writes without lock. Two-process regression covers prior finding. SQLite snapshot and simulator failure independence preserved. 179 local tests reported, not independently run; no CI. No activation or spending.",
+      "reviewed_commit_sha": "99f840e31a5821feef59c073f80ebbe0bb8fde19",
+      "evidence": "https://github.com/reeahna/derivatives-research/pull/6#pullrequestreview-6359489178",
       "owner_decision_recorded": false,
       "status": "reviewed_recommendation"
     },
