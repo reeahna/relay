@@ -245,10 +245,10 @@
       "owner_decision": "Free-only confirmation recorded."
     },
     "trading-derivatives-mtf-backlog": {
-      "summary": "Hold screening.",
-      "reason": "Validate full calibration artifact, exact protocol and hurdle provenance; full calibration evidence pending.",
-      "reviewed_commit_sha": "016dc155c73044a7276591b43ded4c7f8f24cd33",
-      "evidence": "https://github.com/reeahna/derivatives-research/pull/2#issuecomment-7720463313",
+      "summary": "Accept reported calibration; hold screening pending runner fixes.",
+      "reason": "Reported synthetic calibration passes (5% familywise); runner artifact validation, hurdle provenance, drift sensitivity and merge conflict remain.",
+      "reviewed_commit_sha": "f98e39049e0c6c995faacf8a0af05048b0c316ee",
+      "evidence": "https://github.com/reeahna/derivatives-research/pull/2#issuecomment-7720653546",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false
     },
