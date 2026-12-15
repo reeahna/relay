@@ -236,18 +236,19 @@
       "status": "reviewed_recommendation"
     },
     "trading-derivatives-data-collector": {
-      "summary": "Static code cleared; verify actual free-only account before one-bar probe; report gaps as incomplete.",
-      "reason": "Static code cleared; verify actual free-only account before one-bar probe; report gaps as incomplete.",
+      "summary": "Proceed under existing conditional approval.",
+      "reason": "Owner confirmed no payment method; pricing and code checks previously cleared. Start one-bar probe, stop on unexpected charges or limits.",
       "reviewed_commit_sha": "3b48417fcb458c7b467ebfe2642b1e06fced68a1",
       "evidence": "https://github.com/reeahna/derivatives-research/pull/1#issuecomment-7719779828",
       "status": "reviewed_recommendation",
-      "owner_decision_recorded": false
+      "owner_decision_recorded": true,
+      "owner_decision": "Free-only confirmation recorded."
     },
     "trading-derivatives-mtf-backlog": {
-      "summary": "Hold; changes required.",
-      "reason": "Screening primitives improved; validated loader, fixed universe/calendar, full pass criteria and input validation remain before screening.",
-      "reviewed_commit_sha": "979e54b731bceac36cb1ee2e6662c9cff8831a78",
-      "evidence": "https://github.com/reeahna/derivatives-research/pull/2#issuecomment-7719912932",
+      "summary": "Hold screening; calibrate before real data.",
+      "reason": "Preregister synthetic calibration with independent seeds and familywise error; enforce complete universe, hurdle provenance and unrounded verdicts before screening.",
+      "reviewed_commit_sha": "997b64cc97d5431df16ca0f7c30c1d23fab475f8",
+      "evidence": "https://github.com/reeahna/derivatives-research/pull/2#issuecomment-7720332296",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false
     },
@@ -260,10 +261,10 @@
       "owner_decision_recorded": false
     },
     "trading-pr-110": {
-      "summary": "Hold; changes required.",
-      "reason": "Recovery fixed; stale rollback comparison excludes capital_events and meta, risking loss of subsequent writes.",
-      "reviewed_commit_sha": "c757711cec722feadbaa9d189821ed8f99cad9a5",
-      "evidence": "https://github.com/reeahna/ai-trading-team/pull/110#issuecomment-7719912316",
+      "summary": "Approve dormant foundation merge only.",
+      "reason": "Full migrated digest protects capital/meta/period; reported 2647 tests. Crash-safe manifest and quiescent cutover rehearsal required before activation, not this dormant merge.",
+      "reviewed_commit_sha": "16ac5765c64f6d2c75c83153b2d57df344aed4ec",
+      "evidence": "https://github.com/reeahna/ai-trading-team/pull/110#issuecomment-7720331722",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false
     },
