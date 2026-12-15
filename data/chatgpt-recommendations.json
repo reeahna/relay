@@ -130,8 +130,8 @@
       "owner_decision": "Merge verified; prior CI gate not independently verified."
     },
     "bulletin-pr-174": {
-      "summary": "Merge verified; deployment reported healthy. Validate first recycle.",
-      "reason": "Prior fork review cleared at cff4793; owner approved conditional deployment.",
+      "summary": "Merge and six CI jobs verified; reported production recycle validation complete.",
+      "reason": "Reported two real memory-driven web-worker restarts with health checks 200, normal scheduled imports. Gradual onboarding remains a separate owner decision; Render telemetry not independently accessed.",
       "reviewed_commit_sha": "cff47932bf0f9d4056c64ac045d46338d9831637",
       "evidence": "https://github.com/reeahna/web_scraping_event_application/pull/174#issuecomment-7715620870",
       "owner_decision_recorded": true,
