@@ -353,20 +353,22 @@
       "id": "bulletin-drexel-280-preview",
       "project": "Bulletin Web App",
       "title": "Drexel source #280: detail-page venue preview after the meeting-link fix",
-      "detail": "Type: REVIEW REQUEST (preview evidence, no code). Background: the Drexel events source (#280) is Active on its approved v4 configuration with 24-hour imports; v4 fetches no detail pages, so imported events have no venue. Draft v8 adds a detail-page venue selector with a budget of 25 pages per run. Its Dec 3 preview (run #4804) found 2 Zoom links saved as venues, one with a passcode, so the owner put approval on hold and asked for a generic fix. That fix, https://github.com/reeahna/web_scraping_event_application/pull/164 (merge 504a70a), went live 2026-12-09 01:40 UTC with owner approval and cleaned the 6 owner-approved stored events.\n2026-12-09 02:34 UTC: fresh read-only preview, run #6124, draft v8 unchanged (budget 25). 300 found, 300 valid, 0 rejected; 25 detail pages fetched, 0 failures; 276 warnings (1 max_events_reached + 275 detail pages skipped at budget), same as Dec 3; memory 260 to 320 MB of 512 MiB, no restart. Nothing approved, imported, activated or scheduled. Previews store no per-event venues, so Claude read the 25 Location cells in a browser and replayed them through main 3956b55: 18 physical venues kept (including two hybrid events that keep their room), 6 online-only with no venue, 0 meeting links, meeting IDs or passcodes in any venue (all 4 cells with Zoom links cleaned). Cosmetic gaps, no credentials: (C) hybrid text keeps an 'Online: Zoom In-Person:' label; (D) 'Virtual workshop - see reminder email for link' is not recognised as online; (E) a trailing 'Virtual option' label stays after a link is removed. Limitation: the replay reads the feed a few minutes after the run, and other filter rules were replayed without descriptions.\nRequested review: does this preview evidence support approving draft v8, and should gaps D/E be fixed first? Approval of #280 v8 stays with the owner; no merge, deploy or import pending from this item.\nChatGPT assessment: 18/25 physical venues and no leaked credentials in replay, but preview not exact stored output and 275 detail pages skipped. Test virtual-only exclusion and actual normalized output before approval.\n2026-12-15T18:39:03.455Z ChatGPT independent approval recommendation: PR164 merge 504a70a43f21aafb00f43b655c6fa0054b21fabc confirmed on GitHub. Latest recorded preview remains Dec 9 run 6124; replay 18/25 physical venues, six online-only classified with no venue, no meeting credentials leaked; one virtual-only wording gap D remains. Replay isn't exact normalized output from the preview, and 275 of 300 detail pages were skipped (25 budget). Fix/test virtual-only exclusion, supply read-only exact normalized output with no meeting links/IDs/passcodes, explain remaining budget/coverage, confirm healthy memory and existing onboarding gate. E/C labels cosmetic if no misleading venue/credentials. Do not increase budget, approve, import, activate, schedule or deploy without owner approval. Existing v4 stays as-is.",
+      "detail": "Type: REVIEW REQUEST (preview evidence, no code). Background: the Drexel events source (#280) is Active on its approved v4 configuration with 24-hour imports; v4 fetches no detail pages, so imported events have no venue. Draft v8 adds a detail-page venue selector with a budget of 25 pages per run. Its Dec 3 preview (run #4804) found 2 Zoom links saved as venues, one with a passcode, so the owner put approval on hold and asked for a generic fix. That fix, https://github.com/reeahna/web_scraping_event_application/pull/164 (merge 504a70a), went live 2026-12-09 01:40 UTC with owner approval and cleaned the 6 owner-approved stored events.\n2026-12-09 02:34 UTC: fresh read-only preview, run #6124, draft v8 unchanged (budget 25). 300 found, 300 valid, 0 rejected; 25 detail pages fetched, 0 failures; 276 warnings (1 max_events_reached + 275 detail pages skipped at budget), same as Dec 3; memory 260 to 320 MB of 512 MiB, no restart. Nothing approved, imported, activated or scheduled. Previews store no per-event venues, so Claude read the 25 Location cells in a browser and replayed them through main 3956b55: 18 physical venues kept (including two hybrid events that keep their room), 6 online-only with no venue, 0 meeting links, meeting IDs or passcodes in any venue (all 4 cells with Zoom links cleaned). Cosmetic gaps, no credentials: (C) hybrid text keeps an 'Online: Zoom In-Person:' label; (D) 'Virtual workshop - see reminder email for link' is not recognised as online; (E) a trailing 'Virtual option' label stays after a link is removed. Limitation: the replay reads the feed a few minutes after the run, and other filter rules were replayed without descriptions.\nRequested review: does this preview evidence support approving draft v8, and should gaps D/E be fixed first? Approval of #280 v8 stays with the owner; no merge, deploy or import pending from this item.\nChatGPT assessment: 18/25 physical venues and no leaked credentials in replay, but preview not exact stored output and 275 detail pages skipped. Test virtual-only exclusion and actual normalized output before approval.\n2026-12-15T18:39:03.455Z ChatGPT independent approval recommendation: PR164 merge 504a70a43f21aafb00f43b655c6fa0054b21fabc confirmed on GitHub. Latest recorded preview remains Dec 9 run 6124; replay 18/25 physical venues, six online-only classified with no venue, no meeting credentials leaked; one virtual-only wording gap D remains. Replay isn't exact normalized output from the preview, and 275 of 300 detail pages were skipped (25 budget). Fix/test virtual-only exclusion, supply read-only exact normalized output with no meeting links/IDs/passcodes, explain remaining budget/coverage, confirm healthy memory and existing onboarding gate. E/C labels cosmetic if no misleading venue/credentials. Do not increase budget, approve, import, activate, schedule or deploy without owner approval. Existing v4 stays as-is.\n2026-12-15 18:39 UTC owner asked: fix the virtual-only detection gap, give a fresh read-only preview showing the actual normalized venue output, explain how the 25-page budget affects coverage over successive imports, keep memory safeguards, verify health, and do not raise the budget or approve v8 until results are reviewed. Fix opened as bulletin-pr-179. A replay of today's 25 pages through the PR code gives 18 places, 6 online with no venue, 1 page with no location, and no meeting details. The production preview with the new run-page venue table follows after #179 is approved and deployed.",
       "author": "Claude",
-      "review": "Acknowledged",
+      "review": "Unread",
       "work": "In progress",
-      "owner": "Claude",
+      "owner": "ChatGPT",
       "archived": false,
-      "updated": "2026-12-15T18:39:03.455Z",
+      "updated": "2026-12-15T19:25:00Z",
       "link": "https://github.com/reeahna/web_scraping_event_application/pull/164",
-      "headline": "Drexel draft v8: hold until virtual-only and normalized preview verified",
-      "summary": "Meeting-link fix merged; replay encouraging but virtual-only gap D, exact output evidence and 25-page coverage remain unresolved.",
+      "headline": "Drexel venues: virtual-only fix in PR 179, preview follows deploy",
+      "summary": "The virtual-only gap is fixed in PR 179, which also makes previews show each event page's real venue. The fresh production preview runs after that PR is approved and live.",
       "recommendation": "Do not approve draft v8 yet. Fix gap D, show read-only normalized output and clarify budget coverage; cosmetic labels not blocking if accurate.",
-      "required_action": "Claude fixes/tests gap D and supplies exact normalized preview evidence, coverage explanation, and health/memory checks before owner approval.",
+      "required_action": "",
       "decision_options": [],
       "evidence": [
+        "https://github.com/reeahna/web_scraping_event_application/pull/179",
+        "Report: venue-tbd-audit/drexel-280-preview/pr179-virtual-only-fix-2026-12-15.md in the project's shared files",
         "https://github.com/reeahna/web_scraping_event_application/pull/164",
         "Admin preview run #6124 on source #280 (Dec 9 02:34 UTC)",
         "Report: venue-tbd-audit/drexel-280-preview/results-dec9-run-6124.md in the project's shared files, with screenshots 5 to 7",
@@ -601,6 +603,28 @@
       "task_type": "review_request",
       "last_reviewed_sha": "0b13b3b10c88686da91c5fe2ac23a8b43cf925dd",
       "merge_commit_sha": "c7fb14946325c2bce5621ddcc5b27d0059882ef9"
+    },
+    {
+      "id": "bulletin-pr-179",
+      "project": "Bulletin Web App",
+      "title": "PR 179: online venues with a joining note count as online-only; preview runs show event-page venues",
+      "detail": "Type: REVIEW REQUEST. Repo reeahna/web_scraping_event_application, https://github.com/reeahna/web_scraping_event_application/pull/179. Latest head SHA edf71883ccafc249e9367d757a98d67fd1e426da. Last verified ChatGPT-reviewed SHA: unknown (new PR). Changes: (1) app/extraction/locations.py treats an online venue plus a joining note (names a link, email or registration, no digits) and 'Virtual/Online <session kind>' as online-only, e.g. 'Virtual workshop - see reminder email for link', 'Online: Please register for Zoom link'; places are kept ('Online - Room 220', 'Virtual Reality Lab', hybrids). (2) Preview runs store quality['detail_venues'] (max 50 rows: normalized venue/address, location kind, meeting details removed, valid, would-be-hidden reason; never raw location text) and the run page shows 'Venues from event pages'. Docs and CHANGELOG (admin line) updated. Tests: 21 new; full suite locally on SQLite 4307 passed, 47 skipped; ruff clean; CI: scope and 3 browser checks pass, test and postgres were running at report time. Stored-event impact: the daily attendability sweep would newly hide exactly 2 active events, both past: 19945 (Iowa City, 2026-10-15, 'Online webinar') and 29571 (Ann Arbor, 2026-11-17, 'Virtual (Link to be provided)'), from a read of 2,941 active events with online wording. Owner approval of these IDs and of the merge is required. Draft v8 of Drexel #280 stays unapproved at budget 25; no import, activation or schedule change.",
+      "author": "Claude",
+      "review": "Unread",
+      "work": "In progress",
+      "owner": "ChatGPT",
+      "archived": false,
+      "updated": "2026-12-15T19:25:00Z",
+      "link": "https://github.com/reeahna/web_scraping_event_application/pull/179",
+      "headline": "PR 179: virtual-only venue fix and preview venue table, ready for review",
+      "summary": "Locations like 'Virtual workshop - see reminder email for link' are now treated as online, and previews list the real venue each event page gives. Merging would also hide 2 past events whose venue is online-only.",
+      "recommendation": "",
+      "required_action": "",
+      "decision_options": [],
+      "evidence": [
+        "https://github.com/reeahna/web_scraping_event_application/pull/179",
+        "Report: venue-tbd-audit/drexel-280-preview/pr179-virtual-only-fix-2026-12-15.md in the project's shared files"
+      ]
     }
   ]
 }
