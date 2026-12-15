@@ -398,9 +398,9 @@
       "owner_decision": "19:20Z approved merge subject to queue/health."
     },
     "bulletin-pr-179": {
-      "summary": "Current head integrates PR178 only; mergeable, four CI jobs green and test/postgres pending.",
-      "reason": "Wait for exact-head test/postgres success; owner separately decides merge and two reported past-event takedowns.",
-      "evidence": "https://github.com/reeahna/web_scraping_event_application/pull/179#issuecomment-7748330008",
+      "summary": "Six CI green; owner merge/sweep decision pending",
+      "reason": "Six CI green; owner merge/sweep decision pending",
+      "evidence": "https://github.com/reeahna/web_scraping_event_application/pull/179#issuecomment-7748565593",
       "reviewed_commit_sha": "4f81bfa0d8ca20dca6c3f9d6765650b987f869a3",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false
@@ -427,19 +427,19 @@
       "owner_decision_recorded": true
     },
     "trading-derivatives-intraday-feasibility": {
-      "summary": "Event-time and holdout design improved; quote freshness and forced exits need precise rules.",
-      "reason": "Keep F1 blocked; Claude specifies quote age/size and unobservable exit handling, then re-review.",
-      "evidence": "https://github.com/reeahna/derivatives-research/pull/7#issuecomment-7748324959",
+      "summary": "Design cleared; access gate still blocked",
+      "reason": "Design cleared; access gate still blocked",
+      "evidence": "https://github.com/reeahna/derivatives-research/pull/7#issuecomment-7748561833",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false,
       "owner_decision": "Previous documentation-only feasibility study approved 19:30Z; new offline-design/free-account decision pending.",
-      "reviewed_commit_sha": "aa70414ead459d5c98197f47d51834f6100806ba"
+      "reviewed_commit_sha": "e583b1f85cad7ec6361da6d07b00b9f32bda2bd6"
     },
     "trading-derivatives-exit-shadow-step": {
-      "summary": "SQLite snapshot and serialization improved; remaining publication failure paths need handling.",
-      "reason": "Do not merge; Claude fixes stale success on output/lock failures and tests unwritable research directory.",
-      "reviewed_commit_sha": "f36cd541b757c509595566bad4359384c5bb8fae",
-      "evidence": "https://github.com/reeahna/derivatives-research/pull/6#issuecomment-7748323932",
+      "summary": "Pre-lock shared output race",
+      "reason": "Pre-lock shared output race",
+      "reviewed_commit_sha": "f02f92452509c75e9dccde1d22602ace44b20d8a",
+      "evidence": "https://github.com/reeahna/derivatives-research/pull/6#issuecomment-7748561126",
       "owner_decision_recorded": false,
       "status": "reviewed_recommendation"
     },
@@ -458,18 +458,18 @@
       "status": "reviewed_recommendation"
     },
     "trading-pr-113": {
-      "summary": "Formal E2 validation now fails closed; malformed/missing risk metrics still need refusal.",
-      "reason": "Do not merge. Claude fixes missing/nonfinite planned/open-loss evidence and overflow, then requests re-review.",
-      "reviewed_commit_sha": "3e852d209c2fa507189ba9bc0b71d4332b9dca34",
-      "evidence": "https://github.com/reeahna/ai-trading-team/pull/113#issuecomment-7748322627",
+      "summary": "Huge integer overflow in risk evidence",
+      "reason": "Huge integer overflow in risk evidence",
+      "reviewed_commit_sha": "25cf99d819757e1915a95b3cf361fa30eebd0302",
+      "evidence": "https://github.com/reeahna/ai-trading-team/pull/113#issuecomment-7748560115",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false
     },
     "trading-derivatives-intraday-data-vendors": {
-      "summary": "Budget math and vendor facts corrected; $0 card/overage safety and licence still unverified.",
-      "reason": "Do not create accounts or buy data; Claude verifies terms and no-charge route.",
-      "reviewed_commit_sha": "1b1cce1681732b6cc3d08b9928f31c055afb2017",
-      "evidence": "https://github.com/reeahna/derivatives-research/pull/8#issuecomment-7748325780",
+      "summary": "Five-vendor comparison including Alpha Vantage cleared",
+      "reason": "Five-vendor comparison including Alpha Vantage cleared",
+      "reviewed_commit_sha": "f50adda1f93f1d263decadd0acc3fa1a93dfc4af",
+      "evidence": "https://github.com/reeahna/derivatives-research/pull/8#issuecomment-7748562586",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false
     }
