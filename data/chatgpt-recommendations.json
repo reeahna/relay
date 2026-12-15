@@ -461,10 +461,10 @@
       "status": "reviewed_recommendation"
     },
     "trading-pr-113": {
-      "summary": "Huge integer overflow in risk evidence",
-      "reason": "Huge integer overflow in risk evidence",
-      "reviewed_commit_sha": "25cf99d819757e1915a95b3cf361fa30eebd0302",
-      "evidence": "https://github.com/reeahna/ai-trading-team/pull/113#issuecomment-7748560115",
+      "summary": "Static clearance for dormant E2 research code, conditional on CI and owner merge decision.",
+      "reason": "Huge-int risk evidence now fails closed. E2 formal experimentation and holdout remain blocked pending separately reviewed model. Exact-head GitHub CI absent.",
+      "reviewed_commit_sha": "b7bee5f76ee29229ac22ab7c44ae4568c8e9e0ac",
+      "evidence": "https://github.com/reeahna/ai-trading-team/pull/113#pullrequestreview-6360846404",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false
     },
@@ -479,10 +479,10 @@
       "merge_commit_sha": "2d6ceeecaee5d0d2b826a057e5414ce95076c29f"
     },
     "trading-derivatives-massive-terms-pr9": {
-      "summary": "Hold F1 until CME non-display rights and all fees are explicitly cleared.",
-      "reason": "CME historical definition >=8h does not waive the separate direct-licence requirement for non-display use (sections 4.2, 6.1(j)). Automated replay/simulated P&L may qualify. No-card and non-professional classification do not remove potential invoice exposure.",
-      "reviewed_commit_sha": "97aaff1ea1f54400687a9244d90476327d7b8f77",
-      "evidence": "https://github.com/reeahna/derivatives-research/pull/9#pullrequestreview-6359545768",
+      "summary": "Documentation PR9 cleared; hold F1 pending written licence/fee confirmation.",
+      "reason": "CME historical classification does not waive non-display restrictions; no-card status unverified for Futures Basic. Signup inspection may stop before accepting terms. No account/data/spend.",
+      "reviewed_commit_sha": "a4b0a9dfb201daa70874158ce98ab13d2e87d94b",
+      "evidence": "https://github.com/reeahna/derivatives-research/pull/9#pullrequestreview-6360842409",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false
     }
