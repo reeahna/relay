@@ -184,12 +184,12 @@
       "evidence": "https://github.com/reeahna/relay/blob/main/data/projects/bulletin/inbox.json"
     },
     "bulletin-pr-167": {
-      "summary": "Approve Columbia SC separately, one deployment at a time.",
-      "reason": "Eight-source approved package only; exact head CI green/current main. PR176 health reported stable, monitor after merge; no activation/import/schedule authorization.",
+      "summary": "Verified merge; follow up production health before any next deployment.",
+      "reason": "Exact reviewed head merged. Separate controlled owner merge authorization not located in the inspected Relay record; do not infer approval. No activation/import authority.",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false,
       "reviewed_commit_sha": "b28c619e0fd5df4c610042ab63b77aec380169a5",
-      "evidence": "https://github.com/reeahna/web_scraping_event_application/pull/167#issuecomment-7746613917"
+      "evidence": "https://github.com/reeahna/web_scraping_event_application/pull/167"
     },
     "bulletin-pr-155": {
       "summary": "Update branch and rerun full CI.",
@@ -216,11 +216,11 @@
       "evidence": "https://github.com/reeahna/ai-trading-team/actions/runs/49576775776"
     },
     "bulletin-drexel-280-preview": {
-      "summary": "Hold draft v8 pending PR179 corrections and fresh exact preview.",
-      "reason": "Owner requested fixes and evidence, not approval. PR179 has review findings; post-deploy preview must show actual cleaned venue/address and online exclusion, 25-page coverage across imports and memory. v4 active; no budget increase.",
+      "summary": "Do not approve Drexel v8 yet.",
+      "reason": "After separate PR179 approval/deploy, exact fresh read-only normalized preview at budget 25, coverage across successive imports, healthy memory and no meeting details. No import or activation.",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false,
-      "evidence": "https://github.com/reeahna/web_scraping_event_application/pull/179#issuecomment-7746617538"
+      "evidence": "https://github.com/reeahna/web_scraping_event_application/pull/179#issuecomment-7747451495"
     },
     "bulletin-pr-172-import-verification": {
       "summary": "Verification complete; Clemson recovery failed.",
@@ -313,12 +313,13 @@
       "owner_decision_recorded": true
     },
     "trading-pr-112": {
-      "summary": "Approve one isolated exact-head manual test run; conditional merge if green and explicitly authorized.",
-      "reason": "Prior malformed-equity and source key findings fixed; regressions cover false and true breaches. No current GitHub CI: only owner-authorized run on exact SHA. Never activate E2 or change account/credentials/risk rules.",
+      "summary": "Verified approved merge; E2 remains dormant.",
+      "reason": "Exact-head isolated CI workflow and merged head independently confirmed. Further activation, account, credentials and owner resume separately gated.",
       "reviewed_commit_sha": "18cfeaefe69169f06ca1d16c20452d4faab3a697",
-      "evidence": "https://github.com/reeahna/ai-trading-team/pull/112#issuecomment-7746611623",
+      "evidence": "https://github.com/reeahna/ai-trading-team/actions/runs/49625688385",
       "status": "reviewed_recommendation",
-      "owner_decision_recorded": false
+      "owner_decision_recorded": true,
+      "owner_decision": "19:18Z test run then merge if green."
     },
     "trading-derivatives-mtf-screening": {
       "summary": "Screen completed; preserve failed result and close family.",
@@ -354,12 +355,13 @@
       "owner_decision": "Owner approved PR176 controlled deployment."
     },
     "bulletin-pr-177": {
-      "summary": "Approve controlled PR177 merge, sequentially with Columbia.",
-      "reason": "New head integrates reviewed PR176 only, main current, applicable CI passed. Protects unseen events and diagnoses failure; production import still needs verifying.",
+      "summary": "Approved merge verified; Clemson follow-up remains.",
+      "reason": "Exact reviewed head merged; reported deployment health stable; next scheduled import must expose unread page and establish coverage, no restoration claim.",
       "reviewed_commit_sha": "8ab20eb2cf79ab39e4d60ddd0856ec9d21d7dfd4",
-      "evidence": "https://github.com/reeahna/web_scraping_event_application/pull/177#issuecomment-7746621187",
-      "owner_decision_recorded": false,
-      "status": "reviewed_recommendation"
+      "evidence": "https://github.com/reeahna/web_scraping_event_application/pull/177",
+      "owner_decision_recorded": true,
+      "status": "reviewed_recommendation",
+      "owner_decision": "19:19Z approved merge."
     },
     "trading-derivatives-next-research": {
       "summary": "Owner approved research direction.",
@@ -387,18 +389,19 @@
       "owner_decision": "PR4 results-only merge approved."
     },
     "bulletin-pr-178": {
-      "summary": "Code cleared; wait for exact-head CI before owner approval.",
-      "reason": "Prior link validation defects addressed with tests; retention cleanup added. Migration/deploy verification and separate proxy-chain approval remain.",
-      "evidence": "https://github.com/reeahna/web_scraping_event_application/pull/178#issuecomment-7746681665",
-      "reviewed_commit_sha": "c738b160f9b36571b42fff99ba81c6cb8e7452a8",
+      "summary": "New integrated SHA code cleared; wait for exact-head CI and Columbia deployment gate.",
+      "reason": "Claude waits for exact-head CI and Columbia deployment health/slot; verify migration/health after approved merge. Keep proxy hops 0.",
+      "evidence": "https://github.com/reeahna/web_scraping_event_application/pull/178#issuecomment-7747490253",
+      "reviewed_commit_sha": "f32dee18a68f024a7e85a8026c721bcc66639bbc",
       "status": "reviewed_recommendation",
-      "owner_decision_recorded": false
+      "owner_decision_recorded": true,
+      "owner_decision": "19:20Z approved merge subject to queue/health."
     },
     "bulletin-pr-179": {
-      "summary": "Hold PR179 pending hybrid preservation and accurate preview labels.",
-      "reason": "Reported two active past events would be hidden; rerun exact impact after fix, owner must approve sweep/merge. Keep Drexel v8 held until read-only production preview, budget coverage and health verified.",
-      "evidence": "https://github.com/reeahna/web_scraping_event_application/pull/179#issuecomment-7746617538",
-      "reviewed_commit_sha": "edf71883ccafc249e9367d757a98d67fd1e426da",
+      "summary": "Exact head code cleared; integration and fresh sweep inventory before owner approval.",
+      "reason": "Claude integrates current main and reruns tests; re-review new SHA. Reconfirm exact production takedown IDs then present owner merge/sweep decision. Deploy sequentially; Drexel stays held.",
+      "evidence": "https://github.com/reeahna/web_scraping_event_application/pull/179#issuecomment-7747451495",
+      "reviewed_commit_sha": "28c583d59e6be7c7fbcaa82b379d0a6f2b94f6af",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false
     },
@@ -417,18 +420,41 @@
       "owner_decision_recorded": true
     },
     "trading-derivatives-exit-shadow-followup": {
-      "summary": "Continue forward shadow, review read-only integration.",
-      "reason": "Owner approved continued shadow; report 0/30 currently, no conclusions. Ensure no ledger writes/strategy activation; full snapshot hash and coverage.",
-      "evidence": "https://github.com/reeahna/derivatives-research/pull/5",
+      "summary": "Continue already approved shadow; PR6 changes requested.",
+      "reason": "No activation, 0/30 closed; verified matching input and successful scheduled run required.",
+      "evidence": "https://github.com/reeahna/derivatives-research/pull/6#issuecomment-7747453213",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": true
     },
     "trading-derivatives-intraday-feasibility": {
-      "summary": "Compare genuinely intraday options and futures research data feasibility, documentation only.",
-      "reason": "Both tested daily-bar hypothesis families failed; delayed EOD options data cannot establish day-trading execution. Continue existing evidence collection/shadow in parallel; document free data timestamps, depth/cost, instrument constraints and modeling before separately approved trial. No spend, API calls, new data, activation or risk changes.",
-      "evidence": "https://github.com/reeahna/derivatives-research/blob/main/docs/RESEARCH_BACKLOG.md",
+      "summary": "Approve only bounded design/zero-cost data-access verification for isolated offline NES research, not trading.",
+      "reason": "CME confirms smaller contract; Massive documents free delayed trade bars, but actual NES coverage/execution not verified; modeled stops do not cap loss, margin and notional dwarf $250. No broker account, paid plan, capital/risk changes, strategies, holdout or trading; test preregistration and data budget separately.",
+      "evidence": "https://www.cmegroup.com/markets/equities/sp/e-nano-sandp-500/specs ; https://massive.com/docs/rest/futures/aggregates?assetClass=futures&license=personal&name=futures_basic",
       "status": "reviewed_recommendation",
-      "owner_decision_recorded": false
+      "owner_decision_recorded": false,
+      "owner_decision": "Previous documentation-only feasibility study approved 19:30Z; new offline-design/free-account decision pending."
+    },
+    "trading-derivatives-exit-shadow-step": {
+      "summary": "Changes requested; do not merge PR6 yet.",
+      "reason": "Claude fixes input/config/output alignment, copy and sim success gates, stale output handling, adds wrapper tests and requests re-review. Owner merge approval after clearance.",
+      "reviewed_commit_sha": "87bb2cdbb53fbd175c4f3a4eee49016186ed9377",
+      "evidence": "https://github.com/reeahna/derivatives-research/pull/6#issuecomment-7747453213",
+      "owner_decision_recorded": false,
+      "status": "reviewed_recommendation"
+    },
+    "bulletin-pr-167-deploy-followup": {
+      "summary": "Verify Columbia post-merge health before PR178.",
+      "reason": "Sequential memory/deploy safety and no automatic source activation.",
+      "evidence": "https://github.com/reeahna/web_scraping_event_application/pull/167",
+      "owner_decision_recorded": false,
+      "status": "reviewed_recommendation"
+    },
+    "bulletin-pr-177-clemson-followup": {
+      "summary": "Wait for scheduled Clemson run; diagnose reason and verify coverage.",
+      "reason": "PR177 provides diagnostic/protection, not restoration.",
+      "evidence": "https://github.com/reeahna/web_scraping_event_application/pull/177",
+      "owner_decision_recorded": false,
+      "status": "reviewed_recommendation"
     }
   }
 }
