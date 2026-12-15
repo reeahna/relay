@@ -245,10 +245,10 @@
       "owner_decision": "Free-only confirmation recorded."
     },
     "trading-derivatives-mtf-backlog": {
-      "summary": "Accept reported calibration; hold screening pending runner fixes.",
-      "reason": "Reported synthetic calibration passes (5% familywise); runner artifact validation, hurdle provenance, drift sensitivity and merge conflict remain.",
-      "reviewed_commit_sha": "f98e39049e0c6c995faacf8a0af05048b0c316ee",
-      "evidence": "https://github.com/reeahna/derivatives-research/pull/2#issuecomment-7720653546",
+      "summary": "Approve offline research PR merge.",
+      "reason": "V4 calibration and runner cleared for offline screening using reviewed artifact after complete backfill and frozen hurdle; no holdout or activation.",
+      "reviewed_commit_sha": "07e7e58c24b82d7f06b4e0d5e22817af86dc807a",
+      "evidence": "https://github.com/reeahna/derivatives-research/pull/2#issuecomment-7721124562",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false
     },
@@ -280,10 +280,17 @@
       "status": "reviewed_recommendation"
     },
     "trading-pr-110-monitor-deployment": {
-      "summary": "Approve controlled monitor deployment after compatibility rehearsal; no migration or activation.",
-      "reason": "Foundation merged; deployment separately gated.",
+      "summary": "Accept reported deployment.",
+      "reason": "Deployment evidence accepted as reported; E1 fingerprint and heartbeat healthy, first attempt rolled back. Follow up account.match next shift.",
+      "reviewed_commit_sha": "87f63ae13c4ccfc08073e916866e2ef4594d56e3",
+      "evidence": "https://github.com/reeahna/ai-trading-team/pull/110#issuecomment-7721125325",
       "status": "reviewed_recommendation",
-      "owner_decision_recorded": false
+      "owner_decision_recorded": true
+    },
+    "trading-monitor-account-match-followup": {
+      "summary": "Verify next shift account match.",
+      "reason": "Deployment fingerprint matches E1; published match pending plans update.",
+      "status": "reviewed_recommendation"
     }
   }
 }
