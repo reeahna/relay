@@ -24,10 +24,10 @@
       "owner_decision_recorded": true
     },
     "trading-pr-test-workflow": {
-      "summary": "Approve merge; first run separately authorized.",
-      "reason": "Root-owned harness and guarded output verified; actual GitHub run unverified.",
+      "summary": "Workflow merged and first run verified.",
+      "reason": "Main-hosted manual workflow verify/tests/report jobs success; Relay reports exact PR112 clearance. No further dispatch authorized.",
       "reviewed_commit_sha": "6276cb95e20c6c002274c1dbfe6bf4b951301598",
-      "evidence": "https://github.com/reeahna/ai-trading-team/pull/105#issuecomment-7713928328",
+      "evidence": "https://github.com/reeahna/ai-trading-team/actions/runs/49576775776",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": true,
       "owner_decision": "Merge verified."
@@ -49,12 +49,13 @@
       "owner_decision_recorded": true
     },
     "agent-headquarters-pr-4-windows-collector": {
-      "summary": "Approve stage 2 VM creation after deciding environment and operator; do not conflate with approval to execute tests.",
-      "reason": "Static runner review finds the earlier issues addressed. Remaining runtime validation is what stage 2/3 are for.",
+      "summary": "Respect pause; keep draft and do not execute.",
+      "reason": "Stage 1 static code review recorded; actual Windows run absent. Avoid security changes or Mac mini workload; new owner approval required to resume.",
       "reviewed_commit_sha": "7fe7fbca673d04ed262a46fce7b07db9d06e56ca",
       "status": "reviewed_recommendation",
-      "owner_decision_recorded": false,
-      "evidence": "https://github.com/reeahna/agent-headquarters/pull/4#issuecomment-7715276460"
+      "owner_decision_recorded": true,
+      "evidence": "https://github.com/reeahna/agent-headquarters/pull/4#issuecomment-7715276460",
+      "owner_decision": "Pause Windows testing."
     },
     "trading-test-date-rot": {
       "summary": "Approve merging PR #106.",
@@ -179,29 +180,36 @@
       "owner_decision": "Owner deferred; reuse remains off."
     },
     "bulletin-pr-167": {
-      "summary": "Hold merge until production memory gate clears.",
-      "reason": "Prior town approval does not authorize deployment under current memory risk.",
+      "summary": "Hold deployment; data diff cleared.",
+      "reason": "Prior package approval does not lift current memory hold. Verify first production memory recycle, current-main integration and CI, then obtain explicit merge authorization.",
       "status": "reviewed_recommendation",
-      "owner_decision_recorded": false
+      "owner_decision_recorded": false,
+      "reviewed_commit_sha": "ad03ce767959f0bf467a6d34280044fd1a88cf24",
+      "evidence": "https://github.com/reeahna/web_scraping_event_application/pull/167#issuecomment-7744580323"
     },
     "bulletin-pr-155": {
-      "summary": "Update branch and rerun CI before re-review.",
-      "reason": "Prior review covers older SHA; no new clearance.",
+      "summary": "Update branch and rerun full CI.",
+      "reason": "Earlier review ec007835 cleared code but required current-main integration; current head unchanged and stale, not marked reviewed.",
       "status": "reviewed_recommendation",
-      "owner_decision_recorded": false
+      "owner_decision_recorded": false,
+      "reviewed_commit_sha": "ec007835c9c8820ede5189faef295e8ed98a50e9",
+      "evidence": "https://github.com/reeahna/web_scraping_event_application/pull/155#pullrequestreview-6161392997"
     },
     "bulletin-pr-156": {
-      "summary": "Complete calendar import tests and resolve merge conflict.",
-      "reason": "Owner manual tests and Claude branch integration both outstanding.",
+      "summary": "Complete calendar app imports; Claude resolves conflict in parallel.",
+      "reason": "Prior reviewed code resolved midnight bug, but real imports are unconfirmed and current branch conflicts. No merge.",
       "status": "reviewed_recommendation",
-      "owner_decision_recorded": false
+      "owner_decision_recorded": false,
+      "reviewed_commit_sha": "0be92f5b6dcb42d6c5702bdc19e435bb4021abf8",
+      "evidence": "https://github.com/reeahna/web_scraping_event_application/pull/156#pullrequestreview-6161393341"
     },
     "trading-pr-test-workflow-first-run": {
-      "summary": "Approve one controlled run after checking free minutes and selecting exact SHA.",
-      "reason": "Actual GitHub execution and Python 3.12 remain unverified.",
+      "summary": "One approved run completed; do not repeat without authorization.",
+      "reason": "GitHub verify/tests/report jobs all successful; trusted exact-8419aac clearance and test counts reported by Claude. No additional spending/run authorized.",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": true,
-      "owner_decision": "One run approved per Relay; no paid use."
+      "owner_decision": "One run approved per Relay; no paid use.",
+      "evidence": "https://github.com/reeahna/ai-trading-team/actions/runs/49576775776"
     },
     "bulletin-drexel-280-preview": {
       "summary": "Fix online-only wording gap D before approval; E cosmetic.",
@@ -210,23 +218,25 @@
       "owner_decision_recorded": false
     },
     "bulletin-pr-172-import-verification": {
-      "summary": "Verify next scheduled import.",
-      "reason": "Merge alone does not establish production recovery.",
-      "status": "reviewed_recommendation",
-      "owner_decision_recorded": false
-    },
-    "agent-headquarters-windows-test-plan": {
-      "summary": "Approve plan and cloud-only runner development.",
-      "reason": "Approve cloud-only runner development with synthetic data; require mandatory fail-closed tests reproduced before clearance, verify VM isolation (no shared folders/clipboard or host credentials), snapshot and cleanup. VM creation and execution separately gated.",
+      "summary": "Verification complete; Clemson recovery failed.",
+      "reason": "Reported scheduled run stopped after 200 events. PR177 must mark incomplete correctly; verify subsequent import coverage before declaring recovery.",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": true,
-      "owner_decision": "Stage 1 approved only."
+      "evidence": "https://github.com/reeahna/web_scraping_event_application/pull/177"
+    },
+    "agent-headquarters-windows-test-plan": {
+      "summary": "Pause as requested; keep host security intact.",
+      "reason": "No approved viable isolated Windows runtime now. Leave PR4 draft; only resume with a new owner-approved method.",
+      "status": "reviewed_recommendation",
+      "owner_decision_recorded": true,
+      "owner_decision": "Pause Windows testing."
     },
     "bulletin-pr-175-deploy-verification": {
-      "summary": "Verify health before next deployment.",
-      "reason": "Sequential deployment gate.",
+      "summary": "Close deployment verification based on reported evidence.",
+      "reason": "GitHub merge verified and Relay reports healthy production sweep; independent Render logs unavailable.",
       "status": "reviewed_recommendation",
-      "owner_decision_recorded": false
+      "owner_decision_recorded": true,
+      "evidence": "https://github.com/reeahna/web_scraping_event_application/pull/175"
     },
     "trading-derivatives-simulator": {
       "summary": "Approved merge verified; offline simulator only.",
@@ -236,16 +246,16 @@
       "status": "reviewed_recommendation"
     },
     "trading-derivatives-data-collector": {
-      "summary": "Proceed now under existing approval; no further owner approval.",
-      "reason": "Current main re-reviewed; collector cleared, no-card confirmation recorded. Run explicit one-bar probe then approved daily backfill within caps; report actual coverage and gaps.",
-      "reviewed_commit_sha": "81a70d3fa39d805034d2aa4ced7b95de5562b335",
-      "evidence": "https://github.com/reeahna/derivatives-research/pull/2#issuecomment-7722228970",
+      "summary": "Continue existing daily collection only.",
+      "reason": "Approved daily-bar backfill finished; gap recorded, no further backfill; keep caps/reserve and $0. Gate C remains pending.",
+      "reviewed_commit_sha": "3b48417fcb458c7b467ebfe2642b1e06fced68a1",
+      "evidence": "https://github.com/reeahna/derivatives-research/pull/1#issuecomment-7719779828",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": true
     },
     "trading-derivatives-mtf-backlog": {
-      "summary": "Merge verified; offline screening only after backfill.",
-      "reason": "V4 calibration and runner cleared for offline screening using reviewed artifact after complete backfill and frozen hurdle; no holdout or activation.",
+      "summary": "Code and backfill milestones completed.",
+      "reason": "PR2/3 merged; one-time backfill complete with documented gap. Screening decision tracked separately.",
       "reviewed_commit_sha": "07e7e58c24b82d7f06b4e0d5e22817af86dc807a",
       "evidence": "https://github.com/reeahna/derivatives-research/pull/2#issuecomment-7721124562",
       "status": "reviewed_recommendation",
@@ -287,37 +297,58 @@
       "owner_decision_recorded": true
     },
     "trading-monitor-account-match-followup": {
-      "summary": "Verify next shift account match.",
-      "reason": "Deployment fingerprint matches E1; published match pending plans update.",
-      "status": "reviewed_recommendation"
+      "summary": "Follow-up complete; E1 account match verified.",
+      "reason": "Published monitor heartbeat 17:54:59Z and fresh plans, match=true, read_ok=true, Healthchecks ok; no E2 activation.",
+      "status": "reviewed_recommendation",
+      "evidence": "https://github.com/reeahna/ai-trading-team/blob/claude/monitor-log/monitor/service/status.json",
+      "owner_decision_recorded": true
     },
     "trading-pr-112": {
-      "summary": "Hold merge; changes required.",
-      "reason": "Validate completed exchange sessions and owner resume boundary; decide cancellation of working buys.",
-      "reviewed_commit_sha": "c4c9f8021e8024a67e116566cb60ba4ff92e21df",
-      "evidence": "https://github.com/reeahna/ai-trading-team/pull/112#issuecomment-7722302324",
+      "summary": "Hold merge; changes requested.",
+      "reason": "Completed-session gap fix addressed; owner approval for buys-only cancel recorded. New account-pin bypass and corruption/cancel-fill reconciliation findings. Manual workflow all jobs pass; Relay reports exact head clearance (2741/67), not independently read log. Owner-controlled resume separately required before activation.",
+      "reviewed_commit_sha": "8419aac2440eafe3a61542b7d94314cce3f2b343",
+      "evidence": "https://github.com/reeahna/ai-trading-team/pull/112#issuecomment-7744583849",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false
     },
     "trading-derivatives-mtf-screening": {
-      "summary": "Wait for remaining two symbols; then run registered screen.",
-      "reason": "PR3 merged; 36 credits and $0 reported, four symbols complete.",
+      "summary": "Approve the unchanged, preregistered v4 offline screen.",
+      "reason": "1,499/1,500 bars reported. The missing earliest SNAP bar is outside every registered 55-session signal lookback, including the first (index 1 onward). Keep all six symbols, gap record, frozen costs, fixed folds/calibration and sealed holdout; report all four sets, no activation.",
       "status": "reviewed_recommendation",
-      "evidence": "https://github.com/reeahna/derivatives-research/pull/2#issuecomment-7722228970"
+      "evidence": "https://github.com/reeahna/derivatives-research/blob/86fea54b03519b759bb2ea45869ebab3502f4783/src/dt_research/research/mtf_screen.py",
+      "owner_decision_recorded": false
     },
     "trading-derivatives-pr-3": {
-      "summary": "Merge verified; use frozen hurdle for offline screening.",
-      "reason": "Frozen hurdle cleared for offline screening; small sample and snapshot provenance caveat.",
+      "summary": "Merge completed; frozen hurdle ready.",
+      "reason": "Reviewed exact head merged; offline screening only, narrow hurdle sample retained.",
       "reviewed_commit_sha": "3579b124247a5c2cd170eb40ed4a944498365949",
       "evidence": "https://github.com/reeahna/derivatives-research/pull/3#issuecomment-7722302914",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": true
     },
     "trading-e2-cancel-working-buys": {
-      "summary": "Approve cancellation of outstanding buys only.",
-      "reason": "Prevent additional exposure after confirmed floor breach.",
+      "summary": "Approve buys-only cancellation on confirmed breach; implementation needs fixes.",
+      "reason": "Prevents additional exposure; explicit owner approval recorded at 03:32 UTC, superseding earlier routing note. Exact-account confirmation and cancellation race regression required; no sales or activation.",
+      "status": "reviewed_recommendation",
+      "owner_decision_recorded": true,
+      "owner_decision": "Approve cancellation of outstanding buys only.",
+      "evidence": "https://github.com/reeahna/ai-trading-team/pull/112#issuecomment-7722490473"
+    },
+    "bulletin-pr-176": {
+      "summary": "Approve merge only after exact-head test/postgres pass.",
+      "reason": "All-ages/adult exceptions and age-restricted regression reviewed; reported dry run 6998 events, 27 targeted. Static code cleared, CI still pending; owner approval separately required.",
+      "reviewed_commit_sha": "f111606f26bbcbe4adf086aeb5ba7ad0fcfde5ec",
+      "evidence": "https://github.com/reeahna/web_scraping_event_application/pull/176#issuecomment-7744648543",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false
+    },
+    "bulletin-pr-177": {
+      "summary": "Hold merge; changes requested.",
+      "reason": "Retain prior page-count evidence and flag wrong MIME/unreadable later JSON pages; verify actual event preservation. Exact-head test/postgres/scope green; browsers skipped. Clemson not restored.",
+      "reviewed_commit_sha": "0ddc954b722c03db486aac0f6f1ab6070921014b",
+      "evidence": "https://github.com/reeahna/web_scraping_event_application/pull/177#issuecomment-7744578427",
+      "owner_decision_recorded": false,
+      "status": "reviewed_recommendation"
     }
   }
 }
