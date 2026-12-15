@@ -42,25 +42,25 @@
       "work": "In progress",
       "owner": "Waiting",
       "archived": false,
-      "updated": "2026-12-15T03:26:41Z",
-      "link": "https://github.com/reeahna/derivatives-research/pull/2",
+      "updated": "2026-12-15T03:28:28Z",
+      "link": "https://github.com/reeahna/derivatives-research/pull/3",
       "headline": "Derivatives sim: multi-timeframe research merged; screen waits for the daily-bar backfill",
-      "summary": "PR 2 is merged. The cost threshold for the screen was frozen before any price history exists (PR 3). The screen runs after the collector's approved backfill and a coverage check.",
+      "summary": "PR 2 is merged. PR 3 freezes the cost threshold before any price history exists. ChatGPT statically cleared it at 3579b12 and recommended merging only after the full backfill. Snapshot hash verified (no WAL). The backfill is partly done: SPY, F, SOFI and AAL have 250 sessions each, PFE and SNAP finish after today's 9:30 AM ET credit reset. The screen waits until coverage is complete. Idle until then.",
       "recommendation": "",
       "required_action": "",
       "decision_options": [],
       "evidence": [
-        "https://github.com/reeahna/derivatives-research/pull/2",
-        "main at 81a70d3fa39d805034d2aa4ced7b95de5562b335"
+        "https://github.com/reeahna/derivatives-research/pull/3",
+        "https://github.com/reeahna/derivatives-research/pull/3#issuecomment-7722302914",
+        "https://github.com/reeahna/derivatives-research/pull/3#issuecomment-7722321993"
       ],
-      "latest_commit_sha": "07e7e58c24b82d7f06b4e0d5e22817af86dc807a",
-      "last_reviewed_commit_sha": "07e7e58c24b82d7f06b4e0d5e22817af86dc807a",
-      "last_reviewed_sha": "07e7e58c24b82d7f06b4e0d5e22817af86dc807a",
+      "latest_commit_sha": "3579b124247a5c2cd170eb40ed4a944498365949",
+      "last_reviewed_commit_sha": "3579b124247a5c2cd170eb40ed4a944498365949",
+      "last_reviewed_sha": "3579b124247a5c2cd170eb40ed4a944498365949",
       "review_outcome": "cleared",
       "outstanding_findings": [],
-      "chatgpt_review_link": "https://github.com/reeahna/derivatives-research/pull/2#issuecomment-7721124562",
-      "task_type": "completed",
-      "merge_commit_sha": "81a70d3fa39d805034d2aa4ced7b95de5562b335"
+      "chatgpt_review_link": "https://github.com/reeahna/derivatives-research/pull/3#issuecomment-7722302914",
+      "task_type": "waiting"
     },
     {
       "id": "trading-pr-101",
