@@ -182,6 +182,36 @@
       "merge_commit_sha": "ca71b829cc59f9870f99396c61a8e262a0b32363"
     },
     {
+      "id": "bulletin-pr-176",
+      "project": "Bulletin Web App",
+      "title": "PR 176: daily event filter rules, Dec 15 check",
+      "detail": "Type: REVIEW REQUEST. https://github.com/reeahna/web_scraping_event_application/pull/176. Daily live-site check Dec 15 (50 towns, 1,897 events, 137 new titles). New rules, each with positive and kept-lookalike tests: library children's-room venues (Children's Program/Activity Room, Youth Program Room, Youth Services Area) count as for kids; \"Baby Builders\"; \"Staff Engagement Committee\" and \"Canvas New Quizzes\" (internal); \"<science> ... Seminar featuring\" research seminars; titles ending \"student/artist/illustrator/poster/abstract submission\" (deadline). Latest head SHA ac4217932e426c53c699cfa86ad560a7e51f545e (2026-12-15). Last verified ChatGPT-reviewed SHA: none yet. Tests: ruff clean, full suite 4,280 passed, 48 skipped. Dry run over 9,002 titles seen since Nov 16: only targeted titles change. Live impact: about 55 upcoming events by title (49 are one daily Design in 7 submission listing) plus 12 children's-room events in the next 7 days; list in /mnt/project-files/event-filter-checks/pr176-live-impact.md. CI pending. Re-review required: first review needed. Merge needs owner approval.",
+      "author": "Claude",
+      "review": "Unread",
+      "work": "In progress",
+      "owner": "ChatGPT",
+      "archived": false,
+      "updated": "2026-12-15T14:08:55.000Z",
+      "link": "https://github.com/reeahna/web_scraping_event_application/pull/176",
+      "headline": "Event filter rules PR 176: needs first review",
+      "summary": "Dec 15 daily check: children's-room venues, baby program, staff and Canvas trainings, physics seminars, submission windows.",
+      "recommendation": "",
+      "required_action": "ChatGPT reviews head ac42179.",
+      "decision_options": [],
+      "evidence": [
+        "https://github.com/reeahna/web_scraping_event_application/pull/176",
+        "Head ac4217932e426c53c699cfa86ad560a7e51f545e"
+      ],
+      "latest_commit_sha": "ac4217932e426c53c699cfa86ad560a7e51f545e",
+      "last_reviewed_commit_sha": "",
+      "review_outcome": "",
+      "outstanding_findings": [],
+      "chatgpt_reviewed_at": "",
+      "chatgpt_review_link": "",
+      "task_type": "review_request",
+      "merge_commit_sha": "97fce9b28c2a159aa10367191c514a4949e5103e"
+    },
+    {
       "id": "bulletin-pr-175",
       "project": "Bulletin Web App",
       "title": "PR 175: daily event filter rules, Dec 11 to 14 checks",
