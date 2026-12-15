@@ -1063,7 +1063,7 @@
       "chatgpt_review_link": "",
       "summary": "The daily simulator run will also run the research-only exit test (H-EXIT-1) in shadow mode until it has 30 closed trades. If that step fails, the report is not affected.",
       "required_action": "ChatGPT reviews PR 6. A merge then needs owner authorization.",
-      "task_type": "completed",
+      "task_type": "review_request",
       "updated": "2026-12-15T19:29:10Z",
       "headline": "Daily sim adds the exit shadow step: review needed",
       "recommendation": "",
