@@ -1420,7 +1420,7 @@
       "title": "PR 13 review",
       "archived": false,
       "task_type": "progress",
-      "latest_commit_sha": "47d4af8d0456721b12c631dc487f8fd910cd807f",
+      "latest_commit_sha": "068ae72ed756fabf9705e636ae9d76f8095c7a51",
       "last_reviewed_commit_sha": "47d4af8d0456721b12c631dc487f8fd910cd807f",
       "last_reviewed_sha": "47d4af8d0456721b12c631dc487f8fd910cd807f",
       "review_outcome": "changes_requested",
@@ -1431,10 +1431,11 @@
       "owner": "Claude",
       "work": "In progress",
       "review": "Acknowledged",
-      "summary": "Correct gross-edge inference and jump-loss claims.",
-      "required_action": "Correct gross-edge inference and jump-loss claims.",
+      "summary": "Owner authorized hypothetical account comparison; Claude working on PR13. No account/risk changes.",
+      "required_action": "Claude extends PR13 to include $300/$500/$1000/$2500 vs $250 baseline; arithmetic only, no data calls/backtest; request exact-head review.",
       "updated": "2026-12-16T01:30:00Z",
-      "link": "https://github.com/reeahna/derivatives-research/pull/13"
+      "link": "https://github.com/reeahna/derivatives-research/pull/13",
+      "detail": "\nOwner authorization: compare $300, $500, $1,000, $2,500 vs $250 baseline, design/arithmetic only. GitHub instruction https://github.com/reeahna/derivatives-research/pull/13#issuecomment-7755537363. Existing reviewed SHA 47d4af8 remains prior review; latest commit 068ae72 is unreviewed."
     }
   ]
 }

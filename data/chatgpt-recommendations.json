@@ -540,12 +540,13 @@
       "owner_decision": "Design-only scope; no additional data, backtests, spending or trading."
     },
     "trading-derivatives-capital-risk-study": {
-      "summary": "Correct gross-edge inference and jump-loss claims.",
-      "reason": "Correct gross-edge inference and jump-loss claims.",
+      "summary": "Complete hypothetical $300/$500/$1,000/$2,500 capital comparison; no account change.",
+      "reason": "Compare stop room and survival separately from expectancy; preserve existing $250 constraints and original H-FUT-1 FAIL. Await exact-head re-review.",
       "reviewed_commit_sha": "47d4af8d0456721b12c631dc487f8fd910cd807f",
-      "evidence": "https://github.com/reeahna/derivatives-research/pull/13#pullrequestreview-6363152326",
+      "evidence": "https://github.com/reeahna/derivatives-research/pull/13#issuecomment-7755537363",
       "status": "reviewed_recommendation",
-      "owner_decision_recorded": false
+      "owner_decision_recorded": true,
+      "owner_decision": "Authorized design-only capital comparison, no data requests or trading."
     },
     "trading-pr-114": {
       "summary": "Full-suite test rerun and E1/E2 event isolation required.",
