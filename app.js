@@ -14,7 +14,18 @@ function normalize(x,project,archived){
  if(!x||typeof x.id!=='string'||typeof x.title!=='string')return null;
  return {id:x.id,project:x.project||project,title:x.title,detail:String(x.detail||''),review:x.review||'Unread',work:x.work||'In progress',owner:x.owner||'Nobody',updated:String(x.updated||''),archived:archived||x.archived===true,link:validLink(x.link),task_type:x.task_type||'information',updates:Array.isArray(x.updates)?x.updates:[],latest_commit_sha:x.latest_commit_sha||null,last_reviewed_commit_sha:x.last_reviewed_commit_sha||null,review_outcome:x.review_outcome||'not_reviewed',outstanding_findings:x.outstanding_findings||[]};
 }
-function choose(a,b){return String(a.updated).localeCompare(String(b.updated))>=0?a:b}
+// Only exact GitHub commit identities may establish that a PR head was reviewed.
+const fullSha=s=>typeof s==='string'&&/^[0-9a-f]{40}$/i.test(s);
+function reconcileReview(x){
+ if(x.archived||x.task_type!=='review_request'||!x.link||!/\/pull\/\d+(?:$|[?#])/.test(x.link))return x;
+ const latest=fullSha(x.latest_commit_sha)?x.latest_commit_sha.toLowerCase():null;
+ const reviewed=fullSha(x.last_reviewed_commit_sha)?x.last_reviewed_commit_sha.toLowerCase():null;
+ // Missing/abbreviated SHA is unknown, never evidence of a completed review.
+ if(!latest||!reviewed||latest!==reviewed){
+  return {...x,owner:'ChatGPT',review:'Unread',work:'In progress',review_outcome:'not_reviewed'};
+ }
+ return x;
+}
 function collect(registry,results,legacy){
  const map=new Map(),errors=[];
  const addLegacy=(x,project,archived)=>{
@@ -51,7 +62,7 @@ function collect(registry,results,legacy){
    for(const x of data.items||[])addLegacy(x,p.name,type==='archive');
   }
  });
- return {items:[...map.values()],errors};
+ return {items:[...map.values()].map(reconcileReview),errors};
 }
 function options(id,values,current){const e=$(id);e.innerHTML=values.map(([value,label])=>'<option value="'+esc(value)+'">'+esc(label)+'</option>').join('');e.value=current;if(e.value!==current){e.value='all';filter[id.slice(7)]='all'}}
 function visible(){
