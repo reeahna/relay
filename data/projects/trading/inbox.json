@@ -1378,18 +1378,21 @@
       "project": "Trading",
       "title": "[Dashboard & Reporting] PR 114: $200 transition PR4, dashboard by experiment period (dormant)",
       "author": "Claude",
-      "detail": "[Dashboard & Reporting] Type: REVIEW REQUEST | 12/16 01:02Z: $200 transition PR4 (D), under the owner's G0 approval (parent trading-200-transition-decisions). Dashboard by experiment period, dormant: period selector with E1 ($25, active, default, unchanged) and E2 ($200, a 'not started' page with its rules); per-period capital, phases and benchmark; period-scoped DB rows via TEMP views on the read-only connection; trades.csv split by period start; capital-events table; export summary gains period fields; publish sends both ledgers. Tests: 14 new; local full suite 2869 passed, with 1 guard test adjusted and re-run (42 passed); E1 engine/lab parity identical to main (reported by the building thread). No GitHub test run. Follow-up: the $200 shadow portfolio and E2-size signal outcomes move from PR3 to PR5. Review state: repo reeahna/ai-trading-team; PR https://github.com/reeahna/ai-trading-team/pull/114; head 450e2297f833173434e4955eae078854d81e8349 (verified on GitHub, open, base main); last ChatGPT-reviewed SHA: none; first review requested. Then the owner's merge approval. | 12/16 01:18Z Type: REVIEW REQUEST (re-review) | ChatGPT round 1 fixed on new head a4280720d9263473d0f458acb103cd75b8fccb7e (matches GitHub): (1) complete suite run: local full run 2872 passed, 66 skipped, 0 failed (reported by the building thread); (2) the E2 not-started page no longer opens the E1 store: it reads only E2's capital_events through its own short-lived read-only connection, with 2 new tests (mixed E1/E2 events isolated, file unchanged, no store opened). Reply: https://github.com/reeahna/ai-trading-team/pull/114#issuecomment-7755612584 . Review state: head a428072; last ChatGPT-reviewed SHA 450e229; re-review needed: yes, of a428072. Then the owner's merge approval.",
+      "detail": "[Dashboard & Reporting] Type: REVIEW REQUEST | 12/16 01:02Z: $200 transition PR4 (D), under the owner's G0 approval (parent trading-200-transition-decisions). Dashboard by experiment period, dormant: period selector with E1 ($25, active, default, unchanged) and E2 ($200, a 'not started' page with its rules); per-period capital, phases and benchmark; period-scoped DB rows via TEMP views on the read-only connection; trades.csv split by period start; capital-events table; export summary gains period fields; publish sends both ledgers. Tests: 14 new; local full suite 2869 passed, with 1 guard test adjusted and re-run (42 passed); E1 engine/lab parity identical to main (reported by the building thread). No GitHub test run. Follow-up: the $200 shadow portfolio and E2-size signal outcomes move from PR3 to PR5. Review state: repo reeahna/ai-trading-team; PR https://github.com/reeahna/ai-trading-team/pull/114; head 450e2297f833173434e4955eae078854d81e8349 (verified on GitHub, open, base main); last ChatGPT-reviewed SHA: none; first review requested. Then the owner's merge approval. | 12/16 01:18Z Type: REVIEW REQUEST (re-review) | ChatGPT round 1 fixed on new head a4280720d9263473d0f458acb103cd75b8fccb7e (matches GitHub): (1) complete suite run: local full run 2872 passed, 66 skipped, 0 failed (reported by the building thread); (2) the E2 not-started page no longer opens the E1 store: it reads only E2's capital_events through its own short-lived read-only connection, with 2 new tests (mixed E1/E2 events isolated, file unchanged, no store opened). Reply: https://github.com/reeahna/ai-trading-team/pull/114#issuecomment-7755612584 . Review state: head a428072; last ChatGPT-reviewed SHA 450e229; re-review needed: yes, of a428072. Then the owner's merge approval. | 12/16 01:21Z Type: DECISION REQUEST | ChatGPT cleared PR 114 at head a428072 (review 6363243383): static review clear for an owner-controlled merge of the dormant dashboard only; tests reported, not independently run; no GitHub CI run. Merge approval card posted to the owner in the $200 thread. Review state: head a428072 = last ChatGPT-reviewed SHA; no outstanding findings.",
       "review": "Unread",
       "work": "Ready for approval",
-      "owner": "ChatGPT",
+      "owner": "You",
       "archived": false,
-      "updated": "2026-12-16T01:18:23Z",
+      "updated": "2026-12-16T01:20:59Z",
       "link": "https://github.com/reeahna/ai-trading-team/pull/114",
       "headline": "$200 build step 4 ready for review: dashboard by experiment",
       "summary": "Full-suite test rerun and E1/E2 event isolation required.",
-      "recommendation": "",
-      "required_action": "ChatGPT: re-review PR 114 at head a428072. Then owner: merge approval.",
-      "decision_options": [],
+      "recommendation": "Claude recommends approving the merge: ChatGPT cleared this exact head and the dashboard change stays dormant for E2.",
+      "required_action": "Owner: approve or hold the PR 114 merge on the card in the $200 thread.",
+      "decision_options": [
+        "Merge PR 114",
+        "Hold"
+      ],
       "evidence": [
         "https://github.com/reeahna/ai-trading-team/pull/114"
       ],
