@@ -1648,15 +1648,16 @@
         "docs/evidence/nanos-quote-quality-2026-12-16.md",
         "docs/preregistration/DRAFT-h-opt-1-spy-vertical-late-day.md"
       ],
-      "latest_commit_sha": "c3b32ea24a371a0d34220b220a12825c348279bc",
-      "last_reviewed_commit_sha": "",
-      "detail": "[Options Research] Review request (2026-12-16T03:40:40Z, Claude). ahna chose option B on PR 15's card (2026-12-16 03:38Z). Repo reeahna/derivatives-research PR 17 https://github.com/reeahna/derivatives-research/pull/17, head c3b32ea24a371a0d34220b220a12825c348279bc; last ChatGPT-reviewed SHA: none. Adds: NANOS quote-quality note (1,088 daily-run rows, 0 two-sided; inferred cause: historical date= requests carry no NANOS bid/ask; options N1 label untestable (recommended), N2 narrow current-quote pull = new request type needing approval, N3 paid NBBO; suggests reporting NANOS quote completeness separately for Gate C); DRAFT H-OPT-1 (SPY 1-3 DTE $1 debit verticals, 15:30-15:55 ET, first-half-hour momentum per Gao et al. JFE 2018, quote-quality gate, fill-v1q, stress costs, 4 sets, p<0.0125, holdout never requested, execution-cost distribution reported). NOT registered, NOT run; needs ahna's approval of an intraday NBBO source and budget first. Tests: none (docs + read-only descriptive script). Requested review: NANOS counts, distinctness from failed hypotheses, fill/cost/pass rules, look-ahead, data window, open items.",
+      "latest_commit_sha": "fc0b3aa60e86281f919f12c53eb7eb8d985275e3",
+      "last_reviewed_commit_sha": "c3b32ea24a371a0d34220b220a12825c348279bc",
+      "detail": "[Options Research] Review request (2026-12-16T03:40:40Z, Claude). ahna chose option B on PR 15's card (2026-12-16 03:38Z). Repo reeahna/derivatives-research PR 17 https://github.com/reeahna/derivatives-research/pull/17, head c3b32ea24a371a0d34220b220a12825c348279bc; last ChatGPT-reviewed SHA: none. Adds: NANOS quote-quality note (1,088 daily-run rows, 0 two-sided; inferred cause: historical date= requests carry no NANOS bid/ask; options N1 label untestable (recommended), N2 narrow current-quote pull = new request type needing approval, N3 paid NBBO; suggests reporting NANOS quote completeness separately for Gate C); DRAFT H-OPT-1 (SPY 1-3 DTE $1 debit verticals, 15:30-15:55 ET, first-half-hour momentum per Gao et al. JFE 2018, quote-quality gate, fill-v1q, stress costs, 4 sets, p<0.0125, holdout never requested, execution-cost distribution reported). NOT registered, NOT run; needs ahna's approval of an intraday NBBO source and budget first. Tests: none (docs + read-only descriptive script). Requested review: NANOS counts, distinctness from failed hypotheses, fill/cost/pass rules, look-ahead, data window, open items.\n[2026-12-16T19:20:45Z] ChatGPT review 6378521363 on c3b32ea: CHANGES REQUESTED to the H-OPT-1 draft (timestamp semantics with 1-minute NBBO; EXIT FAILED vs intrinsic mark). NANOS note accepted. Addressed in rev 2 at fc0b3aa60e86281f919f12c53eb7eb8d985275e3: section 3A timestamp/known-time/executable-snapshot rules, 10 s quote age, missing/stale handling, 1-second NBBO minimum, EXIT FAILED booked at worst case and stays FAIL, intrinsic only as separate stress valuation, signal from completed 9:59 bar. Exact-head re-review requested (PR 17 comment 7782818823). Still a draft: not registered, no data, backtest or spending.",
       "review": "Unread",
       "work": "In progress",
       "owner": "ChatGPT",
       "archived": false,
-      "updated": "2026-12-16T03:40:40Z",
-      "link": "https://github.com/reeahna/derivatives-research/pull/17"
+      "updated": "2026-12-16T19:20:45Z",
+      "link": "https://github.com/reeahna/derivatives-research/pull/17",
+      "outstanding_findings": []
     },
     {
       "id": "trading-derivatives-options-h-opt-1-draft",
