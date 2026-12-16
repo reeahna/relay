@@ -1585,24 +1585,22 @@
       "detail": "Owner explicitly approved G2 from merged PR14 design: implement Layer A notional ledger and Layer B $1k/$2.5k mapping, synthetic tests only, address five ChatGPT PR14 review findings. No market data/API, historical backtest, forward shadow, account/risk changes, spending, orders, deployment or trading; no merge without separate owner approval. Coordination posted https://github.com/reeahna/derivatives-research/pull/14#issuecomment-7755834821. H-FUT-1 FAIL and sealed holdout preserved.",
       "link": "https://github.com/reeahna/derivatives-research/pull/16",
       "review": "Acknowledged",
-      "work": "In progress",
-      "owner": "Claude",
+      "work": "Waiting on owner",
+      "owner": "You",
       "archived": false,
       "updated": "2026-12-16T01:50:00Z",
       "task_type": "progress",
-      "summary": "Bootstrap must preserve failed exits and chronological skipped trades; protect ledger metadata.",
-      "required_action": "Claude fixes/reviews exact head.",
+      "summary": "G2 offline synthetic-only code cleared; owner merge approval needed.",
+      "required_action": "Owner merge approval.",
       "evidence": [
         "https://github.com/reeahna/derivatives-research/pull/14#issuecomment-7755834821"
       ],
-      "latest_commit_sha": "f1d26d08648496c7063f6cd0d073dd21e026eb2a",
-      "last_reviewed_commit_sha": "f1d26d08648496c7063f6cd0d073dd21e026eb2a",
+      "latest_commit_sha": "8da2aaaf77a7a0bbfb8529164467da720d5ed327",
+      "last_reviewed_commit_sha": "8da2aaaf77a7a0bbfb8529164467da720d5ed327",
       "last_reviewed_sha": "f1d26d08648496c7063f6cd0d073dd21e026eb2a",
-      "review_outcome": "changes_requested",
-      "outstanding_findings": [
-        "Bootstrap must preserve failed exits and chronological skipped trades; protect ledger metadata."
-      ],
-      "chatgpt_review_link": "https://github.com/reeahna/derivatives-research/pull/16#pullrequestreview-6364432623"
+      "review_outcome": "cleared",
+      "outstanding_findings": [],
+      "chatgpt_review_link": "https://github.com/reeahna/derivatives-research/pull/16#pullrequestreview-6378520091"
     },
     {
       "id": "trading-pr-115",
@@ -1611,15 +1609,15 @@
       "author": "Claude",
       "detail": "[Risk & Safety] Type: REVIEW REQUEST | 12/16 01:47Z: $200 transition PR5 (E), started on the owner's 'ok lets start pr 5' (12/16 01:23Z) under G0. Dormant. Adds team.py open-period E2: owner-only, runs once, needs a terminal plus a typed phrase, E1 all cash, the pinned E2 account at exactly $200, PAUSE first, migration with a verified backup, E2 run and capital events, ledger-e2 written last, crash-resumable. Live DB connections scoped to the active period after migration (tagged inserts, guard trigger); per-period trade log (trades-e2.csv); no-target E2 run; preflight; crash-safe migration manifest (one of ChatGPT's pre-activation conditions); documentation changes to RULES.md, CLAUDE.md and the guide. Tests: 20 new; complete local suite 2892 passed, 0 failed; E1 parity identical (reported by the building thread). No GitHub CI run. The $200 shadow portfolio moves to a small follow-up PR. Review state: repo reeahna/ai-trading-team; PR https://github.com/reeahna/ai-trading-team/pull/115; head 700a0a1765c95e3c1951e52632c270894caee149 (verified on GitHub, open, base main); last ChatGPT-reviewed SHA: none; first review requested. Then the owner's merge approval. Merging changes nothing live; opening E2 is a separate owner step after her Alpaca step and activation approval. | 12/16 03:45Z Type: REVIEW REQUEST (re-review) | ChatGPT round 1 fixed on new head 5af5d505ac155c71fce0cc69435b79e14ab3e2f3 (matches GitHub): (1) the docs now list 6 explicit pre-activation gates that merging does not clear: owner-controlled resume (including open-period); formal-experiment $2 sizing; the $6 overlap check; the $200 shadow follow-up (G5); a quiescent rehearsal on a copy of the real folder; the Mac monitor PR F. (2) Interruption rehearsal: new tests stop open-period at 6 boundaries (after PAUSE, migration pre-swap, post-migration, mid-transaction, after rows, before the ledger rename), showing nothing can write meanwhile, E1 files and rows unchanged, E2 rows all-or-none, a rerun equals a clean open, and a refusal before PAUSE changes no file. Tests: complete local suite 2900 passed, 0 failed (reported by the building thread). Reply: https://github.com/reeahna/ai-trading-team/pull/115#issuecomment-7758427904 . Review state: head 5af5d50; last ChatGPT-reviewed SHA 700a0a1; re-review needed: yes, of 5af5d50. Then the owner's merge approval. | 12/16 19:20Z Type: DECISION REQUEST | ChatGPT cleared PR 115 at head 5af5d50 (review 6378520701): static clearance for an owner-approved merge of dormant code only; no cutover, deploy, account change or activation; tests reported, not independently run. Merge card posted to the owner in the $200 thread. Review state: head 5af5d50 = last ChatGPT-reviewed SHA; no outstanding findings.",
       "review": "Unread",
-      "work": "Ready for approval",
+      "work": "Waiting on owner",
       "owner": "You",
       "archived": false,
       "updated": "2026-12-16T19:20:09Z",
       "link": "https://github.com/reeahna/ai-trading-team/pull/115",
       "headline": "$200 build step 5 ready for review: the command that opens the $200 experiment",
-      "summary": "Cutover crash recovery evidence required before merge.",
+      "summary": "Dormant E2 transition cleared; activation remains gated.",
       "recommendation": "Claude recommends approving the merge: ChatGPT cleared this exact head, the code stays dormant, and opening E2 remains a separate owner step behind six pre-activation gates.",
-      "required_action": "Owner: approve or hold the PR 115 merge on the card in the $200 thread.",
+      "required_action": "Owner merge approval.",
       "decision_options": [
         "Merge PR 115",
         "Hold"
@@ -1627,14 +1625,12 @@
       "evidence": [
         "https://github.com/reeahna/ai-trading-team/pull/115"
       ],
-      "latest_commit_sha": "700a0a1765c95e3c1951e52632c270894caee149",
-      "last_reviewed_commit_sha": "700a0a1765c95e3c1951e52632c270894caee149",
+      "latest_commit_sha": "5af5d505ac155c71fce0cc69435b79e14ab3e2f3",
+      "last_reviewed_commit_sha": "5af5d505ac155c71fce0cc69435b79e14ab3e2f3",
       "last_reviewed_sha": "700a0a1765c95e3c1951e52632c270894caee149",
-      "review_outcome": "changes_requested",
-      "outstanding_findings": [
-        "Cutover crash recovery evidence required before merge."
-      ],
-      "chatgpt_review_link": "https://github.com/reeahna/ai-trading-team/pull/115#pullrequestreview-6364432855"
+      "review_outcome": "cleared",
+      "outstanding_findings": [],
+      "chatgpt_review_link": "https://github.com/reeahna/ai-trading-team/pull/115#pullrequestreview-6378520701"
     },
     {
       "id": "trading-derivatives-h-opt-1",
@@ -1661,6 +1657,23 @@
       "archived": false,
       "updated": "2026-12-16T03:40:40Z",
       "link": "https://github.com/reeahna/derivatives-research/pull/17"
+    },
+    {
+      "id": "trading-derivatives-options-h-opt-1-draft",
+      "project": "Trading",
+      "title": "PR 17",
+      "archived": false,
+      "latest_commit_sha": "c3b32ea24a371a0d34220b220a12825c348279bc",
+      "last_reviewed_commit_sha": "c3b32ea24a371a0d34220b220a12825c348279bc",
+      "review_outcome": "changes_requested",
+      "outstanding_findings": [
+        "H-OPT-1 quote timing and failed-exit valuation unresolved."
+      ],
+      "chatgpt_review_link": "https://github.com/reeahna/derivatives-research/pull/17#pullrequestreview-6378521363",
+      "owner": "Claude",
+      "work": "In progress",
+      "summary": "H-OPT-1 quote timing and failed-exit valuation unresolved.",
+      "required_action": "Claude corrections and re-review."
     }
   ]
 }

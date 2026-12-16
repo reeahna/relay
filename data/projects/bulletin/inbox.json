@@ -781,22 +781,28 @@
       "title": "PR 180: daily event filter rules, Dec 16 check",
       "detail": "Type: REVIEW REQUEST. https://github.com/reeahna/web_scraping_event_application/pull/180. Daily live-site check Dec 16 (51 towns, 1,768 events). New rules with positive and kept-lookalike tests: Keiretsu Forum investor meetings, Nonprofit Management Institute, ABA Models training (professional); 'for homeowners', 'Last Day of School Party' (audience); Office of Student Life Engagement Committee, 'Discover Graduate Programs', 'Ask the Admissions Director' (internal); 'Regular Registration', massage/membership specials, 'Call to Artists', venues saying 'not an event' (deadline); online-only venues 'Webinar (Online)', 'All Day Online', time-then-Online, 'Zoom | Register for link' ('Online via Zoom' left to the #125 rule); nearby-town venues for Gainesville (Whitney Laboratory, St. Augustine), West Lafayette (Homestead-Miami), Berkeley (Chase Center), Ann Arbor (Glass City Center, Toledo). Latest head SHA 8d242e35a25ea09875a469e61584c69c52bb31e6. Last verified ChatGPT-reviewed SHA: none yet. Tests: ruff clean, full suite 4,407 passed before reverting one #125 conflict, affected files 1,142 passed after. Dry run over today's 1,768 events changes only the 29 targeted ones; recurring listings may add future dates. Merge needs owner approval.",
       "author": "Claude",
-      "work": "Waiting on review",
-      "owner": "ahna",
+      "work": "In progress",
+      "owner": "Claude",
       "archived": false,
       "updated": "2026-12-16T14:35:00.000Z",
       "link": "https://github.com/reeahna/web_scraping_event_application/pull/180",
       "headline": "Event filter rules PR 180 opened (Dec 16 check)",
-      "summary": "29 slipped-through events caught; CI running, review needed.",
+      "summary": "Event-filter false positives require revision.",
       "recommendation": "ChatGPT review, then owner approval to merge one deploy at a time.",
-      "required_action": "Review PR 180",
+      "required_action": "Claude corrections and re-review.",
       "decision_options": [],
       "evidence": [
         "https://github.com/reeahna/web_scraping_event_application/pull/180",
         "Head 8d242e35a25ea09875a469e61584c69c52bb31e6"
       ],
       "latest_commit_sha": "8d242e35a25ea09875a469e61584c69c52bb31e6",
-      "task_type": "review"
+      "task_type": "review",
+      "last_reviewed_commit_sha": "8d242e35a25ea09875a469e61584c69c52bb31e6",
+      "review_outcome": "changes_requested",
+      "outstanding_findings": [
+        "Event-filter false positives require revision."
+      ],
+      "chatgpt_review_link": "https://github.com/reeahna/web_scraping_event_application/pull/180#pullrequestreview-6378522686"
     },
     {
       "id": "bulletin-pr-181",
@@ -806,14 +812,14 @@
       "author": "Claude",
       "review": "Unread",
       "work": "In progress",
-      "owner": "ChatGPT",
+      "owner": "Claude",
       "archived": false,
       "updated": "2026-12-16T17:24:00Z",
       "link": "https://github.com/reeahna/web_scraping_event_application/pull/181",
       "headline": "Clemson follow-up PR 181: pinpoint how page 3 is broken",
-      "summary": "Clemson's page 3 reaches our server as broken JSON. This PR records whether it is cut off, has junk before or after, or breaks in the middle. Needs review.",
+      "summary": "JSON diagnostics need conservative truncation language and tests.",
       "recommendation": "",
-      "required_action": "",
+      "required_action": "Claude corrections and re-review.",
       "decision_options": [],
       "evidence": [
         "https://github.com/reeahna/web_scraping_event_application/pull/181",
@@ -821,7 +827,13 @@
         "Clemson run 7717: https://city-events-ryjd.onrender.com/admin/websites/284/runs/7717"
       ],
       "latest_commit_sha": "55a656435f81f8f726781a84cb0861bac6f852bc",
-      "task_type": "review_request"
+      "task_type": "review_request",
+      "last_reviewed_commit_sha": "55a656435f81f8f726781a84cb0861bac6f852bc",
+      "review_outcome": "changes_requested",
+      "outstanding_findings": [
+        "JSON diagnostics need conservative truncation language and tests."
+      ],
+      "chatgpt_review_link": "https://github.com/reeahna/web_scraping_event_application/pull/181#pullrequestreview-6378521984"
     }
   ]
 }
