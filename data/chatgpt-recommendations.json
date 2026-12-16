@@ -506,12 +506,12 @@
       "owner_decision": "Owner explicitly requested a real backtest; no trading or spending authorized."
     },
     "trading-derivatives-h-fut-1": {
-      "summary": "Close H-FUT-1 as failed, do not tune or repeat; fix simulator correctness for future use.",
-      "reason": "Recorded 401 MES-proxy development trades mean stress -1.9572, $200 floor crossed at trade 14. Independently identified missing 15:45 stop handling and duplicate-minute coverage risk; preserve original result and append audit if corrections change it.",
-      "reviewed_commit_sha": "c276167dc89f37bb5812c85bc38abc4721984cf1",
-      "evidence": "https://github.com/reeahna/derivatives-research/pull/11#pullrequestreview-6362964209",
+      "summary": "Recommend owner approve PR11 research-only merge; preserve H-FUT-1 FAIL.",
+      "reason": "Exact head 0492463 addresses stop handling before forced exit and distinct-minute coverage with synthetic regressions. Original failed run not changed; no tuning or rerun. 191 tests reported locally, not independently run; no CI.",
+      "reviewed_commit_sha": "049246371c0f2b14dd9ea708c2934b6ed0898c05",
+      "evidence": "https://github.com/reeahna/derivatives-research/pull/11#pullrequestreview-6362994399",
       "status": "reviewed_recommendation",
-      "owner_decision_recorded": true,
+      "owner_decision_recorded": false,
       "owner_decision": "Owner authorized one bounded research-only run, not tuning or activation."
     },
     "bulletin-uofsc-exhibitions-404": {
