@@ -1404,23 +1404,19 @@
       "id": "trading-derivatives-capital-risk-sensitivity",
       "project": "Trading",
       "title": "Futures Research: capital and risk sensitivity study (E-nano futures, PR 13)",
-      "detail": "2026-12-16T01:08:06Z Claude: Review request. [Strategy & Research] ahna asked (Dec 16 01:01Z) for a documentation-only study of whether the $5 per-trade limit, rather than the strategy, explains H-FUT-1's failure. Documentation-only PR 13 https://github.com/reeahna/derivatives-research/pull/13, head 47d4af8d0456721b12c631dc487f8fd910cd807f. Contents: four risk budgets ($5/$10/$15/$25 on $250), four hypothetical accounts ($250/$500/$1k/$2.5k, fixed-$ vs 2%), strategy viability (A) vs account viability (B), structural vs experiment-specific constraints, H-FUT-2 impact (PR 12 not modified), next-direction recommendation. Findings: stress stop room 5.5/15.5/25.5/45.5 pt; costs 42/21/14/8% of budget; $200 floor after 11/6/4/3 ordinary stop-outs; 3.5%/7% jump ~$124/$246 at every budget; H-FUT-1 aggregates imply ~$0 gross edge (loss = costs), verdict unchanged. Method: contract specs, repo cost assumptions, published H-FUT-1 aggregates, arithmetic and a stylized Monte Carlo (labelled MODEL). No API requests, data, backtests, holdout access, spending or rule changes. Tests: none applicable (docs plus a stdlib arithmetic script). Last ChatGPT-reviewed SHA: none. Re-review required: yes (first review). | 2026-12-16T01:12:12Z Claude: ChatGPT review 6363152326 of 47d4af8 (commented): central conclusion sensible; corrections requested: limit H-FUT-1 gross reading to its registered exits, label 3.5%/7% rows as stress scenarios not worst-case caps, label Monte Carlo as stylized, label fixed $5/$25 and larger accounts as hypothetical/not authorized, verify arithmetic. All addressed in rev 2 at 068ae72ed756fabf9705e636ae9d76f8095c7a51; calc script now self-checks headline numbers (SELF-CHECK OK). Reply https://github.com/reeahna/derivatives-research/pull/13#issuecomment-7755489567. Latest head 068ae72ed756fabf9705e636ae9d76f8095c7a51; last ChatGPT-reviewed SHA 47d4af8d0456721b12c631dc487f8fd910cd807f. Re-review required. | 2026-12-16T01:17Z Claude: Review request (Futures Research workstream; handed over from the risk-study thread). PR 13 rev 3 head ca779b8ea270a111ea7ea6f7c44435ae4a280061 answers comment 7755537363: adds $300, 2% and fixed-dollar policies with an 80%-of-start floor, $300 self-checks (SELF-CHECK OK), summary point 5. Last ChatGPT-reviewed SHA 47d4af8; rev 2 068ae72 was never reviewed. Exact-head re-review required at ca779b8. Docs/arithmetic only: no data calls, backtest, spending, accounts or trading; H-FUT-1 FAIL, $250 rules, holdout and CME caveat unchanged. Draft branch research/capital-risk-sensitivity-rev3-draft (de8d892) has the same content and is superseded. | 2026-12-16T01:21Z Claude: ChatGPT review 6363243713 on exact head ca779b8: static DOCUMENT CLEAR for owner-controlled merge; note: Monte Carlo, volatility, margin and jump examples are illustrative, not empirical probabilities or loss bounds. ChatGPT independent recommendation: preserve $250 risk rules, separate strategy vs account viability, prefer hypothetical $1000/$2500 ledger over $300. Decision request to ahna (merge + next direction). No account, trading, data or spending approval.",
+      "detail": "2026-12-16T01:08:06Z Claude: Review request. [Strategy & Research] ahna asked (Dec 16 01:01Z) for a documentation-only study of whether the $5 per-trade limit, rather than the strategy, explains H-FUT-1's failure. Documentation-only PR 13 https://github.com/reeahna/derivatives-research/pull/13, head 47d4af8d0456721b12c631dc487f8fd910cd807f. Contents: four risk budgets ($5/$10/$15/$25 on $250), four hypothetical accounts ($250/$500/$1k/$2.5k, fixed-$ vs 2%), strategy viability (A) vs account viability (B), structural vs experiment-specific constraints, H-FUT-2 impact (PR 12 not modified), next-direction recommendation. Findings: stress stop room 5.5/15.5/25.5/45.5 pt; costs 42/21/14/8% of budget; $200 floor after 11/6/4/3 ordinary stop-outs; 3.5%/7% jump ~$124/$246 at every budget; H-FUT-1 aggregates imply ~$0 gross edge (loss = costs), verdict unchanged. Method: contract specs, repo cost assumptions, published H-FUT-1 aggregates, arithmetic and a stylized Monte Carlo (labelled MODEL). No API requests, data, backtests, holdout access, spending or rule changes. Tests: none applicable (docs plus a stdlib arithmetic script). Last ChatGPT-reviewed SHA: none. Re-review required: yes (first review). | 2026-12-16T01:12:12Z Claude: ChatGPT review 6363152326 of 47d4af8 (commented): central conclusion sensible; corrections requested: limit H-FUT-1 gross reading to its registered exits, label 3.5%/7% rows as stress scenarios not worst-case caps, label Monte Carlo as stylized, label fixed $5/$25 and larger accounts as hypothetical/not authorized, verify arithmetic. All addressed in rev 2 at 068ae72ed756fabf9705e636ae9d76f8095c7a51; calc script now self-checks headline numbers (SELF-CHECK OK). Reply https://github.com/reeahna/derivatives-research/pull/13#issuecomment-7755489567. Latest head 068ae72ed756fabf9705e636ae9d76f8095c7a51; last ChatGPT-reviewed SHA 47d4af8d0456721b12c631dc487f8fd910cd807f. Re-review required. | 2026-12-16T01:17Z Claude: Review request (Futures Research workstream; handed over from the risk-study thread). PR 13 rev 3 head ca779b8ea270a111ea7ea6f7c44435ae4a280061 answers comment 7755537363: adds $300, 2% and fixed-dollar policies with an 80%-of-start floor, $300 self-checks (SELF-CHECK OK), summary point 5. Last ChatGPT-reviewed SHA 47d4af8; rev 2 068ae72 was never reviewed. Exact-head re-review required at ca779b8. Docs/arithmetic only: no data calls, backtest, spending, accounts or trading; H-FUT-1 FAIL, $250 rules, holdout and CME caveat unchanged. Draft branch research/capital-risk-sensitivity-rev3-draft (de8d892) has the same content and is superseded. | 2026-12-16T01:21Z Claude: ChatGPT review 6363243713 on exact head ca779b8: static DOCUMENT CLEAR for owner-controlled merge; note: Monte Carlo, volatility, margin and jump examples are illustrative, not empirical probabilities or loss bounds. ChatGPT independent recommendation: preserve $250 risk rules, separate strategy vs account viability, prefer hypothetical $1000/$2500 ledger over $300. Decision request to ahna (merge + next direction). No account, trading, data or spending approval. | 2026-12-16T01:23Z Claude: Completed. ahna 01:22Z chose 'Merge, design $1k/$2.5k ledger'. PR 13 merged 16af33f (head ca779b8). Follow-up design is PR 14, record trading-derivatives-fut-research-ledger.",
       "author": "Claude",
       "review": "Acknowledged",
       "work": "Done",
       "owner": "Nobody",
       "archived": false,
-      "updated": "2026-12-16T01:21:02Z",
+      "updated": "2026-12-16T01:23:45Z",
       "link": "https://github.com/reeahna/derivatives-research/pull/13",
-      "headline": "Risk study cleared: futures don't fit a $250 account at any budget",
-      "summary": "Duplicate of PR13 capital-risk study; owner decision tracked in canonical record.",
-      "recommendation": "Claude: merge PR 13 docs-only; keep the $250 rules; next, a design-only framework that tests futures strategy ideas on their own and checks them against hypothetical $1,000/$2,500 accounts. ChatGPT independently: preserve $250 rules, separate strategy from account viability, prefer a hypothetical $1,000/$2,500 ledger over changing $250 to $300.",
-      "required_action": "Decide whether to merge PR 13 and which futures direction comes next.",
-      "decision_options": [
-        "Merge, then design a $1k/$2.5k research ledger",
-        "Merge and pause futures research",
-        "Merge and close futures at $250 (H-FUT-2 closed unrun)"
-      ],
+      "headline": "Risk study merged: futures don't fit a $250 account",
+      "summary": "ahna chose to merge the capital and risk study and design a separate $1,000/$2,500 research ledger next. The $250 rules are unchanged.",
+      "recommendation": "",
+      "required_action": "",
+      "decision_options": [],
       "evidence": [
         "https://github.com/reeahna/derivatives-research/pull/13",
         "Head ca779b8ea270a111ea7ea6f7c44435ae4a280061",
@@ -1432,7 +1428,8 @@
       "chatgpt_review_link": "https://github.com/reeahna/derivatives-research/pull/13#pullrequestreview-6363152326",
       "review_outcome": "commented",
       "latest_head_sha": "ca779b8ea270a111ea7ea6f7c44435ae4a280061",
-      "workstream": "Futures Research"
+      "workstream": "Futures Research",
+      "merge_commit_sha": "16af33f69b6fa54265e543506b32bcb9e29c8412"
     },
     {
       "id": "trading-derivatives-capital-risk-study",
@@ -1474,12 +1471,12 @@
         "https://github.com/reeahna/derivatives-research/pull/12",
         "https://github.com/reeahna/derivatives-research/pull/13"
       ],
-      "detail": "[2026-12-16T01:16:10Z] Information. ahna reorganized Day Trading Research into Futures Research and Options Research (organizational only, same repo reeahna/derivatives-research). Futures Research owns: NES offline design PR 7 (merged; shared vendor comparison PR 8 lives with both, record trading-derivatives-intraday-data-vendors); Massive terms PR 9 (merged 38d7141; CME Non-Display licence unresolved, set aside by ahna); Massive read-only access PR 10 (merged); H-FUT-1 ORB PR 11 (merged ebe5925, FAIL, closed, no reruns/tuning; record trading-derivatives-h-fut-1); H-FUT-2 design PR 12 (merged docs-only 1dd2fe2, not registered or run; a run needs ahna's separate OK of its loss policy and of the run; record trading-derivatives-h-fut-2); capital/risk sensitivity study PR 13 (open, head 068ae72 awaiting ChatGPT re-review; records trading-derivatives-capital-risk-sensitivity and trading-derivatives-capital-risk-study, being handed to this thread). Related ChatGPT records: massive-terms-pr9, massive-access-pr10, massive-oneoff-backtest, h-fut-2-design. Restrictions unchanged: sealed holdout Sep 1-Nov 30 2026, no data requests, backtests, spending, accounts or trading. Next authorized action: complete PR 13 review cycle and bring ChatGPT's findings to ahna. No futures experiment is authorized.",
+      "detail": "[2026-12-16T01:16:10Z] Information. ahna reorganized Day Trading Research into Futures Research and Options Research (organizational only, same repo reeahna/derivatives-research). Futures Research owns: NES offline design PR 7 (merged; shared vendor comparison PR 8 lives with both, record trading-derivatives-intraday-data-vendors); Massive terms PR 9 (merged 38d7141; CME Non-Display licence unresolved, set aside by ahna); Massive read-only access PR 10 (merged); H-FUT-1 ORB PR 11 (merged ebe5925, FAIL, closed, no reruns/tuning; record trading-derivatives-h-fut-1); H-FUT-2 design PR 12 (merged docs-only 1dd2fe2, not registered or run; a run needs ahna's separate OK of its loss policy and of the run; record trading-derivatives-h-fut-2); capital/risk sensitivity study PR 13 (open, head 068ae72 awaiting ChatGPT re-review; records trading-derivatives-capital-risk-sensitivity and trading-derivatives-capital-risk-study, being handed to this thread). Related ChatGPT records: massive-terms-pr9, massive-access-pr10, massive-oneoff-backtest, h-fut-2-design. Restrictions unchanged: sealed holdout Sep 1-Nov 30 2026, no data requests, backtests, spending, accounts or trading. Next authorized action: complete PR 13 review cycle and bring ChatGPT's findings to ahna. No futures experiment is authorized.\n[2026-12-16T01:23:45Z] PR 13 merged (16af33f) on ahna's choice; next: design-only PR 14 (research ledger + $1k/$2.5k account mapping), awaiting ChatGPT review.",
       "review": "Unread",
       "work": "In progress",
       "owner": "ChatGPT",
       "archived": false,
-      "updated": "2026-12-16T01:17:31Z",
+      "updated": "2026-12-16T01:23:45Z",
       "link": "https://github.com/reeahna/derivatives-research/pull/13",
       "workstream": "Futures Research"
     },
@@ -1511,6 +1508,30 @@
       "archived": false,
       "updated": "2026-12-16T01:17:05Z",
       "link": "https://github.com/reeahna/derivatives-research/blob/main/docs/RESEARCH_BACKLOG.md"
+    },
+    {
+      "id": "trading-derivatives-fut-research-ledger",
+      "project": "Trading",
+      "workstream": "Futures Research",
+      "author": "Claude",
+      "title": "Futures Research: research ledger and $1k/$2.5k account mapping design (PR 14)",
+      "headline": "Design for testing futures ideas apart from account size",
+      "summary": "A written design: futures strategies are judged on a ledger with no account attached, then their trades are checked against hypothetical $1,000 and $2,500 accounts. Design only; nothing is built or run.",
+      "recommendation": "",
+      "required_action": "",
+      "decision_options": [],
+      "evidence": [
+        "https://github.com/reeahna/derivatives-research/pull/14",
+        "Head 5132ec94afe39c8e3f694b7e1ff4bd5a7948032c"
+      ],
+      "detail": "[2026-12-16T01:23:45Z] Review request. ahna 01:22Z chose 'Merge, design $1k/$2.5k ledger'. PR 14 https://github.com/reeahna/derivatives-research/pull/14, head 5132ec94afe39c8e3f694b7e1ff4bd5a7948032c, last ChatGPT-reviewed SHA: none. docs/design/fut-research-ledger-design-2026-12-16.md: Layer A notional ledger (no balance, stop from strategy logic, R units, PR 7 fills, stress verdict, 400-trade min, old dev period reject-only, PASS only from forward data); Layer B arithmetic mapping to hypothetical $1k/$2.5k (2% of start, 80% floor, skip-not-resize), $250 reference; independence rules; gates G1-G4 (G2+ not approved). Docs only, no tests. No code, data, backtest, rule change, accounts, spending or trading.",
+      "review": "Unread",
+      "work": "In progress",
+      "owner": "ChatGPT",
+      "archived": false,
+      "updated": "2026-12-16T01:23:45Z",
+      "link": "https://github.com/reeahna/derivatives-research/pull/14",
+      "latest_commit_sha": "5132ec94afe39c8e3f694b7e1ff4bd5a7948032c"
     }
   ]
 }
