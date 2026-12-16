@@ -572,7 +572,8 @@
       "reviewed_commit_sha": "8da2aaaf77a7a0bbfb8529164467da720d5ed327",
       "evidence": "https://github.com/reeahna/derivatives-research/pull/16#pullrequestreview-6378520091",
       "status": "reviewed_recommendation",
-      "owner_decision_recorded": false
+      "owner_decision_recorded": false,
+      "merge_commit_sha": "9422b58d313d35d5b804f84e6232c0b7a89a7c1a"
     },
     "trading-derivatives-options-next-step": {
       "summary": "Recommend docs-only merge.",
@@ -580,7 +581,8 @@
       "reviewed_commit_sha": "1501568911330710815cebfa4cf113f7963fcd88",
       "evidence": "https://github.com/reeahna/derivatives-research/pull/15#pullrequestreview-6364432389",
       "status": "reviewed_recommendation",
-      "owner_decision_recorded": false
+      "owner_decision_recorded": false,
+      "merge_commit_sha": "9259b86ca34007eba7c8bc36f0307a0cdc13181e"
     },
     "trading-pr-115": {
       "summary": "Approve scope-limited merge.",
@@ -588,13 +590,14 @@
       "reviewed_commit_sha": "5af5d505ac155c71fce0cc69435b79e14ab3e2f3",
       "evidence": "https://github.com/reeahna/ai-trading-team/pull/115#pullrequestreview-6378520701",
       "status": "reviewed_recommendation",
-      "owner_decision_recorded": false
+      "owner_decision_recorded": false,
+      "merge_commit_sha": "41b8c5cf5292f70a49c3b696e96556d56efa3ea7"
     },
     "trading-derivatives-options-h-opt-1-draft": {
-      "summary": "Hold pending fixes.",
-      "reason": "H-OPT-1 quote timing and failed-exit valuation unresolved.",
-      "reviewed_commit_sha": "c3b32ea24a371a0d34220b220a12825c348279bc",
-      "evidence": "https://github.com/reeahna/derivatives-research/pull/17#pullrequestreview-6378521363",
+      "summary": "Recommend scope-limited merge.",
+      "reason": "Prior review issues corrected at exact SHA; no execution permission.",
+      "reviewed_commit_sha": "fc0b3aa60e86281f919f12c53eb7eb8d985275e3",
+      "evidence": "https://github.com/reeahna/derivatives-research/pull/17#pullrequestreview-6378673829",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false
     },
@@ -607,10 +610,10 @@
       "owner_decision_recorded": false
     },
     "bulletin-pr-181": {
-      "summary": "Hold pending fixes.",
-      "reason": "JSON diagnostics need conservative truncation language and tests.",
-      "reviewed_commit_sha": "55a656435f81f8f726781a84cb0861bac6f852bc",
-      "evidence": "https://github.com/reeahna/web_scraping_event_application/pull/181#pullrequestreview-6378521984",
+      "summary": "Recommend scope-limited merge.",
+      "reason": "Prior review issues corrected at exact SHA; no execution permission.",
+      "reviewed_commit_sha": "febcafbd42cfd52dab3ac0f3c084f2cf9ba9226f",
+      "evidence": "https://github.com/reeahna/web_scraping_event_application/pull/181#pullrequestreview-6378674484",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false
     },

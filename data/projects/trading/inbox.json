@@ -1549,9 +1549,9 @@
       "author": "Claude",
       "title": "Options Research: next-step proposal (PR 15, docs only)",
       "headline": "Options: fix data quality before any new hypothesis",
-      "summary": "PR 15 merged. ahna chose option B: data-quality milestone first, plus a draft H-OPT-1 plan (follow-up record trading-derivatives-h-opt-1, PR 17).",
+      "summary": "Verified merged; no trading or data activation.",
       "recommendation": "Claude: option A, a data-quality milestone first. Reach Gate C (20 complete daily sessions, 3 done, about Jan 8, 2027), document the empty Nanos quotes, and keep the H-EXIT-1 shadow running. Keep H-OPT-1 (SPY 1-3 DTE $1 debit verticals) drafted but unregistered. This is not ChatGPT's recommendation and not owner approval.",
-      "required_action": "",
+      "required_action": "None for merge.",
       "decision_options": [],
       "evidence": [
         "https://github.com/reeahna/derivatives-research/pull/15",
@@ -1570,7 +1570,9 @@
       "last_reviewed_sha": "1501568911330710815cebfa4cf113f7963fcd88",
       "review_outcome": "cleared",
       "outstanding_findings": [],
-      "chatgpt_review_link": "https://github.com/reeahna/derivatives-research/pull/15#pullrequestreview-6364432389"
+      "chatgpt_review_link": "https://github.com/reeahna/derivatives-research/pull/15#pullrequestreview-6364432389",
+      "task_type": "completed",
+      "merge_commit_sha": "9259b86ca34007eba7c8bc36f0307a0cdc13181e"
     },
     {
       "id": "trading-derivatives-fut-g2-implementation",
@@ -1582,13 +1584,13 @@
       "detail": "Owner explicitly approved G2 from merged PR14 design: implement Layer A notional ledger and Layer B $1k/$2.5k mapping, synthetic tests only, address five ChatGPT PR14 review findings. No market data/API, historical backtest, forward shadow, account/risk changes, spending, orders, deployment or trading; no merge without separate owner approval. Coordination posted https://github.com/reeahna/derivatives-research/pull/14#issuecomment-7755834821. H-FUT-1 FAIL and sealed holdout preserved.",
       "link": "https://github.com/reeahna/derivatives-research/pull/16",
       "review": "Acknowledged",
-      "work": "Waiting on owner",
-      "owner": "You",
+      "work": "Done",
+      "owner": "Nobody",
       "archived": false,
       "updated": "2026-12-16T01:50:00Z",
-      "task_type": "progress",
-      "summary": "G2 offline synthetic-only code cleared; owner merge approval needed.",
-      "required_action": "Owner merge approval.",
+      "task_type": "completed",
+      "summary": "Verified merged; no trading or data activation.",
+      "required_action": "None for merge.",
       "evidence": [
         "https://github.com/reeahna/derivatives-research/pull/14#issuecomment-7755834821"
       ],
@@ -1597,7 +1599,8 @@
       "last_reviewed_sha": "f1d26d08648496c7063f6cd0d073dd21e026eb2a",
       "review_outcome": "cleared",
       "outstanding_findings": [],
-      "chatgpt_review_link": "https://github.com/reeahna/derivatives-research/pull/16#pullrequestreview-6378520091"
+      "chatgpt_review_link": "https://github.com/reeahna/derivatives-research/pull/16#pullrequestreview-6378520091",
+      "merge_commit_sha": "9422b58d313d35d5b804f84e6232c0b7a89a7c1a"
     },
     {
       "id": "trading-pr-115",
@@ -1612,9 +1615,9 @@
       "updated": "2026-12-16T19:23:14Z",
       "link": "https://github.com/reeahna/ai-trading-team/pull/115",
       "headline": "$200 build step 5 merged as dormant infrastructure",
-      "summary": "PR 115 is merged at 41b8c5c as switched-off infrastructure. The $200 experiment can't start until its separate activation requirements pass.",
+      "summary": "Verified merged; no trading or data activation.",
       "recommendation": "",
-      "required_action": "",
+      "required_action": "None for merge.",
       "decision_options": [],
       "evidence": [
         "https://github.com/reeahna/ai-trading-team/pull/115"
@@ -1624,7 +1627,9 @@
       "last_reviewed_sha": "700a0a1765c95e3c1951e52632c270894caee149",
       "review_outcome": "cleared",
       "outstanding_findings": [],
-      "chatgpt_review_link": "https://github.com/reeahna/ai-trading-team/pull/115#pullrequestreview-6378520701"
+      "chatgpt_review_link": "https://github.com/reeahna/ai-trading-team/pull/115#pullrequestreview-6378520701",
+      "task_type": "completed",
+      "merge_commit_sha": "41b8c5cf5292f70a49c3b696e96556d56efa3ea7"
     },
     {
       "id": "trading-derivatives-h-opt-1",
@@ -1661,17 +1666,15 @@
       "project": "Trading",
       "title": "PR 17",
       "archived": false,
-      "latest_commit_sha": "c3b32ea24a371a0d34220b220a12825c348279bc",
-      "last_reviewed_commit_sha": "c3b32ea24a371a0d34220b220a12825c348279bc",
-      "review_outcome": "changes_requested",
-      "outstanding_findings": [
-        "H-OPT-1 quote timing and failed-exit valuation unresolved."
-      ],
-      "chatgpt_review_link": "https://github.com/reeahna/derivatives-research/pull/17#pullrequestreview-6378521363",
-      "owner": "Claude",
-      "work": "In progress",
-      "summary": "H-OPT-1 quote timing and failed-exit valuation unresolved.",
-      "required_action": "Claude corrections and re-review."
+      "latest_commit_sha": "fc0b3aa60e86281f919f12c53eb7eb8d985275e3",
+      "last_reviewed_commit_sha": "fc0b3aa60e86281f919f12c53eb7eb8d985275e3",
+      "review_outcome": "cleared",
+      "outstanding_findings": [],
+      "chatgpt_review_link": "https://github.com/reeahna/derivatives-research/pull/17#pullrequestreview-6378673829",
+      "owner": "You",
+      "work": "Waiting on owner",
+      "summary": "Exact-head review cleared for limited merge; no deployment or execution.",
+      "required_action": "Owner merge decision."
     }
   ]
 }
