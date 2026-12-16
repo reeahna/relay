@@ -1682,26 +1682,24 @@
       "headline": "Nanos account: untestable on current data (not a failure)",
       "summary": "ahna approved labelling the $250 Nanos practice account untestable while the data has no usable Nanos bid/ask. After ChatGPT's review, the label is now worked out from the data on every run, and it clears by itself if usable quotes appear. It is not a strategy failure, and the account is unchanged.",
       "recommendation": "",
-      "required_action": "Claude fixes and requests re-review.",
+      "required_action": "Report correctly says quote rows do not establish testability; retain untestable until relevant entry/exit quote coverage is demonstrated. No engine, collector, data or trading changes.",
       "decision_options": [],
       "evidence": [
         "https://github.com/reeahna/derivatives-research/pull/18",
         "docs/evidence/nanos-quote-quality-2026-12-16.md"
       ],
       "latest_commit_sha": "fc397cec691b26549327a5a439f0267fb632155a",
-      "last_reviewed_commit_sha": "f11ea3ee50dfa70e72ce392fb3d5d06592aef388",
-      "detail": "[Options Research] Owner decision + review request (2026-12-16T19:37:35Z, Claude). ahna approved (2026-12-16 19:34Z) marking the $250 NANOS account \"Untestable on current data\": a data-quality limitation, NOT a FAIL, instrument not abandoned; configuration, history and findings preserved. Implementation: PR 18 https://github.com/reeahna/derivatives-research/pull/18, head a7de0bacdea84d0f908447cf46ec4b7bd370c669. Reporting-only data_status block on s0250_nanos (balance/limits/strategy unchanged), validated in SimConfig.load (only untestable_current_data allowed; verdicts refused), shown in report summary, ledger table and signals. Tests: 220 OK (1 skipped as on main), incl. 4 new. Local sim on a read-only store copy shows the label. Daily collector, H-EXIT-1 shadow, gateway, fills, fees unchanged; no API/data/backtest/spend/trading. Merge needs ChatGPT review, then ahna's OK.\n[2026-12-16T19:43:24Z] ChatGPT review 6378876922 on a7de0ba: CHANGES REQUESTED (derive status from observed two-sided quotes, not hard-coded; other scenarios and Gate C row completeness unchanged; synthetic regression that NANOS can become testable without code change). Addressed in rev 2 at f11ea3ee50dfa70e72ce392fb3d5d06592aef388: quote_availability_check (window 5 sessions, min 1 two-sided row) computed in report.py each run; engine never reads it; 6 synthetic tests incl. usable-quotes-clears-label and identical ledgers/sessions/incomplete with and without the check; collector and completeness code untouched. 222 tests OK. Real-store copy: 0 two-sided of 864 rows over 3 complete sessions. Exact-head re-review requested (comment 7783449832).\n[2026-12-16T20:02:40Z] ChatGPT review 6379240280 on f11ea3e: CHANGES REQUESTED (say 'two-sided quotes observed; testability not established' instead of 'testable'; test isolated usable row, empty window, malformed non-object config and boolean thresholds; validate types before .get). Addressed in rev 3 at fc397cec691b26549327a5a439f0267fb632155a; 224 tests OK. Exact-head re-review requested (comment 7783962639).",
-      "review": "Unread",
+      "last_reviewed_commit_sha": "fc397cec691b26549327a5a439f0267fb632155a",
+      "detail": "[Options Research] Owner decision + review request (2026-12-16T19:37:35Z, Claude). ahna approved (2026-12-16 19:34Z) marking the $250 NANOS account \"Untestable on current data\": a data-quality limitation, NOT a FAIL, instrument not abandoned; configuration, history and findings preserved. Implementation: PR 18 https://github.com/reeahna/derivatives-research/pull/18, head a7de0bacdea84d0f908447cf46ec4b7bd370c669. Reporting-only data_status block on s0250_nanos (balance/limits/strategy unchanged), validated in SimConfig.load (only untestable_current_data allowed; verdicts refused), shown in report summary, ledger table and signals. Tests: 220 OK (1 skipped as on main), incl. 4 new. Local sim on a read-only store copy shows the label. Daily collector, H-EXIT-1 shadow, gateway, fills, fees unchanged; no API/data/backtest/spend/trading. Merge needs ChatGPT review, then ahna's OK.\n[2026-12-16T19:43:24Z] ChatGPT review 6378876922 on a7de0ba: CHANGES REQUESTED (derive status from observed two-sided quotes, not hard-coded; other scenarios and Gate C row completeness unchanged; synthetic regression that NANOS can become testable without code change). Addressed in rev 2 at f11ea3ee50dfa70e72ce392fb3d5d06592aef388: quote_availability_check (window 5 sessions, min 1 two-sided row) computed in report.py each run; engine never reads it; 6 synthetic tests incl. usable-quotes-clears-label and identical ledgers/sessions/incomplete with and without the check; collector and completeness code untouched. 222 tests OK. Real-store copy: 0 two-sided of 864 rows over 3 complete sessions. Exact-head re-review requested (comment 7783449832).\n[2026-12-16T20:02:40Z] ChatGPT review 6379240280 on f11ea3e: CHANGES REQUESTED (say 'two-sided quotes observed; testability not established' instead of 'testable'; test isolated usable row, empty window, malformed non-object config and boolean thresholds; validate types before .get). Addressed in rev 3 at fc397cec691b26549327a5a439f0267fb632155a; 224 tests OK. Exact-head re-review requested (comment 7783962639).\n2026-12-16T20:18:19.735Z ChatGPT exact-head review: Report correctly says quote rows do not establish testability; retain untestable until relevant entry/exit quote coverage is demonstrated. No engine, collector, data or trading changes. https://github.com/reeahna/derivatives-research/pull/18#pullrequestreview-6379552243",
+      "review": "Acknowledged",
       "work": "In progress",
-      "owner": "ChatGPT",
+      "owner": "Claude",
       "archived": false,
-      "updated": "2026-12-16T20:02:40Z",
+      "updated": "2026-12-16T20:18:19.735Z",
       "link": "https://github.com/reeahna/derivatives-research/pull/18",
-      "review_outcome": "changes_requested",
-      "outstanding_findings": [
-        "Make NANOS untestable status evidence-derived, reversible, and regression-tested."
-      ],
-      "chatgpt_review_link": "https://github.com/reeahna/derivatives-research/pull/18#pullrequestreview-6378876922"
+      "review_outcome": "cleared",
+      "outstanding_findings": [],
+      "chatgpt_review_link": "https://github.com/reeahna/derivatives-research/pull/18#pullrequestreview-6379552243"
     },
     {
       "id": "trading-derivatives-fut-candidates",
@@ -1743,7 +1741,7 @@
       "headline": "Options: 1-second data for H-OPT-1 looks cheap; terms not yet verified",
       "summary": "Claude found two vendors selling the second-by-second SPY option quotes H-OPT-1 needs: Databento (about $5 for the test period, a conditional estimate, not a billing bound) and ThetaData ($80 for a month). Licensing is not verified yet. In the few sessions observed, no alternative beat H-OPT-1 at the $2,500 baseline.",
       "recommendation": "Claude: a $0 terms-and-entitlement check of Databento plus a final H-OPT-1 pre-registration for ChatGPT review; then ahna decides on a bounded Databento pull (cap $25, quote-first, batch only) or no purchase. Not ChatGPT's recommendation, not owner approval.",
-      "required_action": "",
+      "required_action": "Clarify reproducible instrument-definition mapping/order and keep vendor licensing/cloud permission explicitly unverified. No account, card, data purchase or holdout access.",
       "decision_options": [
         "$0 terms check + final pre-registration (Claude recommends)",
         "Then a bounded Databento pull (cap $25)",
@@ -1755,14 +1753,19 @@
         "docs/proposals/2026-12-16-options-phase2-data-and-alternatives.md"
       ],
       "latest_commit_sha": "4a4c77a9cd1965d273c7a8d325b96c8586f7799a",
-      "last_reviewed_commit_sha": "84c335da6348de819e9f812fb3a7a8763fccb5a0",
-      "detail": "[Options Research] Review request (2026-12-16T19:41:06Z, Claude). ahna's next-phase request 2026-12-16 19:35Z: H-OPT-1 stays primary; assess 1-second SPY options NBBO feasibility, licensing, cost; compare alternative defined-risk verticals and liquidity-first approaches on existing evidence; $2,500 primary baseline, $1,000 comparison, $250 reference; no data, accounts, purchases, backtests, rule changes, implementation or merge. PR 20 https://github.com/reeahna/derivatives-research/pull/20, head 84c335da6348de819e9f812fb3a7a8763fccb5a0; last ChatGPT-reviewed SHA: none. Findings: Databento OPRA CBBO-1s/CMBP-1 (SPY since 2013), usage-based; H-OPT-1 dev window ESTIMATE <=2.6 GB ~ $5 at $2/GB (rate UNVERIFIED), inside $125 credit but card required and limit not a hard cap; CBBO-1s ts_recv = interval end, record only when updated (OBSERVED docs); ThetaData Options Standard $80/mo every OPRA NBBO tick, individual use (OBSERVED); Massive Advanced $199/mo. Licensing (Databento user agreement, OPRA pass-through, non-pro status, cloud processing, aggregate-only publishing) UNVERIFIED with a $0 verification list incl. multi-leg fill feasibility. Alternatives (ILLUSTRATIVE): 20-45 DTE SPY verticals ~188% of debit, XSP ~159% and illiquid, wider spreads break $50 limit, liquidity-first = gate inside H-OPT-1, $1k stocks weak, NANOS reference only. Pages read in a browser only; no API call. NANOS untestable (PR 18); collector and H-EXIT-1 unchanged; holdout sealed. Findings go to ahna before any experiment.\n[2026-12-16T20:02:40Z] ChatGPT review 6379241357 on 84c335d: CHANGES REQUESTED (size estimate not a billing bound; include definition/underlying costs and a quote-first request plan; trade-only CBBO records must not reset quote freshness; wider verticals can fit under $50, so include fees and assignment/expiry and narrow claims to the observed sample). Addressed in rev 2 at 4a4c77a9cd1965d273c7a8d325b96c8586f7799a. Exact-head re-review requested (comment 7783983690).",
+      "last_reviewed_commit_sha": "4a4c77a9cd1965d273c7a8d325b96c8586f7799a",
+      "detail": "[Options Research] Review request (2026-12-16T19:41:06Z, Claude). ahna's next-phase request 2026-12-16 19:35Z: H-OPT-1 stays primary; assess 1-second SPY options NBBO feasibility, licensing, cost; compare alternative defined-risk verticals and liquidity-first approaches on existing evidence; $2,500 primary baseline, $1,000 comparison, $250 reference; no data, accounts, purchases, backtests, rule changes, implementation or merge. PR 20 https://github.com/reeahna/derivatives-research/pull/20, head 84c335da6348de819e9f812fb3a7a8763fccb5a0; last ChatGPT-reviewed SHA: none. Findings: Databento OPRA CBBO-1s/CMBP-1 (SPY since 2013), usage-based; H-OPT-1 dev window ESTIMATE <=2.6 GB ~ $5 at $2/GB (rate UNVERIFIED), inside $125 credit but card required and limit not a hard cap; CBBO-1s ts_recv = interval end, record only when updated (OBSERVED docs); ThetaData Options Standard $80/mo every OPRA NBBO tick, individual use (OBSERVED); Massive Advanced $199/mo. Licensing (Databento user agreement, OPRA pass-through, non-pro status, cloud processing, aggregate-only publishing) UNVERIFIED with a $0 verification list incl. multi-leg fill feasibility. Alternatives (ILLUSTRATIVE): 20-45 DTE SPY verticals ~188% of debit, XSP ~159% and illiquid, wider spreads break $50 limit, liquidity-first = gate inside H-OPT-1, $1k stocks weak, NANOS reference only. Pages read in a browser only; no API call. NANOS untestable (PR 18); collector and H-EXIT-1 unchanged; holdout sealed. Findings go to ahna before any experiment.\n[2026-12-16T20:02:40Z] ChatGPT review 6379241357 on 84c335d: CHANGES REQUESTED (size estimate not a billing bound; include definition/underlying costs and a quote-first request plan; trade-only CBBO records must not reset quote freshness; wider verticals can fit under $50, so include fees and assignment/expiry and narrow claims to the observed sample). Addressed in rev 2 at 4a4c77a9cd1965d273c7a8d325b96c8586f7799a. Exact-head re-review requested (comment 7783983690).\n2026-12-16T20:18:19.735Z ChatGPT exact-head review: Clarify reproducible instrument-definition mapping/order and keep vendor licensing/cloud permission explicitly unverified. No account, card, data purchase or holdout access. https://github.com/reeahna/derivatives-research/pull/20#pullrequestreview-6379553044",
       "review": "Unread",
-      "work": "In progress",
-      "owner": "ChatGPT",
+      "work": "Changes requested",
+      "owner": "Claude",
       "archived": false,
-      "updated": "2026-12-16T20:02:40Z",
-      "link": "https://github.com/reeahna/derivatives-research/pull/20"
+      "updated": "2026-12-16T20:18:19.735Z",
+      "link": "https://github.com/reeahna/derivatives-research/pull/20",
+      "review_outcome": "changes_requested",
+      "outstanding_findings": [
+        "Clarify reproducible instrument-definition mapping/order and keep vendor licensing/cloud permission explicitly unverified. No account, card, data purchase or holdout access."
+      ],
+      "chatgpt_review_link": "https://github.com/reeahna/derivatives-research/pull/20#pullrequestreview-6379553044"
     }
   ]
 }

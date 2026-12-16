@@ -192,20 +192,22 @@
       "evidence": "https://github.com/reeahna/web_scraping_event_application/pull/167"
     },
     "bulletin-pr-155": {
-      "summary": "Update branch and rerun full CI.",
-      "reason": "Earlier review ec007835 cleared code but required current-main integration; current head unchanged and stale, not marked reviewed.",
+      "summary": "The newer PR head was not the SHA previously recorded. Route current head b6d0a0a back to review after comparing current main and confirming CI; do not treat the previous head review as clearance.",
+      "reason": "The newer PR head was not the SHA previously recorded. Route current head b6d0a0a back to review after comparing current main and confirming CI; do not treat the previous head review as clearance.",
+      "reviewed_at": "2026-12-16T20:18:19.735Z",
       "status": "reviewed_recommendation",
-      "owner_decision_recorded": false,
-      "reviewed_commit_sha": "ec007835c9c8820ede5189faef295e8ed98a50e9",
-      "evidence": "https://github.com/reeahna/web_scraping_event_application/pull/155#pullrequestreview-6161392997"
+      "reviewed_commit_sha": "b6d0a0a99bf3c724be84b0dd90cfabd5645daca4",
+      "review_link": "https://github.com/reeahna/web_scraping_event_application/pull/155#pullrequestreview-6379554275",
+      "owner_decision_recorded": false
     },
     "bulletin-pr-156": {
-      "summary": "Complete calendar app imports; Claude resolves conflict in parallel.",
-      "reason": "Prior reviewed code resolved midnight bug, but real imports are unconfirmed and current branch conflicts. No merge.",
+      "summary": "Code review clear. Owner still needs to import the three sample .ics files in Google Calendar, Apple Calendar and Outlook; branch also needs current-main/CI reconciliation before merge.",
+      "reason": "Code review clear. Owner still needs to import the three sample .ics files in Google Calendar, Apple Calendar and Outlook; branch also needs current-main/CI reconciliation before merge.",
+      "reviewed_at": "2026-12-16T20:18:19.735Z",
       "status": "reviewed_recommendation",
-      "owner_decision_recorded": false,
-      "reviewed_commit_sha": "0be92f5b6dcb42d6c5702bdc19e435bb4021abf8",
-      "evidence": "https://github.com/reeahna/web_scraping_event_application/pull/156#pullrequestreview-6161393341"
+      "reviewed_commit_sha": "b156b8db07c5e5f2428ec4d7904b4dbbf97bb107",
+      "review_link": "https://github.com/reeahna/web_scraping_event_application/pull/156#pullrequestreview-6379553606",
+      "owner_decision_recorded": false
     },
     "trading-pr-test-workflow-first-run": {
       "summary": "One approved run completed; do not repeat without authorization.",
@@ -641,11 +643,12 @@
       "owner_decision_recorded": false
     },
     "trading-derivatives-nanos-data-status": {
-      "summary": "Hold pending design/code corrections.",
-      "reason": "Make NANOS untestable status evidence-derived, reversible, and regression-tested.",
-      "reviewed_commit_sha": "a7de0bacdea84d0f908447cf46ec4b7bd370c669",
-      "evidence": "https://github.com/reeahna/derivatives-research/pull/18#pullrequestreview-6378876922",
+      "summary": "Report correctly says quote rows do not establish testability; retain untestable until relevant entry/exit quote coverage is demonstrated. No engine, collector, data or trading changes.",
+      "reason": "Report correctly says quote rows do not establish testability; retain untestable until relevant entry/exit quote coverage is demonstrated. No engine, collector, data or trading changes.",
+      "reviewed_at": "2026-12-16T20:18:19.735Z",
       "status": "reviewed_recommendation",
+      "reviewed_commit_sha": "fc397cec691b26549327a5a439f0267fb632155a",
+      "review_link": "https://github.com/reeahna/derivatives-research/pull/18#pullrequestreview-6379552243",
       "owner_decision_recorded": false
     },
     "bulletin-pr-182": {
@@ -662,6 +665,15 @@
       "reviewed_commit_sha": "55d9d3d2fb497919f180bff79cefeb374014f5ae",
       "evidence": "https://github.com/reeahna/relay/pull/3#pullrequestreview-6379026905",
       "status": "reviewed_recommendation",
+      "owner_decision_recorded": false
+    },
+    "trading-derivatives-options-phase2": {
+      "summary": "Clarify reproducible instrument-definition mapping/order and keep vendor licensing/cloud permission explicitly unverified. No account, card, data purchase or holdout access.",
+      "reason": "Clarify reproducible instrument-definition mapping/order and keep vendor licensing/cloud permission explicitly unverified. No account, card, data purchase or holdout access.",
+      "reviewed_at": "2026-12-16T20:18:19.735Z",
+      "status": "reviewed_recommendation",
+      "reviewed_commit_sha": "4a4c77a9cd1965d273c7a8d325b96c8586f7799a",
+      "review_link": "https://github.com/reeahna/derivatives-research/pull/20#pullrequestreview-6379553044",
       "owner_decision_recorded": false
     }
   }
