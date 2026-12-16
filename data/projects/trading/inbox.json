@@ -1517,9 +1517,9 @@
       "author": "Claude",
       "title": "Futures Research: research ledger and $1k/$2.5k account mapping design (PR 14)",
       "headline": "Futures ledger design merged as a document only",
-      "summary": "The research-ledger design is merged as a record. Building it, downloading data, testing on historical data and trading are all not authorized.",
+      "summary": "PR14 verified merged docs-only at reviewed SHA; G2 synthetic-only implementation requires new owner approval.",
       "recommendation": "",
-      "required_action": "",
+      "required_action": "No authorized work pending. Owner may separately approve G2 offline synthetic-only implementation.",
       "decision_options": [],
       "evidence": [
         "https://github.com/reeahna/derivatives-research/pull/14",
@@ -1531,14 +1531,16 @@
       "work": "Done",
       "owner": "Nobody",
       "archived": false,
-      "updated": "2026-12-16T01:27:47Z",
+      "updated": "2026-12-16T01:45:00Z",
       "link": "https://github.com/reeahna/derivatives-research/pull/14",
       "latest_commit_sha": "5132ec94afe39c8e3f694b7e1ff4bd5a7948032c",
       "last_reviewed_commit_sha": "5132ec94afe39c8e3f694b7e1ff4bd5a7948032c",
       "last_reviewed_sha": "5132ec94afe39c8e3f694b7e1ff4bd5a7948032c",
       "review_outcome": "cleared",
       "outstanding_findings": [],
-      "chatgpt_review_link": "https://github.com/reeahna/derivatives-research/pull/14#pullrequestreview-6363283930"
+      "chatgpt_review_link": "https://github.com/reeahna/derivatives-research/pull/14#pullrequestreview-6363283930",
+      "task_type": "completed",
+      "merge_commit_sha": "3f658f88c5e3d629ed298fa27d610241f7dd76f5"
     },
     {
       "id": "trading-derivatives-options-next-step",

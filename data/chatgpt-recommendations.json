@@ -557,12 +557,14 @@
       "owner_decision_recorded": false
     },
     "trading-derivatives-fut-research-ledger": {
-      "summary": "Approve PR14 documentation-only merge; retain implementation gates.",
-      "reason": "Layer A and B independence and owner gates are sound. Before code, require floor latch, gap breach reporting, dependent-trade bootstrap sensitivity and immutable trade evidence.",
+      "summary": "Recommend G2 offline code and synthetic tests only as next futures step; request owner approval.",
+      "reason": "Design is merged and separates strategy viability from account survival. Synthetic tests can verify floor latch, skip semantics, gap-breach reporting, immutable Layer A and bootstrap sensitivity without data licence exposure.",
       "reviewed_commit_sha": "5132ec94afe39c8e3f694b7e1ff4bd5a7948032c",
       "evidence": "https://github.com/reeahna/derivatives-research/pull/14#pullrequestreview-6363283930",
       "status": "reviewed_recommendation",
-      "owner_decision_recorded": false
+      "owner_decision_recorded": true,
+      "merge_commit_sha": "3f658f88c5e3d629ed298fa27d610241f7dd76f5",
+      "owner_decision": "Approved PR14 documentation-only merge; did not approve G2 implementation."
     }
   }
 }
