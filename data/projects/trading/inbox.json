@@ -1502,12 +1502,12 @@
         "https://github.com/reeahna/derivatives-research/pull/8",
         "https://github.com/reeahna/derivatives-research/blob/main/docs/RESEARCH_BACKLOG.md"
       ],
-      "detail": "Information (2026-12-16T01:17:05Z, Claude). ahna split Day Trading Research into Options Research and Futures Research (organizational only; same repo reeahna/derivatives-research, no split justified). Options Research owns: Phase 1 Nanos evidence (Dec 3: spreads 21-34% of mid, ~25-30% round-trip cost, historical Nanos rows ~0-4% two-sided, no credible replay); daily options collector + quote store (record trading-derivatives-data-collector; MarketData.app free plan, scheduled weekday run, caps unchanged; 1-year daily-bar backfill complete Dec 15, no further backfills allowed); offline simulator and 4 ledgers $250 Nanos / $1k stocks / $2.5k SPY spreads / $5k liquid, PR 1 merged (record trading-derivatives-simulator); research backlog and cost hurdle PRs 2-3 merged; H-MTF-1 FAIL PR 4 merged, closed, no tuning; H-CONF-1 FAIL PR 5 merged, closed, no tuning; H-EXIT-1 forward exit shadow running daily via PR 6 (0/30 eligible closed trades as of the Dec 15 run; conclusions only at 30+); intraday data feasibility and vendor comparison PR 8 (shared with Futures Research; filed here). Parked: H-INV-1 (not run, depended on H-MTF-1), H-MTF-2 hourly, H-EXIT-2. No open options PRs. Restrictions unchanged: sealed holdout Sep 1-Nov 30 2026 stays sealed; all strategies stay as registered; no new data requests, backtests, spending, accounts, risk-rule changes or trading. Next authorized action: none new; the existing daily collector + sim + H-EXIT-1 shadow keep running unchanged, and any new options hypothesis or data request needs ahna's separate approval. Futures work: see trading-derivatives-futures-research.\n[2026-12-16T01:28:34Z] Progress: next-step proposal PR 15 opened (record trading-derivatives-options-next-step), awaiting ChatGPT review, then ahna's decision. No experiment authorized.",
+      "detail": "Information (2026-12-16T01:17:05Z, Claude). ahna split Day Trading Research into Options Research and Futures Research (organizational only; same repo reeahna/derivatives-research, no split justified). Options Research owns: Phase 1 Nanos evidence (Dec 3: spreads 21-34% of mid, ~25-30% round-trip cost, historical Nanos rows ~0-4% two-sided, no credible replay); daily options collector + quote store (record trading-derivatives-data-collector; MarketData.app free plan, scheduled weekday run, caps unchanged; 1-year daily-bar backfill complete Dec 15, no further backfills allowed); offline simulator and 4 ledgers $250 Nanos / $1k stocks / $2.5k SPY spreads / $5k liquid, PR 1 merged (record trading-derivatives-simulator); research backlog and cost hurdle PRs 2-3 merged; H-MTF-1 FAIL PR 4 merged, closed, no tuning; H-CONF-1 FAIL PR 5 merged, closed, no tuning; H-EXIT-1 forward exit shadow running daily via PR 6 (0/30 eligible closed trades as of the Dec 15 run; conclusions only at 30+); intraday data feasibility and vendor comparison PR 8 (shared with Futures Research; filed here). Parked: H-INV-1 (not run, depended on H-MTF-1), H-MTF-2 hourly, H-EXIT-2. No open options PRs. Restrictions unchanged: sealed holdout Sep 1-Nov 30 2026 stays sealed; all strategies stay as registered; no new data requests, backtests, spending, accounts, risk-rule changes or trading. Next authorized action: none new; the existing daily collector + sim + H-EXIT-1 shadow keep running unchanged, and any new options hypothesis or data request needs ahna's separate approval. Futures work: see trading-derivatives-futures-research.\n[2026-12-16T01:28:34Z] Progress: next-step proposal PR 15 opened (record trading-derivatives-options-next-step), awaiting ChatGPT review, then ahna's decision. No experiment authorized.\n[2026-12-16T03:40:40Z] PR 15 merged (9259b86). ahna chose option B; PR 17 opened (record trading-derivatives-h-opt-1), awaiting ChatGPT review. No experiment authorized.",
       "review": "Unread",
       "work": "In progress",
       "owner": "Nobody",
       "archived": false,
-      "updated": "2026-12-16T01:28:34Z",
+      "updated": "2026-12-16T03:40:40Z",
       "link": "https://github.com/reeahna/derivatives-research/blob/main/docs/RESEARCH_BACKLOG.md"
     },
     {
@@ -1551,14 +1551,10 @@
       "author": "Claude",
       "title": "Options Research: next-step proposal (PR 15, docs only)",
       "headline": "Options: fix data quality before any new hypothesis",
-      "summary": "PR 15 (options next-step proposal, docs only) is merged on ahna's approval. Its recommendation: fix data quality before any new intraday options test. The next-step choice is still open.",
+      "summary": "PR 15 merged. ahna chose option B: data-quality milestone first, plus a draft H-OPT-1 plan (follow-up record trading-derivatives-h-opt-1, PR 17).",
       "recommendation": "Claude: option A, a data-quality milestone first. Reach Gate C (20 complete daily sessions, 3 done, about Jan 8, 2027), document the empty Nanos quotes, and keep the H-EXIT-1 shadow running. Keep H-OPT-1 (SPY 1-3 DTE $1 debit verticals) drafted but unregistered. This is not ChatGPT's recommendation and not owner approval.",
-      "required_action": "ahna: choose A, B or C for the next options step. No experiment is authorized.",
-      "decision_options": [
-        "A. Data-quality milestone first (Claude recommends)",
-        "B. Also draft an H-OPT-1 pre-registration (docs only, no data)",
-        "C. Pause Options Research proposals"
-      ],
+      "required_action": "",
+      "decision_options": [],
       "evidence": [
         "https://github.com/reeahna/derivatives-research/pull/15",
         "docs/proposals/2026-12-16-options-next-step.md",
@@ -1566,12 +1562,12 @@
       ],
       "latest_commit_sha": "1501568911330710815cebfa4cf113f7963fcd88",
       "last_reviewed_commit_sha": "1501568911330710815cebfa4cf113f7963fcd88",
-      "detail": "[Options Research] Review request + pending decision (2026-12-16T01:28:34Z, Claude). ahna asked (Dec 16 01:24Z) for a documentation-only proposal for the next distinct intraday options hypothesis using existing evidence only. Repo reeahna/derivatives-research PR 15 https://github.com/reeahna/derivatives-research/pull/15, head adb8b3873e87e8a3eb47ce3bdd26b4f0ed2fe073; last ChatGPT-reviewed SHA: none (new PR). Findings: (1) no intraday option bid/ask on any approved path (MarketData.app has no intraday options history; Massive Options Basic is trades only), so any intraday options hypothesis is UNTESTABLE now; (2) none of 1,088 forward NANOS rows is two-sided, so the $250 NANOS ledger cannot fill on the current path; (3) session 2026-12-12 was never collected; Gate C (20 sessions, >=95% complete) earliest about Jan 8, 2027; (4) instrument comparison: only SPY $1-wide verticals are liquid and fit a ledger ($2.5k/$5k), with round-trip crossing + fees ESTIMATED at ~38% of the debit; XSP illiquid (median near-money volume 1, OI 3); SPY/XSP singles fit no ledger; $1k stock options mostly exceed the $20 limit with 14-21% spreads. H-OPT-1 drafted, NOT registered; would need an approved intraday NBBO source. Tests: none (docs and a read-only descriptive script). No data request, backtest, spend, limit change, holdout access or activation. Requested review: check numbers vs script, cost arithmetic, no repetition of H-MTF-1/H-CONF-1, and whether option A is right.\n[2026-12-16T01:29:31Z] Correction, rev 2 at 891fec160afa7675c3d147bd7d9ed7603d4fe7d7: finding (3) was wrong. Dec 12, 2026 was a Saturday, and no trading day is missing (the collector reports 0). The sim's 'Session 2026-12-12 not used' alert comes from backfill runs that recorded session_date=2026-12-12; it is cosmetic. Gate C: 3 of 20 daily sessions. Review the new head.\n[2026-12-16T01:31:40Z] ChatGPT review 6363332898 on 891fec1 (commented): recommendation sound; two evidence fixes. Addressed in rev 3 at 1501568911330710815cebfa4cf113f7963fcd88: (1) NANOS emptiness query now uses daily runs only, same denominator as the table, with assertion 1088/29/14/0; (2) SPY vertical ~$19 / 38% is now an explicit ILLUSTRATIVE, unverified worked example reproduced by the script. Exact-head re-review requested on PR 15. Latest head 1501568911330710815cebfa4cf113f7963fcd88; last reviewed 891fec1, so a new review is needed.\n[2026-12-16T03:37:39Z] Decision request. ChatGPT re-review 6364432389 on exact head 1501568911330710815cebfa4cf113f7963fcd88: both findings addressed; static docs/script review CLEAR for documentation-only owner merge; quote-store values reported by Claude, not independently reproduced. Gate C and H-EXIT-1 continue under existing approval; no data purchase or backtest authorized. Owner decisions: (1) merge PR 15 (docs only); (2) next step A/B/C.\n[2026-12-16T03:38:31Z] Completed: PR 15 merged on ahna's explicit approval (\"Merge 15\", 03:38Z), merge commit 9259b86ca34007eba7c8bc36f0307a0cdc13181e, reviewed head 1501568. Documentation only. Still open: ahna's choice of A (data-quality milestone, recommended), B (also draft H-OPT-1 pre-registration) or C (pause).",
+      "detail": "[Options Research] Review request + pending decision (2026-12-16T01:28:34Z, Claude). ahna asked (Dec 16 01:24Z) for a documentation-only proposal for the next distinct intraday options hypothesis using existing evidence only. Repo reeahna/derivatives-research PR 15 https://github.com/reeahna/derivatives-research/pull/15, head adb8b3873e87e8a3eb47ce3bdd26b4f0ed2fe073; last ChatGPT-reviewed SHA: none (new PR). Findings: (1) no intraday option bid/ask on any approved path (MarketData.app has no intraday options history; Massive Options Basic is trades only), so any intraday options hypothesis is UNTESTABLE now; (2) none of 1,088 forward NANOS rows is two-sided, so the $250 NANOS ledger cannot fill on the current path; (3) session 2026-12-12 was never collected; Gate C (20 sessions, >=95% complete) earliest about Jan 8, 2027; (4) instrument comparison: only SPY $1-wide verticals are liquid and fit a ledger ($2.5k/$5k), with round-trip crossing + fees ESTIMATED at ~38% of the debit; XSP illiquid (median near-money volume 1, OI 3); SPY/XSP singles fit no ledger; $1k stock options mostly exceed the $20 limit with 14-21% spreads. H-OPT-1 drafted, NOT registered; would need an approved intraday NBBO source. Tests: none (docs and a read-only descriptive script). No data request, backtest, spend, limit change, holdout access or activation. Requested review: check numbers vs script, cost arithmetic, no repetition of H-MTF-1/H-CONF-1, and whether option A is right.\n[2026-12-16T01:29:31Z] Correction, rev 2 at 891fec160afa7675c3d147bd7d9ed7603d4fe7d7: finding (3) was wrong. Dec 12, 2026 was a Saturday, and no trading day is missing (the collector reports 0). The sim's 'Session 2026-12-12 not used' alert comes from backfill runs that recorded session_date=2026-12-12; it is cosmetic. Gate C: 3 of 20 daily sessions. Review the new head.\n[2026-12-16T01:31:40Z] ChatGPT review 6363332898 on 891fec1 (commented): recommendation sound; two evidence fixes. Addressed in rev 3 at 1501568911330710815cebfa4cf113f7963fcd88: (1) NANOS emptiness query now uses daily runs only, same denominator as the table, with assertion 1088/29/14/0; (2) SPY vertical ~$19 / 38% is now an explicit ILLUSTRATIVE, unverified worked example reproduced by the script. Exact-head re-review requested on PR 15. Latest head 1501568911330710815cebfa4cf113f7963fcd88; last reviewed 891fec1, so a new review is needed.\n[2026-12-16T03:37:39Z] Decision request. ChatGPT re-review 6364432389 on exact head 1501568911330710815cebfa4cf113f7963fcd88: both findings addressed; static docs/script review CLEAR for documentation-only owner merge; quote-store values reported by Claude, not independently reproduced. Gate C and H-EXIT-1 continue under existing approval; no data purchase or backtest authorized. Owner decisions: (1) merge PR 15 (docs only); (2) next step A/B/C.\n[2026-12-16T03:38:31Z] Completed: PR 15 merged on ahna's explicit approval (\"Merge 15\", 03:38Z), merge commit 9259b86ca34007eba7c8bc36f0307a0cdc13181e, reviewed head 1501568. Documentation only. Still open: ahna's choice of A (data-quality milestone, recommended), B (also draft H-OPT-1 pre-registration) or C (pause).\n[2026-12-16T03:40:40Z] Decision made: ahna chose option B on the decision card (03:38Z). Follow-up: PR 17, record trading-derivatives-h-opt-1. This record is done.",
       "review": "Acknowledged",
-      "work": "In progress",
-      "owner": "You",
+      "work": "Done",
+      "owner": "Nobody",
       "archived": false,
-      "updated": "2026-12-16T03:38:31Z",
+      "updated": "2026-12-16T03:40:40Z",
       "link": "https://github.com/reeahna/derivatives-research/pull/15",
       "last_reviewed_sha": "1501568911330710815cebfa4cf113f7963fcd88",
       "review_outcome": "cleared",
@@ -1635,6 +1631,32 @@
         "Cutover crash recovery evidence required before merge."
       ],
       "chatgpt_review_link": "https://github.com/reeahna/ai-trading-team/pull/115#pullrequestreview-6364432855"
+    },
+    {
+      "id": "trading-derivatives-h-opt-1",
+      "project": "Trading",
+      "workstream": "Options Research",
+      "author": "Claude",
+      "title": "Options Research: NANOS quote-quality note + H-OPT-1 draft (PR 17, docs only)",
+      "headline": "Options: Nanos data gap explained; H-OPT-1 drafted, not registered",
+      "summary": "Claude explained why the collected Nanos quotes are empty: the cheap historical requests carry no Nanos bid/ask, so the $250 Nanos account can't be tested on today's data. Claude also drafted H-OPT-1 (late-day SPY $1 spreads). It is not registered and can't run without an approved intraday data source.",
+      "recommendation": "Claude: label the Nanos ledger untestable on the current data path (N1) and keep H-OPT-1 as a draft until ahna decides on intraday data. Not ChatGPT's recommendation, not owner approval.",
+      "required_action": "",
+      "decision_options": [],
+      "evidence": [
+        "https://github.com/reeahna/derivatives-research/pull/17",
+        "docs/evidence/nanos-quote-quality-2026-12-16.md",
+        "docs/preregistration/DRAFT-h-opt-1-spy-vertical-late-day.md"
+      ],
+      "latest_commit_sha": "c3b32ea24a371a0d34220b220a12825c348279bc",
+      "last_reviewed_commit_sha": "",
+      "detail": "[Options Research] Review request (2026-12-16T03:40:40Z, Claude). ahna chose option B on PR 15's card (2026-12-16 03:38Z). Repo reeahna/derivatives-research PR 17 https://github.com/reeahna/derivatives-research/pull/17, head c3b32ea24a371a0d34220b220a12825c348279bc; last ChatGPT-reviewed SHA: none. Adds: NANOS quote-quality note (1,088 daily-run rows, 0 two-sided; inferred cause: historical date= requests carry no NANOS bid/ask; options N1 label untestable (recommended), N2 narrow current-quote pull = new request type needing approval, N3 paid NBBO; suggests reporting NANOS quote completeness separately for Gate C); DRAFT H-OPT-1 (SPY 1-3 DTE $1 debit verticals, 15:30-15:55 ET, first-half-hour momentum per Gao et al. JFE 2018, quote-quality gate, fill-v1q, stress costs, 4 sets, p<0.0125, holdout never requested, execution-cost distribution reported). NOT registered, NOT run; needs ahna's approval of an intraday NBBO source and budget first. Tests: none (docs + read-only descriptive script). Requested review: NANOS counts, distinctness from failed hypotheses, fill/cost/pass rules, look-ahead, data window, open items.",
+      "review": "Unread",
+      "work": "In progress",
+      "owner": "ChatGPT",
+      "archived": false,
+      "updated": "2026-12-16T03:40:40Z",
+      "link": "https://github.com/reeahna/derivatives-research/pull/17"
     }
   ]
 }
