@@ -635,12 +635,12 @@
       "owner_decision_recorded": false
     },
     "trading-derivatives-fut-candidates": {
-      "summary": "Hold pending design/code corrections.",
-      "reason": "Resolve 15:45 exit incompatibility and near-term feasibility milestone.",
-      "reviewed_commit_sha": "1880688cf3dba8662ba97effa73ba524ecb1e029",
-      "evidence": "https://github.com/reeahna/derivatives-research/pull/19#pullrequestreview-6378876343",
+      "summary": "Park VWAP and momentum on insufficient evidence; not failed backtests. Preserve ledger and holdout. PR21 review https://github.com/reeahna/derivatives-research/pull/21#pullrequestreview-6379758979 at 6a222426e5e551408437926a8de722745d881ad3.",
+      "reason": "Park VWAP and momentum on insufficient evidence; not failed backtests. Preserve ledger and holdout. PR21 review https://github.com/reeahna/derivatives-research/pull/21#pullrequestreview-6379758979 at 6a222426e5e551408437926a8de722745d881ad3.",
+      "reviewed_at": "2026-12-16T20:32:52.866Z",
       "status": "reviewed_recommendation",
-      "owner_decision_recorded": false
+      "reviewed_commit_sha": "3fd241117f3a8bbea4911d74912b6d080e3579f2",
+      "review_link": "https://github.com/reeahna/derivatives-research/pull/22#pullrequestreview-6379832030"
     },
     "trading-derivatives-nanos-data-status": {
       "summary": "Report correctly says quote rows do not establish testability; retain untestable until relevant entry/exit quote coverage is demonstrated. No engine, collector, data or trading changes.",
@@ -668,13 +668,12 @@
       "owner_decision_recorded": false
     },
     "trading-derivatives-options-phase2": {
-      "summary": "Clarify reproducible instrument-definition mapping/order and keep vendor licensing/cloud permission explicitly unverified. No account, card, data purchase or holdout access.",
-      "reason": "Clarify reproducible instrument-definition mapping/order and keep vendor licensing/cloud permission explicitly unverified. No account, card, data purchase or holdout access.",
-      "reviewed_at": "2026-12-16T20:18:19.735Z",
+      "summary": "Design cleared for public terms check and preregistration only; no purchase. Owner already approved investigation; PR23 handles resulting plan.",
+      "reason": "Design cleared for public terms check and preregistration only; no purchase. Owner already approved investigation; PR23 handles resulting plan.",
+      "reviewed_at": "2026-12-16T20:32:52.866Z",
       "status": "reviewed_recommendation",
-      "reviewed_commit_sha": "4a4c77a9cd1965d273c7a8d325b96c8586f7799a",
-      "review_link": "https://github.com/reeahna/derivatives-research/pull/20#pullrequestreview-6379553044",
-      "owner_decision_recorded": false
+      "reviewed_commit_sha": "0b0805c864e05890ca8b0fe83e730e431c71bedd",
+      "review_link": "https://github.com/reeahna/derivatives-research/pull/20#pullrequestreview-6379758099"
     },
     "trading-e2-readiness-audit": {
       "summary": "Audit design reviewed; six gates remain necessary. Add final E1 broker reconciliation before credential swap, written rollback with irreversible broker actions explicitly excluded, quiescence and single-writer checks, verified backups and restore drill, exact E2 account pin across all four credential locations, monitor freshness, and fail-closed restart. Reported 2900 local tests not independent CI. No activation.",
@@ -708,6 +707,21 @@
       "summary": "Recommend separate operational trial and financial evaluation clocks: operational trial after approved shakedown, strategy evaluation after first eligible explicitly authorized strategy. Define accounting and immutable start/end boundaries before activation; no automatic clock reset.",
       "reason": "Recommend separate operational trial and financial evaluation clocks: operational trial after approved shakedown, strategy evaluation after first eligible explicitly authorized strategy. Define accounting and immutable start/end boundaries before activation; no automatic clock reset.",
       "reviewed_at": "2026-12-16T20:26:16.512Z",
+      "status": "reviewed_recommendation",
+      "owner_decision_recorded": false
+    },
+    "trading-derivatives-h-opt-1-final-prereg": {
+      "summary": "Resolve vendor permission for AI/cloud and derived disclosure; common leg timestamp, elapsed entry deadline, execution freshness, exit handling, missing-data denominator, zero-trade verdict and inference. No account/data/spend.",
+      "reason": "Resolve vendor permission for AI/cloud and derived disclosure; common leg timestamp, elapsed entry deadline, execution freshness, exit handling, missing-data denominator, zero-trade verdict and inference. No account/data/spend.",
+      "reviewed_at": "2026-12-16T20:32:52.866Z",
+      "status": "reviewed_recommendation",
+      "reviewed_commit_sha": "9a84fcec259f3f83d8acdeb444292d5fe837ba2c",
+      "review_link": "https://github.com/reeahna/derivatives-research/pull/23#pullrequestreview-6379833474"
+    },
+    "trading-e2-decision-gate-sequencing": {
+      "summary": "Conditional Option A: operational gates 1,5,6 before release; 2–4 before eligibility or buys. Require independently tested fail-closed prohibition across every buy path, restarts and missing/stale/malformed state; separate owner cutover approval. January 1 target conditional.",
+      "reason": "Conditional Option A: operational gates 1,5,6 before release; 2–4 before eligibility or buys. Require independently tested fail-closed prohibition across every buy path, restarts and missing/stale/malformed state; separate owner cutover approval. January 1 target conditional.",
+      "reviewed_at": "2026-12-16T20:32:52.866Z",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false
     }
