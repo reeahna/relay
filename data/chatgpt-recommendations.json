@@ -710,12 +710,12 @@
       "owner_decision_recorded": false
     },
     "trading-derivatives-h-opt-1-final-prereg": {
-      "summary": "Recommend synthetic-only runner implementation approval; no account, data, registration or spend. Final text and runner still require review.",
-      "reason": "Recommend synthetic-only runner implementation approval; no account, data, registration or spend. Final text and runner still require review.",
-      "reviewed_at": "2026-12-16T20:58:54.052Z",
+      "summary": "Timing correction accepted; registration blocked by PR24 findings. No data/account.",
+      "reason": "Timing correction accepted; registration blocked by PR24 findings. No data/account.",
+      "reviewed_at": "2026-12-16T21:03:11.447Z",
       "status": "reviewed_recommendation",
-      "reviewed_commit_sha": "c58fd26fa966c1a6ca2ed741d430ad1576e363e7",
-      "review_link": "https://github.com/reeahna/derivatives-research/pull/23#pullrequestreview-6380298711"
+      "reviewed_commit_sha": "3ad412ee3ee233d4ae3752effbe3ccada693d930",
+      "review_link": "https://github.com/reeahna/derivatives-research/pull/23#pullrequestreview-6380363129"
     },
     "trading-e2-decision-gate-sequencing": {
       "summary": "Conditional Option A: operational gates 1,5,6 before release; 2–4 before eligibility or buys. Require independently tested fail-closed prohibition across every buy path, restarts and missing/stale/malformed state; separate owner cutover approval. January 1 target conditional.",
@@ -725,12 +725,12 @@
       "owner_decision_recorded": false
     },
     "trading-pr-116": {
-      "summary": "Reported fixes address prior concerns; verify actual nofollow enforcement, flock support and exact-head missing-data regression evidence before clearance.",
-      "reason": "Reported fixes address prior concerns; verify actual nofollow enforcement, flock support and exact-head missing-data regression evidence before clearance.",
-      "reviewed_at": "2026-12-16T20:58:54.052Z",
+      "summary": "Require expected universe and common completed session, reject stale/empty/partial runs, verify SQLite path isolation.",
+      "reason": "Require expected universe and common completed session, reject stale/empty/partial runs, verify SQLite path isolation.",
+      "reviewed_at": "2026-12-16T21:03:11.447Z",
       "status": "reviewed_recommendation",
       "reviewed_commit_sha": "eceaeb15a7871e19d6d4df72f1f933f6c851ac03",
-      "review_link": "https://github.com/reeahna/ai-trading-team/pull/116#pullrequestreview-6380297942"
+      "review_link": "https://github.com/reeahna/ai-trading-team/pull/116#pullrequestreview-6380362721"
     },
     "agent-headquarters-office-prototype": {
       "summary": "Reported path fixes address concern; independent full revised code/test verification remains. Fake only.",
@@ -763,6 +763,14 @@
       "status": "reviewed_recommendation",
       "reviewed_commit_sha": "ecb34ddb1aedde8ec0ab66e9e970770a51623bd0",
       "review_link": "https://github.com/reeahna/ai-trading-team/pull/118#pullrequestreview-6380297566"
+    },
+    "trading-derivatives-h-opt-1-runner": {
+      "summary": "Require frozen date membership and holdout guard on every entry point; validate inputs and enforce one outstanding cost request, finite nonnegative amounts and sticky stop.",
+      "reason": "Require frozen date membership and holdout guard on every entry point; validate inputs and enforce one outstanding cost request, finite nonnegative amounts and sticky stop.",
+      "reviewed_at": "2026-12-16T21:03:11.446Z",
+      "status": "reviewed_recommendation",
+      "reviewed_commit_sha": "94e0e66565a5c0249d7466a9367ea6a15a268fa5",
+      "review_link": "https://github.com/reeahna/derivatives-research/pull/24#pullrequestreview-6380362366"
     }
   }
 }
