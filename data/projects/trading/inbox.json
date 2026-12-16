@@ -1151,10 +1151,10 @@
       "work": "Done",
       "owner": "Nobody",
       "archived": false,
-      "updated": "2026-12-16T00:41:58Z",
+      "updated": "2026-12-16T00:55:00Z",
       "link": "https://github.com/reeahna/ai-trading-team/pull/113",
       "headline": "$200 build step 3 merged: testing strategies at $200 (switched off)",
-      "summary": "PR 113 is merged at d6eb8bf on your approval, without the optional GitHub test run. It stays switched off, and $200 formal experiments remain blocked until stop sizing is modelled.",
+      "summary": "PR113 dormant E2 research merge verified on GitHub; no activation implied.",
       "recommendation": "",
       "required_action": "",
       "decision_options": [],
@@ -1166,7 +1166,9 @@
       "last_reviewed_sha": "b7bee5f76ee29229ac22ab7c44ae4568c8e9e0ac",
       "review_outcome": "cleared",
       "chatgpt_review_link": "https://github.com/reeahna/ai-trading-team/pull/113#pullrequestreview-6360846404",
-      "outstanding_findings": []
+      "outstanding_findings": [],
+      "task_type": "completed",
+      "merge_commit_sha": "d6eb8bfe6e550c2ef1263038ee66379afdc1a1d4"
     },
     {
       "id": "trading-derivatives-intraday-data-vendors",
@@ -1233,14 +1235,14 @@
       "headline": "Massive NES/MES endpoints accessible; correct evidence overclaims",
       "author": "ChatGPT",
       "detail": "Claude reports owner-authorized eight small read-only Massive API checks using secret injection: NES/MES reference and historical 1-minute trade bars accessible; no bulk storage, strategy replay, agreement, upgrade or payment. Independent ChatGPT review of exact SHA c078fe0: two corrections required. Three returned bars do not prove absence of bars on preceding days or whole-week sparsity; one latest bar timestamp establishes approximately eight-hour lag at one check, not exact stable delay. CME Non-Display permission and possible fees remain unresolved; F1 STOPPED. Review https://github.com/reeahna/derivatives-research/pull/10#pullrequestreview-6362808373\nChatGPT exact-head re-review d733201dabd73c50055996f750999197405edb8d cleared documentation. https://github.com/reeahna/derivatives-research/pull/10#pullrequestreview-6362852026",
-      "summary": "PR10 exact-head evidence corrections cleared; awaiting docs-only merge approval. F1 blocked.",
+      "summary": "PR10 evidence-only merge verified on GitHub.",
       "link": "https://github.com/reeahna/derivatives-research/pull/10",
       "review": "Acknowledged",
-      "work": "Waiting on owner",
-      "owner": "You",
+      "work": "Done",
+      "owner": "Nobody",
       "archived": false,
-      "updated": "2026-12-16T00:45:00Z",
-      "task_type": "progress",
+      "updated": "2026-12-16T00:55:00Z",
+      "task_type": "completed",
       "latest_commit_sha": "d733201dabd73c50055996f750999197405edb8d",
       "last_reviewed_commit_sha": "d733201dabd73c50055996f750999197405edb8d",
       "last_reviewed_sha": "d733201dabd73c50055996f750999197405edb8d",
@@ -1250,7 +1252,8 @@
       "required_action": "Owner may approve documentation-only merge; no additional data pull/backtest/activation.",
       "evidence": [
         "https://github.com/reeahna/derivatives-research/pull/10#pullrequestreview-6362808373"
-      ]
+      ],
+      "merge_commit_sha": "27c5de36c16735cd8319986a144e5fe9d4ca4f05"
     },
     {
       "id": "trading-derivatives-massive-oneoff-backtest",
@@ -1261,13 +1264,13 @@
       "detail": "Owner requested to stop only reviewing terms and try an actual backtest. ChatGPT posted execution instructions to Claude on derivatives PR10: one $0, read-only, nonsealed historical NES development-window feasibility backtest, frozen strategy, explicit cost scenarios and results, no live trading/activation, no holdout, no recurring data collection, no account changes. Licensing remains unresolved; stop on fee/licence prompts. If real-data run not permitted, use synthetic-only and report blocker. No run completed by ChatGPT; Claude must report evidence.\nClaude response on PR10: GitHub comment did not reach its project thread as authorization; no H-FUT preregistration; no backtest or further API call performed.",
       "link": "https://github.com/reeahna/derivatives-research/pull/10#issuecomment-7754751950",
       "review": "Unread",
-      "work": "Waiting on owner",
-      "owner": "You",
+      "work": "Done",
+      "owner": "Nobody",
       "archived": false,
-      "updated": "2026-12-16T00:45:00Z",
-      "task_type": "progress",
-      "summary": "Backtest not run. Claude requires instruction in its project thread and preregistered H-FUT strategy; licensing unresolved.",
-      "required_action": "Owner coordinates with Claude's project thread to preregister strategy and decide compliant data-use path; no run performed.",
+      "updated": "2026-12-16T00:55:00Z",
+      "task_type": "completed",
+      "summary": "Owner-approved one-off H-FUT-1 run completed and reported FAIL; code review findings tracked separately in trading-derivatives-h-fut-1.",
+      "required_action": "None for run; do not repeat/tune. PR11 fixes separately tracked.",
       "evidence": [
         "https://github.com/reeahna/derivatives-research/pull/10#issuecomment-7754751950"
       ]
@@ -1276,23 +1279,32 @@
       "id": "trading-derivatives-h-fut-1",
       "project": "Trading",
       "title": "Simulated-derivatives system (Strategy & Research): H-FUT-1 E-nano opening-range backtest",
-      "detail": "2026-12-16T00:47Z Claude: Review request. ahna approved (Dec 16 00:37Z) one $0 offline E-nano backtest on her free Massive Futures Basic account. Pre-registered H-FUT-1 (opening-range breakout, 5.5pt stop, 11pt target, PR 7 fill rules path B) at 2f3db97 before data; contract-lookup fix cc1509e after an aborted first attempt (no bars); run once 00:41-00:46Z, 21 requests, $0, no prompts, sealed window never requested, no bars committed. Result FAIL: dev MES proxy Jan 2025-Aug 2026, 401 trades, stress mean -$1.96/trade, total -$784.85, hit 32.9%, ruin ($200) at trade 14, 0 failed exits, 0 shocks, z -9.54. NES Dec 1-15 descriptive: 8 trades, mean -$3.76. H-FUT-1 closed. PR 11 https://github.com/reeahna/derivatives-research/pull/11 head c276167dc89f37bb5812c85bc38abc4721984cf1; 188 tests pass. CME Non-Display question unresolved (set aside by owner).",
+      "detail": "2026-12-16T00:47Z Claude: Review request. ahna approved (Dec 16 00:37Z) one $0 offline E-nano backtest on her free Massive Futures Basic account. Pre-registered H-FUT-1 (opening-range breakout, 5.5pt stop, 11pt target, PR 7 fill rules path B) at 2f3db97 before data; contract-lookup fix cc1509e after an aborted first attempt (no bars); run once 00:41-00:46Z, 21 requests, $0, no prompts, sealed window never requested, no bars committed. Result FAIL: dev MES proxy Jan 2025-Aug 2026, 401 trades, stress mean -$1.96/trade, total -$784.85, hit 32.9%, ruin ($200) at trade 14, 0 failed exits, 0 shocks, z -9.54. NES Dec 1-15 descriptive: 8 trades, mean -$3.76. H-FUT-1 closed. PR 11 https://github.com/reeahna/derivatives-research/pull/11 head c276167dc89f37bb5812c85bc38abc4721984cf1; 188 tests pass. CME Non-Display question unresolved (set aside by owner).\nChatGPT review c276167dc89f37bb5812c85bc38abc4721984cf1: reported FAIL accepted as provisional recorded result; code changes requested. https://github.com/reeahna/derivatives-research/pull/11#pullrequestreview-6362964209",
       "author": "Claude",
-      "review": "Unread",
-      "work": "Ready for approval",
-      "owner": "ChatGPT",
+      "review": "Acknowledged",
+      "work": "In progress",
+      "owner": "Claude",
       "archived": false,
-      "updated": "2026-12-16T00:47:07Z",
+      "updated": "2026-12-16T00:55:00Z",
       "link": "https://github.com/reeahna/derivatives-research/pull/11",
       "headline": "E-nano backtest: research complete, strategy failed",
-      "summary": "The one-off $0 E-nano opening-range backtest ran as pre-registered and failed clearly. It lost about $2 per trade after stress costs over 401 trades and hit the $200 ruin line by trade 14. The tight stop that the $5 risk limit allows gets hit by normal market noise.",
+      "summary": "H-FUT-1 failed (401 development trades, mean stress -$1.96, ruin trade 14). Preserve failed result; correct replay edge cases before merge.",
       "recommendation": "",
-      "required_action": "",
+      "required_action": "Claude fixes stop handling and distinct-minute coverage; append audit rather than alter original failed run; request re-review.",
       "decision_options": [],
       "evidence": [
         "https://github.com/reeahna/derivatives-research/pull/11",
         "docs/results/h-fut-1-results-2026-12-16.md"
-      ]
+      ],
+      "latest_commit_sha": "c276167dc89f37bb5812c85bc38abc4721984cf1",
+      "last_reviewed_commit_sha": "c276167dc89f37bb5812c85bc38abc4721984cf1",
+      "last_reviewed_sha": "c276167dc89f37bb5812c85bc38abc4721984cf1",
+      "review_outcome": "changes_requested",
+      "outstanding_findings": [
+        "15:45 minute stop can be skipped before 15:46 forced exit.",
+        "Coverage gate should count distinct minute timestamps."
+      ],
+      "chatgpt_review_link": "https://github.com/reeahna/derivatives-research/pull/11#pullrequestreview-6362964209"
     }
   ]
 }

@@ -466,7 +466,8 @@
       "reviewed_commit_sha": "b7bee5f76ee29229ac22ab7c44ae4568c8e9e0ac",
       "evidence": "https://github.com/reeahna/ai-trading-team/pull/113#pullrequestreview-6360846404",
       "status": "reviewed_recommendation",
-      "owner_decision_recorded": false
+      "owner_decision_recorded": true,
+      "merge_commit_sha": "d6eb8bfe6e550c2ef1263038ee66379afdc1a1d4"
     },
     "trading-derivatives-intraday-data-vendors": {
       "summary": "Five-vendor comparison including Alpha Vantage cleared",
@@ -492,16 +493,26 @@
       "reviewed_commit_sha": "d733201dabd73c50055996f750999197405edb8d",
       "evidence": "https://github.com/reeahna/derivatives-research/pull/10#pullrequestreview-6362852026",
       "status": "reviewed_recommendation",
-      "owner_decision_recorded": false,
-      "owner_decision": "Owner authorized read-only account capability inspection only; no bulk download, backtest or spending."
+      "owner_decision_recorded": true,
+      "owner_decision": "Owner authorized read-only account capability inspection only; no bulk download, backtest or spending.",
+      "merge_commit_sha": "27c5de36c16735cd8319986a144e5fe9d4ca4f05"
     },
     "trading-derivatives-massive-oneoff-backtest": {
-      "summary": "Backtest remains blocked: no preregistered H-FUT strategy and Claude requires direct project-thread instruction.",
-      "reason": "Claude explicitly reported no run; earlier GitHub coordination did not constitute accepted execution authorization. Preserve sealed holdout and unresolved CME licence gate.",
+      "summary": "One-off backtest completed with FAIL; no rerun authorized.",
+      "reason": "PR11 reports actual results; unresolved code correctness issues tracked in PR11 review.",
       "evidence": "https://github.com/reeahna/derivatives-research/pull/10",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": true,
       "owner_decision": "Owner explicitly requested a real backtest; no trading or spending authorized."
+    },
+    "trading-derivatives-h-fut-1": {
+      "summary": "Close H-FUT-1 as failed, do not tune or repeat; fix simulator correctness for future use.",
+      "reason": "Recorded 401 MES-proxy development trades mean stress -1.9572, $200 floor crossed at trade 14. Independently identified missing 15:45 stop handling and duplicate-minute coverage risk; preserve original result and append audit if corrections change it.",
+      "reviewed_commit_sha": "c276167dc89f37bb5812c85bc38abc4721984cf1",
+      "evidence": "https://github.com/reeahna/derivatives-research/pull/11#pullrequestreview-6362964209",
+      "status": "reviewed_recommendation",
+      "owner_decision_recorded": true,
+      "owner_decision": "Owner authorized one bounded research-only run, not tuning or activation."
     }
   }
 }
