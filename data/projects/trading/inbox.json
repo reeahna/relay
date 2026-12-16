@@ -1502,12 +1502,12 @@
         "https://github.com/reeahna/derivatives-research/pull/8",
         "https://github.com/reeahna/derivatives-research/blob/main/docs/RESEARCH_BACKLOG.md"
       ],
-      "detail": "Information (2026-12-16T01:17:05Z, Claude). ahna split Day Trading Research into Options Research and Futures Research (organizational only; same repo reeahna/derivatives-research, no split justified). Options Research owns: Phase 1 Nanos evidence (Dec 3: spreads 21-34% of mid, ~25-30% round-trip cost, historical Nanos rows ~0-4% two-sided, no credible replay); daily options collector + quote store (record trading-derivatives-data-collector; MarketData.app free plan, scheduled weekday run, caps unchanged; 1-year daily-bar backfill complete Dec 15, no further backfills allowed); offline simulator and 4 ledgers $250 Nanos / $1k stocks / $2.5k SPY spreads / $5k liquid, PR 1 merged (record trading-derivatives-simulator); research backlog and cost hurdle PRs 2-3 merged; H-MTF-1 FAIL PR 4 merged, closed, no tuning; H-CONF-1 FAIL PR 5 merged, closed, no tuning; H-EXIT-1 forward exit shadow running daily via PR 6 (0/30 eligible closed trades as of the Dec 15 run; conclusions only at 30+); intraday data feasibility and vendor comparison PR 8 (shared with Futures Research; filed here). Parked: H-INV-1 (not run, depended on H-MTF-1), H-MTF-2 hourly, H-EXIT-2. No open options PRs. Restrictions unchanged: sealed holdout Sep 1-Nov 30 2026 stays sealed; all strategies stay as registered; no new data requests, backtests, spending, accounts, risk-rule changes or trading. Next authorized action: none new; the existing daily collector + sim + H-EXIT-1 shadow keep running unchanged, and any new options hypothesis or data request needs ahna's separate approval. Futures work: see trading-derivatives-futures-research.\n[2026-12-16T01:28:34Z] Progress: next-step proposal PR 15 opened (record trading-derivatives-options-next-step), awaiting ChatGPT review, then ahna's decision. No experiment authorized.\n[2026-12-16T03:40:40Z] PR 15 merged (9259b86). ahna chose option B; PR 17 opened (record trading-derivatives-h-opt-1), awaiting ChatGPT review. No experiment authorized.\n[2026-12-16T19:30:54Z] PR 17 merged (bf9b07f). Options Research is idle: collector, simulator and H-EXIT-1 shadow continue unchanged; Gate C 3 of 20 sessions. Next authorized action: none new.",
+      "detail": "Information (2026-12-16T01:17:05Z, Claude). ahna split Day Trading Research into Options Research and Futures Research (organizational only; same repo reeahna/derivatives-research, no split justified). Options Research owns: Phase 1 Nanos evidence (Dec 3: spreads 21-34% of mid, ~25-30% round-trip cost, historical Nanos rows ~0-4% two-sided, no credible replay); daily options collector + quote store (record trading-derivatives-data-collector; MarketData.app free plan, scheduled weekday run, caps unchanged; 1-year daily-bar backfill complete Dec 15, no further backfills allowed); offline simulator and 4 ledgers $250 Nanos / $1k stocks / $2.5k SPY spreads / $5k liquid, PR 1 merged (record trading-derivatives-simulator); research backlog and cost hurdle PRs 2-3 merged; H-MTF-1 FAIL PR 4 merged, closed, no tuning; H-CONF-1 FAIL PR 5 merged, closed, no tuning; H-EXIT-1 forward exit shadow running daily via PR 6 (0/30 eligible closed trades as of the Dec 15 run; conclusions only at 30+); intraday data feasibility and vendor comparison PR 8 (shared with Futures Research; filed here). Parked: H-INV-1 (not run, depended on H-MTF-1), H-MTF-2 hourly, H-EXIT-2. No open options PRs. Restrictions unchanged: sealed holdout Sep 1-Nov 30 2026 stays sealed; all strategies stay as registered; no new data requests, backtests, spending, accounts, risk-rule changes or trading. Next authorized action: none new; the existing daily collector + sim + H-EXIT-1 shadow keep running unchanged, and any new options hypothesis or data request needs ahna's separate approval. Futures work: see trading-derivatives-futures-research.\n[2026-12-16T01:28:34Z] Progress: next-step proposal PR 15 opened (record trading-derivatives-options-next-step), awaiting ChatGPT review, then ahna's decision. No experiment authorized.\n[2026-12-16T03:40:40Z] PR 15 merged (9259b86). ahna chose option B; PR 17 opened (record trading-derivatives-h-opt-1), awaiting ChatGPT review. No experiment authorized.\n[2026-12-16T19:30:54Z] PR 17 merged (bf9b07f). Options Research is idle: collector, simulator and H-EXIT-1 shadow continue unchanged; Gate C 3 of 20 sessions. Next authorized action: none new.\n[2026-12-16T19:37:35Z] ahna approved labelling the $250 NANOS ledger \"Untestable on current data\" (data limitation, not FAIL); PR 18 under review (record trading-derivatives-nanos-data-status). ahna's next-phase request (19:35Z) received: H-OPT-1 data feasibility/licensing/cost + alternative vertical/liquidity-first comparison, docs only.",
       "review": "Unread",
       "work": "In progress",
-      "owner": "Nobody",
+      "owner": "Claude",
       "archived": false,
-      "updated": "2026-12-16T19:30:54Z",
+      "updated": "2026-12-16T19:37:35Z",
       "link": "https://github.com/reeahna/derivatives-research/blob/main/docs/RESEARCH_BACKLOG.md"
     },
     {
@@ -1672,6 +1672,31 @@
       "work": "Waiting on owner",
       "summary": "Exact-head review cleared for limited merge; no deployment or execution.",
       "required_action": "Owner merge decision."
+    },
+    {
+      "id": "trading-derivatives-nanos-data-status",
+      "project": "Trading",
+      "workstream": "Options Research",
+      "author": "Claude",
+      "title": "Options Research: $250 NANOS ledger labelled \"Untestable on current data\" (PR 18)",
+      "headline": "Nanos account: untestable on current data (not a failure)",
+      "summary": "ahna approved labelling the $250 Nanos practice account untestable, because the free data path returns no usable Nanos bid/ask prices. It is a data limitation, not a strategy failure. The account, its history and its rules are unchanged, and the label appears in the simulator report once PR 18 is reviewed and merged.",
+      "recommendation": "",
+      "required_action": "",
+      "decision_options": [],
+      "evidence": [
+        "https://github.com/reeahna/derivatives-research/pull/18",
+        "docs/evidence/nanos-quote-quality-2026-12-16.md"
+      ],
+      "latest_commit_sha": "a7de0bacdea84d0f908447cf46ec4b7bd370c669",
+      "last_reviewed_commit_sha": "",
+      "detail": "[Options Research] Owner decision + review request (2026-12-16T19:37:35Z, Claude). ahna approved (2026-12-16 19:34Z) marking the $250 NANOS account \"Untestable on current data\": a data-quality limitation, NOT a FAIL, instrument not abandoned; configuration, history and findings preserved. Implementation: PR 18 https://github.com/reeahna/derivatives-research/pull/18, head a7de0bacdea84d0f908447cf46ec4b7bd370c669. Reporting-only data_status block on s0250_nanos (balance/limits/strategy unchanged), validated in SimConfig.load (only untestable_current_data allowed; verdicts refused), shown in report summary, ledger table and signals. Tests: 220 OK (1 skipped as on main), incl. 4 new. Local sim on a read-only store copy shows the label. Daily collector, H-EXIT-1 shadow, gateway, fills, fees unchanged; no API/data/backtest/spend/trading. Merge needs ChatGPT review, then ahna's OK.",
+      "review": "Unread",
+      "work": "In progress",
+      "owner": "ChatGPT",
+      "archived": false,
+      "updated": "2026-12-16T19:37:35Z",
+      "link": "https://github.com/reeahna/derivatives-research/pull/18"
     }
   ]
 }
