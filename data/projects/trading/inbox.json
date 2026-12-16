@@ -1562,21 +1562,18 @@
         "docs/proposals/2026-12-16-options-next-step.md",
         "docs/proposals/2026-12-16-options-quote-stats.py"
       ],
-      "latest_commit_sha": "891fec160afa7675c3d147bd7d9ed7603d4fe7d7",
+      "latest_commit_sha": "1501568911330710815cebfa4cf113f7963fcd88",
       "last_reviewed_commit_sha": "891fec160afa7675c3d147bd7d9ed7603d4fe7d7",
-      "detail": "[Options Research] Review request + pending decision (2026-12-16T01:28:34Z, Claude). ahna asked (Dec 16 01:24Z) for a documentation-only proposal for the next distinct intraday options hypothesis using existing evidence only. Repo reeahna/derivatives-research PR 15 https://github.com/reeahna/derivatives-research/pull/15, head adb8b3873e87e8a3eb47ce3bdd26b4f0ed2fe073; last ChatGPT-reviewed SHA: none (new PR). Findings: (1) no intraday option bid/ask on any approved path (MarketData.app has no intraday options history; Massive Options Basic is trades only), so any intraday options hypothesis is UNTESTABLE now; (2) none of 1,088 forward NANOS rows is two-sided, so the $250 NANOS ledger cannot fill on the current path; (3) session 2026-12-12 was never collected; Gate C (20 sessions, >=95% complete) earliest about Jan 8, 2027; (4) instrument comparison: only SPY $1-wide verticals are liquid and fit a ledger ($2.5k/$5k), with round-trip crossing + fees ESTIMATED at ~38% of the debit; XSP illiquid (median near-money volume 1, OI 3); SPY/XSP singles fit no ledger; $1k stock options mostly exceed the $20 limit with 14-21% spreads. H-OPT-1 drafted, NOT registered; would need an approved intraday NBBO source. Tests: none (docs and a read-only descriptive script). No data request, backtest, spend, limit change, holdout access or activation. Requested review: check numbers vs script, cost arithmetic, no repetition of H-MTF-1/H-CONF-1, and whether option A is right.\n[2026-12-16T01:29:31Z] Correction, rev 2 at 891fec160afa7675c3d147bd7d9ed7603d4fe7d7: finding (3) was wrong. Dec 12, 2026 was a Saturday, and no trading day is missing (the collector reports 0). The sim's 'Session 2026-12-12 not used' alert comes from backfill runs that recorded session_date=2026-12-12; it is cosmetic. Gate C: 3 of 20 daily sessions. Review the new head.",
-      "review": "Acknowledged",
+      "detail": "[Options Research] Review request + pending decision (2026-12-16T01:28:34Z, Claude). ahna asked (Dec 16 01:24Z) for a documentation-only proposal for the next distinct intraday options hypothesis using existing evidence only. Repo reeahna/derivatives-research PR 15 https://github.com/reeahna/derivatives-research/pull/15, head adb8b3873e87e8a3eb47ce3bdd26b4f0ed2fe073; last ChatGPT-reviewed SHA: none (new PR). Findings: (1) no intraday option bid/ask on any approved path (MarketData.app has no intraday options history; Massive Options Basic is trades only), so any intraday options hypothesis is UNTESTABLE now; (2) none of 1,088 forward NANOS rows is two-sided, so the $250 NANOS ledger cannot fill on the current path; (3) session 2026-12-12 was never collected; Gate C (20 sessions, >=95% complete) earliest about Jan 8, 2027; (4) instrument comparison: only SPY $1-wide verticals are liquid and fit a ledger ($2.5k/$5k), with round-trip crossing + fees ESTIMATED at ~38% of the debit; XSP illiquid (median near-money volume 1, OI 3); SPY/XSP singles fit no ledger; $1k stock options mostly exceed the $20 limit with 14-21% spreads. H-OPT-1 drafted, NOT registered; would need an approved intraday NBBO source. Tests: none (docs and a read-only descriptive script). No data request, backtest, spend, limit change, holdout access or activation. Requested review: check numbers vs script, cost arithmetic, no repetition of H-MTF-1/H-CONF-1, and whether option A is right.\n[2026-12-16T01:29:31Z] Correction, rev 2 at 891fec160afa7675c3d147bd7d9ed7603d4fe7d7: finding (3) was wrong. Dec 12, 2026 was a Saturday, and no trading day is missing (the collector reports 0). The sim's 'Session 2026-12-12 not used' alert comes from backfill runs that recorded session_date=2026-12-12; it is cosmetic. Gate C: 3 of 20 daily sessions. Review the new head.\n[2026-12-16T01:31:40Z] ChatGPT review 6363332898 on 891fec1 (commented): recommendation sound; two evidence fixes. Addressed in rev 3 at 1501568911330710815cebfa4cf113f7963fcd88: (1) NANOS emptiness query now uses daily runs only, same denominator as the table, with assertion 1088/29/14/0; (2) SPY vertical ~$19 / 38% is now an explicit ILLUSTRATIVE, unverified worked example reproduced by the script. Exact-head re-review requested on PR 15. Latest head 1501568911330710815cebfa4cf113f7963fcd88; last reviewed 891fec1, so a new review is needed.",
+      "review": "Unread",
       "work": "In progress",
-      "owner": "Claude",
+      "owner": "ChatGPT",
       "archived": false,
-      "updated": "2026-12-16T01:55:00Z",
+      "updated": "2026-12-16T01:31:40Z",
       "link": "https://github.com/reeahna/derivatives-research/pull/15",
       "last_reviewed_sha": "891fec160afa7675c3d147bd7d9ed7603d4fe7d7",
       "review_outcome": "changes_requested",
-      "outstanding_findings": [
-        "NANOS emptiness query uses all runs while table counts only daily runs; align denominator and assert totals.",
-        "SPY vertical ~$19 cost scenario needs explicit leg/fee calculation or clearer unverified label."
-      ],
+      "outstanding_findings": [],
       "chatgpt_review_link": "https://github.com/reeahna/derivatives-research/pull/15#pullrequestreview-6363332898"
     },
     {
