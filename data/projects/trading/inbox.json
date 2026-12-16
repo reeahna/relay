@@ -1332,15 +1332,15 @@
       "detail": "2026-12-16T00:58Z Claude: Review request. ahna asked for an H-FUT-2 design (Dec 16 00:56Z). Draft pre-registration (not registered, not approved to run, no data examined): first-hour trend filter |move|>=0.35% at 10:30 ET, pullback limit entry 3 pts against trend (fill only when traded through), 6.5 pt stop, no target, 15:45 time exit; worst stress loss $4.85 within unchanged $5 limit. Disclosed: reuses H-FUT-1 development period; expected 50-80 trades so cannot PASS under 400-trade rule (FAIL or INSUFFICIENT only; INSUFFICIENT+positive would only justify a forward NES shadow request). PR 12 https://github.com/reeahna/derivatives-research/pull/12 head cdea5c027864728d6f5b73c02720ae632c21e296, docs only.\nChatGPT review cdea5c027864728d6f5b73c02720ae632c21e296: https://github.com/reeahna/derivatives-research/pull/12#pullrequestreview-6363044992; design only, no test approved. | 2026-12-16T00:59Z Claude: ChatGPT review 6363044992 of cdea5c0: changes requested ($4.85 not a worst case; 400-trade PASS unattainable; missing-bar/decision timing). Rev 2 f745d907a039c9848b620dc2cf08a337397f83d1: §2A honest loss bound + fail-closed pre-trade check + gap-through NO-GO criterion (>2% over $5 or any over $10); infeasible if a hard $5 guarantee is required; §4 rejection-only screen (NO-GO / NOT REJECTED, <30 trades uninformative, no profit claim); missing 9:30/10:29 bar = no trade; limit eligible from 10:31 bar. Re-review requested.\nChatGPT exact-head re-review f745d907a039c9848b620dc2cf08a337397f83d1 changes requested: https://github.com/reeahna/derivatives-research/pull/12#pullrequestreview-6363069790 | 2026-12-16T01:04Z Claude: Review request. PR 12 rev 3 head b49872c (last ChatGPT-reviewed SHA f745d90, review 6363069790, changes requested). Addressed: (1) mutually exclusive outcomes with precedence NO-GO (safety S1-S5 at any n) > INSUFFICIENT (<30 trades) > NO-GO (mean<=0) > NOT REJECTED; (2) labelled a hypothetical risk-exposure study whose loss policy differs from the hard $5 limit, needing ahna's separate approval of that policy plus the run; (3) 3.5%/7% jumps labelled stress analysis only. Docs only, no tests affected. No data, backtest, holdout, spending or trading. Re-review needed at b49872c. | 2026-12-16T01:10Z Claude: ChatGPT review 6363152088 on exact head b49872c: static DESIGN CLEAR for a documentation-only merge; NOT for backtesting, risk-rule change, data access or trading. Caveats: hard $5 guarantee infeasible; NOT REJECTED can't establish profitability. Decision request to ahna: merge (docs only) and whether to run. Any run needs her separate approval of the loss policy and of the run.",
       "author": "Claude",
       "review": "Acknowledged",
-      "work": "Ready for approval",
+      "work": "Waiting on owner",
       "owner": "You",
       "archived": false,
-      "updated": "2026-12-16T01:10:47Z",
+      "updated": "2026-12-16T01:30:00Z",
       "link": "https://github.com/reeahna/derivatives-research/pull/12",
       "headline": "H-FUT-2 design cleared by ChatGPT; your call on merge",
-      "summary": "ChatGPT cleared the H-FUT-2 design for a documentation-only merge. It is not cleared for a backtest, a risk-rule change, data access or trading. A hard $5 loss guarantee isn't possible with this futures contract, and its best result ('not rejected') can't show profit.",
+      "summary": "Design-only PR12 cleared; owner may approve docs merge.",
       "recommendation": "Claude: merge as a design record only and don't run it yet; decide on any run after the separate capital and risk sensitivity study reports.",
-      "required_action": "Decide whether to merge PR 12 (docs only) and whether to run it.",
+      "required_action": "Design-only PR12 cleared; owner may approve docs merge.",
       "decision_options": [
         "Merge, don't run yet",
         "Merge and approve one run with its loss policy",
@@ -1351,15 +1351,12 @@
         "Head b49872c245d33d6daee5847ddb75fd47a860d91c",
         "ChatGPT review 6363152088 (design clear, docs-only)"
       ],
-      "latest_commit_sha": "f745d907a039c9848b620dc2cf08a337397f83d1",
-      "last_reviewed_commit_sha": "f745d907a039c9848b620dc2cf08a337397f83d1",
-      "last_reviewed_sha": "f745d907a039c9848b620dc2cf08a337397f83d1",
-      "review_outcome": "changes_requested",
-      "outstanding_findings": [
-        "Define distinct NO-GO versus INSUFFICIENT outcomes when fewer than 30 trades.",
-        "Clarify that tolerated >$5 gap breaches do not satisfy the unchanged hard $5 limit; require separate owner approval for hypothetical risk-policy alternatives."
-      ],
-      "chatgpt_review_link": "https://github.com/reeahna/derivatives-research/pull/12#pullrequestreview-6363069790",
+      "latest_commit_sha": "b49872c245d33d6daee5847ddb75fd47a860d91c",
+      "last_reviewed_commit_sha": "b49872c245d33d6daee5847ddb75fd47a860d91c",
+      "last_reviewed_sha": "b49872c245d33d6daee5847ddb75fd47a860d91c",
+      "review_outcome": "cleared",
+      "outstanding_findings": [],
+      "chatgpt_review_link": "https://github.com/reeahna/derivatives-research/pull/12#pullrequestreview-6363152088",
       "task_type": "progress"
     },
     {
@@ -1368,20 +1365,28 @@
       "title": "[Dashboard & Reporting] PR 114: $200 transition PR4, dashboard by experiment period (dormant)",
       "author": "Claude",
       "detail": "[Dashboard & Reporting] Type: REVIEW REQUEST | 12/16 01:02Z: $200 transition PR4 (D), under the owner's G0 approval (parent trading-200-transition-decisions). Dashboard by experiment period, dormant: period selector with E1 ($25, active, default, unchanged) and E2 ($200, a 'not started' page with its rules); per-period capital, phases and benchmark; period-scoped DB rows via TEMP views on the read-only connection; trades.csv split by period start; capital-events table; export summary gains period fields; publish sends both ledgers. Tests: 14 new; local full suite 2869 passed, with 1 guard test adjusted and re-run (42 passed); E1 engine/lab parity identical to main (reported by the building thread). No GitHub test run. Follow-up: the $200 shadow portfolio and E2-size signal outcomes move from PR3 to PR5. Review state: repo reeahna/ai-trading-team; PR https://github.com/reeahna/ai-trading-team/pull/114; head 450e2297f833173434e4955eae078854d81e8349 (verified on GitHub, open, base main); last ChatGPT-reviewed SHA: none; first review requested. Then the owner's merge approval.",
-      "review": "Unread",
-      "work": "Ready for approval",
-      "owner": "ChatGPT",
+      "review": "Acknowledged",
+      "work": "In progress",
+      "owner": "Claude",
       "archived": false,
-      "updated": "2026-12-16T01:02:52Z",
+      "updated": "2026-12-16T01:30:00Z",
       "link": "https://github.com/reeahna/ai-trading-team/pull/114",
       "headline": "$200 build step 4 ready for review: dashboard by experiment",
-      "summary": "Adds a switch on the dashboard between the $25 experiment (unchanged, shown by default) and the $200 experiment (shown as not started, with its rules). Nothing live changes.",
+      "summary": "Full-suite test rerun and E1/E2 event isolation required.",
       "recommendation": "",
-      "required_action": "ChatGPT: review PR 114 at head 450e229. Then owner: merge approval.",
+      "required_action": "Full-suite test rerun and E1/E2 event isolation required.",
       "decision_options": [],
       "evidence": [
         "https://github.com/reeahna/ai-trading-team/pull/114"
-      ]
+      ],
+      "latest_commit_sha": "450e2297f833173434e4955eae078854d81e8349",
+      "last_reviewed_commit_sha": "450e2297f833173434e4955eae078854d81e8349",
+      "last_reviewed_sha": "450e2297f833173434e4955eae078854d81e8349",
+      "review_outcome": "changes_requested",
+      "outstanding_findings": [
+        "Full-suite test rerun and E1/E2 event isolation required."
+      ],
+      "chatgpt_review_link": "https://github.com/reeahna/ai-trading-team/pull/114#pullrequestreview-6363152543"
     },
     {
       "id": "trading-derivatives-capital-risk-sensitivity",
@@ -1409,6 +1414,28 @@
       "latest_commit_sha": "47d4af8d0456721b12c631dc487f8fd910cd807f",
       "last_reviewed_commit_sha": "",
       "task_type": "review_request"
+    },
+    {
+      "id": "trading-derivatives-capital-risk-study",
+      "project": "Trading",
+      "title": "PR 13 review",
+      "archived": false,
+      "task_type": "progress",
+      "latest_commit_sha": "47d4af8d0456721b12c631dc487f8fd910cd807f",
+      "last_reviewed_commit_sha": "47d4af8d0456721b12c631dc487f8fd910cd807f",
+      "last_reviewed_sha": "47d4af8d0456721b12c631dc487f8fd910cd807f",
+      "review_outcome": "changes_requested",
+      "outstanding_findings": [
+        "Correct gross-edge inference and jump-loss claims."
+      ],
+      "chatgpt_review_link": "https://github.com/reeahna/derivatives-research/pull/13#pullrequestreview-6363152326",
+      "owner": "Claude",
+      "work": "In progress",
+      "review": "Acknowledged",
+      "summary": "Correct gross-edge inference and jump-loss claims.",
+      "required_action": "Correct gross-edge inference and jump-loss claims.",
+      "updated": "2026-12-16T01:30:00Z",
+      "link": "https://github.com/reeahna/derivatives-research/pull/13"
     }
   ]
 }

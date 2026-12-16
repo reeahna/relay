@@ -531,13 +531,29 @@
       "owner_decision": "H-FUT-2 design only; no new data, backtest, spending or trading."
     },
     "trading-derivatives-h-fut-2": {
-      "summary": "Keep H-FUT-2 design with Claude for explicit outcome precedence and risk-policy separation.",
-      "reason": "Revision 2 fixes gap-risk disclosure and timing but conflates NO-GO with uninformative low sample; a hypothetical tolerance for >$5 gaps must not silently override the hard $5 trading rule.",
-      "reviewed_commit_sha": "f745d907a039c9848b620dc2cf08a337397f83d1",
-      "evidence": "https://github.com/reeahna/derivatives-research/pull/12#pullrequestreview-6363069790",
+      "summary": "Design-only PR12 cleared; owner may approve docs merge.",
+      "reason": "Design-only PR12 cleared; owner may approve docs merge.",
+      "reviewed_commit_sha": "b49872c245d33d6daee5847ddb75fd47a860d91c",
+      "evidence": "https://github.com/reeahna/derivatives-research/pull/12#pullrequestreview-6363152088",
       "status": "reviewed_recommendation",
-      "owner_decision_recorded": true,
+      "owner_decision_recorded": false,
       "owner_decision": "Design-only scope; no additional data, backtests, spending or trading."
+    },
+    "trading-derivatives-capital-risk-study": {
+      "summary": "Correct gross-edge inference and jump-loss claims.",
+      "reason": "Correct gross-edge inference and jump-loss claims.",
+      "reviewed_commit_sha": "47d4af8d0456721b12c631dc487f8fd910cd807f",
+      "evidence": "https://github.com/reeahna/derivatives-research/pull/13#pullrequestreview-6363152326",
+      "status": "reviewed_recommendation",
+      "owner_decision_recorded": false
+    },
+    "trading-pr-114": {
+      "summary": "Full-suite test rerun and E1/E2 event isolation required.",
+      "reason": "Full-suite test rerun and E1/E2 event isolation required.",
+      "reviewed_commit_sha": "450e2297f833173434e4955eae078854d81e8349",
+      "evidence": "https://github.com/reeahna/ai-trading-team/pull/114#pullrequestreview-6363152543",
+      "status": "reviewed_recommendation",
+      "owner_decision_recorded": false
     }
   }
 }
