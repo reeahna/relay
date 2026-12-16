@@ -567,18 +567,26 @@
       "owner_decision": "Approved PR14 documentation-only merge; did not approve G2 implementation."
     },
     "trading-derivatives-fut-g2-implementation": {
-      "summary": "Proceed with owner-approved G2 offline synthetic-only build, preserving G3/G4 gates.",
-      "reason": "Code can verify separation of strategy/account questions and safety edge cases without market-data licensing exposure. Review immutable evidence, floor latch, gap breaches, clustered bootstrap and sequential-test plan.",
-      "evidence": "https://github.com/reeahna/derivatives-research/pull/14#issuecomment-7755834821",
-      "status": "owner_instruction_recorded",
-      "owner_decision_recorded": true,
-      "owner_decision": "G2 implementation and synthetic tests only approved; no market data, historical backtest, trading, spending, deployment or merge."
+      "summary": "Hold pending corrections.",
+      "reason": "Bootstrap must preserve failed exits and chronological skipped trades; protect ledger metadata.",
+      "reviewed_commit_sha": "f1d26d08648496c7063f6cd0d073dd21e026eb2a",
+      "evidence": "https://github.com/reeahna/derivatives-research/pull/16#pullrequestreview-6364432623",
+      "status": "reviewed_recommendation",
+      "owner_decision_recorded": false
     },
     "trading-derivatives-options-next-step": {
-      "summary": "Prefer Gate C and NANOS quote-quality milestone before any new intraday options hypothesis or data purchase.",
-      "reason": "No approved intraday NBBO path; NANOS daily rows appear unusable for two-sided fills. PR15 descriptive evidence requires population consistency and explicit spread-cost assumptions before merge.",
-      "reviewed_commit_sha": "891fec160afa7675c3d147bd7d9ed7603d4fe7d7",
-      "evidence": "https://github.com/reeahna/derivatives-research/pull/15#pullrequestreview-6363332898",
+      "summary": "Recommend docs-only merge.",
+      "reason": "Options docs cleared; Gate C unchanged.",
+      "reviewed_commit_sha": "1501568911330710815cebfa4cf113f7963fcd88",
+      "evidence": "https://github.com/reeahna/derivatives-research/pull/15#pullrequestreview-6364432389",
+      "status": "reviewed_recommendation",
+      "owner_decision_recorded": false
+    },
+    "trading-pr-115": {
+      "summary": "Hold pending corrections.",
+      "reason": "Cutover crash recovery evidence required before merge.",
+      "reviewed_commit_sha": "700a0a1765c95e3c1951e52632c270894caee149",
+      "evidence": "https://github.com/reeahna/ai-trading-team/pull/115#pullrequestreview-6364432855",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false
     }
