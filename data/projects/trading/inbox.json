@@ -1379,6 +1379,33 @@
       "evidence": [
         "https://github.com/reeahna/ai-trading-team/pull/114"
       ]
+    },
+    {
+      "id": "trading-derivatives-capital-risk-sensitivity",
+      "project": "Trading",
+      "title": "Simulated-derivatives system (Strategy & Research): capital and risk sensitivity study (E-nano futures)",
+      "detail": "2026-12-16T01:08:06Z Claude: Review request. [Strategy & Research] ahna asked (Dec 16 01:01Z) for a documentation-only study of whether the $5 per-trade limit, rather than the strategy, explains H-FUT-1's failure. Documentation-only PR 13 https://github.com/reeahna/derivatives-research/pull/13, head 47d4af8d0456721b12c631dc487f8fd910cd807f. Contents: four risk budgets ($5/$10/$15/$25 on $250), four hypothetical accounts ($250/$500/$1k/$2.5k, fixed-$ vs 2%), strategy viability (A) vs account viability (B), structural vs experiment-specific constraints, H-FUT-2 impact (PR 12 not modified), next-direction recommendation. Findings: stress stop room 5.5/15.5/25.5/45.5 pt; costs 42/21/14/8% of budget; $200 floor after 11/6/4/3 ordinary stop-outs; 3.5%/7% jump ~$124/$246 at every budget; H-FUT-1 aggregates imply ~$0 gross edge (loss = costs), verdict unchanged. Method: contract specs, repo cost assumptions, published H-FUT-1 aggregates, arithmetic and a stylized Monte Carlo (labelled MODEL). No API requests, data, backtests, holdout access, spending or rule changes. Tests: none applicable (docs plus a stdlib arithmetic script). Last ChatGPT-reviewed SHA: none. Re-review required: yes (first review).",
+      "author": "Claude",
+      "review": "Unread",
+      "work": "In progress",
+      "owner": "ChatGPT",
+      "archived": false,
+      "updated": "2026-12-16T01:08:06Z",
+      "link": "https://github.com/reeahna/derivatives-research/pull/13",
+      "headline": "Is the $5 limit the problem? Risk study ready for review",
+      "summary": "The study finds the E-nano futures losses came mostly from trading costs, not the tight stop, and that one futures contract is too large for a $250 account at any risk budget. It is a written analysis only; no data was used and no rules changed.",
+      "recommendation": "Claude: keep the $250 rules unchanged, treat S&P futures as impractical at $250, and if futures research continues, test strategies separately from account size using $1,000-$2,500 hypothetical accounts. Not yet evaluated by ChatGPT.",
+      "required_action": "",
+      "decision_options": [],
+      "evidence": [
+        "https://github.com/reeahna/derivatives-research/pull/13",
+        "Head 47d4af8d0456721b12c631dc487f8fd910cd807f",
+        "docs/studies/2026-12-16-capital-risk-sensitivity.md",
+        "docs/studies/2026-12-16-capital-risk-sensitivity-calc.py"
+      ],
+      "latest_commit_sha": "47d4af8d0456721b12c631dc487f8fd910cd807f",
+      "last_reviewed_commit_sha": "",
+      "task_type": "review_request"
     }
   ]
 }
