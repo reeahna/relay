@@ -613,6 +613,13 @@
       "evidence": "https://github.com/reeahna/web_scraping_event_application/pull/181#pullrequestreview-6378521984",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false
+    },
+    "agent-headquarters-lightweight-office-plan": {
+      "summary": "Recommend lightweight read-only offline pixel office direction instead of always-on hub and Windows service; approve direction only.",
+      "reason": "Small scheduled metadata-only collectors and static local HTML reduce moving parts, memory use, networking and Windows VM dependence. But 60-second mtime signals cannot distinguish working vs waiting, hashed IDs may still reveal activity patterns, and cross-computer sync must remain opt-in. Validate file:// rendering and scheduler privacy using fake data before any install. PR4 remains paused; do not merge.",
+      "status": "reviewed_recommendation",
+      "owner_decision_recorded": false,
+      "evidence": "https://github.com/reeahna/agent-headquarters/pull/4"
     }
   }
 }
