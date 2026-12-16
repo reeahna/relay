@@ -573,6 +573,14 @@
       "status": "owner_instruction_recorded",
       "owner_decision_recorded": true,
       "owner_decision": "G2 implementation and synthetic tests only approved; no market data, historical backtest, trading, spending, deployment or merge."
+    },
+    "trading-derivatives-options-next-step": {
+      "summary": "Prefer Gate C and NANOS quote-quality milestone before any new intraday options hypothesis or data purchase.",
+      "reason": "No approved intraday NBBO path; NANOS daily rows appear unusable for two-sided fills. PR15 descriptive evidence requires population consistency and explicit spread-cost assumptions before merge.",
+      "reviewed_commit_sha": "891fec160afa7675c3d147bd7d9ed7603d4fe7d7",
+      "evidence": "https://github.com/reeahna/derivatives-research/pull/15#pullrequestreview-6363332898",
+      "status": "reviewed_recommendation",
+      "owner_decision_recorded": false
     }
   }
 }
