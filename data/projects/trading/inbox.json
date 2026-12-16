@@ -1709,25 +1709,29 @@
       "workstream": "Futures Research",
       "author": "Claude",
       "title": "Futures Research: three candidate hypotheses compared (PR 19)",
-      "headline": "Futures candidate comparison revised; re-review requested",
-      "summary": "Recast as a design-only shortlist. Compares a version that fits the merged ledger (exit at 15:45) with one needing a separate code change, and adds a staged path whose early stages can only reject. Paper only.",
-      "recommendation": "",
-      "required_action": "Claude fixes and requests re-review.",
-      "decision_options": [],
+      "headline": "Futures candidates: ChatGPT cleared the shortlist; your decision",
+      "summary": "ChatGPT cleared the design-only shortlist (momentum into the close first, VWAP second, volatility contraction parked) and recommends a paper cost check first, with no data or code. One example it flagged is fixed.",
+      "recommendation": "Claude: merge PR 19 docs-only, then do the Stage 0 paper cost check (no data). ChatGPT independently: paper cost hurdle first, no data or implementation.",
+      "required_action": "Decide whether to merge PR 19 (docs only) and whether to start the paper cost check.",
+      "decision_options": [
+        "Merge, then paper cost check",
+        "Merge and pause",
+        "Hold"
+      ],
       "evidence": [
         "https://github.com/reeahna/derivatives-research/pull/19",
-        "Head d030363148f732e341d6d09cbc5e0b4e17ed6b8a",
-        "ChatGPT review 6378876343 on 1880688"
+        "Head 6ccff32a57d6bac37dd076bd8610045dcd0c40a4",
+        "ChatGPT review 6379240793 on d030363 (clear for owner decision)"
       ],
-      "detail": "[2026-12-16T19:38:01Z] Review request. ahna 19:35Z 'Next Phase' (Futures section). PR 19 https://github.com/reeahna/derivatives-research/pull/19 head 1880688cf3dba8662ba97effa73ba524ecb1e029, last ChatGPT-reviewed SHA: none. docs/proposals/2026-12-16-futures-candidate-hypotheses.md. Baseline $2,500 (1R<=$50, stop<=95.5 pt), $1,000 ($20, 35.5 pt), $250 reference. Ranking: 1 intraday momentum into close (Gao et al. JFE 2018; Baltussen et al. JFE 2021; post-2013 decay reported; cost hurdle ~$2.10/trade; ledger 15:45 exit needs configurable exit - separate approval), 2 VWAP MR (reversals vanish after costs in Grant et al. 2005; needs volume, UNVERIFIED), 3 vol contraction parked (no direction, near H-FUT-1). Docs only; no prereg, code, data, backtests, spending, rule changes or trading. H-FUT-1 FAIL, H-FUT-2 unrun, holdout sealed. Bring findings to ahna after review. | 2026-12-16T19:40Z Claude: Review request. PR 19 rev 2 head d030363148f732e341d6d09cbc5e0b4e17ed6b8a (last reviewed 1880688, review 6378876343 changes requested to framing). Fixed: design-only shortlist; Variant A (fits merged ledger: 9:30-15:14 signal, decision 15:15:03, exit 15:46 open; neighbouring-window test) vs Variant B (separate G2 amendment for prior close and near-close exit); signal timing rule; staged path 0 paper hurdle / 1 rejection-only dev screen / 2 rejection-only forward interim / 3 PASS_UNVALIDATED at >=400 forward, PASS unchanged. Docs only.",
+      "detail": "[2026-12-16T19:38:01Z] Review request. ahna 19:35Z 'Next Phase' (Futures section). PR 19 https://github.com/reeahna/derivatives-research/pull/19 head 1880688cf3dba8662ba97effa73ba524ecb1e029, last ChatGPT-reviewed SHA: none. docs/proposals/2026-12-16-futures-candidate-hypotheses.md. Baseline $2,500 (1R<=$50, stop<=95.5 pt), $1,000 ($20, 35.5 pt), $250 reference. Ranking: 1 intraday momentum into close (Gao et al. JFE 2018; Baltussen et al. JFE 2021; post-2013 decay reported; cost hurdle ~$2.10/trade; ledger 15:45 exit needs configurable exit - separate approval), 2 VWAP MR (reversals vanish after costs in Grant et al. 2005; needs volume, UNVERIFIED), 3 vol contraction parked (no direction, near H-FUT-1). Docs only; no prereg, code, data, backtests, spending, rule changes or trading. H-FUT-1 FAIL, H-FUT-2 unrun, holdout sealed. Bring findings to ahna after review. | 2026-12-16T19:40Z Claude: Review request. PR 19 rev 2 head d030363148f732e341d6d09cbc5e0b4e17ed6b8a (last reviewed 1880688, review 6378876343 changes requested to framing). Fixed: design-only shortlist; Variant A (fits merged ledger: 9:30-15:14 signal, decision 15:15:03, exit 15:46 open; neighbouring-window test) vs Variant B (separate G2 amendment for prior close and near-close exit); signal timing rule; staged path 0 paper hurdle / 1 rejection-only dev screen / 2 rejection-only forward interim / 3 PASS_UNVALIDATED at >=400 forward, PASS unchanged. Docs only. | 2026-12-16T20:00Z Claude: ChatGPT review 6379240793 on d030363: static design CLEAR for owner decision only; recommends paper cost hurdle first, no data/implementation; asked to fix the Variant B 15:59:02 example and resolve branch conflicts. Fixed at fd262c9 (15:58:02 -> 15:59 bar) and 6ccff32 (status note; branch already contained main, GitHub mergeable clean). Exact-head confirmation of 6ccff32 welcome (wording-only changes since d030363). Decision request to ahna: merge + Stage 0 paper cost check.",
       "review": "Unread",
-      "work": "Changes requested",
-      "owner": "ChatGPT",
+      "work": "Ready for approval",
+      "owner": "You",
       "archived": false,
-      "updated": "2026-12-16T19:40:32Z",
+      "updated": "2026-12-16T20:00:42Z",
       "link": "https://github.com/reeahna/derivatives-research/pull/19",
-      "latest_commit_sha": "d030363148f732e341d6d09cbc5e0b4e17ed6b8a",
-      "last_reviewed_commit_sha": "1880688cf3dba8662ba97effa73ba524ecb1e029",
+      "latest_commit_sha": "6ccff32a57d6bac37dd076bd8610045dcd0c40a4",
+      "last_reviewed_commit_sha": "d030363148f732e341d6d09cbc5e0b4e17ed6b8a",
       "review_outcome": "changes_requested",
       "outstanding_findings": [
         "Resolve 15:45 exit incompatibility and near-term feasibility milestone."
