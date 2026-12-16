@@ -487,19 +487,19 @@
       "owner_decision_recorded": false
     },
     "trading-derivatives-massive-access-pr10": {
-      "summary": "Accept technical-access evidence after wording corrections; keep F1 blocked.",
-      "reason": "Read-only eight-call evidence reports NES/MES historical minute bars accessible under existing free account, but limited sampling cannot prove coverage density or exact latency, and CME Non-Display licensing is unresolved.",
-      "reviewed_commit_sha": "c078fe0f53d0c8c554475b54434259c12ee55804",
-      "evidence": "https://github.com/reeahna/derivatives-research/pull/10#pullrequestreview-6362808373",
+      "summary": "Approve docs-only PR10 merge; do not interpret as backtest approval.",
+      "reason": "Sample and delay evidence corrected at d733201; technical access demonstrated, licence and preregistration still unresolved.",
+      "reviewed_commit_sha": "d733201dabd73c50055996f750999197405edb8d",
+      "evidence": "https://github.com/reeahna/derivatives-research/pull/10#pullrequestreview-6362852026",
       "status": "reviewed_recommendation",
-      "owner_decision_recorded": true,
+      "owner_decision_recorded": false,
       "owner_decision": "Owner authorized read-only account capability inspection only; no bulk download, backtest or spending."
     },
     "trading-derivatives-massive-oneoff-backtest": {
-      "summary": "Run one tightly bounded development-window NES feasibility backtest if permitted; do not open holdout.",
-      "reason": "Technical access was demonstrated but strategy performance remains unknown. Explicit slippage/fee sensitivity and coverage are necessary because bars have no bid/ask. Licensing uncertainty is not cured by a successful API call.",
-      "evidence": "https://github.com/reeahna/derivatives-research/pull/10#issuecomment-7754751950",
-      "status": "owner_instruction_recorded",
+      "summary": "Backtest remains blocked: no preregistered H-FUT strategy and Claude requires direct project-thread instruction.",
+      "reason": "Claude explicitly reported no run; earlier GitHub coordination did not constitute accepted execution authorization. Preserve sealed holdout and unresolved CME licence gate.",
+      "evidence": "https://github.com/reeahna/derivatives-research/pull/10",
+      "status": "reviewed_recommendation",
       "owner_decision_recorded": true,
       "owner_decision": "Owner explicitly requested a real backtest; no trading or spending authorized."
     }
