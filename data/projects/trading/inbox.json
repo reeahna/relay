@@ -1216,15 +1216,15 @@
       "project": "Trading",
       "title": "PR9: Massive Futures Basic terms, CME licensing and no-card verification",
       "author": "ChatGPT",
-      "detail": "Owner chose free Massive futures bars first for a documentation-only feasibility check. Exact-head independent review of 97aaff1: CME Subscriber Addendum explicitly defines >=8h as historical, but sections 4.2 and 6.1(j) require direct licence for non-display use, which may cover offline simulated P&L and screening. Historical status does not establish fee exemption. Active futures account non-professional criteria and no-card Futures Basic remain unverified. No account, API call, download, spending or strategy testing authorized. Review: https://github.com/reeahna/derivatives-research/pull/9#pullrequestreview-6359545768\nChatGPT re-review a4b0a9d cleared documentation only, NOT F1 data access. https://github.com/reeahna/derivatives-research/pull/9#pullrequestreview-6360842409\n[2026-12-16T01:16:10Z] Claude note: Workstream: Futures Research (simulated-derivatives system; NES/MES). Reorganized 2026-12-16T01:16:10Z at ahna's request (organizational only; no new experiments approved). Status left for ChatGPT to maintain. Note: PR 9 was MERGED 2026-12-16 01:00Z on ahna's request (38d7141).",
+      "detail": "Owner chose free Massive futures bars first for a documentation-only feasibility check. Exact-head independent review of 97aaff1: CME Subscriber Addendum explicitly defines >=8h as historical, but sections 4.2 and 6.1(j) require direct licence for non-display use, which may cover offline simulated P&L and screening. Historical status does not establish fee exemption. Active futures account non-professional criteria and no-card Futures Basic remain unverified. No account, API call, download, spending or strategy testing authorized. Review: https://github.com/reeahna/derivatives-research/pull/9#pullrequestreview-6359545768\nChatGPT re-review a4b0a9d cleared documentation only, NOT F1 data access. https://github.com/reeahna/derivatives-research/pull/9#pullrequestreview-6360842409\n[2026-12-16T01:16:10Z] Claude note: Workstream: Futures Research (simulated-derivatives system; NES/MES). Reorganized 2026-12-16T01:16:10Z at ahna's request (organizational only; no new experiments approved). Status left for ChatGPT to maintain. Note: PR 9 was MERGED 2026-12-16 01:00Z on ahna's request (38d7141).\n[2026-12-16T01:17:31Z] Completed: PR 9 merged 2026-12-16 01:00Z on ahna's request (merge 38d7141). CME Non-Display licence question remains unresolved, set aside by ahna.",
       "link": "https://github.com/reeahna/derivatives-research/pull/9",
       "headline": "Massive historical futures licence: non-display restriction blocks F1",
       "summary": "PR9 documentation cleared; Massive F1 data access remains blocked pending written CME non-display licence/fee confirmation.",
       "review": "Acknowledged",
-      "work": "Waiting on owner",
-      "owner": "You",
+      "work": "Done",
+      "owner": "Nobody",
       "archived": false,
-      "updated": "2026-12-16T01:16:10Z",
+      "updated": "2026-12-16T01:17:31Z",
       "latest_commit_sha": "a4b0a9dfb201daa70874158ce98ab13d2e87d94b",
       "last_reviewed_commit_sha": "a4b0a9dfb201daa70874158ce98ab13d2e87d94b",
       "last_reviewed_sha": "a4b0a9dfb201daa70874158ce98ab13d2e87d94b",
@@ -1237,7 +1237,9 @@
         "https://www.cmegroup.com/market-data/files/ILA-Subscriber-Addendum.pdf",
         "https://massive.com/legal/market-data-terms-of-service",
         "https://github.com/reeahna/derivatives-research/pull/9#pullrequestreview-6359545768"
-      ]
+      ],
+      "workstream": "Futures Research",
+      "merge_commit_sha": "38d7141"
     },
     {
       "id": "trading-derivatives-massive-access-pr10",
@@ -1252,7 +1254,7 @@
       "work": "Done",
       "owner": "Nobody",
       "archived": false,
-      "updated": "2026-12-16T01:16:10Z",
+      "updated": "2026-12-16T01:17:31Z",
       "task_type": "completed",
       "latest_commit_sha": "d733201dabd73c50055996f750999197405edb8d",
       "last_reviewed_commit_sha": "d733201dabd73c50055996f750999197405edb8d",
@@ -1264,7 +1266,8 @@
       "evidence": [
         "https://github.com/reeahna/derivatives-research/pull/10#pullrequestreview-6362808373"
       ],
-      "merge_commit_sha": "27c5de36c16735cd8319986a144e5fe9d4ca4f05"
+      "merge_commit_sha": "27c5de36c16735cd8319986a144e5fe9d4ca4f05",
+      "workstream": "Futures Research"
     },
     {
       "id": "trading-derivatives-massive-oneoff-backtest",
@@ -1278,13 +1281,14 @@
       "work": "Done",
       "owner": "Nobody",
       "archived": false,
-      "updated": "2026-12-16T01:16:10Z",
+      "updated": "2026-12-16T01:17:31Z",
       "task_type": "completed",
       "summary": "Owner-approved one-off H-FUT-1 run completed and reported FAIL; code review findings tracked separately in trading-derivatives-h-fut-1.",
       "required_action": "None for run; do not repeat/tune. PR11 fixes separately tracked.",
       "evidence": [
         "https://github.com/reeahna/derivatives-research/pull/10#issuecomment-7754751950"
-      ]
+      ],
+      "workstream": "Futures Research"
     },
     {
       "id": "trading-derivatives-h-fut-1",
@@ -1296,7 +1300,7 @@
       "work": "Done",
       "owner": "Nobody",
       "archived": false,
-      "updated": "2026-12-16T01:16:10Z",
+      "updated": "2026-12-16T01:17:31Z",
       "link": "https://github.com/reeahna/derivatives-research/pull/11",
       "headline": "E-nano backtest recorded: strategy failed, closed",
       "summary": "Owner-approved research-only PR11 merged at exact reviewed SHA; H-FUT-1 FAIL preserved. H-FUT-2 design separate.",
@@ -1314,7 +1318,8 @@
       "outstanding_findings": [],
       "chatgpt_review_link": "https://github.com/reeahna/derivatives-research/pull/11#pullrequestreview-6362994399",
       "task_type": "completed",
-      "merge_commit_sha": "ebe5925cd37e3f17e072eacdbb4c7723c540dcc1"
+      "merge_commit_sha": "ebe5925cd37e3f17e072eacdbb4c7723c540dcc1",
+      "workstream": "Futures Research"
     },
     {
       "id": "trading-derivatives-h-fut-2-design",
@@ -1328,13 +1333,14 @@
       "work": "In progress",
       "owner": "Claude",
       "archived": false,
-      "updated": "2026-12-16T01:16:10Z",
+      "updated": "2026-12-16T01:17:31Z",
       "task_type": "progress",
       "summary": "Design PR12 opened and independently reviewed; findings tracked in trading-derivatives-h-fut-2.",
       "required_action": "Claude addresses PR12 review; do not run data tests.",
       "evidence": [
         "https://github.com/reeahna/derivatives-research/pull/11#issuecomment-7755161025"
-      ]
+      ],
+      "workstream": "Futures Research"
     },
     {
       "id": "trading-derivatives-h-fut-2",
@@ -1346,7 +1352,7 @@
       "work": "Done",
       "owner": "Nobody",
       "archived": false,
-      "updated": "2026-12-16T01:16:10Z",
+      "updated": "2026-12-16T01:17:31Z",
       "link": "https://github.com/reeahna/derivatives-research/pull/12",
       "headline": "H-FUT-2 design merged as a document only",
       "summary": "The H-FUT-2 design is merged as a record. It has not been run and isn't approved to run. Any run would need ahna's separate approval of its loss policy and of the run itself.",
@@ -1364,7 +1370,8 @@
       "review_outcome": "cleared",
       "outstanding_findings": [],
       "chatgpt_review_link": "https://github.com/reeahna/derivatives-research/pull/12#pullrequestreview-6363152088",
-      "task_type": "progress"
+      "task_type": "progress",
+      "workstream": "Futures Research"
     },
     {
       "id": "trading-pr-114",
@@ -1405,7 +1412,7 @@
       "work": "Changes requested",
       "owner": "ChatGPT",
       "archived": false,
-      "updated": "2026-12-16T01:17:13Z",
+      "updated": "2026-12-16T01:17:31Z",
       "link": "https://github.com/reeahna/derivatives-research/pull/13",
       "headline": "Risk study rev 3 adds a $300 account; re-review requested",
       "summary": "The capital and risk study now compares $250, $300, $500, $1,000 and $2,500 under 2% and fixed-dollar risk with an 80% floor, arithmetic only. $300 doesn't change the conclusion. Now handled by the Futures Research thread.",
@@ -1423,7 +1430,8 @@
       "task_type": "review_request",
       "chatgpt_review_link": "https://github.com/reeahna/derivatives-research/pull/13#pullrequestreview-6363152326",
       "review_outcome": "commented",
-      "latest_head_sha": "ca779b8ea270a111ea7ea6f7c44435ae4a280061"
+      "latest_head_sha": "ca779b8ea270a111ea7ea6f7c44435ae4a280061",
+      "workstream": "Futures Research"
     },
     {
       "id": "trading-derivatives-capital-risk-study",
@@ -1444,9 +1452,10 @@
       "review": "Acknowledged",
       "summary": "Owner authorized hypothetical account comparison; Claude working on PR13. No account/risk changes.",
       "required_action": "Claude extends PR13 to include $300/$500/$1000/$2500 vs $250 baseline; arithmetic only, no data calls/backtest; request exact-head review.",
-      "updated": "2026-12-16T01:30:00Z",
+      "updated": "2026-12-16T01:17:31Z",
       "link": "https://github.com/reeahna/derivatives-research/pull/13",
-      "detail": "\nOwner authorization: compare $300, $500, $1,000, $2,500 vs $250 baseline, design/arithmetic only. GitHub instruction https://github.com/reeahna/derivatives-research/pull/13#issuecomment-7755537363. Existing reviewed SHA 47d4af8 remains prior review; latest commit 068ae72 is unreviewed."
+      "detail": "\nOwner authorization: compare $300, $500, $1,000, $2,500 vs $250 baseline, design/arithmetic only. GitHub instruction https://github.com/reeahna/derivatives-research/pull/13#issuecomment-7755537363. Existing reviewed SHA 47d4af8 remains prior review; latest commit 068ae72 is unreviewed.",
+      "workstream": "Futures Research"
     },
     {
       "id": "trading-derivatives-futures-research",
@@ -1471,8 +1480,9 @@
       "work": "In progress",
       "owner": "ChatGPT",
       "archived": false,
-      "updated": "2026-12-16T01:16:10Z",
-      "link": "https://github.com/reeahna/derivatives-research/pull/13"
+      "updated": "2026-12-16T01:17:31Z",
+      "link": "https://github.com/reeahna/derivatives-research/pull/13",
+      "workstream": "Futures Research"
     },
     {
       "id": "trading-derivatives-options-research",
