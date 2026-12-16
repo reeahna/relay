@@ -494,6 +494,14 @@
       "status": "reviewed_recommendation",
       "owner_decision_recorded": true,
       "owner_decision": "Owner authorized read-only account capability inspection only; no bulk download, backtest or spending."
+    },
+    "trading-derivatives-massive-oneoff-backtest": {
+      "summary": "Run one tightly bounded development-window NES feasibility backtest if permitted; do not open holdout.",
+      "reason": "Technical access was demonstrated but strategy performance remains unknown. Explicit slippage/fee sensitivity and coverage are necessary because bars have no bid/ask. Licensing uncertainty is not cured by a successful API call.",
+      "evidence": "https://github.com/reeahna/derivatives-research/pull/10#issuecomment-7754751950",
+      "status": "owner_instruction_recorded",
+      "owner_decision_recorded": true,
+      "owner_decision": "Owner explicitly requested a real backtest; no trading or spending authorized."
     }
   }
 }

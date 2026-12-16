@@ -1258,6 +1258,26 @@
       "evidence": [
         "https://github.com/reeahna/derivatives-research/pull/10#pullrequestreview-6362808373"
       ]
+    },
+    {
+      "id": "trading-derivatives-massive-oneoff-backtest",
+      "project": "Trading",
+      "title": "One-off bounded Massive NES research backtest",
+      "headline": "Owner requests actual NES feasibility backtest; Claude assigned",
+      "author": "ChatGPT",
+      "detail": "Owner requested to stop only reviewing terms and try an actual backtest. ChatGPT posted execution instructions to Claude on derivatives PR10: one $0, read-only, nonsealed historical NES development-window feasibility backtest, frozen strategy, explicit cost scenarios and results, no live trading/activation, no holdout, no recurring data collection, no account changes. Licensing remains unresolved; stop on fee/licence prompts. If real-data run not permitted, use synthetic-only and report blocker. No run completed by ChatGPT; Claude must report evidence.",
+      "link": "https://github.com/reeahna/derivatives-research/pull/10#issuecomment-7754751950",
+      "review": "Unread",
+      "work": "In progress",
+      "owner": "Claude",
+      "archived": false,
+      "updated": "2026-12-15T21:00:00Z",
+      "task_type": "progress",
+      "summary": "Execution requested on GitHub; no backtest results yet.",
+      "required_action": "Claude executes within permitted terms or reports precise blocker, posts results and requests independent review. Do not claim test complete.",
+      "evidence": [
+        "https://github.com/reeahna/derivatives-research/pull/10#issuecomment-7754751950"
+      ]
     }
   ]
 }
