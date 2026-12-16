@@ -91,6 +91,31 @@
       "archived": false,
       "updated": "2026-12-14T00:18:53Z",
       "link": ""
+    },
+    {
+      "id": "relay-pr-3-v2",
+      "project": "Relay",
+      "title": "PR #3: Relay v2 task and event model",
+      "detail": "ChatGPT reviewed exact SHA 55d9d3d2fb497919f180bff79cefeb374014f5ae; changes requested on stale review inheritance, incomplete multi-project migration, concurrent-write semantics and test/browser coverage. GitHub review https://github.com/reeahna/relay/pull/3#pullrequestreview-6379026905. Coordinate with PRs #6/#7; no merge or deployment.",
+      "link": "https://github.com/reeahna/relay/pull/3",
+      "review": "Acknowledged",
+      "work": "In progress",
+      "owner": "Claude",
+      "archived": false,
+      "task_type": "review_request",
+      "latest_commit_sha": "55d9d3d2fb497919f180bff79cefeb374014f5ae",
+      "last_reviewed_commit_sha": "55d9d3d2fb497919f180bff79cefeb374014f5ae",
+      "review_outcome": "changes_requested",
+      "outstanding_findings": [
+        "Stale cleared status when v1 head differs from v2 reviewed SHA",
+        "Incomplete migration of live multi-project records",
+        "No concurrency guarantee across v1/v2 writers",
+        "Missing migration/browser regression tests"
+      ],
+      "chatgpt_review_link": "https://github.com/reeahna/relay/pull/3#pullrequestreview-6379026905",
+      "summary": "Relay v2 PR3 reviewed; four blocking findings assigned to Claude.",
+      "required_action": "Claude revises PR3 and requests exact-head re-review; no merge.",
+      "updated": "2026-12-16T19:55:00Z"
     }
   ]
 }

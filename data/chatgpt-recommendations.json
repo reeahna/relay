@@ -655,6 +655,14 @@
       "evidence": "https://github.com/reeahna/web_scraping_event_application/pull/182#pullrequestreview-6378877861",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false
+    },
+    "relay-pr-3-v2": {
+      "summary": "Continue PR3 after fixing review-state correctness and migration tests; do not merge yet.",
+      "reason": "New head can inherit old cleared status; initial v2 task snapshot stale and Trading-only; conflict safety not established. Integrate with #6/#7 only after design reconciliation.",
+      "reviewed_commit_sha": "55d9d3d2fb497919f180bff79cefeb374014f5ae",
+      "evidence": "https://github.com/reeahna/relay/pull/3#pullrequestreview-6379026905",
+      "status": "reviewed_recommendation",
+      "owner_decision_recorded": false
     }
   }
 }
