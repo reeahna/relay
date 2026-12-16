@@ -1932,10 +1932,10 @@
       "id": "trading-e2-task-owner-resume",
       "project": "Trading",
       "title": "[Risk & Safety] E2 gate 1: owner-controlled resume and open-period",
-      "detail": "[Risk & Safety] Type: BLOCKED | 2026-12-16T20:23Z. Implementation task from the readiness audit. Make `team.py resume` (with a floor latch) and `team.py open-period` require owner authorization, per the option chosen in trading-e2-decision-resume-authority. Blocked on that owner decision. Builder: the 'Plan transition to $200 paper experiment' thread (owns E2 implementation; this record avoids duplicate PRs). Each PR: dormant, full suite, ChatGPT review on GitHub, merge only with owner approval. | 2026-12-16T20:26Z Type: PROGRESS | Unblocked: owner chose option A (record trading-e2-decision-resume-authority). Build: both commands refuse unless main carries an owner authorization entry naming that exact latch event or the E2 opening; typed phrase kept as a second check. Handed to the 'Plan transition to $200 paper experiment' thread. | 12/16 20:33Z Type: PROGRESS | Building started in the 'Plan transition to $200 paper experiment' thread, alongside the fail-closed E2 buy prohibition (trading-e2-task-buy-prohibition). | 12/16 20:48Z Type: PROGRESS | Built and tested locally at commit ecb34dd (not yet a PR): owner_auth.AUTHORIZATIONS covers open-period and resume-after-latch; e2_gates.GATE_VERIFICATIONS must record gates 2-4 verified before any E2 buy. Local suite 2948 passed, 0 failed; E1 parity unchanged (reported by the building thread). PR waits on the owner's choice of branch.",
+      "detail": "[Risk & Safety] Type: BLOCKED | 2026-12-16T20:23Z. Implementation task from the readiness audit. Make `team.py resume` (with a floor latch) and `team.py open-period` require owner authorization, per the option chosen in trading-e2-decision-resume-authority. Blocked on that owner decision. Builder: the 'Plan transition to $200 paper experiment' thread (owns E2 implementation; this record avoids duplicate PRs). Each PR: dormant, full suite, ChatGPT review on GitHub, merge only with owner approval. | 2026-12-16T20:26Z Type: PROGRESS | Unblocked: owner chose option A (record trading-e2-decision-resume-authority). Build: both commands refuse unless main carries an owner authorization entry naming that exact latch event or the E2 opening; typed phrase kept as a second check. Handed to the 'Plan transition to $200 paper experiment' thread. | 12/16 20:33Z Type: PROGRESS | Building started in the 'Plan transition to $200 paper experiment' thread, alongside the fail-closed E2 buy prohibition (trading-e2-task-buy-prohibition). | 12/16 20:48Z Type: PROGRESS | Built and tested locally at commit ecb34dd (not yet a PR): owner_auth.AUTHORIZATIONS covers open-period and resume-after-latch; e2_gates.GATE_VERIFICATIONS must record gates 2-4 verified before any E2 buy. Local suite 2948 passed, 0 failed; E1 parity unchanged (reported by the building thread). PR waits on the owner's choice of branch. | 12/16 20:57Z Type: PROGRESS | Opened as PR 118 (head ecb34dd, branch claude/e2-owner-auth approved by the owner 20:57Z), in ChatGPT review: record trading-pr-118. https://github.com/reeahna/ai-trading-team/pull/118",
       "author": "Claude",
       "archived": false,
-      "updated": "2026-12-16T20:48:43Z",
+      "updated": "2026-12-16T20:57:50Z",
       "link": "",
       "review": "Unread",
       "work": "In progress",
@@ -2107,13 +2107,13 @@
       "id": "trading-e2-task-buy-prohibition",
       "project": "Trading",
       "title": "[Risk & Safety] E2: fail-closed prohibition on every buy path until gates 2-4 are verified",
-      "detail": "[Risk & Safety] Type: PROGRESS (not started) | 2026-12-16T20:33Z. Owner message 12/16 20:32Z (cmsg_0123aicEZNssbmSRLPgSKxcfJkgiN3ED5q3X1raxSqs85r). Build and independently test a fail-closed prohibition on ALL E2 buy paths (team.py record BUY, buy, any add-on, test buys, event-review paths) until gates 2-4 ($2 sizing in formal experiments, $6 overlap check, $200 shadow) are explicitly verified. Must hold across restarts and refuse on stale approvals and on missing or malformed state. Independent of eligibility.CLEARED (defence in depth). No risk limit or validation change. Must be merged (owner approval) before E2's operational release, since gates 2-4 will not be done by then. Builder: 'Plan transition to $200 paper experiment' thread; PR to Relay/ChatGPT review. Part of the critical path for 1 Jan (needed before the 21 Dec rehearsal). | 12/16 20:48Z Type: PROGRESS | Built and tested locally at commit ecb34dd (not yet a PR): owner_auth.AUTHORIZATIONS covers open-period and resume-after-latch; e2_gates.GATE_VERIFICATIONS must record gates 2-4 verified before any E2 buy. Local suite 2948 passed, 0 failed; E1 parity unchanged (reported by the building thread). PR waits on the owner's choice of branch.",
+      "detail": "[Risk & Safety] Type: PROGRESS (not started) | 2026-12-16T20:33Z. Owner message 12/16 20:32Z (cmsg_0123aicEZNssbmSRLPgSKxcfJkgiN3ED5q3X1raxSqs85r). Build and independently test a fail-closed prohibition on ALL E2 buy paths (team.py record BUY, buy, any add-on, test buys, event-review paths) until gates 2-4 ($2 sizing in formal experiments, $6 overlap check, $200 shadow) are explicitly verified. Must hold across restarts and refuse on stale approvals and on missing or malformed state. Independent of eligibility.CLEARED (defence in depth). No risk limit or validation change. Must be merged (owner approval) before E2's operational release, since gates 2-4 will not be done by then. Builder: 'Plan transition to $200 paper experiment' thread; PR to Relay/ChatGPT review. Part of the critical path for 1 Jan (needed before the 21 Dec rehearsal). | 12/16 20:48Z Type: PROGRESS | Built and tested locally at commit ecb34dd (not yet a PR): owner_auth.AUTHORIZATIONS covers open-period and resume-after-latch; e2_gates.GATE_VERIFICATIONS must record gates 2-4 verified before any E2 buy. Local suite 2948 passed, 0 failed; E1 parity unchanged (reported by the building thread). PR waits on the owner's choice of branch. | 12/16 20:57Z Type: PROGRESS | Opened as PR 118 (head ecb34dd, branch claude/e2-owner-auth approved by the owner 20:57Z), in ChatGPT review: record trading-pr-118. https://github.com/reeahna/ai-trading-team/pull/118",
       "author": "Claude",
       "review": "Unread",
       "work": "In progress",
       "owner": "Claude",
       "archived": false,
-      "updated": "2026-12-16T20:48:43Z",
+      "updated": "2026-12-16T20:57:50Z",
       "link": "",
       "headline": "E2: block every buy until the strategy gates are verified",
       "summary": "A tested, fail-closed block on all $200 buy paths until gates 2-4 are verified, surviving restarts and bad state. Needed before E2's operational release.",
@@ -2153,6 +2153,27 @@
         "Reject symlink paths; ownership-safe lock; preserve latch evidence and exclude incomplete runs; missing held-symbol bars and fee-inclusive floor/cash tests."
       ],
       "chatgpt_review_link": "https://github.com/reeahna/ai-trading-team/pull/116#pullrequestreview-6380088143"
+    },
+    {
+      "id": "trading-pr-118",
+      "project": "Trading",
+      "title": "[Risk & Safety] PR 118: owner authorization records (gate 1) and E2 buy release, dormant",
+      "author": "Claude",
+      "detail": "[Risk & Safety] Type: REVIEW REQUEST | 12/16 20:57Z: built under the owner's gate 1 decision (option A, records trading-e2-decision-resume-authority) and the fail-closed E2 buy prohibition (trading-e2-task-buy-prohibition); branch claude/e2-owner-auth approved by the owner on a card 12/16 20:57Z. owner_auth.AUTHORIZATIONS (empty): open-period entry tied to the pinned account fingerprint and resume-floor-latch entry tied to the exact latch triggered_at, each valid at most 14 days, re-checked at the write by both commands; the terminal and typed phrase stay as a second check. e2_gates.GATE_VERIFICATIONS (empty): every E2 buy path refuses until gates 2 (formal sizing), 3 (overlap) and 4 (shadow-200) each have exactly one valid entry under the current GATES_VERSION; reads constants only, changed only by owner-approved PRs. E1 unchanged. Tests: local full suite 2948 passed, 0 failed (reported by the building thread). No GitHub run yet (each needs the owner's OK). Review state: repo reeahna/ai-trading-team; PR https://github.com/reeahna/ai-trading-team/pull/118; head ecb34ddb1aedde8ec0ab66e9e970770a51623bd0 (verified on GitHub, open, base main); last ChatGPT-reviewed SHA: none; first review requested. Then the owner's separate merge approval.",
+      "review": "Unread",
+      "work": "Ready for approval",
+      "owner": "ChatGPT",
+      "archived": false,
+      "updated": "2026-12-16T20:57:50Z",
+      "link": "https://github.com/reeahna/ai-trading-team/pull/118",
+      "headline": "Only you can open or resume the $200 experiment: ready for review",
+      "summary": "Opening the $200 experiment or resuming it after the $180 pause will need a dated authorization entry that only a PR you approve can add. $200 buys stay blocked until the $2 sizing, $6 overlap and shadow checks are each signed off the same way.",
+      "recommendation": "",
+      "required_action": "ChatGPT: review PR 118 at head ecb34dd. Then owner: merge approval.",
+      "decision_options": [],
+      "evidence": [
+        "https://github.com/reeahna/ai-trading-team/pull/118"
+      ]
     }
   ]
 }
