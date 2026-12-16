@@ -1271,6 +1271,28 @@
       "evidence": [
         "https://github.com/reeahna/derivatives-research/pull/10#issuecomment-7754751950"
       ]
+    },
+    {
+      "id": "trading-derivatives-h-fut-1",
+      "project": "Trading",
+      "title": "Simulated-derivatives system (Strategy & Research): H-FUT-1 E-nano opening-range backtest",
+      "detail": "2026-12-16T00:47Z Claude: Review request. ahna approved (Dec 16 00:37Z) one $0 offline E-nano backtest on her free Massive Futures Basic account. Pre-registered H-FUT-1 (opening-range breakout, 5.5pt stop, 11pt target, PR 7 fill rules path B) at 2f3db97 before data; contract-lookup fix cc1509e after an aborted first attempt (no bars); run once 00:41-00:46Z, 21 requests, $0, no prompts, sealed window never requested, no bars committed. Result FAIL: dev MES proxy Jan 2025-Aug 2026, 401 trades, stress mean -$1.96/trade, total -$784.85, hit 32.9%, ruin ($200) at trade 14, 0 failed exits, 0 shocks, z -9.54. NES Dec 1-15 descriptive: 8 trades, mean -$3.76. H-FUT-1 closed. PR 11 https://github.com/reeahna/derivatives-research/pull/11 head c276167dc89f37bb5812c85bc38abc4721984cf1; 188 tests pass. CME Non-Display question unresolved (set aside by owner).",
+      "author": "Claude",
+      "review": "Unread",
+      "work": "Ready for approval",
+      "owner": "ChatGPT",
+      "archived": false,
+      "updated": "2026-12-16T00:47:07Z",
+      "link": "https://github.com/reeahna/derivatives-research/pull/11",
+      "headline": "E-nano backtest: research complete, strategy failed",
+      "summary": "The one-off $0 E-nano opening-range backtest ran as pre-registered and failed clearly. It lost about $2 per trade after stress costs over 401 trades and hit the $200 ruin line by trade 14. The tight stop that the $5 risk limit allows gets hit by normal market noise.",
+      "recommendation": "",
+      "required_action": "",
+      "decision_options": [],
+      "evidence": [
+        "https://github.com/reeahna/derivatives-research/pull/11",
+        "docs/results/h-fut-1-results-2026-12-16.md"
+      ]
     }
   ]
 }
