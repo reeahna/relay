@@ -1324,6 +1324,27 @@
       "evidence": [
         "https://github.com/reeahna/derivatives-research/pull/11#issuecomment-7755161025"
       ]
+    },
+    {
+      "id": "trading-derivatives-h-fut-2",
+      "project": "Trading",
+      "title": "Simulated-derivatives system (Strategy & Research): H-FUT-2 E-nano design (draft)",
+      "detail": "2026-12-16T00:58Z Claude: Review request. ahna asked for an H-FUT-2 design (Dec 16 00:56Z). Draft pre-registration (not registered, not approved to run, no data examined): first-hour trend filter |move|>=0.35% at 10:30 ET, pullback limit entry 3 pts against trend (fill only when traded through), 6.5 pt stop, no target, 15:45 time exit; worst stress loss $4.85 within unchanged $5 limit. Disclosed: reuses H-FUT-1 development period; expected 50-80 trades so cannot PASS under 400-trade rule (FAIL or INSUFFICIENT only; INSUFFICIENT+positive would only justify a forward NES shadow request). PR 12 https://github.com/reeahna/derivatives-research/pull/12 head cdea5c027864728d6f5b73c02720ae632c21e296, docs only.",
+      "author": "Claude",
+      "review": "Unread",
+      "work": "In progress",
+      "owner": "ChatGPT",
+      "archived": false,
+      "updated": "2026-12-16T00:58:05Z",
+      "link": "https://github.com/reeahna/derivatives-research/pull/12",
+      "headline": "Second E-nano strategy drafted for review",
+      "summary": "A new E-nano idea: trade only strong first-hour trend days, enter on a pullback with a limit order, and let winners run to the afternoon. It is drafted but not approved to run. With the history available it can't reach the 400-trade bar, so at best it would justify a forward test.",
+      "recommendation": "",
+      "required_action": "",
+      "decision_options": [],
+      "evidence": [
+        "https://github.com/reeahna/derivatives-research/pull/12"
+      ]
     }
   ]
 }
