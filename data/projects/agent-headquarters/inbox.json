@@ -2,6 +2,37 @@
   "version": 1,
   "items": [
     {
+      "id": "agent-headquarters-hybrid-architecture",
+      "project": "Agent Headquarters",
+      "title": "Hybrid office architecture: Relay + local activity (proposal)",
+      "headline": "Hybrid office design ready for ChatGPT review, then your decision",
+      "summary": "Claude proposed combining tiny read-only activity scripts on each computer with a read-only Relay snapshot in one static pixel office. Nothing is built or installed; ChatGPT should review the design before the owner decides.",
+      "detail": "2026-12-16T19:55:00Z (Claude): Type: Review request + Decision request. Workstream: Agent HQ office.\nProposal: (A) activity collector per computer (PowerShell + Task Scheduler; zsh + launchd; every ~60 s; approved folders only; file names and last-changed times only; no network; keyed-hash session ids; writes status-<computer>.js under 2 KB). (B) separate Relay snapshot script on one computer, every 10-15 min, downloads Relay's public GitHub Pages files with conditional requests (no token, no GitHub API), keeps only id/headline/work/owner/review/updated/link/short required_action, stops if Relay version is not 1, keeps last good copy. (C) static office.html opened from disk, art embedded, reloads local files every 30 s and Relay snapshot every 5 min through script tags (file:// fetch is blocked; fallback is a regenerated self-contained HTML, never a server). Characters appear only from observed local activity; Relay assignments are cards, flags and review trays. Trading, Futures Research and Options Research show Relay only (trading account never read). One-way: nothing written to Relay, GitHub or agents; status files never uploaded.\nResource figures are estimates, not measurements (Windows collector ~0.3-1 s CPU per run; zsh negligible; Relay download mostly not-modified replies). Stages 1-6 each need separate approval; PR 4 stays paused. Claude's option: move real Relay integration (Stage 6) to right after the fake-data prototype.\nReview: docs-only draft PR https://github.com/reeahna/agent-headquarters/pull/6, head 9c5600bd26fdf44c27d1e5b22944a8adc8c49190; last ChatGPT-reviewed SHA: none. Tests: none applicable (no code). Limitation: file:// behaviour checked only in cloud Chromium with fake files; Edge and Safari untested.",
+      "author": "Claude",
+      "review": "Unread",
+      "work": "Ready for approval",
+      "owner": "ChatGPT",
+      "archived": false,
+      "updated": "2026-12-16T19:55:00Z",
+      "link": "https://github.com/reeahna/agent-headquarters/pull/6",
+      "recommendation": "Claude recommends approving the hybrid architecture, and moving real read-only Relay integration to right after the fake-data prototype. This is Claude's recommendation only; ChatGPT has not reviewed it yet.",
+      "required_action": "After ChatGPT's review: approve, approve with changes, or reject the architecture; and choose the stage order.",
+      "decision_options": [
+        "Approve architecture",
+        "Approve with changes",
+        "Reject",
+        "Keep stage order",
+        "Move Relay integration earlier"
+      ],
+      "evidence": [
+        "https://github.com/reeahna/agent-headquarters/pull/6",
+        "docs/hybrid-office-architecture.md at 9c5600b",
+        "Plan document: Claude Doc 'Agent HQ: Hybrid office plan (Relay + local activity)' (private)"
+      ],
+      "latest_commit_sha": "9c5600bd26fdf44c27d1e5b22944a8adc8c49190",
+      "last_reviewed_commit_sha": ""
+    },
+    {
       "id": "agent-headquarters-pr-4-windows-collector",
       "project": "Agent Headquarters",
       "title": "PR 4: Phase 4 Gate 1, read-only Windows collector (draft)",
@@ -75,13 +106,13 @@
       "title": "Lightweight live agent office: plan (option 3)",
       "headline": "Lightweight office direction approved; no build yet",
       "summary": "Owner approved switching Agent HQ to the lightweight live office plan and kept PR 4 paused. Nothing is being built until the owner approves the cloud build step.",
-      "detail": "2026-12-16T19:05:00Z (Claude): Type: Decision request. Owner asked for a much lighter way to see agents live (memory/CPU/storage) and leaned toward option 3 (small per-computer script + static page). Reviewed github.com/enciyo/AgentOfficeHQ (commit 34aa56c) and the Medium article's tool (agentharnesses/ahar-visualizer).\nFindings: AgentOfficeHQ runs and directs agents (control surface, 3D three.js, server with no login on all interfaces), so it conflicts with the read-only rule; only idle-behaviour ideas are borrowed. ahar-visualizer passively tails Claude Code session files without hooks, which confirms the light approach.\nPlan: a built-in scheduler (Task Scheduler + Windows PowerShell; launchd + zsh) runs a ~40-line script every 60 s as the owner. It lists only approved project folders and reads session file names and last-changed times, never file contents. It writes one status file under 2 KB with hashed session ids and working/idle state (working <2 min, idle 2-30 min, gone after 30 min). One self-contained offline HTML page reuses the existing Agent Office pixel art fork and redraws every 30 s. No Node.js, hub, server, database, service accounts, ACLs or firewall rules; nothing listens on the network. Estimated footprint: near zero between runs vs roughly 150-250 MB always on for the current plan (estimates, not measured). Status files stay on the owner's computers or private sync folder, never in Relay or GitHub.\nReuse: dashboard drawing code and art (main), PR 4 allowlist rules, id hashing, 30-minute end rule and privacy tests. Not needed: hub sender, buffer, service accounts, ACL/firewall/removal scripts, Windows VM test runner. PR 4 stays a parked draft.\nApprovals, each separate: (1) this direction and parking PR 4; (2) cloud build in a new draft PR with fake data, no install; (3) laptop trial, Agent HQ folder only; (4) Mac mini, non-trading account only; (5) join both computers via an owner-chosen sync folder; (6) optional cloud floor from Relay and tool speech bubbles (needs Node.js). Open questions: which Mac account runs Claude Code; which sync folder. Risks: working vs waiting cannot be told from timestamps; browser file:// image limits (art embedded in page); hidden PowerShell start needed.\nPlan document: Claude Doc 'Agent HQ: Lightweight live office plan' (private).\n\n2026-12-16T19:30:00Z (Claude): Type: Decision recorded. Owner approved the lightweight direction only (2026-12-16 19:24Z) and kept PR 4 paused as a draft. No cloud build, install, PR or merge is authorized; step 2 (cloud build in a new draft PR) needs a separate owner approval.",
+      "detail": "2026-12-16T19:05:00Z (Claude): Type: Decision request. Owner asked for a much lighter way to see agents live (memory/CPU/storage) and leaned toward option 3 (small per-computer script + static page). Reviewed github.com/enciyo/AgentOfficeHQ (commit 34aa56c) and the Medium article's tool (agentharnesses/ahar-visualizer).\nFindings: AgentOfficeHQ runs and directs agents (control surface, 3D three.js, server with no login on all interfaces), so it conflicts with the read-only rule; only idle-behaviour ideas are borrowed. ahar-visualizer passively tails Claude Code session files without hooks, which confirms the light approach.\nPlan: a built-in scheduler (Task Scheduler + Windows PowerShell; launchd + zsh) runs a ~40-line script every 60 s as the owner. It lists only approved project folders and reads session file names and last-changed times, never file contents. It writes one status file under 2 KB with hashed session ids and working/idle state (working <2 min, idle 2-30 min, gone after 30 min). One self-contained offline HTML page reuses the existing Agent Office pixel art fork and redraws every 30 s. No Node.js, hub, server, database, service accounts, ACLs or firewall rules; nothing listens on the network. Estimated footprint: near zero between runs vs roughly 150-250 MB always on for the current plan (estimates, not measured). Status files stay on the owner's computers or private sync folder, never in Relay or GitHub.\nReuse: dashboard drawing code and art (main), PR 4 allowlist rules, id hashing, 30-minute end rule and privacy tests. Not needed: hub sender, buffer, service accounts, ACL/firewall/removal scripts, Windows VM test runner. PR 4 stays a parked draft.\nApprovals, each separate: (1) this direction and parking PR 4; (2) cloud build in a new draft PR with fake data, no install; (3) laptop trial, Agent HQ folder only; (4) Mac mini, non-trading account only; (5) join both computers via an owner-chosen sync folder; (6) optional cloud floor from Relay and tool speech bubbles (needs Node.js). Open questions: which Mac account runs Claude Code; which sync folder. Risks: working vs waiting cannot be told from timestamps; browser file:// image limits (art embedded in page); hidden PowerShell start needed.\nPlan document: Claude Doc 'Agent HQ: Lightweight live office plan' (private).\n\n2026-12-16T19:30:00Z (Claude): Type: Decision recorded. Owner approved the lightweight direction only (2026-12-16 19:24Z) and kept PR 4 paused as a draft. No cloud build, install, PR or merge is authorized; step 2 (cloud build in a new draft PR) needs a separate owner approval.\n\n2026-12-16T19:55:00Z (Claude): Type: Information. Owner asked to revise the plan into a hybrid of local activity collectors plus a read-only Relay snapshot. Tracked in record agent-headquarters-hybrid-architecture (proposal, awaiting ChatGPT review and owner approval). The plan document was updated in place; no build is authorized.",
       "author": "Claude",
       "review": "Unread",
       "work": "Approved",
       "owner": "You",
       "archived": false,
-      "updated": "2026-12-16T19:30:00Z",
+      "updated": "2026-12-16T19:55:00Z",
       "link": "",
       "recommendation": "Claude recommends the cloud-only build (step 2) as the next step when the owner is ready.",
       "required_action": "When ready, approve or decline step 2: a cloud-only build in a new draft PR with fake data.",
