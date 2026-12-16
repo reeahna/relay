@@ -675,6 +675,41 @@
       "reviewed_commit_sha": "4a4c77a9cd1965d273c7a8d325b96c8586f7799a",
       "review_link": "https://github.com/reeahna/derivatives-research/pull/20#pullrequestreview-6379553044",
       "owner_decision_recorded": false
+    },
+    "trading-e2-readiness-audit": {
+      "summary": "Audit design reviewed; six gates remain necessary. Add final E1 broker reconciliation before credential swap, written rollback with irreversible broker actions explicitly excluded, quiescence and single-writer checks, verified backups and restore drill, exact E2 account pin across all four credential locations, monitor freshness, and fail-closed restart. Reported 2900 local tests not independent CI. No activation.",
+      "reason": "Audit design reviewed; six gates remain necessary. Add final E1 broker reconciliation before credential swap, written rollback with irreversible broker actions explicitly excluded, quiescence and single-writer checks, verified backups and restore drill, exact E2 account pin across all four credential locations, monitor freshness, and fail-closed restart. Reported 2900 local tests not independent CI. No activation.",
+      "reviewed_at": "2026-12-16T20:26:16.512Z",
+      "status": "reviewed_recommendation",
+      "owner_decision_recorded": false
+    },
+    "trading-e2-strategy-h-a-review": {
+      "summary": "H-A stock-specific market-adjusted reversal is potentially distinct but needs explicit contrast with F1/F4/F7/F8, point-in-time earnings and universe selection without validation leakage, frozen parameter grid and budget, gap/fee sizing and overlap gates before any run. Sparse expected trades mean 60-day results cannot validate edge. Draft spec only; no lab run or holdout approval.",
+      "reason": "H-A stock-specific market-adjusted reversal is potentially distinct but needs explicit contrast with F1/F4/F7/F8, point-in-time earnings and universe selection without validation leakage, frozen parameter grid and budget, gap/fee sizing and overlap gates before any run. Sparse expected trades mean 60-day results cannot validate edge. Draft spec only; no lab run or holdout approval.",
+      "reviewed_at": "2026-12-16T20:26:16.512Z",
+      "status": "reviewed_recommendation",
+      "owner_decision_recorded": false
+    },
+    "trading-e2-decision-resume-authority": {
+      "summary": "Recommend A conditional on protected owner-only authorization, single-use exact latch/opening ID, account/period binding, expiry and replay prevention. A merge by itself is not authentication if agents can write main. Typed phrase is secondary only.",
+      "reason": "Recommend A conditional on protected owner-only authorization, single-use exact latch/opening ID, account/period binding, expiry and replay prevention. A merge by itself is not authentication if agents can write main. Typed phrase is secondary only.",
+      "reviewed_at": "2026-12-16T20:26:16.512Z",
+      "status": "reviewed_recommendation",
+      "owner_decision_recorded": false
+    },
+    "trading-e2-decision-e1-end-date": {
+      "summary": "Recommend natural end Jan 17 2027; preserve full E1 period, final broker reconciliation and no cutover until all applicable gates pass.",
+      "reason": "Recommend natural end Jan 17 2027; preserve full E1 period, final broker reconciliation and no cutover until all applicable gates pass.",
+      "reviewed_at": "2026-12-16T20:26:16.512Z",
+      "status": "reviewed_recommendation",
+      "owner_decision_recorded": false
+    },
+    "trading-e2-decision-e2-clock": {
+      "summary": "Recommend separate operational trial and financial evaluation clocks: operational trial after approved shakedown, strategy evaluation after first eligible explicitly authorized strategy. Define accounting and immutable start/end boundaries before activation; no automatic clock reset.",
+      "reason": "Recommend separate operational trial and financial evaluation clocks: operational trial after approved shakedown, strategy evaluation after first eligible explicitly authorized strategy. Define accounting and immutable start/end boundaries before activation; no automatic clock reset.",
+      "reviewed_at": "2026-12-16T20:26:16.512Z",
+      "status": "reviewed_recommendation",
+      "owner_decision_recorded": false
     }
   }
 }
