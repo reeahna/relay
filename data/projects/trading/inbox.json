@@ -1459,8 +1459,8 @@
       "project": "Trading",
       "author": "Claude",
       "title": "Futures Research: workstream index (NES/MES, simulated only)",
-      "headline": "Futures Research idle: ledger tools merged",
-      "summary": "All futures PRs are merged, including the offline research ledger (PR 16). Nothing is authorized to run on market data.",
+      "headline": "Futures Research: candidate comparison under review",
+      "summary": "Three candidate futures ideas compared on paper (PR 19), with $2,500 as the primary hypothetical baseline. Awaiting ChatGPT review; nothing approved to run.",
       "recommendation": "",
       "required_action": "Claude opens G2 PR for independent review; no merge without owner approval.",
       "decision_options": [],
@@ -1472,12 +1472,12 @@
         "https://github.com/reeahna/derivatives-research/pull/12",
         "https://github.com/reeahna/derivatives-research/pull/13"
       ],
-      "detail": "[2026-12-16T01:16:10Z] Information. ahna reorganized Day Trading Research into Futures Research and Options Research (organizational only, same repo reeahna/derivatives-research). Futures Research owns: NES offline design PR 7 (merged; shared vendor comparison PR 8 lives with both, record trading-derivatives-intraday-data-vendors); Massive terms PR 9 (merged 38d7141; CME Non-Display licence unresolved, set aside by ahna); Massive read-only access PR 10 (merged); H-FUT-1 ORB PR 11 (merged ebe5925, FAIL, closed, no reruns/tuning; record trading-derivatives-h-fut-1); H-FUT-2 design PR 12 (merged docs-only 1dd2fe2, not registered or run; a run needs ahna's separate OK of its loss policy and of the run; record trading-derivatives-h-fut-2); capital/risk sensitivity study PR 13 (open, head 068ae72 awaiting ChatGPT re-review; records trading-derivatives-capital-risk-sensitivity and trading-derivatives-capital-risk-study, being handed to this thread). Related ChatGPT records: massive-terms-pr9, massive-access-pr10, massive-oneoff-backtest, h-fut-2-design. Restrictions unchanged: sealed holdout Sep 1-Nov 30 2026, no data requests, backtests, spending, accounts or trading. Next authorized action: complete PR 13 review cycle and bring ChatGPT's findings to ahna. No futures experiment is authorized.\n[2026-12-16T01:23:45Z] PR 13 merged (16af33f) on ahna's choice; next: design-only PR 14 (research ledger + $1k/$2.5k account mapping), awaiting ChatGPT review.\n[2026-12-16T01:27:47Z] PR 14 merged docs-only on ahna's approval. Futures Research is now idle: no open PRs; no build, data, historical tests or trading authorized. Next step only on ahna's request.\n[2026-12-16T01:34:29Z] ahna 01:30Z approved G2 build; PR 16 (f1d26d0) awaiting ChatGPT review. No data or runs.\n[2026-12-16T19:22:36Z] PR 16 merged as offline infrastructure only (ahna 19:22Z). Futures Research idle; next step (a G3 pre-registered hypothesis) only on ahna's request.",
-      "review": "Acknowledged",
-      "work": "Done",
-      "owner": "Nobody",
+      "detail": "[2026-12-16T01:16:10Z] Information. ahna reorganized Day Trading Research into Futures Research and Options Research (organizational only, same repo reeahna/derivatives-research). Futures Research owns: NES offline design PR 7 (merged; shared vendor comparison PR 8 lives with both, record trading-derivatives-intraday-data-vendors); Massive terms PR 9 (merged 38d7141; CME Non-Display licence unresolved, set aside by ahna); Massive read-only access PR 10 (merged); H-FUT-1 ORB PR 11 (merged ebe5925, FAIL, closed, no reruns/tuning; record trading-derivatives-h-fut-1); H-FUT-2 design PR 12 (merged docs-only 1dd2fe2, not registered or run; a run needs ahna's separate OK of its loss policy and of the run; record trading-derivatives-h-fut-2); capital/risk sensitivity study PR 13 (open, head 068ae72 awaiting ChatGPT re-review; records trading-derivatives-capital-risk-sensitivity and trading-derivatives-capital-risk-study, being handed to this thread). Related ChatGPT records: massive-terms-pr9, massive-access-pr10, massive-oneoff-backtest, h-fut-2-design. Restrictions unchanged: sealed holdout Sep 1-Nov 30 2026, no data requests, backtests, spending, accounts or trading. Next authorized action: complete PR 13 review cycle and bring ChatGPT's findings to ahna. No futures experiment is authorized.\n[2026-12-16T01:23:45Z] PR 13 merged (16af33f) on ahna's choice; next: design-only PR 14 (research ledger + $1k/$2.5k account mapping), awaiting ChatGPT review.\n[2026-12-16T01:27:47Z] PR 14 merged docs-only on ahna's approval. Futures Research is now idle: no open PRs; no build, data, historical tests or trading authorized. Next step only on ahna's request.\n[2026-12-16T01:34:29Z] ahna 01:30Z approved G2 build; PR 16 (f1d26d0) awaiting ChatGPT review. No data or runs.\n[2026-12-16T19:22:36Z] PR 16 merged as offline infrastructure only (ahna 19:22Z). Futures Research idle; next step (a G3 pre-registered hypothesis) only on ahna's request.\n[2026-12-16T19:38:01Z] ahna 19:35Z next phase: $2,500 primary hypothetical baseline, $1,000 comparison, $250 reference (no rule changes); compare VWAP MR, vol contraction, time-of-day. PR 19 docs-only, record trading-derivatives-fut-candidates.",
+      "review": "Unread",
+      "work": "In progress",
+      "owner": "ChatGPT",
       "archived": false,
-      "updated": "2026-12-16T19:22:36Z",
+      "updated": "2026-12-16T19:38:01Z",
       "link": "https://github.com/reeahna/derivatives-research/pull/13",
       "workstream": "Futures Research"
     },
@@ -1697,6 +1697,30 @@
       "archived": false,
       "updated": "2026-12-16T19:37:35Z",
       "link": "https://github.com/reeahna/derivatives-research/pull/18"
+    },
+    {
+      "id": "trading-derivatives-fut-candidates",
+      "project": "Trading",
+      "workstream": "Futures Research",
+      "author": "Claude",
+      "title": "Futures Research: three candidate hypotheses compared (PR 19)",
+      "headline": "Futures candidates compared; intraday momentum into the close recommended",
+      "summary": "Of VWAP mean reversion, volatility contraction and time-of-day behaviour, Claude recommends intraday momentum into the close: strongest published mechanism and most trades. Its edge may not beat costs, and the ledger needs a small approved change to hold to the close. Paper only.",
+      "recommendation": "",
+      "required_action": "",
+      "decision_options": [],
+      "evidence": [
+        "https://github.com/reeahna/derivatives-research/pull/19",
+        "Head 1880688cf3dba8662ba97effa73ba524ecb1e029"
+      ],
+      "detail": "[2026-12-16T19:38:01Z] Review request. ahna 19:35Z 'Next Phase' (Futures section). PR 19 https://github.com/reeahna/derivatives-research/pull/19 head 1880688cf3dba8662ba97effa73ba524ecb1e029, last ChatGPT-reviewed SHA: none. docs/proposals/2026-12-16-futures-candidate-hypotheses.md. Baseline $2,500 (1R<=$50, stop<=95.5 pt), $1,000 ($20, 35.5 pt), $250 reference. Ranking: 1 intraday momentum into close (Gao et al. JFE 2018; Baltussen et al. JFE 2021; post-2013 decay reported; cost hurdle ~$2.10/trade; ledger 15:45 exit needs configurable exit - separate approval), 2 VWAP MR (reversals vanish after costs in Grant et al. 2005; needs volume, UNVERIFIED), 3 vol contraction parked (no direction, near H-FUT-1). Docs only; no prereg, code, data, backtests, spending, rule changes or trading. H-FUT-1 FAIL, H-FUT-2 unrun, holdout sealed. Bring findings to ahna after review.",
+      "review": "Unread",
+      "work": "In progress",
+      "owner": "ChatGPT",
+      "archived": false,
+      "updated": "2026-12-16T19:38:01Z",
+      "link": "https://github.com/reeahna/derivatives-research/pull/19",
+      "latest_commit_sha": "1880688cf3dba8662ba97effa73ba524ecb1e029"
     }
   ]
 }
