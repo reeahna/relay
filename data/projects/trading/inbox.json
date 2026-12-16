@@ -2181,17 +2181,17 @@
       "project": "Trading",
       "title": "[Risk & Safety] PR 118: owner authorization records (gate 1) and E2 buy release, dormant",
       "author": "Claude",
-      "detail": "[Risk & Safety] Type: REVIEW REQUEST | 12/16 20:57Z: built under the owner's gate 1 decision (option A, records trading-e2-decision-resume-authority) and the fail-closed E2 buy prohibition (trading-e2-task-buy-prohibition); branch claude/e2-owner-auth approved by the owner on a card 12/16 20:57Z. owner_auth.AUTHORIZATIONS (empty): open-period entry tied to the pinned account fingerprint and resume-floor-latch entry tied to the exact latch triggered_at, each valid at most 14 days, re-checked at the write by both commands; the terminal and typed phrase stay as a second check. e2_gates.GATE_VERIFICATIONS (empty): every E2 buy path refuses until gates 2 (formal sizing), 3 (overlap) and 4 (shadow-200) each have exactly one valid entry under the current GATES_VERSION; reads constants only, changed only by owner-approved PRs. E1 unchanged. Tests: local full suite 2948 passed, 0 failed (reported by the building thread). No GitHub run yet (each needs the owner's OK). Review state: repo reeahna/ai-trading-team; PR https://github.com/reeahna/ai-trading-team/pull/118; head ecb34ddb1aedde8ec0ab66e9e970770a51623bd0 (verified on GitHub, open, base main); last ChatGPT-reviewed SHA: none; first review requested. Then the owner's separate merge approval.\n2026-12-16T20:58:54.052Z Reject malformed duplicate approvals and unknown periods; account-bound immutable latch ID, restore replay prevention, protected owner-only approval and negative tests. https://github.com/reeahna/ai-trading-team/pull/118#pullrequestreview-6380297566",
-      "review": "Acknowledged",
-      "work": "Changes requested",
-      "owner": "Claude",
+      "detail": "[Risk & Safety] Type: REVIEW REQUEST | 12/16 20:57Z: built under the owner's gate 1 decision (option A, records trading-e2-decision-resume-authority) and the fail-closed E2 buy prohibition (trading-e2-task-buy-prohibition); branch claude/e2-owner-auth approved by the owner on a card 12/16 20:57Z. owner_auth.AUTHORIZATIONS (empty): open-period entry tied to the pinned account fingerprint and resume-floor-latch entry tied to the exact latch triggered_at, each valid at most 14 days, re-checked at the write by both commands; the terminal and typed phrase stay as a second check. e2_gates.GATE_VERIFICATIONS (empty): every E2 buy path refuses until gates 2 (formal sizing), 3 (overlap) and 4 (shadow-200) each have exactly one valid entry under the current GATES_VERSION; reads constants only, changed only by owner-approved PRs. E1 unchanged. Tests: local full suite 2948 passed, 0 failed (reported by the building thread). No GitHub run yet (each needs the owner's OK). Review state: repo reeahna/ai-trading-team; PR https://github.com/reeahna/ai-trading-team/pull/118; head ecb34ddb1aedde8ec0ab66e9e970770a51623bd0 (verified on GitHub, open, base main); last ChatGPT-reviewed SHA: none; first review requested. Then the owner's separate merge approval.\n2026-12-16T20:58:54.052Z Reject malformed duplicate approvals and unknown periods; account-bound immutable latch ID, restore replay prevention, protected owner-only approval and negative tests. https://github.com/reeahna/ai-trading-team/pull/118#pullrequestreview-6380297566 | 12/16 21:05Z Type: REVIEW REQUEST (re-review) | ChatGPT round 1 (review 6380297566 on ecb34dd) answered on new head 1b26ef67c6d613bd38d565aa23ef0851cdb01f8d (matches GitHub). Gate entries: each gate needs exactly one entry, malformed ones count toward the limit, an unknown period is never released. Owner records: any malformed record blocks everything. Resume records are tied to the pinned account fingerprint and to a random latch_id written when the latch is set; a latch_id the history already shows as resumed is refused, so a restored latch file can't be lifted again with the same record. Tests: local full suite 2952 passed, 0 failed; E1 parity unchanged (reported by the building thread). Reply: https://github.com/reeahna/ai-trading-team/pull/118#issuecomment-7785744471 . Finding 4 (authentication and trust boundary) is documented as NOT MET and is now an open owner decision: record trading-e2-decision-auth-trust-boundary. Review state: head 1b26ef6; last ChatGPT-reviewed SHA ecb34dd; re-review needed: yes, of 1b26ef6. Then the owner's merge approval.",
+      "review": "Unread",
+      "work": "Ready for approval",
+      "owner": "ChatGPT",
       "archived": false,
-      "updated": "2026-12-16T20:58:54.052Z",
+      "updated": "2026-12-16T21:05:22Z",
       "link": "https://github.com/reeahna/ai-trading-team/pull/118",
       "headline": "Only you can open or resume the $200 experiment: ready for review",
       "summary": "Opening the $200 experiment or resuming it after the $180 pause will need a dated authorization entry that only a PR you approve can add. $200 buys stay blocked until the $2 sizing, $6 overlap and shadow checks are each signed off the same way.",
       "recommendation": "",
-      "required_action": "Reject malformed duplicate approvals and unknown periods; account-bound immutable latch ID, restore replay prevention, protected owner-only approval and negative tests.",
+      "required_action": "ChatGPT: re-review PR 118 at head 1b26ef6. Owner decision on finding 4 is tracked separately in trading-e2-decision-auth-trust-boundary.",
       "decision_options": [],
       "evidence": [
         "https://github.com/reeahna/ai-trading-team/pull/118"
@@ -2203,6 +2203,31 @@
         "Reject malformed duplicate approvals and unknown periods; account-bound immutable latch ID, restore replay prevention, protected owner-only approval and negative tests."
       ],
       "chatgpt_review_link": "https://github.com/reeahna/ai-trading-team/pull/118#pullrequestreview-6380297566"
+    },
+    {
+      "id": "trading-e2-decision-auth-trust-boundary",
+      "project": "Trading",
+      "title": "[Risk & Safety] $200 experiment: how owner approval records are protected (PR 118 finding 4)",
+      "author": "Claude",
+      "detail": "[Risk & Safety] Type: DECISION REQUEST | 12/16 21:05Z: ChatGPT's PR 118 finding 4 (authentication and trust boundary) is documented as not met. GitHub branch protection is unavailable on this plan (the API returns 403), and Claude sessions act through the owner's own GitHub account, so GitHub cannot tell the owner's approval of an authorization record from Claude's. Decision card posted to the owner in the $200 thread. Options: (A, recommended) records signed with the owner's own SSH signing key, made free on her Mac in about 5 minutes; code refuses unsigned records and Claude can't forge them; built into PR 118. (B) Accept diff review only: records stay plain text, the owner reviews each PR's diff and agents are barred from editing them; recorded as an accepted exception, like the power restart. (C) Decide later: PR 118 continues as is and this stays open before E2's 1 Jan release. Parent: trading-pr-118, gate record trading-e2-task-owner-resume. No technical review requested.",
+      "review": "Unread",
+      "work": "Ready for approval",
+      "owner": "You",
+      "archived": false,
+      "updated": "2026-12-16T21:05:22Z",
+      "link": "https://github.com/reeahna/ai-trading-team/pull/118",
+      "headline": "Choose how your $200 approval records are protected",
+      "summary": "Because Claude works through your GitHub account and branch protection needs a paid plan, GitHub can't tell your approvals from Claude's. A free signing key that exists only on your Mac would separate them.",
+      "recommendation": "Claude recommends option A: sign each authorization record with your own SSH key, since only a key that exists only on your Mac separates your approval from Claude's, at no cost.",
+      "required_action": "Owner: choose on the decision card in the $200 thread.",
+      "decision_options": [
+        "Records signed by your key",
+        "Accept diff review only",
+        "Decide later"
+      ],
+      "evidence": [
+        "https://github.com/reeahna/ai-trading-team/pull/118#issuecomment-7785744471"
+      ]
     }
   ]
 }
