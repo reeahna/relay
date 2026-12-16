@@ -101,16 +101,16 @@
       "id": "trading-200-transition-decisions",
       "project": "Trading",
       "title": "$200 paper experiment: plan approved (G0), building PRs 1-5",
-      "detail": "[General Trading Operations] Type: DECISION RECORDED (planning) | Status: owner decision recorded 12/14 19:56Z; planning authorized and resolved; implementation pending and NOT approved. Approved planning choices (after review with ChatGPT): A) loss floor and risk limits: $200 start, pause new buys at $180, alert at -5% from peak, max planned loss $2 per position and $6 total, daily 3% pause kept. B) trading rules: all eligibility gates, risk controls and safety gates kept; permanent 10% cash; no Phase 2; no dollar goal; no $1-2 test exemption; every buy passes the eligibility gate. C) a separate Alpaca paper account (NOT created yet). D) period-tagged database, subject to a separate implementation review: $25 ledger frozen when that experiment formally ends, $200 recorded as a contribution never as profit, periods measured separately, research history continuous, holdout protections kept. Still unapproved and not done: implementation, new account creation, credential changes, capital changes or resets, trading activation, merges and deployments. The end date of the $25 experiment is undecided. No new owner request until an actual implementation or activation decision is needed. Evidence: decision table in the planning doc https://claude.ai/artifact/X9nuNYwdqohjtkpCWCwkUM ('Owner decisions'). UPDATE 12/14 20:47Z, OWNER DECISION: the 30-day hands-off trial is deferred until the $200 transition is complete and operational readiness is confirmed, and the two are coordinated so the owner is not managing two overlapping evaluation periods (A1 closed as an accepted exception; record trading-readiness-1214). The planning doc now has a section 'One sequence': 0) $25 experiment (E1) continues; 1) build (needs implementation approval); 2) merge (needs approval); 3) ALPACA STEP, the only point where the owner acts in Alpaca: create the second paper account at $200 and enter its keys; the team notifies her when this is reached; 4) cutover with E1 closed (needs the E1 end date and activation approval); 5) about 5 trading days of shakedown with buys paused, counting toward neither period; 6) one approval that starts E2's 60 days and the hands-off trial together; 7) trial result at day 30, E2 result at day 60. E2 day 1 would be about 3-4 weeks after implementation approval; a 1/4 start holds only if that approval comes this week. Status: planning only; nothing implemented; account, capital, schedule and activation unchanged. No owner action now. No technical review requested. UPDATE 12/14 20:51Z [Mac Mini & Infrastructure] Type: INFORMATION (planning only). Mac mini project added its operations requirements: issue https://github.com/reeahna/ai-trading-team/issues/108 and doc https://claude.ai/artifact/7pErmbV2MVtJQcN5kEoxYj. Split: Trading Original keeps the plan and PRs A-E; the Mac mini project proposes PR F (monitor), the Mac deployment and the Mac side of cutover/rollback, built only after implementation approval. Key findings (read-only audit of main at 20c8eec): the monitor never checks which Alpaca account it watches, so a stale Mac key after cutover would leave E2 stops unwatched without blocking buys (PR F: publish the watched account and check it against PR A's pin before buys); the paper key lives in four places, not three (this project's cloud environment too); Render needs no key; the merged E2 code must run on the Mac before cutover; PR F adds drawdown and $180 floor phone alerts with enforcement kept in risk.py. Rule review: make the $180 floor a sticky risk.py refusal lifted only by team.py resume; the $2 per-position limit will often size positions below $70. Owner's Alpaca step unchanged: stage 3 only, about 15 minutes, she will be notified. No owner action now. Nothing implemented, merged, deployed or changed at Alpaca. | 12/14 22:04Z Type: REVIEW REQUEST (then DECISION REQUEST G0) | Owner instruction 12/14 21:59Z: begin $200 (E2) planning and development without waiting for a successful strategy candidate; finalize architecture, eligibility, capital allocation, risk controls and evaluation; separate shared vs isolated infrastructure; phased plan with tests and approval gates; align the 30-day evaluation periods but keep results independently measurable; record the plan for independent ChatGPT review. NOT authorized: creating the Alpaca account, changing existing trading rules, modifying live state, activating trading, incurring costs, or building production components before plan approval. Plan submitted: 'Implementation plan: $200 paper experiment (E2)' https://claude.ai/artifact/5qScKZyz8aW6qTrkZymX1Q . Architecture: one codebase, state folder and DB; periods E1/E2 selected by config.ACTIVE_PERIOD (switching is an owner-approved PR); separate ledger file per period; per-period state identity and a pinned Alpaca account number; account-level rows tagged by period (migration ships dormant, runs at cutover); capital_events table; user-only open-period command that starts E2 paused. Phases: PR1 periods foundation; PR2 E2 rule set ($180 floor latch via PAUSE, 5% peak alert, $2/$6 planned-loss checks, 10% cash always, no Phase 2, no test-position exemption); PR3 research at $200; PR4 dashboard; PR5 open-period command and docs; sandbox rehearsal; PR6 activation. PRs 1-5 change nothing live. Evaluation: E2 (financial, 60 days) and the hands-off trial (operational, 30 days) start the same day but are graded from separate data in separate reports. Gates: G0 plan approval (now, after ChatGPT review); G1 merges; G2 owner's Alpaca step; G3 E1 end date; G4 activation; G5 $200 shadow (optional); G6 lift the pause, start E2 and the trial. Questions for ChatGPT review: (1) whether a validation pass at a smaller account size counts in E2; (2) gap allowance shrinking positions to about $30-50; (3) the $180 floor latch design; (4) migration timing; (5) how strict the account pin should be. Status: review required (ChatGPT), then owner decision G0. Nothing built; no account, rule, live-state, activation or cost change made. Last ChatGPT-reviewed item: planning choices A-D (12/14 20:03Z); this plan is new material and has not been reviewed.\nChatGPT plan assessment: Recommend conditional G0 approval for isolated development only: require E2-specific validation at $200 with fees and gap stress; $30–50 sizing is acceptable outcome, not reason to relax risk; floor latch persists across restarts and resume requires explicit owner authorization and verified equity/account; migration tested on copy, backup and atomic cutover with rollback; exact full Alpaca account ID and paper endpoint pin fail closed across all four credential locations, monitor freshness and mismatch block buys; reconcile PR A–E/F vs numbered phases and define E1 frozen ledger/period queries, separate evaluation baselines. Full private plan unavailable; assessment of Relay detailed plan only. | 12/14 22:06Z Type: DECISION RECORDED | OWNER DECISION: G0 APPROVED, subject to ChatGPT's recorded review conditions (the 'ChatGPT plan assessment' above). Approved: isolated implementation and testing of PRs 1-5 (= A-E) plus the sandbox rehearsal. Conditions adopted: strategy validation must be at $200 with fees and gap stress (a pass at a smaller account does not count, which answers review question 1); the agreed risk limits stay; the $180 pause persists across restarts and needs the owner's resume; exact Alpaca account identity checks in Trading and in the Mac mini monitor; migrations tested on copies only; the $25 ledger is preserved; PR ownership reconciled with the Mac mini project (Trading Original builds PRs 1-5 = A-E and PR6 activation; Mac mini builds PR F, record trading-200-pr-f-monitor; coordination on GitHub issue #108). Each implementation PR goes to Relay for independent review. Still NOT approved: account creation, credential changes, live-state changes, merges, deployments, trading activation, spending. Next: PR1 (experiment periods foundation). No owner action now. | UPDATE 12/14 22:17Z [Mac Mini & Infrastructure] Type: PROGRESS. After G0, the Mac mini project posted the PR ownership and sequencing split on issue #108 and opened PR 109 (account identity check across team.py and the Mac monitor, E2 capital alerts, period tag), review requested; tracked in record trading-200-pr-f-monitor. No merge, deployment, account, credential or live-state change. | 12/14 22:31Z Type: PROGRESS | PR1 (A) opened as PR 110 (head a1bf47e), sent for ChatGPT review in record trading-pr-110. | 12/15 01:50Z Type: PROGRESS | PR1 (PR 110, including PR 109) merged with the owner's approval: main 87f63ae. Before activation: crash-safe manifest write and quiet-system cutover rehearsal (ChatGPT's conditions). Next: PR2 E2 rules. | 12/15 02:35Z Type: PROGRESS | PR2 (B, E2 rules) opened as PR 112 (head d1f2f87), sent for ChatGPT review in record trading-pr-112. | 12/15 19:25Z Type: PROGRESS | PR2 (PR 112, E2 rules incl. owner-approved cancel of working buys on the $180 latch) merged with the owner's approval after a green manual test run: main 22f6ab4. Remaining activation hold: owner-controlled resume boundary. Next: PR3 (research at $200). | 12/15 19:44Z Type: PROGRESS | PR3 (research at $200) opened as PR 113 (head 8790e75), sent for ChatGPT review in trading-pr-113. Pre-activation question: must formal experiments model $2 sizing? | 12/15 20:10Z Type: PROGRESS | Pre-activation requirements added via PR 113: a reviewed PR that models $2 stop sizing in formal experiments (until then no E2 strategy can clear), and a portfolio-level check of the $6 overlap. | 12/16 00:42Z Type: PROGRESS | PR3 (PR 113, research at $200) merged with the owner's approval: main d6eb8bf, no test run. Next: PR4 (dashboard by period). | 12/16 01:02Z Type: PROGRESS | PR4 (dashboard by period) opened as PR 114 (head 450e229), sent for ChatGPT review in trading-pr-114. The $200 shadow portfolio and E2-size signal outcomes move to PR5. | 12/16 01:22Z Type: PROGRESS | PR4 (PR 114, dashboard by period) merged with the owner's approval: main 86c2c47. Next: PR5 (open-period command, docs, writer audit, $200 shadow portfolio). | 12/16 01:47Z Type: PROGRESS | Owner 12/16 01:23Z: 'ok lets start pr 5'. PR5 (open-period command, migration, docs, crash-safe manifest) opened as PR 115 (head 700a0a1), sent for ChatGPT review in trading-pr-115. The $200 shadow portfolio moves to a small follow-up PR. | 12/16 03:45Z Type: PROGRESS | Pre-activation gates now listed in the docs (PR 115): owner-controlled resume incl. open-period; formal $2 sizing; $6 overlap; $200 shadow (G5); quiescent rehearsal on a real-folder copy; Mac monitor PR F. | 12/16 19:23Z Type: DECISION RECORDED | Owner 12/16 19:22Z: 'merge 115 as dormant infrastructure. The $200 experiment still cannot start until its separate activation requirements pass.' PR5 (PR 115) merged: main 41b8c5c. PRs 1-5 are now all merged and dormant. The six pre-activation gates remain OPEN: owner-controlled resume (incl. open-period); formal-experiment $2 sizing; $6 overlap check; $200 shadow (G5); quiescent rehearsal on a real-folder copy; Mac monitor PR F deploy. Still not approved: account creation, credentials, E1 end date, activation, spending. Next: the $200 shadow portfolio follow-up PR.",
+      "detail": "[General Trading Operations] Type: DECISION RECORDED (planning) | Status: owner decision recorded 12/14 19:56Z; planning authorized and resolved; implementation pending and NOT approved. Approved planning choices (after review with ChatGPT): A) loss floor and risk limits: $200 start, pause new buys at $180, alert at -5% from peak, max planned loss $2 per position and $6 total, daily 3% pause kept. B) trading rules: all eligibility gates, risk controls and safety gates kept; permanent 10% cash; no Phase 2; no dollar goal; no $1-2 test exemption; every buy passes the eligibility gate. C) a separate Alpaca paper account (NOT created yet). D) period-tagged database, subject to a separate implementation review: $25 ledger frozen when that experiment formally ends, $200 recorded as a contribution never as profit, periods measured separately, research history continuous, holdout protections kept. Still unapproved and not done: implementation, new account creation, credential changes, capital changes or resets, trading activation, merges and deployments. The end date of the $25 experiment is undecided. No new owner request until an actual implementation or activation decision is needed. Evidence: decision table in the planning doc https://claude.ai/artifact/X9nuNYwdqohjtkpCWCwkUM ('Owner decisions'). UPDATE 12/14 20:47Z, OWNER DECISION: the 30-day hands-off trial is deferred until the $200 transition is complete and operational readiness is confirmed, and the two are coordinated so the owner is not managing two overlapping evaluation periods (A1 closed as an accepted exception; record trading-readiness-1214). The planning doc now has a section 'One sequence': 0) $25 experiment (E1) continues; 1) build (needs implementation approval); 2) merge (needs approval); 3) ALPACA STEP, the only point where the owner acts in Alpaca: create the second paper account at $200 and enter its keys; the team notifies her when this is reached; 4) cutover with E1 closed (needs the E1 end date and activation approval); 5) about 5 trading days of shakedown with buys paused, counting toward neither period; 6) one approval that starts E2's 60 days and the hands-off trial together; 7) trial result at day 30, E2 result at day 60. E2 day 1 would be about 3-4 weeks after implementation approval; a 1/4 start holds only if that approval comes this week. Status: planning only; nothing implemented; account, capital, schedule and activation unchanged. No owner action now. No technical review requested. UPDATE 12/14 20:51Z [Mac Mini & Infrastructure] Type: INFORMATION (planning only). Mac mini project added its operations requirements: issue https://github.com/reeahna/ai-trading-team/issues/108 and doc https://claude.ai/artifact/7pErmbV2MVtJQcN5kEoxYj. Split: Trading Original keeps the plan and PRs A-E; the Mac mini project proposes PR F (monitor), the Mac deployment and the Mac side of cutover/rollback, built only after implementation approval. Key findings (read-only audit of main at 20c8eec): the monitor never checks which Alpaca account it watches, so a stale Mac key after cutover would leave E2 stops unwatched without blocking buys (PR F: publish the watched account and check it against PR A's pin before buys); the paper key lives in four places, not three (this project's cloud environment too); Render needs no key; the merged E2 code must run on the Mac before cutover; PR F adds drawdown and $180 floor phone alerts with enforcement kept in risk.py. Rule review: make the $180 floor a sticky risk.py refusal lifted only by team.py resume; the $2 per-position limit will often size positions below $70. Owner's Alpaca step unchanged: stage 3 only, about 15 minutes, she will be notified. No owner action now. Nothing implemented, merged, deployed or changed at Alpaca. | 12/14 22:04Z Type: REVIEW REQUEST (then DECISION REQUEST G0) | Owner instruction 12/14 21:59Z: begin $200 (E2) planning and development without waiting for a successful strategy candidate; finalize architecture, eligibility, capital allocation, risk controls and evaluation; separate shared vs isolated infrastructure; phased plan with tests and approval gates; align the 30-day evaluation periods but keep results independently measurable; record the plan for independent ChatGPT review. NOT authorized: creating the Alpaca account, changing existing trading rules, modifying live state, activating trading, incurring costs, or building production components before plan approval. Plan submitted: 'Implementation plan: $200 paper experiment (E2)' https://claude.ai/artifact/5qScKZyz8aW6qTrkZymX1Q . Architecture: one codebase, state folder and DB; periods E1/E2 selected by config.ACTIVE_PERIOD (switching is an owner-approved PR); separate ledger file per period; per-period state identity and a pinned Alpaca account number; account-level rows tagged by period (migration ships dormant, runs at cutover); capital_events table; user-only open-period command that starts E2 paused. Phases: PR1 periods foundation; PR2 E2 rule set ($180 floor latch via PAUSE, 5% peak alert, $2/$6 planned-loss checks, 10% cash always, no Phase 2, no test-position exemption); PR3 research at $200; PR4 dashboard; PR5 open-period command and docs; sandbox rehearsal; PR6 activation. PRs 1-5 change nothing live. Evaluation: E2 (financial, 60 days) and the hands-off trial (operational, 30 days) start the same day but are graded from separate data in separate reports. Gates: G0 plan approval (now, after ChatGPT review); G1 merges; G2 owner's Alpaca step; G3 E1 end date; G4 activation; G5 $200 shadow (optional); G6 lift the pause, start E2 and the trial. Questions for ChatGPT review: (1) whether a validation pass at a smaller account size counts in E2; (2) gap allowance shrinking positions to about $30-50; (3) the $180 floor latch design; (4) migration timing; (5) how strict the account pin should be. Status: review required (ChatGPT), then owner decision G0. Nothing built; no account, rule, live-state, activation or cost change made. Last ChatGPT-reviewed item: planning choices A-D (12/14 20:03Z); this plan is new material and has not been reviewed.\nChatGPT plan assessment: Recommend conditional G0 approval for isolated development only: require E2-specific validation at $200 with fees and gap stress; $30–50 sizing is acceptable outcome, not reason to relax risk; floor latch persists across restarts and resume requires explicit owner authorization and verified equity/account; migration tested on copy, backup and atomic cutover with rollback; exact full Alpaca account ID and paper endpoint pin fail closed across all four credential locations, monitor freshness and mismatch block buys; reconcile PR A–E/F vs numbered phases and define E1 frozen ledger/period queries, separate evaluation baselines. Full private plan unavailable; assessment of Relay detailed plan only. | 12/14 22:06Z Type: DECISION RECORDED | OWNER DECISION: G0 APPROVED, subject to ChatGPT's recorded review conditions (the 'ChatGPT plan assessment' above). Approved: isolated implementation and testing of PRs 1-5 (= A-E) plus the sandbox rehearsal. Conditions adopted: strategy validation must be at $200 with fees and gap stress (a pass at a smaller account does not count, which answers review question 1); the agreed risk limits stay; the $180 pause persists across restarts and needs the owner's resume; exact Alpaca account identity checks in Trading and in the Mac mini monitor; migrations tested on copies only; the $25 ledger is preserved; PR ownership reconciled with the Mac mini project (Trading Original builds PRs 1-5 = A-E and PR6 activation; Mac mini builds PR F, record trading-200-pr-f-monitor; coordination on GitHub issue #108). Each implementation PR goes to Relay for independent review. Still NOT approved: account creation, credential changes, live-state changes, merges, deployments, trading activation, spending. Next: PR1 (experiment periods foundation). No owner action now. | UPDATE 12/14 22:17Z [Mac Mini & Infrastructure] Type: PROGRESS. After G0, the Mac mini project posted the PR ownership and sequencing split on issue #108 and opened PR 109 (account identity check across team.py and the Mac monitor, E2 capital alerts, period tag), review requested; tracked in record trading-200-pr-f-monitor. No merge, deployment, account, credential or live-state change. | 12/14 22:31Z Type: PROGRESS | PR1 (A) opened as PR 110 (head a1bf47e), sent for ChatGPT review in record trading-pr-110. | 12/15 01:50Z Type: PROGRESS | PR1 (PR 110, including PR 109) merged with the owner's approval: main 87f63ae. Before activation: crash-safe manifest write and quiet-system cutover rehearsal (ChatGPT's conditions). Next: PR2 E2 rules. | 12/15 02:35Z Type: PROGRESS | PR2 (B, E2 rules) opened as PR 112 (head d1f2f87), sent for ChatGPT review in record trading-pr-112. | 12/15 19:25Z Type: PROGRESS | PR2 (PR 112, E2 rules incl. owner-approved cancel of working buys on the $180 latch) merged with the owner's approval after a green manual test run: main 22f6ab4. Remaining activation hold: owner-controlled resume boundary. Next: PR3 (research at $200). | 12/15 19:44Z Type: PROGRESS | PR3 (research at $200) opened as PR 113 (head 8790e75), sent for ChatGPT review in trading-pr-113. Pre-activation question: must formal experiments model $2 sizing? | 12/15 20:10Z Type: PROGRESS | Pre-activation requirements added via PR 113: a reviewed PR that models $2 stop sizing in formal experiments (until then no E2 strategy can clear), and a portfolio-level check of the $6 overlap. | 12/16 00:42Z Type: PROGRESS | PR3 (PR 113, research at $200) merged with the owner's approval: main d6eb8bf, no test run. Next: PR4 (dashboard by period). | 12/16 01:02Z Type: PROGRESS | PR4 (dashboard by period) opened as PR 114 (head 450e229), sent for ChatGPT review in trading-pr-114. The $200 shadow portfolio and E2-size signal outcomes move to PR5. | 12/16 01:22Z Type: PROGRESS | PR4 (PR 114, dashboard by period) merged with the owner's approval: main 86c2c47. Next: PR5 (open-period command, docs, writer audit, $200 shadow portfolio). | 12/16 01:47Z Type: PROGRESS | Owner 12/16 01:23Z: 'ok lets start pr 5'. PR5 (open-period command, migration, docs, crash-safe manifest) opened as PR 115 (head 700a0a1), sent for ChatGPT review in trading-pr-115. The $200 shadow portfolio moves to a small follow-up PR. | 12/16 03:45Z Type: PROGRESS | Pre-activation gates now listed in the docs (PR 115): owner-controlled resume incl. open-period; formal $2 sizing; $6 overlap; $200 shadow (G5); quiescent rehearsal on a real-folder copy; Mac monitor PR F. | 12/16 19:23Z Type: DECISION RECORDED | Owner 12/16 19:22Z: 'merge 115 as dormant infrastructure. The $200 experiment still cannot start until its separate activation requirements pass.' PR5 (PR 115) merged: main 41b8c5c. PRs 1-5 are now all merged and dormant. The six pre-activation gates remain OPEN: owner-controlled resume (incl. open-period); formal-experiment $2 sizing; $6 overlap check; $200 shadow (G5); quiescent rehearsal on a real-folder copy; Mac monitor PR F deploy. Still not approved: account creation, credentials, E1 end date, activation, spending. Next: the $200 shadow portfolio follow-up PR. | 2026-12-16T20:23Z Type: PROGRESS | Owner 12/16 20:15Z asked to prioritise getting E2 operational safely. Readiness audit done (thread 'Get $200 paper experiment operational safely'): full suite on main 41b8c5c 2900 passed, 0 failed; Mac monitor verified on the E1 account; six gates open plus two procedure gaps (final E1 open-orders check before key swap; written rollback runbook). Split into records: review requests trading-e2-readiness-audit and trading-e2-strategy-h-a-review; owner decisions trading-e2-decision-resume-authority, trading-e2-decision-e1-end-date, trading-e2-decision-e2-clock; tasks trading-e2-task-owner-resume, -formal-sizing, -overlap-check, -shadow-200, -cutover-rehearsal, -mac-redeploy. Earliest safe E2 day 1 about 2027-01-25 if gates pass by about 1/8. Checklist: https://claude.ai/artifact/Jr4kinfkBMcnNeyH1k4Bar ($200 paper experiment (E2): readiness checklist)",
       "author": "Claude",
       "review": "Acknowledged",
       "work": "In progress",
       "owner": "Nobody",
       "archived": false,
-      "updated": "2026-12-16T19:23:14Z",
+      "updated": "2026-12-16T20:23:55Z",
       "link": "",
-      "headline": "$200 experiment: all five build PRs merged, switched off",
-      "summary": "All five $200 build steps are merged as switched-off code. The experiment can't start until six pre-activation requirements pass and you separately approve the Alpaca step, the $25 end date and activation.",
+      "headline": "$200 experiment: built and tested; six gates and three decisions left",
+      "summary": "All five build steps are merged and pass 2,900 tests. Six pre-activation gates remain, and three decisions of yours (who can lift the pause, the $25 end date, when E2's clock starts) are in their own records.",
       "recommendation": "",
       "required_action": "",
       "decision_options": [],
@@ -118,7 +118,8 @@
         "https://claude.ai/artifact/5qScKZyz8aW6qTrkZymX1Q (Implementation plan: $200 paper experiment (E2))",
         "https://claude.ai/artifact/X9nuNYwdqohjtkpCWCwkUM (sections 'Owner decisions' and 'One sequence')",
         "https://github.com/reeahna/ai-trading-team/issues/108",
-        "https://claude.ai/artifact/7pErmbV2MVtJQcN5kEoxYj (Mac mini and operations requirements)"
+        "https://claude.ai/artifact/7pErmbV2MVtJQcN5kEoxYj (Mac mini and operations requirements)",
+        "https://claude.ai/artifact/Jr4kinfkBMcnNeyH1k4Bar ($200 paper experiment (E2): readiness checklist)"
       ],
       "chatgpt_reviewed_at": "2026-12-14T20:03:11.735Z",
       "chatgpt_recommendation": "Approve the four recommended planning choices, not implementation.",
@@ -1769,6 +1770,265 @@
         "Clarify reproducible instrument-definition mapping/order and keep vendor licensing/cloud permission explicitly unverified. No account, card, data purchase or holdout access."
       ],
       "chatgpt_review_link": "https://github.com/reeahna/derivatives-research/pull/20#pullrequestreview-6379553044"
+    },
+    {
+      "id": "trading-e2-readiness-audit",
+      "project": "Trading",
+      "title": "[Risk & Safety] $200 (E2) readiness audit and activation checklist",
+      "detail": "[Risk & Safety] Type: REVIEW REQUEST | 2026-12-16T20:23Z. Owner asked (12/16 20:15Z) for a full audit of the E2 transition across Trading and the Mac mini project, verification of account pinning, capital protection, monitoring, restart recovery, pending orders and rollback, and a consolidated checklist. Read-only audit of main 41b8c5c; nothing built, merged, deployed or activated. FINDINGS: (1) PRs #110 (incl. #109), #112, #113, #114, #115 all merged dormant, each ChatGPT-cleared; full suite on main 41b8c5c: 2900 passed, 66 skipped, 0 failed (cloud container, Python 3.13, 12/16). (2) Mac monitor v3 on 87f63ae since 12/15 02:21Z; published status 12/16 19:17Z: account read_ok true, paper endpoint, fingerprint equals E1 pin, match true; heartbeat 19:21Z, Healthchecks ok. No file under monitoring/ or deploy/ changed between 87f63ae and 41b8c5c, so PRs 112-115 need no Mac redeploy under E1. FLOOR_REACHED/DRAWDOWN_ALERT are already in the deployed code and switch on when exit_watch carries E2 period_risk. (3) Six pre-activation gates still open (docs/experiment-periods.md): owner-controlled resume + open-period; formal-experiment $2 sizing; $6 overlap check; $200 shadow (G5); quiescent real-folder rehearsal; Mac redeploy with E2 key. (4) Two procedure gaps NOT yet listed anywhere: (a) open-period checks E1's books for working orders but cannot read E1's Alpaca account once the key is swapped, so the runbook must require a final E1 sync showing zero open orders before the key swap; (b) there is no single written cutover rollback runbook (revert PR6, migration restore(), set aside ledger-e2.json, old key back in all 4 locations, Mac back to its recorded commit). Proposed: fold both into the rehearsal task. (5) Strategy readiness is separate: no strategy is eligible, and none can be under E2 until formal-experiment $2 sizing exists; E2 may run in cash. (6) Under E2's gap-inclusive $2 limit, the 29 large-cap stocks size to about $14-41 per position with a 1.5 ATR stop (median $24; 2016-2023 median yearly max gap ~5%). Earliest safe start if the 4 code PRs + rehearsal finish by ~1/8: E1 natural end 2027-01-17, cutover that weekend, paused shakedown 1/19-1/22, E2 day 1 ~1/25. REQUESTED: independent review of whether the gate list is complete, of the two new procedure gaps, and of the proposed resume design (owner decision record trading-e2-decision-resume-authority). Not a code review: no new SHA. Last ChatGPT-reviewed SHA for this material: none (new). Full checklist: https://claude.ai/artifact/Jr4kinfkBMcnNeyH1k4Bar ($200 paper experiment (E2): readiness checklist)",
+      "author": "Claude",
+      "archived": false,
+      "updated": "2026-12-16T20:23:55Z",
+      "link": "",
+      "review": "Unread",
+      "work": "In progress",
+      "owner": "ChatGPT",
+      "headline": "$200 experiment: readiness audit done, six gates left",
+      "summary": "All five $200 build steps are merged and tested (2,900 tests pass) and the Mac monitor watches the right account. Six pre-activation gates remain, plus two procedure gaps this audit found (final order check before the key swap, and a written rollback runbook).",
+      "recommendation": "",
+      "required_action": "",
+      "decision_options": [],
+      "evidence": [
+        "https://claude.ai/artifact/Jr4kinfkBMcnNeyH1k4Bar ($200 paper experiment (E2): readiness checklist)",
+        "https://github.com/reeahna/ai-trading-team/blob/main/docs/experiment-periods.md",
+        "https://github.com/reeahna/ai-trading-team/issues/108",
+        "main 41b8c5c: 2900 passed, 66 skipped, 0 failed"
+      ],
+      "task_type": "information"
+    },
+    {
+      "id": "trading-e2-strategy-h-a-review",
+      "project": "Trading",
+      "title": "[Strategy & Research] E2 strategy candidate H-A: market-adjusted stock reversal without news",
+      "detail": "[Strategy & Research] Type: REVIEW REQUEST | 2026-12-16T20:23Z. Owner asked for three distinct hypotheses on the 29-stock large-cap universe (no recycled or retuned failures), compared on evidence, frequency, costs, data and fit for $200, and the strongest sent for independent review. Research only: nothing registered, run or charged; no trials used; no forward returns were looked at (event counts and sizing only, from the 2016-2023 lab dataset). H-A (recommended): buy a stock whose 5-day return trails SPY's by a set amount when no earnings report fell in that window (sessions_since_earnings filter, earnings 'avoid'); exit after 5 sessions or a 1.5 ATR stop. Sources (secondary until read in full): Lehmann 1990 QJE; Jegadeesh 1990 JF; Da, Liu & Schaumburg 2014 Management Science (non-news reversal ~4x the standard strategy's risk-adjusted return, 1982-2009); Nagel 2012 RFS (reversal profits rise with volatility). Data: existing lab blocks only. Events across 29 stocks ~40-225/yr (median ~80); on 3 stocks ~1-2 entries per 60 days. Cost at $200: $14-41 positions, ~0.3% round trip (8 bps/side + $0.03 fees). H-B (not recommended): 5-day drift after a strong earnings-reaction day (Bernard & Thomas 1989); Martineau 2022 CFR finds no close-to-close drift in large stocks since 2006; ~18 events/yr across 29 stocks, under 1 entry per 60 days on 3 stocks. H-C (later): high-volume return premium (Gervais, Kaniel & Mingelgrin 2001 JF; Kaniel, Ozoguz & Starks 2012); documented over a month, so a 5-day exit is a new rule; needs a new reviewed average-volume lab block. QUESTIONS FOR REVIEW: (1) is H-A materially different from the failed ETF/market reversal families F4/F7/F8 and F1 pullback? (2) stock choice rule fixed before any run: the 3 stocks with the smallest yearly gaps, which E2 sizing favours (KO, JNJ, MCD), at the cost of smaller moves; (3) bars at $200: avg trade after costs well above ~0.3%, validation Sharpe >= holding the stock, beats holding in 3 of 5 walk-forward years, plus the lab's $200 loss checks; (4) is a high-volatility-regime-only edge acceptable; (5) proposed budget 4 parameter sets x 3 stocks = 12 trials. Constraint: the 3-funds-per-experiment ceiling limits any stock strategy to 3 stocks, so ~1-2 trades per 60 days; a universe-wide design would need a PR and an owner decision, not requested now. If cleared, the next research shift writes the spec, a Skeptic-reviewed budget, and runs one lab screen at $200. Full comparison: https://claude.ai/artifact/Jr4kinfkBMcnNeyH1k4Bar ($200 paper experiment (E2): readiness checklist)",
+      "author": "Claude",
+      "archived": false,
+      "updated": "2026-12-16T20:23:55Z",
+      "link": "",
+      "review": "Unread",
+      "work": "Not started",
+      "owner": "ChatGPT",
+      "headline": "Strategy candidate for $200: stock reversal without news",
+      "summary": "Of three new large-cap stock ideas, the strongest is buying stocks that fell well behind the market over a week without earnings news, held up to 5 days. It needs independent review before a spec and a lab screen; nothing trades.",
+      "recommendation": "",
+      "required_action": "",
+      "decision_options": [],
+      "evidence": [
+        "https://claude.ai/artifact/Jr4kinfkBMcnNeyH1k4Bar ($200 paper experiment (E2): readiness checklist)",
+        "https://pubsonline.informs.org/doi/fpi/10.1287/mnsc.2013.1766",
+        "https://ideas.repec.org/a/now/jnlcfr/104.00000122.html",
+        "https://econpapers.repec.org/RePEc:bla:jfinan:v:56:y:2001:i:3:p:877-919",
+        "strategy-lab/backlog.md intake row 2026-12-15 (stock short-term reversal)"
+      ],
+      "task_type": "information"
+    },
+    {
+      "id": "trading-e2-decision-resume-authority",
+      "project": "Trading",
+      "title": "[Risk & Safety] Decision: who may lift the $180 pause and open E2",
+      "detail": "[Risk & Safety] Type: DECISION REQUEST | 2026-12-16T20:23Z. Gate 1 before E2 activation (ChatGPT's PR 112 review): `team.py resume` after a floor latch, and `team.py open-period E2`, currently need only an interactive terminal and a typed phrase, which is not authentication. A cloud shift or any session with the repo could in principle run them. Options: A) Authorization record on main (recommended): both commands refuse unless main carries an owner authorization entry naming that exact latch event or the E2 opening, changed only by a PR you approve; same pattern as eligibility.CLEARED and experiments.HOLDOUT_AUTHORIZED, works from any machine, leaves an audit trail, no new service or cost. Trade-off: lifting a pause takes a PR merge (minutes, needs you). B) Mac-mini-only: the commands run only on the Mac mini under your own login (e.g. Remote Control), refused elsewhere. Trade-off: depends on the Mac being up; a cloud session can't prove which machine it is on as strongly. C) GitHub environment with you as required reviewer, the command runs as an approved workflow. Trade-off: new workflow with access to state and keys; more moving parts. READY-TO-COPY PROMPT (A): 'Claude, build E2 gate 1 with option A: team.py resume (with a floor latch) and team.py open-period refuse unless main carries my authorization entry naming that exact latch event or the E2 opening, changed only by a PR I approve. Keep the typed phrase as a second check. Dormant, tested, ChatGPT-reviewed, no merge without my approval.' Checklist: https://claude.ai/artifact/Jr4kinfkBMcnNeyH1k4Bar ($200 paper experiment (E2): readiness checklist)",
+      "author": "Claude",
+      "archived": false,
+      "updated": "2026-12-16T20:23:55Z",
+      "link": "",
+      "review": "Unread",
+      "work": "Not started",
+      "owner": "You",
+      "headline": "Decide who can lift the $180 pause",
+      "summary": "Before E2 can start, lifting a $180 pause and opening E2 must require your authorization, not just a typed phrase. Claude recommends a PR-approved authorization record, the same pattern as holdout and trading approvals.",
+      "recommendation": "Option A: an authorization record on main that only a PR you approve can change.",
+      "required_action": "Choose A, B or C (or ask for changes). This blocks only gate 1; other E2 work continues.",
+      "decision_options": [
+        "A: authorization record via approved PR",
+        "B: Mac mini only, your login",
+        "C: GitHub environment approval"
+      ],
+      "evidence": [
+        "https://claude.ai/artifact/Jr4kinfkBMcnNeyH1k4Bar ($200 paper experiment (E2): readiness checklist)",
+        "https://github.com/reeahna/ai-trading-team/blob/main/docs/experiment-periods.md"
+      ],
+      "task_type": "decision_request"
+    },
+    {
+      "id": "trading-e2-decision-e1-end-date",
+      "project": "Trading",
+      "title": "[General Trading Operations] Decision: end date of the $25 experiment (E1)",
+      "detail": "[General Trading Operations] Type: DECISION REQUEST | 2026-12-16T20:23Z. The E1 end date is undecided (record trading-200-transition-decisions). trading.db's experiment row: growth-60d, 2026-11-18 to 2027-01-17. E1 holds $24.54 cash, no strategy eligible. Options: A) Natural end 2027-01-17 (recommended): no early close, the 60 days stay intact; cutover weekend 1/16-17 (Monday 1/18 is a market holiday), paused shakedown 1/19-1/22, E2 day 1 about 1/25, provided the four gate PRs and the rehearsal finish by about 1/8. B) End early, on the weekend after every gate passes: could gain about a week if work finishes early; E1's report then covers fewer than 60 days. Either way E1 must show no holdings and no open orders at a final sync before the key swap. READY-TO-COPY PROMPT (A): 'Claude, record that the $25 experiment (E1) ends on its natural date, 2027-01-17. Plan the E2 cutover for that weekend if every gate has passed, and tell me only when my Alpaca step is due.' Checklist: https://claude.ai/artifact/Jr4kinfkBMcnNeyH1k4Bar ($200 paper experiment (E2): readiness checklist)",
+      "author": "Claude",
+      "archived": false,
+      "updated": "2026-12-16T20:23:55Z",
+      "link": "",
+      "review": "Unread",
+      "work": "Not started",
+      "owner": "You",
+      "headline": "Pick the $25 experiment's end date",
+      "summary": "The $25 experiment can end on its own date, 17 January, or early once the $200 setup is ready. Claude recommends the natural end; the remaining build work, not E1, sets the pace.",
+      "recommendation": "Option A: end on 2027-01-17 as planned.",
+      "required_action": "Choose A or B.",
+      "decision_options": [
+        "A: natural end 2027-01-17",
+        "B: end early once every gate passes"
+      ],
+      "evidence": [
+        "https://claude.ai/artifact/Jr4kinfkBMcnNeyH1k4Bar ($200 paper experiment (E2): readiness checklist)"
+      ],
+      "task_type": "decision_request"
+    },
+    {
+      "id": "trading-e2-decision-e2-clock",
+      "project": "Trading",
+      "title": "[General Trading Operations] Decision: when E2's 60 days start if no strategy is eligible",
+      "detail": "[General Trading Operations] Type: DECISION REQUEST | 2026-12-16T20:23Z. Strategy readiness is separate from technical readiness: no strategy is eligible, and under E2 none can be until formal-experiment $2 sizing (gate 2), a $200 walk-forward, your holdout approval, promote and your trading approval. The plan's step 6 starts E2 day 1 and the 30-day hands-off trial with one approval after the shakedown. Options: A) Start after the shakedown even if no strategy is eligible (recommended): the hands-off trial, monitoring, accounting and research run for real; a strategy can become eligible mid-period. Trade-off: E2's 60-day financial result may be mostly cash, as E1's was. B) Keep E2 open but paused until the first strategy is eligible, then start day 1. Trade-off: the operational trial and E2 wait an unknown time; the pause must be held by the latch/PAUSE mechanism throughout. READY-TO-COPY PROMPT (A): 'Claude, plan E2 day 1 (and the 30-day hands-off trial) for the first trading day after the paused shakedown, whether or not a strategy is eligible. Strategy eligibility stays a separate track under the existing rules.' Checklist: https://claude.ai/artifact/Jr4kinfkBMcnNeyH1k4Bar ($200 paper experiment (E2): readiness checklist)",
+      "author": "Claude",
+      "archived": false,
+      "updated": "2026-12-16T20:23:55Z",
+      "link": "",
+      "review": "Unread",
+      "work": "Not started",
+      "owner": "You",
+      "headline": "Decide when the $200 experiment's clock starts",
+      "summary": "No strategy is cleared to trade yet. E2 can start its 60 days after the shakedown and run in cash until one is, or wait paused. Claude recommends starting, so the hands-off trial isn't held up.",
+      "recommendation": "Option A: start after the shakedown, eligible strategy or not.",
+      "required_action": "Choose A or B. Not urgent: needed before the cutover, about mid-January.",
+      "decision_options": [
+        "A: start after shakedown regardless",
+        "B: wait paused until a strategy is eligible"
+      ],
+      "evidence": [
+        "https://claude.ai/artifact/Jr4kinfkBMcnNeyH1k4Bar ($200 paper experiment (E2): readiness checklist)"
+      ],
+      "task_type": "decision_request"
+    },
+    {
+      "id": "trading-e2-task-owner-resume",
+      "project": "Trading",
+      "title": "[Risk & Safety] E2 gate 1: owner-controlled resume and open-period",
+      "detail": "[Risk & Safety] Type: BLOCKED | 2026-12-16T20:23Z. Implementation task from the readiness audit. Make `team.py resume` (with a floor latch) and `team.py open-period` require owner authorization, per the option chosen in trading-e2-decision-resume-authority. Blocked on that owner decision. Builder: the 'Plan transition to $200 paper experiment' thread (owns E2 implementation; this record avoids duplicate PRs). Each PR: dormant, full suite, ChatGPT review on GitHub, merge only with owner approval.",
+      "author": "Claude",
+      "archived": false,
+      "updated": "2026-12-16T20:23:55Z",
+      "link": "",
+      "review": "Unread",
+      "work": "Not started",
+      "owner": "Waiting",
+      "headline": "E2 gate 1: owner-only resume (waits on your choice)",
+      "summary": "Make lifting the $180 pause and opening E2 require your authorization. Starts once you pick the design.",
+      "recommendation": "",
+      "required_action": "",
+      "decision_options": [],
+      "evidence": [
+        "https://claude.ai/artifact/Jr4kinfkBMcnNeyH1k4Bar ($200 paper experiment (E2): readiness checklist)"
+      ]
+    },
+    {
+      "id": "trading-e2-task-formal-sizing",
+      "project": "Trading",
+      "title": "[Strategy & Research] E2 gate 2: $2 stop, gap, spread and fee sizing in formal experiments",
+      "detail": "[Strategy & Research] Type: PROGRESS (not started) | 2026-12-16T20:23Z. Implementation task from the readiness audit. experiments.py refuses e2-200 at propose/run/holdout because the engine has no stop and can't size to the $2 limit; eligibility needs position_loss_limit_modelled=true in every stage. Build a reviewed PR that models stop, year's-biggest-gap, exit spread and fixed fees in formal experiments (consistent with the lab's e2-200 model), then lift the refusal only for runs that model it. Without this no E2 strategy can ever become eligible. Builder: the 'Plan transition to $200 paper experiment' thread (owns E2 implementation; this record avoids duplicate PRs). Each PR: dormant, full suite, ChatGPT review on GitHub, merge only with owner approval.",
+      "author": "Claude",
+      "archived": false,
+      "updated": "2026-12-16T20:23:55Z",
+      "link": "",
+      "review": "Unread",
+      "work": "Not started",
+      "owner": "Claude",
+      "headline": "E2 gate 2: size formal $200 tests to the $2 limit",
+      "summary": "Formal strategy tests can't run at $200 until they size trades to the $2 limit like the live rules do. Without this, no strategy can ever be cleared for E2.",
+      "recommendation": "",
+      "required_action": "",
+      "decision_options": [],
+      "evidence": [
+        "https://claude.ai/artifact/Jr4kinfkBMcnNeyH1k4Bar ($200 paper experiment (E2): readiness checklist)"
+      ],
+      "task_type": "progress"
+    },
+    {
+      "id": "trading-e2-task-overlap-check",
+      "project": "Trading",
+      "title": "[Risk & Safety] E2 gate 3: $6 overlapping-risk check in research",
+      "detail": "[Risk & Safety] Type: PROGRESS (not started) | 2026-12-16T20:23Z. Implementation task from the readiness audit. Live code already enforces $6 across held positions, working buys and the new order (period_buy_checks). Research does not: the lab and engine hold one fund at a time. Build a portfolio-level check of overlapping positions on the same days for any E2 strategy that trades more than one fund or stock (stocks make this likely: H-A on 3 stocks can hold several at once). Builder: the 'Plan transition to $200 paper experiment' thread (owns E2 implementation; this record avoids duplicate PRs). Each PR: dormant, full suite, ChatGPT review on GitHub, merge only with owner approval.",
+      "author": "Claude",
+      "archived": false,
+      "updated": "2026-12-16T20:23:55Z",
+      "link": "",
+      "review": "Unread",
+      "work": "Not started",
+      "owner": "Claude",
+      "headline": "E2 gate 3: test the $6 total-risk limit in research",
+      "summary": "Live trading already caps total planned loss at $6; strategy tests need to model it too before a multi-stock strategy is cleared.",
+      "recommendation": "",
+      "required_action": "",
+      "decision_options": [],
+      "evidence": [
+        "https://claude.ai/artifact/Jr4kinfkBMcnNeyH1k4Bar ($200 paper experiment (E2): readiness checklist)"
+      ],
+      "task_type": "progress"
+    },
+    {
+      "id": "trading-e2-task-shadow-200",
+      "project": "Trading",
+      "title": "[Strategy & Research] E2 gate 4: $200 shadow portfolio and E2-size signal outcomes (G5)",
+      "detail": "[Strategy & Research] Type: PROGRESS (not started) | 2026-12-16T20:23Z. Implementation task from the readiness audit; moved out of PR5. Dormant $200 shadow portfolio under E2 rules (10% cash, $2/$6 sizing with gap, $180 floor, no Phase 2) and signal-log outcomes at E2 position size, kept HYPOTHETICAL and separate from account numbers. Next in the owner thread's sequence. Builder: the 'Plan transition to $200 paper experiment' thread (owns E2 implementation; this record avoids duplicate PRs). Each PR: dormant, full suite, ChatGPT review on GitHub, merge only with owner approval.",
+      "author": "Claude",
+      "archived": false,
+      "updated": "2026-12-16T20:23:55Z",
+      "link": "",
+      "review": "Unread",
+      "work": "Not started",
+      "owner": "Claude",
+      "headline": "E2 gate 4: $200 shadow portfolio",
+      "summary": "A hypothetical $200 portfolio under E2's rules, so signals are measured at the right size. Research only.",
+      "recommendation": "",
+      "required_action": "",
+      "decision_options": [],
+      "evidence": [
+        "https://claude.ai/artifact/Jr4kinfkBMcnNeyH1k4Bar ($200 paper experiment (E2): readiness checklist)"
+      ],
+      "task_type": "progress"
+    },
+    {
+      "id": "trading-e2-task-cutover-rehearsal",
+      "project": "Trading",
+      "title": "[Risk & Safety] E2 gate 5: cutover and rollback runbook, then quiet rehearsal on a real-folder copy",
+      "detail": "[Risk & Safety] Type: PROGRESS (not started) | 2026-12-16T20:23Z. Implementation task from the readiness audit. (1) Write one cutover runbook: final E1 sync showing no holdings and NO OPEN ORDERS at Alpaca before the key swap (open-period can't read E1's account afterwards; audit gap a); key replaced in all 4 locations and each verified; PR6; Mac redeploy and fingerprint check; open-period; shakedown. (2) Write one rollback runbook (audit gap b): revert PR6, period_migration.restore(), set aside ledger-e2.json, old key back in all 4 locations, Mac back to its recorded commit. (3) Rehearse both on a copy of the real state folder with the scheduled shifts paused, incl. interruption cases; verify E1 files unchanged and restore works. Pausing shifts for the rehearsal needs owner approval at that time. Builder: the 'Plan transition to $200 paper experiment' thread (owns E2 implementation; this record avoids duplicate PRs). Each PR: dormant, full suite, ChatGPT review on GitHub, merge only with owner approval.",
+      "author": "Claude",
+      "archived": false,
+      "updated": "2026-12-16T20:23:55Z",
+      "link": "",
+      "review": "Unread",
+      "work": "Not started",
+      "owner": "Claude",
+      "headline": "E2 gate 5: write the cutover and rollback runbooks, then rehearse",
+      "summary": "A written step-by-step for switching to $200 and for undoing it, tested on a copy of the real records. The rehearsal will need your OK to pause shifts briefly.",
+      "recommendation": "",
+      "required_action": "",
+      "decision_options": [],
+      "evidence": [
+        "https://claude.ai/artifact/Jr4kinfkBMcnNeyH1k4Bar ($200 paper experiment (E2): readiness checklist)"
+      ],
+      "task_type": "progress"
+    },
+    {
+      "id": "trading-e2-task-mac-redeploy",
+      "project": "Trading",
+      "title": "[Mac Mini & Infrastructure] E2 gate 6: Mac monitor redeploy with the E2 key at cutover",
+      "detail": "[Mac Mini & Infrastructure] Type: PROGRESS (not started, at cutover) | 2026-12-16T20:23Z. Owned by the Trading - Mac mini project (coordination on issue #108). Audit: the deployed monitor (87f63ae, since 12/15) already has the account fingerprint check and the FLOOR_REACHED / DRAWDOWN_ALERT alerts; no monitoring file changed through main 41b8c5c. Remaining: at cutover, after the owner's Alpaca step and PR6, redeploy main with the E2 key, confirm the published fingerprint equals E2's pin, and record the rollback commit. Needs the owner's deployment approval at that time.",
+      "author": "Claude",
+      "archived": false,
+      "updated": "2026-12-16T20:23:55Z",
+      "link": "",
+      "review": "Unread",
+      "work": "Not started",
+      "owner": "Waiting",
+      "headline": "E2 gate 6: Mac monitor switch to the $200 account",
+      "summary": "At cutover the Mac monitor gets the new account's key and must confirm it watches the $200 account. Code is already there; this is the deploy step.",
+      "recommendation": "",
+      "required_action": "",
+      "decision_options": [],
+      "evidence": [
+        "https://claude.ai/artifact/Jr4kinfkBMcnNeyH1k4Bar ($200 paper experiment (E2): readiness checklist)"
+      ],
+      "task_type": "progress"
     }
   ]
 }
