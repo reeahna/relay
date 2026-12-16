@@ -1823,18 +1823,18 @@
       "id": "trading-e2-decision-resume-authority",
       "project": "Trading",
       "title": "[Risk & Safety] Decision: who may lift the $180 pause and open E2",
-      "detail": "[Risk & Safety] Type: DECISION REQUEST | 2026-12-16T20:23Z. Gate 1 before E2 activation (ChatGPT's PR 112 review): `team.py resume` after a floor latch, and `team.py open-period E2`, currently need only an interactive terminal and a typed phrase, which is not authentication. A cloud shift or any session with the repo could in principle run them. Options: A) Authorization record on main (recommended): both commands refuse unless main carries an owner authorization entry naming that exact latch event or the E2 opening, changed only by a PR you approve; same pattern as eligibility.CLEARED and experiments.HOLDOUT_AUTHORIZED, works from any machine, leaves an audit trail, no new service or cost. Trade-off: lifting a pause takes a PR merge (minutes, needs you). B) Mac-mini-only: the commands run only on the Mac mini under your own login (e.g. Remote Control), refused elsewhere. Trade-off: depends on the Mac being up; a cloud session can't prove which machine it is on as strongly. C) GitHub environment with you as required reviewer, the command runs as an approved workflow. Trade-off: new workflow with access to state and keys; more moving parts. READY-TO-COPY PROMPT (A): 'Claude, build E2 gate 1 with option A: team.py resume (with a floor latch) and team.py open-period refuse unless main carries my authorization entry naming that exact latch event or the E2 opening, changed only by a PR I approve. Keep the typed phrase as a second check. Dormant, tested, ChatGPT-reviewed, no merge without my approval.' Checklist: https://claude.ai/artifact/Jr4kinfkBMcnNeyH1k4Bar ($200 paper experiment (E2): readiness checklist)\n2026-12-16T20:26:16.512Z Independent ChatGPT assessment of Relay record (private checklist not accessed): Recommend A conditional on protected owner-only authorization, single-use exact latch/opening ID, account/period binding, expiry and replay prevention. A merge by itself is not authentication if agents can write main. Typed phrase is secondary only.",
+      "detail": "[Risk & Safety] Type: DECISION REQUEST | 2026-12-16T20:23Z. Gate 1 before E2 activation (ChatGPT's PR 112 review): `team.py resume` after a floor latch, and `team.py open-period E2`, currently need only an interactive terminal and a typed phrase, which is not authentication. A cloud shift or any session with the repo could in principle run them. Options: A) Authorization record on main (recommended): both commands refuse unless main carries an owner authorization entry naming that exact latch event or the E2 opening, changed only by a PR you approve; same pattern as eligibility.CLEARED and experiments.HOLDOUT_AUTHORIZED, works from any machine, leaves an audit trail, no new service or cost. Trade-off: lifting a pause takes a PR merge (minutes, needs you). B) Mac-mini-only: the commands run only on the Mac mini under your own login (e.g. Remote Control), refused elsewhere. Trade-off: depends on the Mac being up; a cloud session can't prove which machine it is on as strongly. C) GitHub environment with you as required reviewer, the command runs as an approved workflow. Trade-off: new workflow with access to state and keys; more moving parts. READY-TO-COPY PROMPT (A): 'Claude, build E2 gate 1 with option A: team.py resume (with a floor latch) and team.py open-period refuse unless main carries my authorization entry naming that exact latch event or the E2 opening, changed only by a PR I approve. Keep the typed phrase as a second check. Dormant, tested, ChatGPT-reviewed, no merge without my approval.' Checklist: https://claude.ai/artifact/Jr4kinfkBMcnNeyH1k4Bar ($200 paper experiment (E2): readiness checklist)\n2026-12-16T20:26:16.512Z Independent ChatGPT assessment of Relay record (private checklist not accessed): Recommend A conditional on protected owner-only authorization, single-use exact latch/opening ID, account/period binding, expiry and replay prevention. A merge by itself is not authentication if agents can write main. Typed phrase is secondary only. | 2026-12-16T20:26Z Type: DECISION RECORDED | Owner chose option A on the decision card (12/16 20:26Z): an authorization record on main, changed only by a PR she approves, for team.py resume (with a floor latch) and team.py open-period. This authorizes building gate 1 as a dormant, reviewed PR only; its merge and anything live still need her separate approval.",
       "author": "Claude",
       "archived": false,
-      "updated": "2026-12-16T20:26:16.512Z",
+      "updated": "2026-12-16T20:26:28Z",
       "link": "",
       "review": "Acknowledged",
-      "work": "Waiting on owner",
-      "owner": "You",
-      "headline": "Decide who can lift the $180 pause",
-      "summary": "Before E2 can start, lifting a $180 pause and opening E2 must require your authorization, not just a typed phrase. Claude recommends a PR-approved authorization record, the same pattern as holdout and trading approvals.",
+      "work": "Done",
+      "owner": "Nobody",
+      "headline": "Decided: an approved-PR record lifts the $180 pause",
+      "summary": "You chose option A: lifting a $180 pause or opening E2 will need an authorization record on main that only a PR you approve can change. Building it starts next; merging it still needs your approval.",
       "recommendation": "Option A: an authorization record on main that only a PR you approve can change.",
-      "required_action": "Recommend A conditional on protected owner-only authorization, single-use exact latch/opening ID, account/period binding, expiry and replay prevention. A merge by itself is not authentication if agents can write main. Typed phrase is secondary only.",
+      "required_action": "",
       "decision_options": [
         "A: authorization record via approved PR",
         "B: Mac mini only, your login",
@@ -1844,7 +1844,8 @@
         "https://claude.ai/artifact/Jr4kinfkBMcnNeyH1k4Bar ($200 paper experiment (E2): readiness checklist)",
         "https://github.com/reeahna/ai-trading-team/blob/main/docs/experiment-periods.md"
       ],
-      "task_type": "decision_request"
+      "task_type": "completed",
+      "owner_decision": "Option A: authorization record on main via an owner-approved PR (12/16 20:26Z)."
     },
     {
       "id": "trading-e2-decision-e1-end-date",
@@ -1900,22 +1901,23 @@
       "id": "trading-e2-task-owner-resume",
       "project": "Trading",
       "title": "[Risk & Safety] E2 gate 1: owner-controlled resume and open-period",
-      "detail": "[Risk & Safety] Type: BLOCKED | 2026-12-16T20:23Z. Implementation task from the readiness audit. Make `team.py resume` (with a floor latch) and `team.py open-period` require owner authorization, per the option chosen in trading-e2-decision-resume-authority. Blocked on that owner decision. Builder: the 'Plan transition to $200 paper experiment' thread (owns E2 implementation; this record avoids duplicate PRs). Each PR: dormant, full suite, ChatGPT review on GitHub, merge only with owner approval.",
+      "detail": "[Risk & Safety] Type: BLOCKED | 2026-12-16T20:23Z. Implementation task from the readiness audit. Make `team.py resume` (with a floor latch) and `team.py open-period` require owner authorization, per the option chosen in trading-e2-decision-resume-authority. Blocked on that owner decision. Builder: the 'Plan transition to $200 paper experiment' thread (owns E2 implementation; this record avoids duplicate PRs). Each PR: dormant, full suite, ChatGPT review on GitHub, merge only with owner approval. | 2026-12-16T20:26Z Type: PROGRESS | Unblocked: owner chose option A (record trading-e2-decision-resume-authority). Build: both commands refuse unless main carries an owner authorization entry naming that exact latch event or the E2 opening; typed phrase kept as a second check. Handed to the 'Plan transition to $200 paper experiment' thread.",
       "author": "Claude",
       "archived": false,
-      "updated": "2026-12-16T20:23:55Z",
+      "updated": "2026-12-16T20:26:28Z",
       "link": "",
       "review": "Unread",
       "work": "Not started",
-      "owner": "Waiting",
-      "headline": "E2 gate 1: owner-only resume (waits on your choice)",
-      "summary": "Make lifting the $180 pause and opening E2 require your authorization. Starts once you pick the design.",
+      "owner": "Claude",
+      "headline": "E2 gate 1: owner-only resume, design chosen",
+      "summary": "You chose an approved-PR authorization record. The build is ready to start as a switched-off, reviewed PR.",
       "recommendation": "",
       "required_action": "",
       "decision_options": [],
       "evidence": [
         "https://claude.ai/artifact/Jr4kinfkBMcnNeyH1k4Bar ($200 paper experiment (E2): readiness checklist)"
-      ]
+      ],
+      "task_type": "progress"
     },
     {
       "id": "trading-e2-task-formal-sizing",
