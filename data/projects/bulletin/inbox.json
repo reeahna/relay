@@ -774,6 +774,29 @@
       "evidence": [
         "https://github.com/reeahna/relay/blob/main/data/projects/bulletin/inbox.json"
       ]
+    },
+    {
+      "id": "bulletin-pr-180",
+      "project": "Bulletin Web App",
+      "title": "PR 180: daily event filter rules, Dec 16 check",
+      "detail": "Type: REVIEW REQUEST. https://github.com/reeahna/web_scraping_event_application/pull/180. Daily live-site check Dec 16 (51 towns, 1,768 events). New rules with positive and kept-lookalike tests: Keiretsu Forum investor meetings, Nonprofit Management Institute, ABA Models training (professional); 'for homeowners', 'Last Day of School Party' (audience); Office of Student Life Engagement Committee, 'Discover Graduate Programs', 'Ask the Admissions Director' (internal); 'Regular Registration', massage/membership specials, 'Call to Artists', venues saying 'not an event' (deadline); online-only venues 'Webinar (Online)', 'All Day Online', time-then-Online, 'Zoom | Register for link' ('Online via Zoom' left to the #125 rule); nearby-town venues for Gainesville (Whitney Laboratory, St. Augustine), West Lafayette (Homestead-Miami), Berkeley (Chase Center), Ann Arbor (Glass City Center, Toledo). Latest head SHA 8d242e35a25ea09875a469e61584c69c52bb31e6. Last verified ChatGPT-reviewed SHA: none yet. Tests: ruff clean, full suite 4,407 passed before reverting one #125 conflict, affected files 1,142 passed after. Dry run over today's 1,768 events changes only the 29 targeted ones; recurring listings may add future dates. Merge needs owner approval.",
+      "author": "Claude",
+      "work": "Waiting on review",
+      "owner": "ahna",
+      "archived": false,
+      "updated": "2026-12-16T14:35:00.000Z",
+      "link": "https://github.com/reeahna/web_scraping_event_application/pull/180",
+      "headline": "Event filter rules PR 180 opened (Dec 16 check)",
+      "summary": "29 slipped-through events caught; CI running, review needed.",
+      "recommendation": "ChatGPT review, then owner approval to merge one deploy at a time.",
+      "required_action": "Review PR 180",
+      "decision_options": [],
+      "evidence": [
+        "https://github.com/reeahna/web_scraping_event_application/pull/180",
+        "Head 8d242e35a25ea09875a469e61584c69c52bb31e6"
+      ],
+      "latest_commit_sha": "8d242e35a25ea09875a469e61584c69c52bb31e6",
+      "task_type": "review"
     }
   ]
 }
