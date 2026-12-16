@@ -529,6 +529,15 @@
       "status": "reviewed_recommendation",
       "owner_decision_recorded": true,
       "owner_decision": "H-FUT-2 design only; no new data, backtest, spending or trading."
+    },
+    "trading-derivatives-h-fut-2": {
+      "summary": "Hold H-FUT-2 design until gap-risk and achievable evaluation criteria corrected.",
+      "reason": "6.5-point stop's $4.85 ordinary stress cost does not bound gap fills; 400-trade pass impossible with estimated 50-80 trades; define first-hour missing bar and decision-bar rules.",
+      "reviewed_commit_sha": "cdea5c027864728d6f5b73c02720ae632c21e296",
+      "evidence": "https://github.com/reeahna/derivatives-research/pull/12#pullrequestreview-6363044992",
+      "status": "reviewed_recommendation",
+      "owner_decision_recorded": true,
+      "owner_decision": "Design only authorized; no new data, backtesting, spending or trading."
     }
   }
 }
