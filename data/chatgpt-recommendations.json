@@ -555,6 +555,14 @@
       "evidence": "https://github.com/reeahna/ai-trading-team/pull/114#pullrequestreview-6363243383",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false
+    },
+    "trading-derivatives-fut-research-ledger": {
+      "summary": "Approve PR14 documentation-only merge; retain implementation gates.",
+      "reason": "Layer A and B independence and owner gates are sound. Before code, require floor latch, gap breach reporting, dependent-trade bootstrap sensitivity and immutable trade evidence.",
+      "reviewed_commit_sha": "5132ec94afe39c8e3f694b7e1ff4bd5a7948032c",
+      "evidence": "https://github.com/reeahna/derivatives-research/pull/14#pullrequestreview-6363283930",
+      "status": "reviewed_recommendation",
+      "owner_decision_recorded": false
     }
   }
 }
