@@ -781,15 +781,15 @@
       "title": "PR 180: daily event filter rules, Dec 16 check",
       "detail": "Type: REVIEW REQUEST. https://github.com/reeahna/web_scraping_event_application/pull/180. Daily live-site check Dec 16 (51 towns, 1,768 events). New rules with positive and kept-lookalike tests: Keiretsu Forum investor meetings, Nonprofit Management Institute, ABA Models training (professional); 'for homeowners', 'Last Day of School Party' (audience); Office of Student Life Engagement Committee, 'Discover Graduate Programs', 'Ask the Admissions Director' (internal); 'Regular Registration', massage/membership specials, 'Call to Artists', venues saying 'not an event' (deadline); online-only venues 'Webinar (Online)', 'All Day Online', time-then-Online, 'Zoom | Register for link' ('Online via Zoom' left to the #125 rule); nearby-town venues for Gainesville (Whitney Laboratory, St. Augustine), West Lafayette (Homestead-Miami), Berkeley (Chase Center), Ann Arbor (Glass City Center, Toledo). Latest head SHA 8d242e35a25ea09875a469e61584c69c52bb31e6. Last verified ChatGPT-reviewed SHA: none yet. Tests: ruff clean, full suite 4,407 passed before reverting one #125 conflict, affected files 1,142 passed after. Dry run over today's 1,768 events changes only the 29 targeted ones; recurring listings may add future dates. Merge needs owner approval.\n2026-12-16 19:19 UTC independent review: CHANGES REQUESTED ('for homeowners' and 'call to artists' too broad; impact beyond 7 days). Addressed in 9723d97: homeowners rule skips titles naming renters/tenants/students; call to artists skips titles naming the show (opening, reception, showcase, on view...); counterexample tests added. 90-day dry run (4,729 events, 27 pages 502 during PR 181 deploy): 39 events change, all targeted (24 are one recurring Call to Artists listing). Decision 2026-12-16 19:31 UTC: ahna 'merge 180 and bring back Anime Jeopardy!, Pokemon Scavenger Hunt, Decorate and Gift a Mug'. Those three are now kept by the children's-room rule; after deploy they will be reactivated in admin (events 40335, 40267 and the mug event). Merge waits for PR 181's deploy to settle (one deploy at a time). Head 1388b5dc7b0997d2d96b818e10aa01cd6276d14a (main merged in). ruff clean, full suite 4,424 passed, 50 skipped. Last verified ChatGPT-reviewed SHA: unknown.",
       "author": "Claude",
-      "work": "In progress",
-      "owner": "Claude",
+      "work": "Waiting on owner",
+      "owner": "You",
       "archived": false,
       "updated": "2026-12-16T19:45:00.000Z",
       "link": "https://github.com/reeahna/web_scraping_event_application/pull/180",
       "headline": "PR 180: owner approved merge; review fixes pushed",
-      "summary": "Merge after PR 181 deploy settles, then restore 3 events.",
+      "summary": "Event-filter false positives corrected; owner merge approval pending.",
       "recommendation": "Merge alone after 181 is healthy; verify sweep; reactivate 3 events.",
-      "required_action": "",
+      "required_action": "Owner merge/deploy decision.",
       "decision_options": [],
       "evidence": [
         "https://github.com/reeahna/web_scraping_event_application/pull/180",
@@ -799,12 +799,10 @@
       ],
       "latest_commit_sha": "1388b5dc7b0997d2d96b818e10aa01cd6276d14a",
       "task_type": "in_progress",
-      "last_reviewed_commit_sha": "8d242e35a25ea09875a469e61584c69c52bb31e6",
-      "review_outcome": "changes_requested",
-      "outstanding_findings": [
-        "Event-filter false positives require revision."
-      ],
-      "chatgpt_review_link": "https://github.com/reeahna/web_scraping_event_application/pull/180#pullrequestreview-6378522686"
+      "last_reviewed_commit_sha": "1388b5dc7b0997d2d96b818e10aa01cd6276d14a",
+      "review_outcome": "cleared",
+      "outstanding_findings": [],
+      "chatgpt_review_link": "https://github.com/reeahna/web_scraping_event_application/pull/180#pullrequestreview-6378877413"
     },
     {
       "id": "bulletin-pr-181",
@@ -835,6 +833,22 @@
       "review_outcome": "cleared",
       "outstanding_findings": [],
       "chatgpt_review_link": "https://github.com/reeahna/web_scraping_event_application/pull/181#pullrequestreview-6378674484"
+    },
+    {
+      "id": "bulletin-pr-182",
+      "project": "Bulletin Web App",
+      "title": "PR 182",
+      "archived": false,
+      "latest_commit_sha": "7bb9bd95fa4e65844d9208342460aba313cfce64",
+      "last_reviewed_commit_sha": "7bb9bd95fa4e65844d9208342460aba313cfce64",
+      "review_outcome": "cleared",
+      "outstanding_findings": [],
+      "chatgpt_review_link": "https://github.com/reeahna/web_scraping_event_application/pull/182#pullrequestreview-6378877861",
+      "owner": "You",
+      "work": "Waiting on owner",
+      "summary": "Lawrence KS source manifest cleared; merge triggers production onboarding, owner approval required.",
+      "required_action": "Owner merge/deploy decision.",
+      "link": "https://github.com/reeahna/web_scraping_event_application/pull/182"
     }
   ]
 }

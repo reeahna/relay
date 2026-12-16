@@ -602,10 +602,10 @@
       "owner_decision_recorded": false
     },
     "bulletin-pr-180": {
-      "summary": "Hold pending fixes.",
-      "reason": "Event-filter false positives require revision.",
-      "reviewed_commit_sha": "8d242e35a25ea09875a469e61584c69c52bb31e6",
-      "evidence": "https://github.com/reeahna/web_scraping_event_application/pull/180#pullrequestreview-6378522686",
+      "summary": "Recommend owner-controlled merge subject to deployment safeguards.",
+      "reason": "Event-filter false positives corrected; owner merge approval pending.",
+      "reviewed_commit_sha": "1388b5dc7b0997d2d96b818e10aa01cd6276d14a",
+      "evidence": "https://github.com/reeahna/web_scraping_event_application/pull/180#pullrequestreview-6378877413",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false
     },
@@ -623,6 +623,38 @@
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false,
       "evidence": "https://github.com/reeahna/agent-headquarters/pull/4"
+    },
+    "agent-headquarters-hybrid-architecture": {
+      "summary": "Hold pending design/code corrections.",
+      "reason": "Replace executable JS status files with safe data embedding; validate Pages schema.",
+      "reviewed_commit_sha": "9c5600bd26fdf44c27d1e5b22944a8adc8c49190",
+      "evidence": "https://github.com/reeahna/agent-headquarters/pull/6#pullrequestreview-6378875796",
+      "status": "reviewed_recommendation",
+      "owner_decision_recorded": false
+    },
+    "trading-derivatives-fut-candidates": {
+      "summary": "Hold pending design/code corrections.",
+      "reason": "Resolve 15:45 exit incompatibility and near-term feasibility milestone.",
+      "reviewed_commit_sha": "1880688cf3dba8662ba97effa73ba524ecb1e029",
+      "evidence": "https://github.com/reeahna/derivatives-research/pull/19#pullrequestreview-6378876343",
+      "status": "reviewed_recommendation",
+      "owner_decision_recorded": false
+    },
+    "trading-derivatives-nanos-data-status": {
+      "summary": "Hold pending design/code corrections.",
+      "reason": "Make NANOS untestable status evidence-derived, reversible, and regression-tested.",
+      "reviewed_commit_sha": "a7de0bacdea84d0f908447cf46ec4b7bd370c669",
+      "evidence": "https://github.com/reeahna/derivatives-research/pull/18#pullrequestreview-6378876922",
+      "status": "reviewed_recommendation",
+      "owner_decision_recorded": false
+    },
+    "bulletin-pr-182": {
+      "summary": "Recommend owner-controlled merge subject to deployment safeguards.",
+      "reason": "Lawrence KS source manifest cleared; merge triggers production onboarding, owner approval required.",
+      "reviewed_commit_sha": "7bb9bd95fa4e65844d9208342460aba313cfce64",
+      "evidence": "https://github.com/reeahna/web_scraping_event_application/pull/182#pullrequestreview-6378877861",
+      "status": "reviewed_recommendation",
+      "owner_decision_recorded": false
     }
   }
 }

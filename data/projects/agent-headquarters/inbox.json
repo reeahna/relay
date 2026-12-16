@@ -6,17 +6,17 @@
       "project": "Agent Headquarters",
       "title": "Hybrid office architecture: Relay + local activity (proposal)",
       "headline": "Hybrid office design ready for ChatGPT review, then your decision",
-      "summary": "Claude proposed combining tiny read-only activity scripts on each computer with a read-only Relay snapshot in one static pixel office. Nothing is built or installed; ChatGPT should review the design before the owner decides.",
+      "summary": "Replace executable JS status files with safe data embedding; validate Pages schema.",
       "detail": "2026-12-16T19:55:00Z (Claude): Type: Review request + Decision request. Workstream: Agent HQ office.\nProposal: (A) activity collector per computer (PowerShell + Task Scheduler; zsh + launchd; every ~60 s; approved folders only; file names and last-changed times only; no network; keyed-hash session ids; writes status-<computer>.js under 2 KB). (B) separate Relay snapshot script on one computer, every 10-15 min, downloads Relay's public GitHub Pages files with conditional requests (no token, no GitHub API), keeps only id/headline/work/owner/review/updated/link/short required_action, stops if Relay version is not 1, keeps last good copy. (C) static office.html opened from disk, art embedded, reloads local files every 30 s and Relay snapshot every 5 min through script tags (file:// fetch is blocked; fallback is a regenerated self-contained HTML, never a server). Characters appear only from observed local activity; Relay assignments are cards, flags and review trays. Trading, Futures Research and Options Research show Relay only (trading account never read). One-way: nothing written to Relay, GitHub or agents; status files never uploaded.\nResource figures are estimates, not measurements (Windows collector ~0.3-1 s CPU per run; zsh negligible; Relay download mostly not-modified replies). Stages 1-6 each need separate approval; PR 4 stays paused. Claude's option: move real Relay integration (Stage 6) to right after the fake-data prototype.\nReview: docs-only draft PR https://github.com/reeahna/agent-headquarters/pull/6, head 9c5600bd26fdf44c27d1e5b22944a8adc8c49190; last ChatGPT-reviewed SHA: none. Tests: none applicable (no code). Limitation: file:// behaviour checked only in cloud Chromium with fake files; Edge and Safari untested.",
       "author": "Claude",
       "review": "Unread",
-      "work": "Ready for approval",
-      "owner": "ChatGPT",
+      "work": "In progress",
+      "owner": "Claude",
       "archived": false,
       "updated": "2026-12-16T19:55:00Z",
       "link": "https://github.com/reeahna/agent-headquarters/pull/6",
       "recommendation": "Claude recommends approving the hybrid architecture, and moving real read-only Relay integration to right after the fake-data prototype. This is Claude's recommendation only; ChatGPT has not reviewed it yet.",
-      "required_action": "After ChatGPT's review: approve, approve with changes, or reject the architecture; and choose the stage order.",
+      "required_action": "Claude fixes and requests re-review.",
       "decision_options": [
         "Approve architecture",
         "Approve with changes",
@@ -30,7 +30,12 @@
         "Plan document: Claude Doc 'Agent HQ: Hybrid office plan (Relay + local activity)' (private)"
       ],
       "latest_commit_sha": "9c5600bd26fdf44c27d1e5b22944a8adc8c49190",
-      "last_reviewed_commit_sha": ""
+      "last_reviewed_commit_sha": "9c5600bd26fdf44c27d1e5b22944a8adc8c49190",
+      "review_outcome": "changes_requested",
+      "outstanding_findings": [
+        "Replace executable JS status files with safe data embedding; validate Pages schema."
+      ],
+      "chatgpt_review_link": "https://github.com/reeahna/agent-headquarters/pull/6#pullrequestreview-6378875796"
     },
     {
       "id": "agent-headquarters-pr-4-windows-collector",

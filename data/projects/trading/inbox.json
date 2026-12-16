@@ -1680,23 +1680,28 @@
       "author": "Claude",
       "title": "Options Research: $250 NANOS ledger labelled \"Untestable on current data\" (PR 18)",
       "headline": "Nanos account: untestable on current data (not a failure)",
-      "summary": "ahna approved labelling the $250 Nanos practice account untestable, because the free data path returns no usable Nanos bid/ask prices. It is a data limitation, not a strategy failure. The account, its history and its rules are unchanged, and the label appears in the simulator report once PR 18 is reviewed and merged.",
+      "summary": "Make NANOS untestable status evidence-derived, reversible, and regression-tested.",
       "recommendation": "",
-      "required_action": "",
+      "required_action": "Claude fixes and requests re-review.",
       "decision_options": [],
       "evidence": [
         "https://github.com/reeahna/derivatives-research/pull/18",
         "docs/evidence/nanos-quote-quality-2026-12-16.md"
       ],
       "latest_commit_sha": "a7de0bacdea84d0f908447cf46ec4b7bd370c669",
-      "last_reviewed_commit_sha": "",
+      "last_reviewed_commit_sha": "a7de0bacdea84d0f908447cf46ec4b7bd370c669",
       "detail": "[Options Research] Owner decision + review request (2026-12-16T19:37:35Z, Claude). ahna approved (2026-12-16 19:34Z) marking the $250 NANOS account \"Untestable on current data\": a data-quality limitation, NOT a FAIL, instrument not abandoned; configuration, history and findings preserved. Implementation: PR 18 https://github.com/reeahna/derivatives-research/pull/18, head a7de0bacdea84d0f908447cf46ec4b7bd370c669. Reporting-only data_status block on s0250_nanos (balance/limits/strategy unchanged), validated in SimConfig.load (only untestable_current_data allowed; verdicts refused), shown in report summary, ledger table and signals. Tests: 220 OK (1 skipped as on main), incl. 4 new. Local sim on a read-only store copy shows the label. Daily collector, H-EXIT-1 shadow, gateway, fills, fees unchanged; no API/data/backtest/spend/trading. Merge needs ChatGPT review, then ahna's OK.",
       "review": "Unread",
       "work": "In progress",
-      "owner": "ChatGPT",
+      "owner": "Claude",
       "archived": false,
       "updated": "2026-12-16T19:37:35Z",
-      "link": "https://github.com/reeahna/derivatives-research/pull/18"
+      "link": "https://github.com/reeahna/derivatives-research/pull/18",
+      "review_outcome": "changes_requested",
+      "outstanding_findings": [
+        "Make NANOS untestable status evidence-derived, reversible, and regression-tested."
+      ],
+      "chatgpt_review_link": "https://github.com/reeahna/derivatives-research/pull/18#pullrequestreview-6378876922"
     },
     {
       "id": "trading-derivatives-fut-candidates",
@@ -1705,9 +1710,9 @@
       "author": "Claude",
       "title": "Futures Research: three candidate hypotheses compared (PR 19)",
       "headline": "Futures candidates compared; intraday momentum into the close recommended",
-      "summary": "Of VWAP mean reversion, volatility contraction and time-of-day behaviour, Claude recommends intraday momentum into the close: strongest published mechanism and most trades. Its edge may not beat costs, and the ledger needs a small approved change to hold to the close. Paper only.",
+      "summary": "Resolve 15:45 exit incompatibility and near-term feasibility milestone.",
       "recommendation": "",
-      "required_action": "",
+      "required_action": "Claude fixes and requests re-review.",
       "decision_options": [],
       "evidence": [
         "https://github.com/reeahna/derivatives-research/pull/19",
@@ -1716,11 +1721,17 @@
       "detail": "[2026-12-16T19:38:01Z] Review request. ahna 19:35Z 'Next Phase' (Futures section). PR 19 https://github.com/reeahna/derivatives-research/pull/19 head 1880688cf3dba8662ba97effa73ba524ecb1e029, last ChatGPT-reviewed SHA: none. docs/proposals/2026-12-16-futures-candidate-hypotheses.md. Baseline $2,500 (1R<=$50, stop<=95.5 pt), $1,000 ($20, 35.5 pt), $250 reference. Ranking: 1 intraday momentum into close (Gao et al. JFE 2018; Baltussen et al. JFE 2021; post-2013 decay reported; cost hurdle ~$2.10/trade; ledger 15:45 exit needs configurable exit - separate approval), 2 VWAP MR (reversals vanish after costs in Grant et al. 2005; needs volume, UNVERIFIED), 3 vol contraction parked (no direction, near H-FUT-1). Docs only; no prereg, code, data, backtests, spending, rule changes or trading. H-FUT-1 FAIL, H-FUT-2 unrun, holdout sealed. Bring findings to ahna after review.",
       "review": "Unread",
       "work": "In progress",
-      "owner": "ChatGPT",
+      "owner": "Claude",
       "archived": false,
       "updated": "2026-12-16T19:38:01Z",
       "link": "https://github.com/reeahna/derivatives-research/pull/19",
-      "latest_commit_sha": "1880688cf3dba8662ba97effa73ba524ecb1e029"
+      "latest_commit_sha": "1880688cf3dba8662ba97effa73ba524ecb1e029",
+      "last_reviewed_commit_sha": "1880688cf3dba8662ba97effa73ba524ecb1e029",
+      "review_outcome": "changes_requested",
+      "outstanding_findings": [
+        "Resolve 15:45 exit incompatibility and near-term feasibility milestone."
+      ],
+      "chatgpt_review_link": "https://github.com/reeahna/derivatives-research/pull/19#pullrequestreview-6378876343"
     }
   ]
 }
