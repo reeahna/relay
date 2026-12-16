@@ -506,13 +506,14 @@
       "owner_decision": "Owner explicitly requested a real backtest; no trading or spending authorized."
     },
     "trading-derivatives-h-fut-1": {
-      "summary": "Recommend owner approve PR11 research-only merge; preserve H-FUT-1 FAIL.",
-      "reason": "Exact head 0492463 addresses stop handling before forced exit and distinct-minute coverage with synthetic regressions. Original failed run not changed; no tuning or rerun. 191 tests reported locally, not independently run; no CI.",
+      "summary": "PR11 research-only merge verified; preserve H-FUT-1 FAIL.",
+      "reason": "Owner approved reviewed SHA 0492463; GitHub merge ebe5925 verified. No new experiment or trading implied.",
       "reviewed_commit_sha": "049246371c0f2b14dd9ea708c2934b6ed0898c05",
-      "evidence": "https://github.com/reeahna/derivatives-research/pull/11#pullrequestreview-6362994399",
+      "evidence": "https://github.com/reeahna/derivatives-research/pull/11#issuecomment-7755161025",
       "status": "reviewed_recommendation",
-      "owner_decision_recorded": false,
-      "owner_decision": "Owner authorized one bounded research-only run, not tuning or activation."
+      "owner_decision_recorded": true,
+      "owner_decision": "Approved PR11 research-only merge at 0492463 and H-FUT-2 design-only work.",
+      "merge_commit_sha": "ebe5925cd37e3f17e072eacdbb4c7723c540dcc1"
     },
     "bulletin-uofsc-exhibitions-404": {
       "summary": "Maintain reversible pause for UofSC exhibitions until real start/end dates are available.",
@@ -520,6 +521,14 @@
       "status": "reviewed_recommendation",
       "owner_decision_recorded": true,
       "owner_decision": "Relay reports owner chose reversible hide of 10 exhibitions and inactive source #404."
+    },
+    "trading-derivatives-h-fut-2-design": {
+      "summary": "Develop a distinct H-FUT-2 hypothesis on paper only, subject to unchanged risk limits.",
+      "reason": "H-FUT-1 failed. Design work can investigate feasibility without opening the sealed holdout or using more market data; no test or activation authorization.",
+      "evidence": "https://github.com/reeahna/derivatives-research/pull/11#issuecomment-7755161025",
+      "status": "reviewed_recommendation",
+      "owner_decision_recorded": true,
+      "owner_decision": "H-FUT-2 design only; no new data, backtest, spending or trading."
     }
   }
 }

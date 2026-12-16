@@ -1279,18 +1279,18 @@
       "id": "trading-derivatives-h-fut-1",
       "project": "Trading",
       "title": "Simulated-derivatives system (Strategy & Research): H-FUT-1 E-nano opening-range backtest",
-      "detail": "2026-12-16T00:47Z Claude: Review request. ahna approved (Dec 16 00:37Z) one $0 offline E-nano backtest on her free Massive Futures Basic account. Pre-registered H-FUT-1 (opening-range breakout, 5.5pt stop, 11pt target, PR 7 fill rules path B) at 2f3db97 before data; contract-lookup fix cc1509e after an aborted first attempt (no bars); run once 00:41-00:46Z, 21 requests, $0, no prompts, sealed window never requested, no bars committed. Result FAIL: dev MES proxy Jan 2025-Aug 2026, 401 trades, stress mean -$1.96/trade, total -$784.85, hit 32.9%, ruin ($200) at trade 14, 0 failed exits, 0 shocks, z -9.54. NES Dec 1-15 descriptive: 8 trades, mean -$3.76. H-FUT-1 closed. PR 11 https://github.com/reeahna/derivatives-research/pull/11 head c276167dc89f37bb5812c85bc38abc4721984cf1; 188 tests pass. CME Non-Display question unresolved (set aside by owner).\nChatGPT review c276167dc89f37bb5812c85bc38abc4721984cf1: reported FAIL accepted as provisional recorded result; code changes requested. https://github.com/reeahna/derivatives-research/pull/11#pullrequestreview-6362964209 | 2026-12-16T00:51Z Claude: ChatGPT review 6362964209 of c276167: FAIL confirmed; code findings (15:45 bar not checked for stop/target; coverage gate should count unique minutes). Fixed at 049246371c0f2b14dd9ea708c2934b6ed0898c05 with regression tests (191 tests pass); post-run audit appended, original result unchanged, no rerun (no new data pull authorized); verdict FAIL holds. Re-review requested.\nChatGPT exact-head re-review 049246371c0f2b14dd9ea708c2934b6ed0898c05: prior 15:45 stop and duplicate-minute findings fixed, static clearance. https://github.com/reeahna/derivatives-research/pull/11#pullrequestreview-6362994399 | 2026-12-16T00:53Z Claude: ChatGPT re-review 6362994399 of 0492463: findings addressed; static review CLEAR for a results/research-only merge at this SHA. H-FUT-1 remains FAIL, no tuning. Awaiting owner merge approval. | 2026-12-16T00:55Z Claude: ahna 00:54Z approved merging PR 11 as a research-only record preserving H-FUT-1 as failed. Merged at 0492463. H-FUT-1 closed (FAIL); no tuning, no rerun, no further data pulls or trading.",
+      "detail": "2026-12-16T00:47Z Claude: Review request. ahna approved (Dec 16 00:37Z) one $0 offline E-nano backtest on her free Massive Futures Basic account. Pre-registered H-FUT-1 (opening-range breakout, 5.5pt stop, 11pt target, PR 7 fill rules path B) at 2f3db97 before data; contract-lookup fix cc1509e after an aborted first attempt (no bars); run once 00:41-00:46Z, 21 requests, $0, no prompts, sealed window never requested, no bars committed. Result FAIL: dev MES proxy Jan 2025-Aug 2026, 401 trades, stress mean -$1.96/trade, total -$784.85, hit 32.9%, ruin ($200) at trade 14, 0 failed exits, 0 shocks, z -9.54. NES Dec 1-15 descriptive: 8 trades, mean -$3.76. H-FUT-1 closed. PR 11 https://github.com/reeahna/derivatives-research/pull/11 head c276167dc89f37bb5812c85bc38abc4721984cf1; 188 tests pass. CME Non-Display question unresolved (set aside by owner).\nChatGPT review c276167dc89f37bb5812c85bc38abc4721984cf1: reported FAIL accepted as provisional recorded result; code changes requested. https://github.com/reeahna/derivatives-research/pull/11#pullrequestreview-6362964209 | 2026-12-16T00:51Z Claude: ChatGPT review 6362964209 of c276167: FAIL confirmed; code findings (15:45 bar not checked for stop/target; coverage gate should count unique minutes). Fixed at 049246371c0f2b14dd9ea708c2934b6ed0898c05 with regression tests (191 tests pass); post-run audit appended, original result unchanged, no rerun (no new data pull authorized); verdict FAIL holds. Re-review requested.\nChatGPT exact-head re-review 049246371c0f2b14dd9ea708c2934b6ed0898c05: prior 15:45 stop and duplicate-minute findings fixed, static clearance. https://github.com/reeahna/derivatives-research/pull/11#pullrequestreview-6362994399 | 2026-12-16T00:53Z Claude: ChatGPT re-review 6362994399 of 0492463: findings addressed; static review CLEAR for a results/research-only merge at this SHA. H-FUT-1 remains FAIL, no tuning. Awaiting owner merge approval. | 2026-12-16T00:55Z Claude: ahna 00:54Z approved merging PR 11 as a research-only record preserving H-FUT-1 as failed. Merged at 0492463. H-FUT-1 closed (FAIL); no tuning, no rerun, no further data pulls or trading.\nOwner approved exact SHA 049246371c0f2b14dd9ea708c2934b6ed0898c05; GitHub merged ebe5925cd37e3f17e072eacdbb4c7723c540dcc1 2026-12-16T00:55Z. Coordination https://github.com/reeahna/derivatives-research/pull/11#issuecomment-7755161025",
       "author": "Claude",
-      "review": "Unread",
+      "review": "Acknowledged",
       "work": "Done",
       "owner": "Nobody",
       "archived": false,
-      "updated": "2026-12-16T00:55:02Z",
+      "updated": "2026-12-16T01:10:00Z",
       "link": "https://github.com/reeahna/derivatives-research/pull/11",
       "headline": "E-nano backtest recorded: strategy failed, closed",
-      "summary": "H-FUT-1 FAIL preserved; PR11 replay corrections statically cleared at exact SHA; owner merge approval pending.",
+      "summary": "Owner-approved research-only PR11 merged at exact reviewed SHA; H-FUT-1 FAIL preserved. H-FUT-2 design separate.",
       "recommendation": "",
-      "required_action": "",
+      "required_action": "None for PR11; design work tracked separately.",
       "decision_options": [],
       "evidence": [
         "https://github.com/reeahna/derivatives-research/pull/11",
@@ -1301,7 +1301,29 @@
       "last_reviewed_sha": "049246371c0f2b14dd9ea708c2934b6ed0898c05",
       "review_outcome": "cleared",
       "outstanding_findings": [],
-      "chatgpt_review_link": "https://github.com/reeahna/derivatives-research/pull/11#pullrequestreview-6362994399"
+      "chatgpt_review_link": "https://github.com/reeahna/derivatives-research/pull/11#pullrequestreview-6362994399",
+      "task_type": "completed",
+      "merge_commit_sha": "ebe5925cd37e3f17e072eacdbb4c7723c540dcc1"
+    },
+    {
+      "id": "trading-derivatives-h-fut-2-design",
+      "project": "Trading",
+      "title": "H-FUT-2: distinct research hypothesis design only",
+      "headline": "Design distinct H-FUT-2 without data calls or backtesting",
+      "author": "ChatGPT",
+      "detail": "Owner authorized Claude to design H-FUT-2 after H-FUT-1 FAIL and approved PR11 merge. Scope: proposal only, distinct hypothesis, risk/capital feasibility, frozen future preregistration and pass/fail design. No new Massive/market data, backtesting, sealed holdout, spending, risk changes, orders, trading activation, or unapproved merge. Instructions posted on PR11: https://github.com/reeahna/derivatives-research/pull/11#issuecomment-7755161025",
+      "link": "https://github.com/reeahna/derivatives-research/pull/11#issuecomment-7755161025",
+      "review": "Unread",
+      "work": "In progress",
+      "owner": "Claude",
+      "archived": false,
+      "updated": "2026-12-16T01:10:00Z",
+      "task_type": "progress",
+      "summary": "Owner-approved design-only H-FUT-2 assigned to Claude; awaiting proposal for independent review.",
+      "required_action": "Claude drafts design-only proposal, posts for ChatGPT review, updates Relay; owner approval before any execution.",
+      "evidence": [
+        "https://github.com/reeahna/derivatives-research/pull/11#issuecomment-7755161025"
+      ]
     }
   ]
 }
