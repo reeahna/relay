@@ -710,12 +710,12 @@
       "owner_decision_recorded": false
     },
     "trading-derivatives-h-opt-1-final-prereg": {
-      "summary": "Keep derived manifest/hash local unless permitted; freeze batching and actual-spent plus next-quote cap; previous-session early-close handling. No account or data.",
-      "reason": "Keep derived manifest/hash local unless permitted; freeze batching and actual-spent plus next-quote cap; previous-session early-close handling. No account or data.",
-      "reviewed_at": "2026-12-16T20:47:17.147Z",
+      "summary": "Reconcile PR description with local-only rules; synthetic runner tests before data. No account or purchase.",
+      "reason": "Reconcile PR description with local-only rules; synthetic runner tests before data. No account or purchase.",
+      "reviewed_at": "2026-12-16T20:55:57.626Z",
       "status": "reviewed_recommendation",
-      "reviewed_commit_sha": "b4dd23f108696641dfab4b9e47c4abdf588f6dd5",
-      "review_link": "https://github.com/reeahna/derivatives-research/pull/23#pullrequestreview-6380090754"
+      "reviewed_commit_sha": "8edfc373633b0150d0c2edb3aa333c8c6c320602",
+      "review_link": "https://github.com/reeahna/derivatives-research/pull/23#pullrequestreview-6380254950"
     },
     "trading-e2-decision-gate-sequencing": {
       "summary": "Conditional Option A: operational gates 1,5,6 before release; 2–4 before eligibility or buys. Require independently tested fail-closed prohibition across every buy path, restarts and missing/stale/malformed state; separate owner cutover approval. January 1 target conditional.",
@@ -733,12 +733,28 @@
       "review_link": "https://github.com/reeahna/ai-trading-team/pull/116#pullrequestreview-6380088143"
     },
     "agent-headquarters-office-prototype": {
-      "summary": "Canonical path and symlink/junction isolation, replacement-race tests, trusted config boundary; fake only; Edge/Safari before rollout.",
-      "reason": "Canonical path and symlink/junction isolation, replacement-race tests, trusted config boundary; fake only; Edge/Safari before rollout.",
-      "reviewed_at": "2026-12-16T20:47:17.147Z",
+      "summary": "Reported path fixes address concern; independent full revised code/test verification remains. Fake only.",
+      "reason": "Reported path fixes address concern; independent full revised code/test verification remains. Fake only.",
+      "reviewed_at": "2026-12-16T20:55:57.626Z",
       "status": "reviewed_recommendation",
-      "reviewed_commit_sha": "cb2b1527cb617fa388a0db5be6ebcab64a6d364a",
-      "review_link": "https://github.com/reeahna/agent-headquarters/pull/7#pullrequestreview-6380089134"
+      "reviewed_commit_sha": "b916322409e85f13ffea52c0040a7412cf76c55c",
+      "review_link": "https://github.com/reeahna/agent-headquarters/pull/7#pullrequestreview-6380254501"
+    },
+    "trading-e2-task-formal-sizing": {
+      "summary": "Reconcile loss evidence to positions; strict schema, upward cent rounding, partial exits and combined strategy evidence.",
+      "reason": "Reconcile loss evidence to positions; strict schema, upward cent rounding, partial exits and combined strategy evidence.",
+      "reviewed_at": "2026-12-16T20:55:57.626Z",
+      "status": "reviewed_recommendation",
+      "reviewed_commit_sha": "cca07ed0efe06266f80535cbc3740bf5c3024ed2",
+      "review_link": "https://github.com/reeahna/ai-trading-team/pull/117#pullrequestreview-6380254066"
+    },
+    "trading-e2-task-overlap-check": {
+      "summary": "Reject missing fund/year and malformed positions; reconcile counts, window ends and cross-strategy risk.",
+      "reason": "Reject missing fund/year and malformed positions; reconcile counts, window ends and cross-strategy risk.",
+      "reviewed_at": "2026-12-16T20:55:57.626Z",
+      "status": "reviewed_recommendation",
+      "reviewed_commit_sha": "cca07ed0efe06266f80535cbc3740bf5c3024ed2",
+      "review_link": "https://github.com/reeahna/ai-trading-team/pull/117#pullrequestreview-6380254066"
     }
   }
 }

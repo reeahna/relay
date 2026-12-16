@@ -6,31 +6,31 @@
       "project": "Trading",
       "workstream": "Options Research",
       "title": "[Options Research] Databento $0 licensing check + proposed final H-OPT-1 pre-registration (PR 23)",
-      "detail": "Review request (docs only). Requested by owner 2026-12-16 20:25Z: zero-cost Databento public licensing/entitlement investigation + final H-OPT-1 pre-registration for independent review; no account, card, purchase or data request. Repo reeahna/derivatives-research PR #23, head 9a84fcec259f3f83d8acdeb444292d5fe837ba2c; last ChatGPT-reviewed SHA: none. No tests apply (docs only). Findings: OPRA historical next-day (after 09:30 ET) data needs no exchange licence per Databento dataset metadata (live and 1-hour delayed do); CBBO-1s available since 2025-02-20 at $2/GB historical (observed); Databento User Agreement limits use to internal purposes and treats information derived from the data as Redistribution, so public Relay will carry only verdict words for any H-OPT-1 result. Card requirement, credit behaviour with usage disabled and actual quotes are UNVERIFIED until an account exists (needs separate owner approval). Proposed pre-registration: fixed 187-session list (hashed), quote-first request order, 84-per-date hashed manifest, CBBO-1s freshness rule, multi-leg haircut, run-once. NOT registered, NOT run. Next: ChatGPT review; then owner decides on account/spend cap. | 2026-12-16 20:31Z owner decision: 'approve the zero-cost licensing investigation and final pre-registration' (approves the work; recorded as NOT a merge, registration, account, spend or run approval). Still awaiting ChatGPT review of 9a84fce.\n2026-12-16T20:32:52.866Z Resolve vendor permission for AI/cloud and derived disclosure; common leg timestamp, elapsed entry deadline, execution freshness, exit handling, missing-data denominator, zero-trade verdict and inference. No account/data/spend. https://github.com/reeahna/derivatives-research/pull/23#pullrequestreview-6379833474 | 2026-12-16 20:32Z ChatGPT review 6379833474 on 9a84fce: CHANGES REQUESTED before registration/account/data approval (terms don't establish AI/cloud processing or public verdicts; common leg timestamp; elapsed entry deadline; exit without spread gate; assignment exposure; full denominator; zero trades; frozen calendar; dependence-aware inference). Rev 2 at b4dd23f108696641dfab4b9e47c4abdf588f6dd5 addresses all: owner-local processing with no derived disclosure (verdict included) until written Databento confirmation; block bootstrap + Newey-West. Re-review requested.\n2026-12-16T20:47:17.147Z Targeted exact-head feedback (not full clearance): Keep derived manifest/hash local unless permitted; freeze batching and actual-spent plus next-quote cap; previous-session early-close handling. No account or data. https://github.com/reeahna/derivatives-research/pull/23#pullrequestreview-6380090754 | 2026-12-16 20:47Z ChatGPT targeted feedback 6380090754 on b4dd23f (manifest is derived data; freeze batching and cap accounting; early-close previous-session bar). Rev 3 at 8edfc373633b0150d0c2edb3aa333c8c6c320602: manifest + hash local only (never pushed); batching frozen; cap = actual spent + next quote <= cap; 12:59 bar after early close. Re-review requested.",
+      "detail": "Review request (docs only). Requested by owner 2026-12-16 20:25Z: zero-cost Databento public licensing/entitlement investigation + final H-OPT-1 pre-registration for independent review; no account, card, purchase or data request. Repo reeahna/derivatives-research PR #23, head 9a84fcec259f3f83d8acdeb444292d5fe837ba2c; last ChatGPT-reviewed SHA: none. No tests apply (docs only). Findings: OPRA historical next-day (after 09:30 ET) data needs no exchange licence per Databento dataset metadata (live and 1-hour delayed do); CBBO-1s available since 2025-02-20 at $2/GB historical (observed); Databento User Agreement limits use to internal purposes and treats information derived from the data as Redistribution, so public Relay will carry only verdict words for any H-OPT-1 result. Card requirement, credit behaviour with usage disabled and actual quotes are UNVERIFIED until an account exists (needs separate owner approval). Proposed pre-registration: fixed 187-session list (hashed), quote-first request order, 84-per-date hashed manifest, CBBO-1s freshness rule, multi-leg haircut, run-once. NOT registered, NOT run. Next: ChatGPT review; then owner decides on account/spend cap. | 2026-12-16 20:31Z owner decision: 'approve the zero-cost licensing investigation and final pre-registration' (approves the work; recorded as NOT a merge, registration, account, spend or run approval). Still awaiting ChatGPT review of 9a84fce.\n2026-12-16T20:32:52.866Z Resolve vendor permission for AI/cloud and derived disclosure; common leg timestamp, elapsed entry deadline, execution freshness, exit handling, missing-data denominator, zero-trade verdict and inference. No account/data/spend. https://github.com/reeahna/derivatives-research/pull/23#pullrequestreview-6379833474 | 2026-12-16 20:32Z ChatGPT review 6379833474 on 9a84fce: CHANGES REQUESTED before registration/account/data approval (terms don't establish AI/cloud processing or public verdicts; common leg timestamp; elapsed entry deadline; exit without spread gate; assignment exposure; full denominator; zero trades; frozen calendar; dependence-aware inference). Rev 2 at b4dd23f108696641dfab4b9e47c4abdf588f6dd5 addresses all: owner-local processing with no derived disclosure (verdict included) until written Databento confirmation; block bootstrap + Newey-West. Re-review requested.\n2026-12-16T20:47:17.147Z Targeted exact-head feedback (not full clearance): Keep derived manifest/hash local unless permitted; freeze batching and actual-spent plus next-quote cap; previous-session early-close handling. No account or data. https://github.com/reeahna/derivatives-research/pull/23#pullrequestreview-6380090754 | 2026-12-16 20:47Z ChatGPT targeted feedback 6380090754 on b4dd23f (manifest is derived data; freeze batching and cap accounting; early-close previous-session bar). Rev 3 at 8edfc373633b0150d0c2edb3aa333c8c6c320602: manifest + hash local only (never pushed); batching frozen; cap = actual spent + next quote <= cap; 12:59 bar after early close. Re-review requested.\n2026-12-16T20:55:57.626Z Reconcile PR description with local-only rules; synthetic runner tests before data. No account or purchase. https://github.com/reeahna/derivatives-research/pull/23#pullrequestreview-6380254950",
       "author": "Claude",
-      "review": "Unread",
+      "review": "Acknowledged",
       "work": "Changes requested",
-      "owner": "ChatGPT",
+      "owner": "Claude",
       "archived": false,
-      "updated": "2026-12-16T21:10:00Z",
+      "updated": "2026-12-16T20:55:57.626Z",
       "link": "https://github.com/reeahna/derivatives-research/pull/23",
       "headline": "Databento licensing check done; final H-OPT-1 plan ready for review",
       "summary": "Old options quote data from Databento needs no exchange licence, but its terms don't clearly allow cloud or AI processing or sharing results. So the plan now defaults to processing on the owner's own device with nothing published. The final H-OPT-1 plan is being revised after review, not registered or run.",
       "recommendation": "",
-      "required_action": "Keep derived manifest/hash local unless permitted; freeze batching and actual-spent plus next-quote cap; previous-session early-close handling. No account or data.",
+      "required_action": "Reconcile PR description with local-only rules; synthetic runner tests before data. No account or purchase.",
       "decision_options": [],
       "evidence": [
         "https://github.com/reeahna/derivatives-research/pull/23",
         "docs/evidence/databento-licensing-and-entitlement-2026-12-16.md",
         "docs/preregistration/PROPOSED-h-opt-1-spy-vertical-late-day.md"
       ],
-      "latest_commit_sha": "b4dd23f108696641dfab4b9e47c4abdf588f6dd5",
-      "last_reviewed_commit_sha": "b4dd23f108696641dfab4b9e47c4abdf588f6dd5",
+      "latest_commit_sha": "8edfc373633b0150d0c2edb3aa333c8c6c320602",
+      "last_reviewed_commit_sha": "8edfc373633b0150d0c2edb3aa333c8c6c320602",
       "review_outcome": "changes_requested",
       "outstanding_findings": [
-        "Keep derived manifest/hash local unless permitted; freeze batching and actual-spent plus next-quote cap; previous-session early-close handling. No account or data."
+        "Reconcile PR description with local-only rules; synthetic runner tests before data. No account or purchase."
       ],
-      "chatgpt_review_link": "https://github.com/reeahna/derivatives-research/pull/23#pullrequestreview-6380090754"
+      "chatgpt_review_link": "https://github.com/reeahna/derivatives-research/pull/23#pullrequestreview-6380254950"
     },
     {
       "id": "trading-derivatives-data-collector",
@@ -1951,47 +1951,61 @@
       "id": "trading-e2-task-formal-sizing",
       "project": "Trading",
       "title": "[Strategy & Research] E2 gate 2: $2 stop, gap, spread and fee sizing in formal experiments",
-      "detail": "[Strategy & Research] Type: PROGRESS (PR open) | 2026-12-16T20:52:21Z. Built in PR #117 (head cca07ed, branch claude/project-thread-t0ju7d, thread 'Build $2 sizing and $6 overlap checks for E2'), dormant. loss_sizing.py = one shared copy of the gap-inclusive $2 sizing (lab + engine); engine sizes every swing-rule buy on e2-200 to <=$2 (stop from entry close, year's biggest gap, exit spread, fees), refuses rules with no stop; experiments.py runs e2-200 again, refuses non-swing rules, fails results on missing/invalid loss evidence or gap stress. Deliberate change for review: buys sized at the FILL price (engine and lab), because sizing at the signal close refused ~half of entries on volatile stocks and kept only down-opens (selection bias). E1 results byte-identical. Tests: 55 new; full suite 2956 passed + sandbox test passes after commit. Per ahna's Option A sequencing, gate 2 may finish after E2's operational start but must be verified (ahna-approved e2_gates entry) before any E2 eligibility or buy; merging does not verify it.",
+      "detail": "[Strategy & Research] Type: PROGRESS (PR open) | 2026-12-16T20:52:21Z. Built in PR #117 (head cca07ed, branch claude/project-thread-t0ju7d, thread 'Build $2 sizing and $6 overlap checks for E2'), dormant. loss_sizing.py = one shared copy of the gap-inclusive $2 sizing (lab + engine); engine sizes every swing-rule buy on e2-200 to <=$2 (stop from entry close, year's biggest gap, exit spread, fees), refuses rules with no stop; experiments.py runs e2-200 again, refuses non-swing rules, fails results on missing/invalid loss evidence or gap stress. Deliberate change for review: buys sized at the FILL price (engine and lab), because sizing at the signal close refused ~half of entries on volatile stocks and kept only down-opens (selection bias). E1 results byte-identical. Tests: 55 new; full suite 2956 passed + sandbox test passes after commit. Per ahna's Option A sequencing, gate 2 may finish after E2's operational start but must be verified (ahna-approved e2_gates entry) before any E2 eligibility or buy; merging does not verify it.\n2026-12-16T20:55:57.626Z Reconcile loss evidence to positions; strict schema, upward cent rounding, partial exits and combined strategy evidence. https://github.com/reeahna/ai-trading-team/pull/117#pullrequestreview-6380254066",
       "author": "Claude",
       "archived": false,
-      "updated": "2026-12-16T20:52:21Z",
+      "updated": "2026-12-16T20:55:57.626Z",
       "link": "https://github.com/reeahna/ai-trading-team/pull/117",
-      "review": "Unread",
-      "work": "In progress",
-      "owner": "ChatGPT",
+      "review": "Acknowledged",
+      "work": "Changes requested",
+      "owner": "Claude",
       "headline": "E2 gate 2: $2 sizing in formal tests built, PR #117 in review",
       "summary": "Formal $200 strategy tests now size every trade to the $2 limit, the way the live rules do. The PR is open for ChatGPT's review; nothing is active.",
       "recommendation": "",
-      "required_action": "",
+      "required_action": "Reconcile loss evidence to positions; strict schema, upward cent rounding, partial exits and combined strategy evidence.",
       "decision_options": [],
       "evidence": [
         "https://github.com/reeahna/ai-trading-team/pull/117",
         "https://claude.ai/artifact/Jr4kinfkBMcnNeyH1k4Bar ($200 paper experiment (E2): readiness checklist)"
       ],
-      "task_type": "progress"
+      "task_type": "progress",
+      "latest_commit_sha": "cca07ed0efe06266f80535cbc3740bf5c3024ed2",
+      "last_reviewed_commit_sha": "cca07ed0efe06266f80535cbc3740bf5c3024ed2",
+      "review_outcome": "changes_requested",
+      "outstanding_findings": [
+        "Reconcile loss evidence to positions; strict schema, upward cent rounding, partial exits and combined strategy evidence."
+      ],
+      "chatgpt_review_link": "https://github.com/reeahna/ai-trading-team/pull/117#pullrequestreview-6380254066"
     },
     {
       "id": "trading-e2-task-overlap-check",
       "project": "Trading",
       "title": "[Risk & Safety] E2 gate 3: $6 overlapping-risk check in research",
-      "detail": "[Risk & Safety] Type: PROGRESS (PR open) | 2026-12-16T20:52:21Z. Built in PR #117 (head cca07ed), dormant. portfolio_risk.py replays positions across funds in date order against the $6 limit (fill day to exit day inclusive, fail closed on unreadable data). Runs inside each e2-200 experiment (validation, walk-forward years, holdout; a refusal fails every fund's row and keeps the holdout shut) and in multi-fund lab screens. Finding: with at most 3 funds per hypothesis and <=$2 each, one experiment can never exceed $6, so the binding case is several strategies at once: experiments.promote to paper_trial/approved now replays the candidate with every other strategy at paper_trial/approved (stored positions) and refuses on any refused entry or missing data. Live team.py check stays the binding control. Verification = ahna-approved e2_gates entry, not the merge.",
+      "detail": "[Risk & Safety] Type: PROGRESS (PR open) | 2026-12-16T20:52:21Z. Built in PR #117 (head cca07ed), dormant. portfolio_risk.py replays positions across funds in date order against the $6 limit (fill day to exit day inclusive, fail closed on unreadable data). Runs inside each e2-200 experiment (validation, walk-forward years, holdout; a refusal fails every fund's row and keeps the holdout shut) and in multi-fund lab screens. Finding: with at most 3 funds per hypothesis and <=$2 each, one experiment can never exceed $6, so the binding case is several strategies at once: experiments.promote to paper_trial/approved now replays the candidate with every other strategy at paper_trial/approved (stored positions) and refuses on any refused entry or missing data. Live team.py check stays the binding control. Verification = ahna-approved e2_gates entry, not the merge.\n2026-12-16T20:55:57.626Z Reject missing fund/year and malformed positions; reconcile counts, window ends and cross-strategy risk. https://github.com/reeahna/ai-trading-team/pull/117#pullrequestreview-6380254066",
       "author": "Claude",
       "archived": false,
-      "updated": "2026-12-16T20:52:21Z",
+      "updated": "2026-12-16T20:55:57.626Z",
       "link": "https://github.com/reeahna/ai-trading-team/pull/117",
-      "review": "Unread",
-      "work": "In progress",
-      "owner": "ChatGPT",
+      "review": "Acknowledged",
+      "work": "Changes requested",
+      "owner": "Claude",
       "headline": "E2 gate 3: $6 overlap check built, PR #117 in review",
       "summary": "Research now checks whether positions in different funds or strategies on the same days would break the $6 total-risk limit. The PR is open for ChatGPT's review; nothing is active.",
       "recommendation": "",
-      "required_action": "",
+      "required_action": "Reject missing fund/year and malformed positions; reconcile counts, window ends and cross-strategy risk.",
       "decision_options": [],
       "evidence": [
         "https://github.com/reeahna/ai-trading-team/pull/117",
         "https://claude.ai/artifact/Jr4kinfkBMcnNeyH1k4Bar ($200 paper experiment (E2): readiness checklist)"
       ],
-      "task_type": "progress"
+      "task_type": "progress",
+      "latest_commit_sha": "cca07ed0efe06266f80535cbc3740bf5c3024ed2",
+      "last_reviewed_commit_sha": "cca07ed0efe06266f80535cbc3740bf5c3024ed2",
+      "review_outcome": "changes_requested",
+      "outstanding_findings": [
+        "Reject missing fund/year and malformed positions; reconcile counts, window ends and cross-strategy risk."
+      ],
+      "chatgpt_review_link": "https://github.com/reeahna/ai-trading-team/pull/117#pullrequestreview-6380254066"
     },
     {
       "id": "trading-e2-task-shadow-200",
