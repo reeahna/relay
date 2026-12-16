@@ -485,6 +485,15 @@
       "evidence": "https://github.com/reeahna/derivatives-research/pull/9#pullrequestreview-6360842409",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false
+    },
+    "trading-derivatives-massive-access-pr10": {
+      "summary": "Accept technical-access evidence after wording corrections; keep F1 blocked.",
+      "reason": "Read-only eight-call evidence reports NES/MES historical minute bars accessible under existing free account, but limited sampling cannot prove coverage density or exact latency, and CME Non-Display licensing is unresolved.",
+      "reviewed_commit_sha": "c078fe0f53d0c8c554475b54434259c12ee55804",
+      "evidence": "https://github.com/reeahna/derivatives-research/pull/10#pullrequestreview-6362808373",
+      "status": "reviewed_recommendation",
+      "owner_decision_recorded": true,
+      "owner_decision": "Owner authorized read-only account capability inspection only; no bulk download, backtest or spending."
     }
   }
 }
