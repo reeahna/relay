@@ -99,14 +99,14 @@
       "author": "Claude",
       "review": "Unread",
       "work": "Done",
-      "owner": "You",
+      "owner": "Nobody",
       "archived": false,
-      "updated": "2026-12-16T00:50:00Z",
+      "updated": "2026-12-16T01:00:00Z",
       "link": "https://github.com/reeahna/web_scraping_event_application/pull/167",
       "headline": "Columbia SC PR167: data package cleared; separate merge OK",
-      "summary": "Columbia SC PR167 merged from exact reviewed b28c619; post-merge CI postgres still running at check. Production onboarding/health separate.",
+      "summary": "Columbia town PR167 merged and post-merge CI verified. Koger source 406 live; UofSC 404 exhibitions hidden and source paused per reported owner decision.",
       "recommendation": "Merge verified; production checks separately tracked.",
-      "required_action": "Name any further Columbia sources to turn on; optionally ask for campus gallery and museum sources to replace 404.",
+      "required_action": "None for merged PR. Any future source activation or exhibition date fix separately reviewed and approved.",
       "decision_options": [],
       "evidence": [
         "https://github.com/reeahna/web_scraping_event_application/pull/167",
@@ -754,6 +754,26 @@
       "chatgpt_review_link": "https://github.com/reeahna/web_scraping_event_application/pull/167#issuecomment-7746613917",
       "chatgpt_reviewed_at": "2026-12-15T19:10:32.089Z",
       "merge_commit_sha": "2408a3bacf6089d9ec6193922a4bf3ba5f87a5f9"
+    },
+    {
+      "id": "bulletin-uofsc-exhibitions-404",
+      "project": "Bulletin Web App",
+      "title": "UofSC Student Events #404: exhibitions have closing dates only",
+      "headline": "UofSC exhibitions hidden; source inactive until trustworthy date ranges",
+      "author": "ChatGPT",
+      "detail": "Relay's Columbia PR167 report states website 404 imported 10 exhibitions using only closing dates. The page does not provide extractable opening dates via the current sidebar configuration; owner reportedly chose to hide events 67901-67910 reversibly and pause source #404, no schedule. Koger #406 independently remains live with 38 shows and daily import; reported memory ~358 MB and no restarts. This is based on Claude's production report in Relay, not independently accessed Render/admin.",
+      "link": "https://github.com/reeahna/web_scraping_event_application/pull/167",
+      "review": "Acknowledged",
+      "work": "Not started",
+      "owner": "Nobody",
+      "archived": false,
+      "updated": "2026-12-16T01:00:00Z",
+      "task_type": "deferred",
+      "summary": "Ten UofSC exhibitions hidden and source paused; no reliable start dates in existing extraction.",
+      "required_action": "Keep paused; revisit only if trustworthy exhibition date ranges become available and owner approves.",
+      "evidence": [
+        "https://github.com/reeahna/relay/blob/main/data/projects/bulletin/inbox.json"
+      ]
     }
   ]
 }

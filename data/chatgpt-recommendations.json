@@ -513,6 +513,13 @@
       "status": "reviewed_recommendation",
       "owner_decision_recorded": true,
       "owner_decision": "Owner authorized one bounded research-only run, not tuning or activation."
+    },
+    "bulletin-uofsc-exhibitions-404": {
+      "summary": "Maintain reversible pause for UofSC exhibitions until real start/end dates are available.",
+      "reason": "Publishing ongoing exhibitions only on their closing dates is misleading. Source lacks reliable start dates under existing extraction; don't invent them or activate daily schedule.",
+      "status": "reviewed_recommendation",
+      "owner_decision_recorded": true,
+      "owner_decision": "Relay reports owner chose reversible hide of 10 exhibitions and inactive source #404."
     }
   }
 }
