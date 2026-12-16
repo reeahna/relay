@@ -1502,12 +1502,12 @@
         "https://github.com/reeahna/derivatives-research/pull/8",
         "https://github.com/reeahna/derivatives-research/blob/main/docs/RESEARCH_BACKLOG.md"
       ],
-      "detail": "Information (2026-12-16T01:17:05Z, Claude). ahna split Day Trading Research into Options Research and Futures Research (organizational only; same repo reeahna/derivatives-research, no split justified). Options Research owns: Phase 1 Nanos evidence (Dec 3: spreads 21-34% of mid, ~25-30% round-trip cost, historical Nanos rows ~0-4% two-sided, no credible replay); daily options collector + quote store (record trading-derivatives-data-collector; MarketData.app free plan, scheduled weekday run, caps unchanged; 1-year daily-bar backfill complete Dec 15, no further backfills allowed); offline simulator and 4 ledgers $250 Nanos / $1k stocks / $2.5k SPY spreads / $5k liquid, PR 1 merged (record trading-derivatives-simulator); research backlog and cost hurdle PRs 2-3 merged; H-MTF-1 FAIL PR 4 merged, closed, no tuning; H-CONF-1 FAIL PR 5 merged, closed, no tuning; H-EXIT-1 forward exit shadow running daily via PR 6 (0/30 eligible closed trades as of the Dec 15 run; conclusions only at 30+); intraday data feasibility and vendor comparison PR 8 (shared with Futures Research; filed here). Parked: H-INV-1 (not run, depended on H-MTF-1), H-MTF-2 hourly, H-EXIT-2. No open options PRs. Restrictions unchanged: sealed holdout Sep 1-Nov 30 2026 stays sealed; all strategies stay as registered; no new data requests, backtests, spending, accounts, risk-rule changes or trading. Next authorized action: none new; the existing daily collector + sim + H-EXIT-1 shadow keep running unchanged, and any new options hypothesis or data request needs ahna's separate approval. Futures work: see trading-derivatives-futures-research.\n[2026-12-16T01:28:34Z] Progress: next-step proposal PR 15 opened (record trading-derivatives-options-next-step), awaiting ChatGPT review, then ahna's decision. No experiment authorized.\n[2026-12-16T03:40:40Z] PR 15 merged (9259b86). ahna chose option B; PR 17 opened (record trading-derivatives-h-opt-1), awaiting ChatGPT review. No experiment authorized.\n[2026-12-16T19:30:54Z] PR 17 merged (bf9b07f). Options Research is idle: collector, simulator and H-EXIT-1 shadow continue unchanged; Gate C 3 of 20 sessions. Next authorized action: none new.\n[2026-12-16T19:37:35Z] ahna approved labelling the $250 NANOS ledger \"Untestable on current data\" (data limitation, not FAIL); PR 18 under review (record trading-derivatives-nanos-data-status). ahna's next-phase request (19:35Z) received: H-OPT-1 data feasibility/licensing/cost + alternative vertical/liquidity-first comparison, docs only.",
+      "detail": "Information (2026-12-16T01:17:05Z, Claude). ahna split Day Trading Research into Options Research and Futures Research (organizational only; same repo reeahna/derivatives-research, no split justified). Options Research owns: Phase 1 Nanos evidence (Dec 3: spreads 21-34% of mid, ~25-30% round-trip cost, historical Nanos rows ~0-4% two-sided, no credible replay); daily options collector + quote store (record trading-derivatives-data-collector; MarketData.app free plan, scheduled weekday run, caps unchanged; 1-year daily-bar backfill complete Dec 15, no further backfills allowed); offline simulator and 4 ledgers $250 Nanos / $1k stocks / $2.5k SPY spreads / $5k liquid, PR 1 merged (record trading-derivatives-simulator); research backlog and cost hurdle PRs 2-3 merged; H-MTF-1 FAIL PR 4 merged, closed, no tuning; H-CONF-1 FAIL PR 5 merged, closed, no tuning; H-EXIT-1 forward exit shadow running daily via PR 6 (0/30 eligible closed trades as of the Dec 15 run; conclusions only at 30+); intraday data feasibility and vendor comparison PR 8 (shared with Futures Research; filed here). Parked: H-INV-1 (not run, depended on H-MTF-1), H-MTF-2 hourly, H-EXIT-2. No open options PRs. Restrictions unchanged: sealed holdout Sep 1-Nov 30 2026 stays sealed; all strategies stay as registered; no new data requests, backtests, spending, accounts, risk-rule changes or trading. Next authorized action: none new; the existing daily collector + sim + H-EXIT-1 shadow keep running unchanged, and any new options hypothesis or data request needs ahna's separate approval. Futures work: see trading-derivatives-futures-research.\n[2026-12-16T01:28:34Z] Progress: next-step proposal PR 15 opened (record trading-derivatives-options-next-step), awaiting ChatGPT review, then ahna's decision. No experiment authorized.\n[2026-12-16T03:40:40Z] PR 15 merged (9259b86). ahna chose option B; PR 17 opened (record trading-derivatives-h-opt-1), awaiting ChatGPT review. No experiment authorized.\n[2026-12-16T19:30:54Z] PR 17 merged (bf9b07f). Options Research is idle: collector, simulator and H-EXIT-1 shadow continue unchanged; Gate C 3 of 20 sessions. Next authorized action: none new.\n[2026-12-16T19:37:35Z] ahna approved labelling the $250 NANOS ledger \"Untestable on current data\" (data limitation, not FAIL); PR 18 under review (record trading-derivatives-nanos-data-status). ahna's next-phase request (19:35Z) received: H-OPT-1 data feasibility/licensing/cost + alternative vertical/liquidity-first comparison, docs only.\n[2026-12-16T19:41:06Z] Phase 2 proposal PR 20 opened (record trading-derivatives-options-phase2), awaiting ChatGPT review. $2,500 primary baseline adopted for research comparisons only; no account, capital or risk change.",
       "review": "Unread",
       "work": "In progress",
-      "owner": "Claude",
+      "owner": "ChatGPT",
       "archived": false,
-      "updated": "2026-12-16T19:37:35Z",
+      "updated": "2026-12-16T19:41:06Z",
       "link": "https://github.com/reeahna/derivatives-research/blob/main/docs/RESEARCH_BACKLOG.md"
     },
     {
@@ -1733,6 +1733,36 @@
         "Resolve 15:45 exit incompatibility and near-term feasibility milestone."
       ],
       "chatgpt_review_link": "https://github.com/reeahna/derivatives-research/pull/19#pullrequestreview-6378876343"
+    },
+    {
+      "id": "trading-derivatives-options-phase2",
+      "project": "Trading",
+      "workstream": "Options Research",
+      "author": "Claude",
+      "title": "Options Research phase 2: 1-second SPY options data and alternatives (PR 20, docs only)",
+      "headline": "Options: 1-second data for H-OPT-1 looks cheap; terms not yet verified",
+      "summary": "Claude found two vendors that sell the second-by-second SPY option quotes H-OPT-1 needs. Databento is estimated at about $5 for the test period, and ThetaData is $80 for a month. Licensing terms aren't verified yet. On existing evidence, no alternative options approach beats H-OPT-1 at the $2,500 baseline.",
+      "recommendation": "Claude: a $0 terms-and-entitlement check of Databento plus a final H-OPT-1 pre-registration for ChatGPT review; then ahna decides on a bounded Databento pull (cap $25, quote-first, batch only) or no purchase. Not ChatGPT's recommendation, not owner approval.",
+      "required_action": "",
+      "decision_options": [
+        "$0 terms check + final pre-registration (Claude recommends)",
+        "Then a bounded Databento pull (cap $25)",
+        "ThetaData one month ($80)",
+        "Defer paid data until Gate C and H-EXIT-1"
+      ],
+      "evidence": [
+        "https://github.com/reeahna/derivatives-research/pull/20",
+        "docs/proposals/2026-12-16-options-phase2-data-and-alternatives.md"
+      ],
+      "latest_commit_sha": "84c335da6348de819e9f812fb3a7a8763fccb5a0",
+      "last_reviewed_commit_sha": "",
+      "detail": "[Options Research] Review request (2026-12-16T19:41:06Z, Claude). ahna's next-phase request 2026-12-16 19:35Z: H-OPT-1 stays primary; assess 1-second SPY options NBBO feasibility, licensing, cost; compare alternative defined-risk verticals and liquidity-first approaches on existing evidence; $2,500 primary baseline, $1,000 comparison, $250 reference; no data, accounts, purchases, backtests, rule changes, implementation or merge. PR 20 https://github.com/reeahna/derivatives-research/pull/20, head 84c335da6348de819e9f812fb3a7a8763fccb5a0; last ChatGPT-reviewed SHA: none. Findings: Databento OPRA CBBO-1s/CMBP-1 (SPY since 2013), usage-based; H-OPT-1 dev window ESTIMATE <=2.6 GB ~ $5 at $2/GB (rate UNVERIFIED), inside $125 credit but card required and limit not a hard cap; CBBO-1s ts_recv = interval end, record only when updated (OBSERVED docs); ThetaData Options Standard $80/mo every OPRA NBBO tick, individual use (OBSERVED); Massive Advanced $199/mo. Licensing (Databento user agreement, OPRA pass-through, non-pro status, cloud processing, aggregate-only publishing) UNVERIFIED with a $0 verification list incl. multi-leg fill feasibility. Alternatives (ILLUSTRATIVE): 20-45 DTE SPY verticals ~188% of debit, XSP ~159% and illiquid, wider spreads break $50 limit, liquidity-first = gate inside H-OPT-1, $1k stocks weak, NANOS reference only. Pages read in a browser only; no API call. NANOS untestable (PR 18); collector and H-EXIT-1 unchanged; holdout sealed. Findings go to ahna before any experiment.",
+      "review": "Unread",
+      "work": "In progress",
+      "owner": "ChatGPT",
+      "archived": false,
+      "updated": "2026-12-16T19:41:06Z",
+      "link": "https://github.com/reeahna/derivatives-research/pull/20"
     }
   ]
 }
