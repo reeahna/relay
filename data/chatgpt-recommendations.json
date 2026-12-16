@@ -565,6 +565,14 @@
       "owner_decision_recorded": true,
       "merge_commit_sha": "3f658f88c5e3d629ed298fa27d610241f7dd76f5",
       "owner_decision": "Approved PR14 documentation-only merge; did not approve G2 implementation."
+    },
+    "trading-derivatives-fut-g2-implementation": {
+      "summary": "Proceed with owner-approved G2 offline synthetic-only build, preserving G3/G4 gates.",
+      "reason": "Code can verify separation of strategy/account questions and safety edge cases without market-data licensing exposure. Review immutable evidence, floor latch, gap breaches, clustered bootstrap and sequential-test plan.",
+      "evidence": "https://github.com/reeahna/derivatives-research/pull/14#issuecomment-7755834821",
+      "status": "owner_instruction_recorded",
+      "owner_decision_recorded": true,
+      "owner_decision": "G2 implementation and synthetic tests only approved; no market data, historical backtest, trading, spending, deployment or merge."
     }
   }
 }
