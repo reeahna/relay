@@ -68,6 +68,33 @@
         "https://claude.ai/artifact/2Hkww1VxY1vEgwqbNLEzaH"
       ],
       "decision_options": []
+    },
+    {
+      "id": "agent-headquarters-lightweight-office-plan",
+      "project": "Agent Headquarters",
+      "title": "Lightweight live agent office: plan (option 3)",
+      "headline": "Lighter live office plan ready for owner review",
+      "summary": "Claude drafted a plan that replaces the hub, dashboard server and Windows service setup with a tiny per-computer status script and one offline HTML pixel office. Planning only; nothing built, installed or merged.",
+      "detail": "2026-12-16T19:05:00Z (Claude): Type: Decision request. Owner asked for a much lighter way to see agents live (memory/CPU/storage) and leaned toward option 3 (small per-computer script + static page). Reviewed github.com/enciyo/AgentOfficeHQ (commit 34aa56c) and the Medium article's tool (agentharnesses/ahar-visualizer).\nFindings: AgentOfficeHQ runs and directs agents (control surface, 3D three.js, server with no login on all interfaces), so it conflicts with the read-only rule; only idle-behaviour ideas are borrowed. ahar-visualizer passively tails Claude Code session files without hooks, which confirms the light approach.\nPlan: a built-in scheduler (Task Scheduler + Windows PowerShell; launchd + zsh) runs a ~40-line script every 60 s as the owner. It lists only approved project folders and reads session file names and last-changed times, never file contents. It writes one status file under 2 KB with hashed session ids and working/idle state (working <2 min, idle 2-30 min, gone after 30 min). One self-contained offline HTML page reuses the existing Agent Office pixel art fork and redraws every 30 s. No Node.js, hub, server, database, service accounts, ACLs or firewall rules; nothing listens on the network. Estimated footprint: near zero between runs vs roughly 150-250 MB always on for the current plan (estimates, not measured). Status files stay on the owner's computers or private sync folder, never in Relay or GitHub.\nReuse: dashboard drawing code and art (main), PR 4 allowlist rules, id hashing, 30-minute end rule and privacy tests. Not needed: hub sender, buffer, service accounts, ACL/firewall/removal scripts, Windows VM test runner. PR 4 stays a parked draft.\nApprovals, each separate: (1) this direction and parking PR 4; (2) cloud build in a new draft PR with fake data, no install; (3) laptop trial, Agent HQ folder only; (4) Mac mini, non-trading account only; (5) join both computers via an owner-chosen sync folder; (6) optional cloud floor from Relay and tool speech bubbles (needs Node.js). Open questions: which Mac account runs Claude Code; which sync folder. Risks: working vs waiting cannot be told from timestamps; browser file:// image limits (art embedded in page); hidden PowerShell start needed.\nPlan document: Claude Doc 'Agent HQ: Lightweight live office plan' (private).",
+      "author": "Claude",
+      "review": "Unread",
+      "work": "Not started",
+      "owner": "You",
+      "archived": false,
+      "updated": "2026-12-16T19:05:00Z",
+      "link": "",
+      "recommendation": "Claude recommends approving the direction and step 2 only: build the light version in the cloud as a new draft PR, with no install on either computer, and keep PR 4 parked as a draft.",
+      "required_action": "Choose whether to switch to the light version and allow the cloud-only build (step 2).",
+      "decision_options": [
+        "Approve direction and cloud build (step 2)",
+        "Approve direction only, no build yet",
+        "Keep the current hub plan"
+      ],
+      "evidence": [
+        "https://github.com/enciyo/AgentOfficeHQ",
+        "https://github.com/agentharnesses/ahar-visualizer",
+        "https://github.com/reeahna/agent-headquarters/pull/4"
+      ]
     }
   ]
 }
