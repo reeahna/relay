@@ -192,13 +192,12 @@
       "evidence": "https://github.com/reeahna/web_scraping_event_application/pull/167"
     },
     "bulletin-pr-155": {
-      "summary": "The newer PR head was not the SHA previously recorded. Route current head b6d0a0a back to review after comparing current main and confirming CI; do not treat the previous head review as clearance.",
-      "reason": "The newer PR head was not the SHA previously recorded. Route current head b6d0a0a back to review after comparing current main and confirming CI; do not treat the previous head review as clearance.",
-      "reviewed_at": "2026-12-16T20:18:19.735Z",
+      "summary": "Populated Suggestions narrow portrait/landscape regression, internal table scroll, reachable controls, exact-head PostgreSQL and browser CI, current-main mergeability.",
+      "reason": "Populated Suggestions narrow portrait/landscape regression, internal table scroll, reachable controls, exact-head PostgreSQL and browser CI, current-main mergeability.",
+      "reviewed_at": "2026-12-16T20:47:17.147Z",
       "status": "reviewed_recommendation",
-      "reviewed_commit_sha": "b6d0a0a99bf3c724be84b0dd90cfabd5645daca4",
-      "review_link": "https://github.com/reeahna/web_scraping_event_application/pull/155#pullrequestreview-6379554275",
-      "owner_decision_recorded": false
+      "reviewed_commit_sha": "6d6f0671778c724f1f4a5484be7ba49403d2200c",
+      "review_link": "https://github.com/reeahna/web_scraping_event_application/pull/155#pullrequestreview-6380089941"
     },
     "bulletin-pr-156": {
       "summary": "Code review clear. Owner still needs to import the three sample .ics files in Google Calendar, Apple Calendar and Outlook; branch also needs current-main/CI reconciliation before merge.",
@@ -711,12 +710,12 @@
       "owner_decision_recorded": false
     },
     "trading-derivatives-h-opt-1-final-prereg": {
-      "summary": "Resolve vendor permission for AI/cloud and derived disclosure; common leg timestamp, elapsed entry deadline, execution freshness, exit handling, missing-data denominator, zero-trade verdict and inference. No account/data/spend.",
-      "reason": "Resolve vendor permission for AI/cloud and derived disclosure; common leg timestamp, elapsed entry deadline, execution freshness, exit handling, missing-data denominator, zero-trade verdict and inference. No account/data/spend.",
-      "reviewed_at": "2026-12-16T20:32:52.866Z",
+      "summary": "Keep derived manifest/hash local unless permitted; freeze batching and actual-spent plus next-quote cap; previous-session early-close handling. No account or data.",
+      "reason": "Keep derived manifest/hash local unless permitted; freeze batching and actual-spent plus next-quote cap; previous-session early-close handling. No account or data.",
+      "reviewed_at": "2026-12-16T20:47:17.147Z",
       "status": "reviewed_recommendation",
-      "reviewed_commit_sha": "9a84fcec259f3f83d8acdeb444292d5fe837ba2c",
-      "review_link": "https://github.com/reeahna/derivatives-research/pull/23#pullrequestreview-6379833474"
+      "reviewed_commit_sha": "b4dd23f108696641dfab4b9e47c4abdf588f6dd5",
+      "review_link": "https://github.com/reeahna/derivatives-research/pull/23#pullrequestreview-6380090754"
     },
     "trading-e2-decision-gate-sequencing": {
       "summary": "Conditional Option A: operational gates 1,5,6 before release; 2–4 before eligibility or buys. Require independently tested fail-closed prohibition across every buy path, restarts and missing/stale/malformed state; separate owner cutover approval. January 1 target conditional.",
@@ -724,6 +723,22 @@
       "reviewed_at": "2026-12-16T20:32:52.866Z",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false
+    },
+    "trading-pr-116": {
+      "summary": "Reject symlink paths; ownership-safe lock; preserve latch evidence and exclude incomplete runs; missing held-symbol bars and fee-inclusive floor/cash tests.",
+      "reason": "Reject symlink paths; ownership-safe lock; preserve latch evidence and exclude incomplete runs; missing held-symbol bars and fee-inclusive floor/cash tests.",
+      "reviewed_at": "2026-12-16T20:47:17.147Z",
+      "status": "reviewed_recommendation",
+      "reviewed_commit_sha": "e764708b1c20998426cd9de7010638a0afcb779d",
+      "review_link": "https://github.com/reeahna/ai-trading-team/pull/116#pullrequestreview-6380088143"
+    },
+    "agent-headquarters-office-prototype": {
+      "summary": "Canonical path and symlink/junction isolation, replacement-race tests, trusted config boundary; fake only; Edge/Safari before rollout.",
+      "reason": "Canonical path and symlink/junction isolation, replacement-race tests, trusted config boundary; fake only; Edge/Safari before rollout.",
+      "reviewed_at": "2026-12-16T20:47:17.147Z",
+      "status": "reviewed_recommendation",
+      "reviewed_commit_sha": "cb2b1527cb617fa388a0db5be6ebcab64a6d364a",
+      "review_link": "https://github.com/reeahna/agent-headquarters/pull/7#pullrequestreview-6380089134"
     }
   }
 }

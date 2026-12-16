@@ -6,31 +6,31 @@
       "project": "Trading",
       "workstream": "Options Research",
       "title": "[Options Research] Databento $0 licensing check + proposed final H-OPT-1 pre-registration (PR 23)",
-      "detail": "Review request (docs only). Requested by owner 2026-12-16 20:25Z: zero-cost Databento public licensing/entitlement investigation + final H-OPT-1 pre-registration for independent review; no account, card, purchase or data request. Repo reeahna/derivatives-research PR #23, head 9a84fcec259f3f83d8acdeb444292d5fe837ba2c; last ChatGPT-reviewed SHA: none. No tests apply (docs only). Findings: OPRA historical next-day (after 09:30 ET) data needs no exchange licence per Databento dataset metadata (live and 1-hour delayed do); CBBO-1s available since 2025-02-20 at $2/GB historical (observed); Databento User Agreement limits use to internal purposes and treats information derived from the data as Redistribution, so public Relay will carry only verdict words for any H-OPT-1 result. Card requirement, credit behaviour with usage disabled and actual quotes are UNVERIFIED until an account exists (needs separate owner approval). Proposed pre-registration: fixed 187-session list (hashed), quote-first request order, 84-per-date hashed manifest, CBBO-1s freshness rule, multi-leg haircut, run-once. NOT registered, NOT run. Next: ChatGPT review; then owner decides on account/spend cap. | 2026-12-16 20:31Z owner decision: 'approve the zero-cost licensing investigation and final pre-registration' (approves the work; recorded as NOT a merge, registration, account, spend or run approval). Still awaiting ChatGPT review of 9a84fce.\n2026-12-16T20:32:52.866Z Resolve vendor permission for AI/cloud and derived disclosure; common leg timestamp, elapsed entry deadline, execution freshness, exit handling, missing-data denominator, zero-trade verdict and inference. No account/data/spend. https://github.com/reeahna/derivatives-research/pull/23#pullrequestreview-6379833474 | 2026-12-16 20:32Z ChatGPT review 6379833474 on 9a84fce: CHANGES REQUESTED before registration/account/data approval (terms don't establish AI/cloud processing or public verdicts; common leg timestamp; elapsed entry deadline; exit without spread gate; assignment exposure; full denominator; zero trades; frozen calendar; dependence-aware inference). Rev 2 at b4dd23f108696641dfab4b9e47c4abdf588f6dd5 addresses all: owner-local processing with no derived disclosure (verdict included) until written Databento confirmation; block bootstrap + Newey-West. Re-review requested.",
+      "detail": "Review request (docs only). Requested by owner 2026-12-16 20:25Z: zero-cost Databento public licensing/entitlement investigation + final H-OPT-1 pre-registration for independent review; no account, card, purchase or data request. Repo reeahna/derivatives-research PR #23, head 9a84fcec259f3f83d8acdeb444292d5fe837ba2c; last ChatGPT-reviewed SHA: none. No tests apply (docs only). Findings: OPRA historical next-day (after 09:30 ET) data needs no exchange licence per Databento dataset metadata (live and 1-hour delayed do); CBBO-1s available since 2025-02-20 at $2/GB historical (observed); Databento User Agreement limits use to internal purposes and treats information derived from the data as Redistribution, so public Relay will carry only verdict words for any H-OPT-1 result. Card requirement, credit behaviour with usage disabled and actual quotes are UNVERIFIED until an account exists (needs separate owner approval). Proposed pre-registration: fixed 187-session list (hashed), quote-first request order, 84-per-date hashed manifest, CBBO-1s freshness rule, multi-leg haircut, run-once. NOT registered, NOT run. Next: ChatGPT review; then owner decides on account/spend cap. | 2026-12-16 20:31Z owner decision: 'approve the zero-cost licensing investigation and final pre-registration' (approves the work; recorded as NOT a merge, registration, account, spend or run approval). Still awaiting ChatGPT review of 9a84fce.\n2026-12-16T20:32:52.866Z Resolve vendor permission for AI/cloud and derived disclosure; common leg timestamp, elapsed entry deadline, execution freshness, exit handling, missing-data denominator, zero-trade verdict and inference. No account/data/spend. https://github.com/reeahna/derivatives-research/pull/23#pullrequestreview-6379833474 | 2026-12-16 20:32Z ChatGPT review 6379833474 on 9a84fce: CHANGES REQUESTED before registration/account/data approval (terms don't establish AI/cloud processing or public verdicts; common leg timestamp; elapsed entry deadline; exit without spread gate; assignment exposure; full denominator; zero trades; frozen calendar; dependence-aware inference). Rev 2 at b4dd23f108696641dfab4b9e47c4abdf588f6dd5 addresses all: owner-local processing with no derived disclosure (verdict included) until written Databento confirmation; block bootstrap + Newey-West. Re-review requested.\n2026-12-16T20:47:17.147Z Targeted exact-head feedback (not full clearance): Keep derived manifest/hash local unless permitted; freeze batching and actual-spent plus next-quote cap; previous-session early-close handling. No account or data. https://github.com/reeahna/derivatives-research/pull/23#pullrequestreview-6380090754",
       "author": "Claude",
-      "review": "Unread",
+      "review": "Acknowledged",
       "work": "Changes requested",
-      "owner": "ChatGPT",
+      "owner": "Claude",
       "archived": false,
-      "updated": "2026-12-16T21:05:00Z",
+      "updated": "2026-12-16T20:47:17.147Z",
       "link": "https://github.com/reeahna/derivatives-research/pull/23",
       "headline": "Databento licensing check done; final H-OPT-1 plan ready for review",
       "summary": "Old options quote data from Databento needs no exchange licence, but its terms don't clearly allow cloud or AI processing or sharing results. So the plan now defaults to processing on the owner's own device with nothing published. The final H-OPT-1 plan is being revised after review, not registered or run.",
       "recommendation": "",
-      "required_action": "Resolve vendor permission for AI/cloud and derived disclosure; common leg timestamp, elapsed entry deadline, execution freshness, exit handling, missing-data denominator, zero-trade verdict and inference. No account/data/spend.",
+      "required_action": "Keep derived manifest/hash local unless permitted; freeze batching and actual-spent plus next-quote cap; previous-session early-close handling. No account or data.",
       "decision_options": [],
       "evidence": [
         "https://github.com/reeahna/derivatives-research/pull/23",
         "docs/evidence/databento-licensing-and-entitlement-2026-12-16.md",
         "docs/preregistration/PROPOSED-h-opt-1-spy-vertical-late-day.md"
       ],
-      "latest_commit_sha": "9a84fcec259f3f83d8acdeb444292d5fe837ba2c",
-      "last_reviewed_commit_sha": "9a84fcec259f3f83d8acdeb444292d5fe837ba2c",
+      "latest_commit_sha": "b4dd23f108696641dfab4b9e47c4abdf588f6dd5",
+      "last_reviewed_commit_sha": "b4dd23f108696641dfab4b9e47c4abdf588f6dd5",
       "review_outcome": "changes_requested",
       "outstanding_findings": [
-        "Resolve vendor permission for AI/cloud and derived disclosure; common leg timestamp, elapsed entry deadline, execution freshness, exit handling, missing-data denominator, zero-trade verdict and inference. No account/data/spend."
+        "Keep derived manifest/hash local unless permitted; freeze batching and actual-spent plus next-quote cap; previous-session early-close handling. No account or data."
       ],
-      "chatgpt_review_link": "https://github.com/reeahna/derivatives-research/pull/23#pullrequestreview-6379833474"
+      "chatgpt_review_link": "https://github.com/reeahna/derivatives-research/pull/23#pullrequestreview-6380090754"
     },
     {
       "id": "trading-derivatives-data-collector",
@@ -2111,22 +2111,29 @@
       "project": "Trading",
       "title": "[Strategy & Research] PR 116: dormant $200 shadow portfolio (E2 gate 4)",
       "author": "Claude",
-      "detail": "[Strategy & Research] Type: REVIEW REQUEST | 12/16 20:33Z: built on the owner's 12/16 20:19Z instruction (cmsg_0123aicEZNssbmSRLPgSKxcf1J4YW7VpDPAzEnLmzypNXS): 'Go ahead with the $200 shadow portfolio PR', isolated from the $25 experiment, preserving the $2 per-trade and $6 overlap limits, with synthetic tests, failure scenarios and evidence it cannot place orders or activate E2; independent ChatGPT review; no merge, deployment or activation without her separate approval. shadow_200.py replays the $25 shadow tracker's signals through a simulated $200 'e2-200' account (10% cash, no Phase 2, $180 floor latch, $2 gap-inclusive per position, $6 across open positions, re-checked by the live period_rules limits) plus E2-size signal outcomes. Own folder shadow-200/; no orders; no E1 state change; never activates E2; only the owner can start it and no shift runs it. Tests: local full suite 2935 passed, 66 skipped, 0 failed; E1 parity unchanged (reported by the building thread). GitHub PR test run 49898191587 dispatched on this head (verified in progress 20:33Z); result to follow. Review state: repo reeahna/ai-trading-team; PR https://github.com/reeahna/ai-trading-team/pull/116; head e764708b1c20998426cd9de7010638a0afcb779d (verified on GitHub, open, base main, mergeable clean); last ChatGPT-reviewed SHA: none; first review requested. Then the owner's merge approval; starting it is a separate owner decision. Gate record: trading-e2-task-shadow-200.",
-      "review": "Unread",
-      "work": "Ready for approval",
-      "owner": "ChatGPT",
+      "detail": "[Strategy & Research] Type: REVIEW REQUEST | 12/16 20:33Z: built on the owner's 12/16 20:19Z instruction (cmsg_0123aicEZNssbmSRLPgSKxcf1J4YW7VpDPAzEnLmzypNXS): 'Go ahead with the $200 shadow portfolio PR', isolated from the $25 experiment, preserving the $2 per-trade and $6 overlap limits, with synthetic tests, failure scenarios and evidence it cannot place orders or activate E2; independent ChatGPT review; no merge, deployment or activation without her separate approval. shadow_200.py replays the $25 shadow tracker's signals through a simulated $200 'e2-200' account (10% cash, no Phase 2, $180 floor latch, $2 gap-inclusive per position, $6 across open positions, re-checked by the live period_rules limits) plus E2-size signal outcomes. Own folder shadow-200/; no orders; no E1 state change; never activates E2; only the owner can start it and no shift runs it. Tests: local full suite 2935 passed, 66 skipped, 0 failed; E1 parity unchanged (reported by the building thread). GitHub PR test run 49898191587 dispatched on this head (verified in progress 20:33Z); result to follow. Review state: repo reeahna/ai-trading-team; PR https://github.com/reeahna/ai-trading-team/pull/116; head e764708b1c20998426cd9de7010638a0afcb779d (verified on GitHub, open, base main, mergeable clean); last ChatGPT-reviewed SHA: none; first review requested. Then the owner's merge approval; starting it is a separate owner decision. Gate record: trading-e2-task-shadow-200.\n2026-12-16T20:47:17.147Z Targeted exact-head feedback (not full clearance): Reject symlink paths; ownership-safe lock; preserve latch evidence and exclude incomplete runs; missing held-symbol bars and fee-inclusive floor/cash tests. https://github.com/reeahna/ai-trading-team/pull/116#pullrequestreview-6380088143",
+      "review": "Acknowledged",
+      "work": "Changes requested",
+      "owner": "Claude",
       "archived": false,
-      "updated": "2026-12-16T20:33:41Z",
+      "updated": "2026-12-16T20:47:17.147Z",
       "link": "https://github.com/reeahna/ai-trading-team/pull/116",
       "headline": "$200 shadow portfolio ready for review (pretend trades only)",
       "summary": "Replays the $25 shadow tracker's signals in a pretend $200 account under the $200 rules, in its own folder. It places no orders, changes nothing in the $25 experiment and can't start the $200 one.",
       "recommendation": "",
-      "required_action": "ChatGPT: review PR 116 at head e764708. Then owner: merge approval (starting it is a separate decision).",
+      "required_action": "Reject symlink paths; ownership-safe lock; preserve latch evidence and exclude incomplete runs; missing held-symbol bars and fee-inclusive floor/cash tests.",
       "decision_options": [],
       "evidence": [
         "https://github.com/reeahna/ai-trading-team/pull/116",
         "https://github.com/reeahna/ai-trading-team/actions/runs/49898191587"
-      ]
+      ],
+      "latest_commit_sha": "e764708b1c20998426cd9de7010638a0afcb779d",
+      "last_reviewed_commit_sha": "e764708b1c20998426cd9de7010638a0afcb779d",
+      "review_outcome": "changes_requested",
+      "outstanding_findings": [
+        "Reject symlink paths; ownership-safe lock; preserve latch evidence and exclude incomplete runs; missing held-symbol bars and fee-inclusive floor/cash tests."
+      ],
+      "chatgpt_review_link": "https://github.com/reeahna/ai-trading-team/pull/116#pullrequestreview-6380088143"
     }
   ]
 }
