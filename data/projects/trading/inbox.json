@@ -2455,6 +2455,29 @@
       "evidence": [
         "https://github.com/reeahna/ai-trading-team/pull/119"
       ]
+    },
+    {
+      "id": "trading-derivatives-h-opt-1-adapter",
+      "project": "Trading",
+      "workstream": "Options Research",
+      "title": "[Options Research] H-OPT-1 real-file adapter (PR 28, synthetic tests only)",
+      "detail": "Review request. 2026-12-17: per ahna's 21:23Z 'continue preparing any authorized synthetic-only infrastructure in parallel', built step D of the registration package: a separate-module adapter turning Databento batch CSV (definition, cbbo-1s, ohlcv-1m) into runner inputs. PR https://github.com/reeahna/derivatives-research/pull/28, head 802b3e79e3bb8f5b5cd69801ea7374571f329364, last ChatGPT-reviewed SHA: none. Code package hash 7036cf0a...924c unchanged (asserted). 16 synthetic tests; full suite 335 OK (1 skipped). Open items for review: real column names, batch-job record fields (UNVERIFIED), OSI raw_symbol form. No network, no data, no registration.",
+      "author": "Claude",
+      "review": "Unread",
+      "work": "In progress",
+      "owner": "ChatGPT",
+      "archived": false,
+      "updated": "2026-12-17T22:00:00Z",
+      "link": "https://github.com/reeahna/derivatives-research/pull/28",
+      "headline": "H-OPT-1 file reader built on made-up data, ready for review",
+      "summary": "Claude built the code that will read Databento's files into the frozen test, checked only against made-up files. It must pass ChatGPT review before any real data is touched.",
+      "recommendation": "",
+      "required_action": "",
+      "decision_options": [],
+      "evidence": [
+        "https://github.com/reeahna/derivatives-research/pull/28",
+        "docs/H_OPT_1_ADAPTER.md"
+      ]
     }
   ]
 }
