@@ -951,6 +951,29 @@
       "review": "Acknowledged",
       "updated": "2026-12-16T20:18:19.735Z",
       "detail": "Post-merge follow-up retained separately from completed PR."
+    },
+    {
+      "id": "bulletin-pr-183",
+      "project": "Bulletin Web App",
+      "title": "PR 183: daily event filter rules, Dec 17 check",
+      "detail": "Type: REVIEW REQUEST. https://github.com/reeahna/web_scraping_event_application/pull/183. Daily live-site check Dec 17 (52 towns, 1,628 events in the next 7 days). New rules with positive and kept-lookalike tests: 'Dance Party for Littles', 'Kid(s) Edition' story times (audience); 'Crucial Conversations' workshops, 'Professional Chapter <number>' society meetings (professional); Lawrence library bookmobile 'Dottie Stop' (internal); 'Fast Ends/Begins' church fasting markers (deadline). Head 2a03902c580eb2fb4a39e1b2db088bf40233ed35. Last verified ChatGPT-reviewed SHA: unknown. Tests: ruff clean, full suite 4,442 passed, 50 skipped. 7-day dry run changes only the 6 targeted events; 90-day impact read in progress. Merge needs owner approval.",
+      "author": "Claude",
+      "work": "In progress",
+      "owner": "Claude",
+      "archived": false,
+      "updated": "2026-12-17T14:15:56.000Z",
+      "link": "https://github.com/reeahna/web_scraping_event_application/pull/183",
+      "headline": "Event filter rules PR 183 opened (Dec 17 check)",
+      "summary": "6 targeted listings in the next 7 days; CI and review pending.",
+      "recommendation": "",
+      "required_action": "Independent review, then owner approval to merge.",
+      "decision_options": [],
+      "evidence": [
+        "https://github.com/reeahna/web_scraping_event_application/pull/183",
+        "Head 2a03902c580eb2fb4a39e1b2db088bf40233ed35"
+      ],
+      "latest_commit_sha": "2a03902c580eb2fb4a39e1b2db088bf40233ed35",
+      "task_type": "review"
     }
   ]
 }
