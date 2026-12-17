@@ -2370,7 +2370,7 @@
       "headline": "H-OPT-1 registration package merged (not registered)",
       "summary": "The registration approval package is on main as documentation. The hashes are not approved and the test is not registered; that and any data choice wait for ahna.",
       "recommendation": "",
-      "required_action": "",
+      "required_action": "Verified PR26 merged at reviewed head 92b3d36; documentation only. Next: owner approval of exact committed hashes and separate provider/account/cap decision before registration. Recommend pricing and licensing plan without requests or spend.",
       "decision_options": [],
       "evidence": [
         "https://github.com/reeahna/derivatives-research/pull/26",
@@ -2411,6 +2411,19 @@
       "evidence": [
         "https://github.com/reeahna/ai-trading-team/issues/108"
       ]
+    },
+    {
+      "id": "trading-derivatives-h-opt-1-next-registration-decision",
+      "project": "Trading",
+      "workstream": "Options Research",
+      "title": "H-OPT-1 registration and data budget decision",
+      "summary": "Verified PR26 merged at reviewed head 92b3d36; documentation only. Next: owner approval of exact committed hashes and separate provider/account/cap decision before registration. Recommend pricing and licensing plan without requests or spend.",
+      "owner": "You",
+      "work": "Waiting on owner",
+      "review": "Acknowledged",
+      "archived": false,
+      "updated": "2026-12-17T21:22:29.129Z",
+      "link": "https://github.com/reeahna/derivatives-research/pull/26"
     }
   ]
 }

@@ -1019,9 +1019,9 @@
     {
       "id": "bulletin-pr-156-postmerge-verification",
       "project": "Bulletin",
-      "summary": "Verify final merged calendar revision and manual compatibility evidence.",
-      "owner": "Claude",
-      "work": "Changes requested",
+      "summary": "Owner explicitly deferred manual calendar imports; compatibility unverified, non-blocking. Revisit if issues reported.",
+      "owner": "Nobody",
+      "work": "Done",
       "review": "Acknowledged",
       "archived": false,
       "link": "https://github.com/reeahna/web_scraping_event_application/pull/156",
@@ -1033,7 +1033,7 @@
         "Targeted component review complete; attach manual Google/Apple/Outlook import evidence; full final revision verification outstanding."
       ],
       "chatgpt_review_link": "https://github.com/reeahna/web_scraping_event_application/pull/156#pullrequestreview-6400305719",
-      "required_action": "Targeted component review complete; attach manual Google/Apple/Outlook import evidence; full final revision verification outstanding."
+      "required_action": "Owner explicitly deferred manual calendar imports; compatibility unverified, non-blocking. Revisit if issues reported."
     },
     {
       "id": "bulletin-pr-184-postmerge-verification",

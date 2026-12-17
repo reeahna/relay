@@ -839,20 +839,26 @@
       "review_link": "https://github.com/reeahna/agent-headquarters/pull/10#pullrequestreview-6400304918"
     },
     "trading-derivatives-h-opt-1-registration-package": {
-      "summary": "Accept docs only conditional on committed hash verification; source/account/cap approval before registration.",
-      "reason": "Accept docs only conditional on committed hash verification; source/account/cap approval before registration.",
+      "summary": "Verified PR26 merged at reviewed head 92b3d36; documentation only. Next: owner approval of exact committed hashes and separate provider/account/cap decision before registration. Recommend pricing and licensing plan without requests or spend.",
+      "reason": "Verified PR26 merged at reviewed head 92b3d36; documentation only. Next: owner approval of exact committed hashes and separate provider/account/cap decision before registration. Recommend pricing and licensing plan without requests or spend.",
       "reviewed_at": "2026-12-17T21:12:22.053Z",
       "status": "reviewed_recommendation",
       "reviewed_commit_sha": "92b3d36e1ce301bc4b94c8b50d7e354e3bc1f36c",
       "review_link": "https://github.com/reeahna/derivatives-research/pull/26#pullrequestreview-6400303695"
     },
     "bulletin-pr-156-postmerge-verification": {
-      "summary": "Targeted component review complete; attach manual Google/Apple/Outlook import evidence; full final revision verification outstanding.",
-      "reason": "Targeted component review complete; attach manual Google/Apple/Outlook import evidence; full final revision verification outstanding.",
+      "summary": "Owner explicitly deferred manual calendar imports; compatibility unverified, non-blocking. Revisit if issues reported.",
+      "reason": "Owner explicitly deferred manual calendar imports; compatibility unverified, non-blocking. Revisit if issues reported.",
       "reviewed_at": "2026-12-17T21:12:22.053Z",
       "status": "reviewed_recommendation",
       "reviewed_commit_sha": "212d7c12aa69ce30a15b7198444ca2104b359ffc",
       "review_link": "https://github.com/reeahna/web_scraping_event_application/pull/156#pullrequestreview-6400305719"
+    },
+    "trading-derivatives-h-opt-1-next-registration-decision": {
+      "summary": "Verified PR26 merged at reviewed head 92b3d36; documentation only. Next: owner approval of exact committed hashes and separate provider/account/cap decision before registration. Recommend pricing and licensing plan without requests or spend.",
+      "reason": "Verified PR26 merged at reviewed head 92b3d36; documentation only. Next: owner approval of exact committed hashes and separate provider/account/cap decision before registration. Recommend pricing and licensing plan without requests or spend.",
+      "status": "reviewed_recommendation",
+      "reviewed_at": "2026-12-17T21:22:29.133Z"
     }
   }
 }
