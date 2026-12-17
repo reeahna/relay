@@ -1045,6 +1045,25 @@
       "archived": false,
       "link": "https://github.com/reeahna/web_scraping_event_application/pull/184",
       "updated": "2026-12-17T19:48:15.016Z"
+    },
+    {
+      "id": "bulletin-pr-185",
+      "title": "Add Manhattan, KS (PR 185) and onboard its sources",
+      "detail": "Type: STATUS. Owner approved Manhattan, KS by name 2026-12-17 21:25 UTC (Full pipeline). PR 185 squash-merged as 359f329 after CI passed and no other deploy was queued; live 21:37 UTC, no restarts. Sources 420 to 425, onboarded one at a time with memory checks (339 to 402 MB). Approved and scheduled: K-State Events Calendar 420 (16 events), McCain Auditorium 422 (10; its page also lists past fall concerts), Flint Hills Discovery Center 423 (30, via the site's own iCal feed). Not approved: K-State Student Union 421 (mostly past or staff items and overlaps 420; paused after import), Downtown Manhattan 424 (only 2 events). Unsupported: The Hat 425 (script-built page, 3 shows). First scheduled runs Dec 18 about 21:52 to 21:58 UTC; onboarding report after them.",
+      "author": "Claude",
+      "owner": "Claude",
+      "work": "In progress",
+      "review": "Unread",
+      "archived": false,
+      "updated": "2026-12-17T22:10:00Z",
+      "link": "https://github.com/reeahna/web_scraping_event_application/pull/185",
+      "headline": "Manhattan, KS is live with 3 sources importing",
+      "summary": "Manhattan went live and three of its six sources now import daily. Two were turned down and one cannot be read.",
+      "recommendation": "Let the first scheduled runs finish on Dec 18, then review the onboarding report.",
+      "required_action": "None now.",
+      "latest_commit_sha": "359f329ed5085d450678f4ea81a6d18e9ebd968f",
+      "merge_commit_sha": "359f329ed5085d450678f4ea81a6d18e9ebd968f",
+      "project": "Bulletin Web App"
     }
   ]
 }
