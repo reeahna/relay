@@ -740,28 +740,28 @@
       "review_link": "https://github.com/reeahna/agent-headquarters/pull/7#pullrequestreview-6380254501"
     },
     "trading-e2-task-formal-sizing": {
-      "summary": "Dormant merge recommended subject to owner confirming reported CI 50139782442; no gate verification.",
-      "reason": "Dormant merge recommended subject to owner confirming reported CI 50139782442; no gate verification.",
-      "reviewed_at": "2026-12-17T19:48:15.016Z",
+      "summary": "Dormant merge only, reported exact-head CI 3076 pass/67 skip; owner final approval.",
+      "reason": "Dormant merge only, reported exact-head CI 3076 pass/67 skip; owner final approval.",
+      "reviewed_at": "2026-12-17T21:12:22.052Z",
       "status": "reviewed_recommendation",
-      "reviewed_commit_sha": "44d47401f9840c96688876fb0b07ddf5a29f57d7",
-      "review_link": "https://github.com/reeahna/ai-trading-team/pull/117#pullrequestreview-6398944884"
+      "reviewed_commit_sha": "cec982d7a811ddf094b996182c58a401a9bffdcd",
+      "review_link": "https://github.com/reeahna/ai-trading-team/pull/117#pullrequestreview-6400301965"
     },
     "trading-e2-task-overlap-check": {
-      "summary": "Dormant merge recommended subject to owner confirming reported CI 50139782442; no gate verification.",
-      "reason": "Dormant merge recommended subject to owner confirming reported CI 50139782442; no gate verification.",
-      "reviewed_at": "2026-12-17T19:48:15.016Z",
+      "summary": "Dormant merge only, reported exact-head CI; no gate clearance.",
+      "reason": "Dormant merge only, reported exact-head CI; no gate clearance.",
+      "reviewed_at": "2026-12-17T21:12:22.052Z",
       "status": "reviewed_recommendation",
-      "reviewed_commit_sha": "44d47401f9840c96688876fb0b07ddf5a29f57d7",
-      "review_link": "https://github.com/reeahna/ai-trading-team/pull/117#pullrequestreview-6398944884"
+      "reviewed_commit_sha": "cec982d7a811ddf094b996182c58a401a9bffdcd",
+      "review_link": "https://github.com/reeahna/ai-trading-team/pull/117#pullrequestreview-6400301965"
     },
     "trading-pr-118": {
-      "summary": "Approve exact-head CI then dormant merge only. Before release require owner decision on residual risks and independent Mac detector, unexpected-order pause, external register witness, pin visibility and credential boundary. No gate clearance.",
-      "reason": "Approve exact-head CI then dormant merge only. Before release require owner decision on residual risks and independent Mac detector, unexpected-order pause, external register witness, pin visibility and credential boundary. No gate clearance.",
-      "reviewed_at": "2026-12-17T20:07:16.550Z",
+      "summary": "Dormant merge only, reported exact-head CI 3065 pass/67 skip; residual safeguards and credential boundary before activation.",
+      "reason": "Dormant merge only, reported exact-head CI 3065 pass/67 skip; residual safeguards and credential boundary before activation.",
+      "reviewed_at": "2026-12-17T21:12:22.053Z",
       "status": "reviewed_recommendation",
-      "reviewed_commit_sha": "c75646c6bca237ef5dcf0add9cf4316f3cb0fbea",
-      "review_link": "https://github.com/reeahna/ai-trading-team/pull/118#pullrequestreview-6399246364"
+      "reviewed_commit_sha": "26cb450d7eefdcd4707df0a14567abba70269f87",
+      "review_link": "https://github.com/reeahna/ai-trading-team/pull/118#pullrequestreview-6400302784"
     },
     "trading-derivatives-h-opt-1-runner": {
       "summary": "Verified merged; prior limited acceptance review. Remaining registration prerequisites tracked separately in PR25.",
@@ -831,20 +831,28 @@
       "reviewed_at": "2026-12-17T20:07:16.550Z"
     },
     "agent-headquarters-office-native-trial-kit": {
-      "summary": "Validate all extraction ancestors and owner ACLs, exclusive fresh staging, cleanup boundary, macOS root ownership and archive method claims; independently verify archive hashes before trial.",
-      "reason": "Validate all extraction ancestors and owner ACLs, exclusive fresh staging, cleanup boundary, macOS root ownership and archive method claims; independently verify archive hashes before trial.",
-      "reviewed_at": "2026-12-17T20:16:51.832Z",
+      "summary": "Fix macOS concurrent publication and own-staging cleanup; verify exact archive/extractor hashes before trial.",
+      "reason": "Fix macOS concurrent publication and own-staging cleanup; verify exact archive/extractor hashes before trial.",
+      "reviewed_at": "2026-12-17T21:12:22.053Z",
       "status": "reviewed_recommendation",
-      "reviewed_commit_sha": "94e5b3e1507d583f7dac40c79a0c5497b84df32b",
-      "review_link": "https://github.com/reeahna/agent-headquarters/pull/10#pullrequestreview-6399407050"
+      "reviewed_commit_sha": "344a83cfc80b9a4fae26710408295af96b22c1cd",
+      "review_link": "https://github.com/reeahna/agent-headquarters/pull/10#pullrequestreview-6400304918"
     },
     "trading-derivatives-h-opt-1-registration-package": {
-      "summary": "Reconcile registration versus data/account/cap approval sequencing and verify exact committed hashes. No registration or data.",
-      "reason": "Reconcile registration versus data/account/cap approval sequencing and verify exact committed hashes. No registration or data.",
-      "reviewed_at": "2026-12-17T20:16:51.832Z",
+      "summary": "Accept docs only conditional on committed hash verification; source/account/cap approval before registration.",
+      "reason": "Accept docs only conditional on committed hash verification; source/account/cap approval before registration.",
+      "reviewed_at": "2026-12-17T21:12:22.053Z",
       "status": "reviewed_recommendation",
-      "reviewed_commit_sha": "ea170ce071f32d2980997cfc813e34aa685a6bb4",
-      "review_link": "https://github.com/reeahna/derivatives-research/pull/26#pullrequestreview-6399407734"
+      "reviewed_commit_sha": "92b3d36e1ce301bc4b94c8b50d7e354e3bc1f36c",
+      "review_link": "https://github.com/reeahna/derivatives-research/pull/26#pullrequestreview-6400303695"
+    },
+    "bulletin-pr-156-postmerge-verification": {
+      "summary": "Targeted component review complete; attach manual Google/Apple/Outlook import evidence; full final revision verification outstanding.",
+      "reason": "Targeted component review complete; attach manual Google/Apple/Outlook import evidence; full final revision verification outstanding.",
+      "reviewed_at": "2026-12-17T21:12:22.053Z",
+      "status": "reviewed_recommendation",
+      "reviewed_commit_sha": "212d7c12aa69ce30a15b7198444ca2104b359ffc",
+      "review_link": "https://github.com/reeahna/web_scraping_event_application/pull/156#pullrequestreview-6400305719"
     }
   }
 }

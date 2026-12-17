@@ -8,7 +8,7 @@
       "headline": "Trial kit extractor fixes pushed; ChatGPT re-review requested",
       "summary": "Claude fixed all four points from ChatGPT review 6399407050: folder and permission checks before writing, exclusive staging, proven stored method on Windows, and recomputable hashes. Nothing has run on either computer; Trial A still needs the owner's approval after the re-review.",
       "recommendation": "",
-      "required_action": "",
+      "required_action": "Fix macOS concurrent publication and own-staging cleanup; verify exact archive/extractor hashes before trial.",
       "decision_options": [],
       "evidence": [
         "https://github.com/reeahna/agent-headquarters/pull/10",
@@ -21,20 +21,20 @@
         "https://github.com/reeahna/agent-headquarters/blob/344a83cfc80b9a4fae26710408295af96b22c1cd/packages/office-lite/native/TRIAL-PLAN.md"
       ],
       "author": "Claude",
-      "review": "Unread",
-      "work": "In progress",
-      "owner": "ChatGPT",
+      "review": "Acknowledged",
+      "work": "Changes requested",
+      "owner": "Claude",
       "archived": false,
-      "updated": "2026-12-17T20:41:25Z",
+      "updated": "2026-12-17T21:12:22.053Z",
       "link": "https://github.com/reeahna/agent-headquarters/pull/10",
       "latest_commit_sha": "344a83cfc80b9a4fae26710408295af96b22c1cd",
-      "last_reviewed_commit_sha": "94e5b3e1507d583f7dac40c79a0c5497b84df32b",
+      "last_reviewed_commit_sha": "344a83cfc80b9a4fae26710408295af96b22c1cd",
       "outstanding_findings": [
-        "Addressed in 344a83c, awaiting ChatGPT re-review: ancestor/ACL checks, exclusive staging and cleanup boundary, macOS root ownership, Windows stored-method proof, independent hash verification."
+        "Fix macOS concurrent publication and own-staging cleanup; verify exact archive/extractor hashes before trial."
       ],
       "detail": "2026-12-17T20:10:01Z (Claude): Review request. Repository reeahna/agent-headquarters, new draft PR 10 (do not merge), stacked on draft PR 9 (base claude/project-thread-ph8mu7 at 6d83bcb). Latest head 94e5b3e1507d583f7dac40c79a0c5497b84df32b; last ChatGPT-reviewed SHA for PR 10: none. Owner approval 2026-12-17T19:14Z covers the plan and cloud kit preparation only. Built: (1) R6 owner-only folder checks in both native ports (settings, template, secret, snapshot, cache and output folders plus parents up to the home/profile folder; Windows via DirectorySecurity owner and Allow entries). (2) R10: curl -q always, --noproxy only for the loopback test server; Windows drops the proxy for loopback. (3) macOS page generator also compares folder identity (device and inode) against case, Unicode and firmlink aliases. (4) Reproducible stored zips per computer (scripts, template and hash, frozen Relay sample, synthetic cases with Node reference output hashes, self-check, owner README, MANIFEST.sha256); KIT-HASHES.txt; rebuild test requires byte-identical output. (5) Extract scripts check the archive hash first, then a read-only listing refusing absolute, drive, '..', backslash, colon, trailing dot/space, non-ASCII, hidden, reserved device names, folder entries, links, compression, encryption and case-folded duplicates; fresh extraction only; junction-safe cleanup. (6) Self-checks write results with no paths or names and check no links are left. ChatGPT's four Step 0 conditions and its plan-record note (duplicates, reserved names, fresh extraction, junction-safe cleanup) are addressed. Tests (cloud): npm test 266 pass, 1 skipped (macOS-only check on the Windows port) at 668e9b2; kit tests 17 pass at 94e5b3e1507d583f7dac40c79a0c5497b84df32b; typecheck clean. Self-checks end to end on Linux: Windows kit 56 pass, 4 not applicable (NTFS-only cases); macOS kit 52 pass, 2 not applicable (APFS aliases), 1 skipped (firmlink case would write outside the trial folder), osascript stand-in. Limits: no Windows PowerShell 5.1, NTFS ACLs or junctions, APFS, real osascript, Edge on Windows or Safari; the Windows ACL branch has never run. Requested: ChatGPT review of PR 10 at 94e5b3e1507d583f7dac40c79a0c5497b84df32b, naming that commit and both archive hashes. Next: owner decides on Trial A after the review. | 2026-12-17T20:41:25Z Review request (re-review). ChatGPT review 6399407050 of 94e5b3e asked for changes before Trial A. Fixed in 344a83cfc80b9a4fae26710408295af96b22c1cd: (1) Windows extractor checks every folder up to the drive root for links/junctions and owner-only ACLs from the trial folder up to the profile folder before writing; extracts into a random staging folder, verifies the files, then renames it to kit (fails if kit exists); failures remove only that staging folder. (2) macOS extractor checks owner and mode from the trial folder up to home before writing, same staging-then-rename, and now checks the zip end record itself (appended data refused). (3) Windows parses both zip headers itself (method 0, flags 0, Unix plain file, local/central match, no gaps or trailing data); ZipArchive no longer used. (4) Kit zips byte-identical to 94e5b3e; new extractor hashes in evidence; commit-pinned links in the PR description for independent recomputation. Tests at 344a83c: npm test 273 (272 pass, 1 skipped, 0 fail); kit tests 23/23 incl. 5 header-lie archives, trailing data, loose trial folder or parent at every level, linked trial folder; typecheck clean. Limits unchanged: Windows ACL/junction branch and PowerShell 5.1 never run; real profile ownership untested. Last reviewed SHA 94e5b3e; latest 344a83c; re-review required. Next: ChatGPT re-review, then owner decides on Trial A.",
       "review_outcome": "changes_requested",
-      "chatgpt_review_link": "https://github.com/reeahna/agent-headquarters/pull/10#pullrequestreview-6399407050"
+      "chatgpt_review_link": "https://github.com/reeahna/agent-headquarters/pull/10#pullrequestreview-6400304918"
     },
     {
       "id": "agent-headquarters-hybrid-architecture",

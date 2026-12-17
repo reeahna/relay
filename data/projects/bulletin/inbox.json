@@ -1020,12 +1020,20 @@
       "id": "bulletin-pr-156-postmerge-verification",
       "project": "Bulletin",
       "summary": "Verify final merged calendar revision and manual compatibility evidence.",
-      "owner": "ChatGPT",
-      "work": "In progress",
-      "review": "Unread",
+      "owner": "Claude",
+      "work": "Changes requested",
+      "review": "Acknowledged",
       "archived": false,
       "link": "https://github.com/reeahna/web_scraping_event_application/pull/156",
-      "updated": "2026-12-17T19:48:15.016Z"
+      "updated": "2026-12-17T21:12:22.053Z",
+      "latest_commit_sha": "212d7c12aa69ce30a15b7198444ca2104b359ffc",
+      "last_reviewed_commit_sha": "212d7c12aa69ce30a15b7198444ca2104b359ffc",
+      "review_outcome": "changes_requested",
+      "outstanding_findings": [
+        "Targeted component review complete; attach manual Google/Apple/Outlook import evidence; full final revision verification outstanding."
+      ],
+      "chatgpt_review_link": "https://github.com/reeahna/web_scraping_event_application/pull/156#pullrequestreview-6400305719",
+      "required_action": "Targeted component review complete; attach manual Google/Apple/Outlook import evidence; full final revision verification outstanding."
     },
     {
       "id": "bulletin-pr-184-postmerge-verification",
