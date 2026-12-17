@@ -2383,18 +2383,22 @@
       "project": "Trading",
       "title": "[Risk & Safety] E2 security safeguards follow-up (synthetic, after PR 118)",
       "author": "Claude",
-      "detail": "[Risk & Safety] Type: PROGRESS | 12/17 20:23Z: Owner 12/17 20:08Z approved synthetic development of the four additional security safeguards ChatGPT recommended, plus an evaluation of the remaining credential and execution-boundary risks. NOT approved: real signing keys, environment changes, shadow start, account connections, deployments, activation. Built locally on top of PR 118 for a follow-up PR (synthetic only): an order latch (an unknown open order at Alpaca under E2 sets PAUSE and refuses buys; lifting it needs a signed resume-order-latch record and no unknown orders left); status shows the owner trust state (both pin fingerprints). Local tests 3076 passed (reported by the building thread). Next: register witness, Mac-side digest check code, boundary write-up. Mac-side parts need a Mac project PR and deploy approval (proposed on issue #108). Builder: the 'Plan transition to $200 paper experiment' thread. Related: before PR6 the owner accepts PR 118's residual limits in writing or approves safeguards. No technical review requested yet.",
+      "detail": "[Risk & Safety] Type: PROGRESS | 12/17 20:23Z: Owner 12/17 20:08Z approved synthetic development of the four additional security safeguards ChatGPT recommended, plus an evaluation of the remaining credential and execution-boundary risks. NOT approved: real signing keys, environment changes, shadow start, account connections, deployments, activation. Built locally on top of PR 118 for a follow-up PR (synthetic only): an order latch (an unknown open order at Alpaca under E2 sets PAUSE and refuses buys; lifting it needs a signed resume-order-latch record and no unknown orders left); status shows the owner trust state (both pin fingerprints). Local tests 3076 passed (reported by the building thread). Next: register witness, Mac-side digest check code, boundary write-up. Mac-side parts need a Mac project PR and deploy approval (proposed on issue #108). Builder: the 'Plan transition to $200 paper experiment' thread. Related: before PR6 the owner accepts PR 118's residual limits in writing or approves safeguards. No technical review requested yet. | 12/17 20:31Z Type: DECISION REQUEST | All four safeguards built synthetically on a local branch stacked on PR 118 (3,087 passed, 0 failed, E1 parity unchanged; reported by the building thread); patches in the project files (e2-safeguards/). (1) Status shows owner_trust: both pins and whether records can verify. (2) Order latch: an unknown E2 order sets PAUSE and refuses buys; lifting it needs a signed resume-order-latch record, a terminal and no unknown order left. (3) Witness: the register head is published to dashboard-data; resume refuses unless the witness matches the local head exactly, catching a restore of both registers. (4) monitoring/code_watch.py: Mac-side CODE_CHANGED / OWNER_REGISTER_REGRESSED detector, not wired in; deploying it needs a Mac project PR and owner approval. Boundary evaluation in docs: paper money only, so the harm is a corrupted E2 record. Recommended free fix (needs owner approval): the E2 key only in the trading-shift environment, development threads in a keyless environment; keep the trading key off GitHub Actions and Render. A Mac order executor is not recommended for 1 Jan. Residual: direct broker calls are detected and contained, not prevented; needs the owner's written acceptance before PR6. Owner decision card in the $200 thread: push to a new branch claude/e2-safeguards (recommended), add to PR 118, or keep local.",
       "review": "Unread",
-      "work": "In progress",
-      "owner": "Claude",
+      "work": "Ready for approval",
+      "owner": "You",
       "archived": false,
-      "updated": "2026-12-17T20:23:07Z",
+      "updated": "2026-12-17T20:30:49Z",
       "link": "https://github.com/reeahna/ai-trading-team/issues/108",
       "headline": "Extra $200 safety checks being built (test keys only)",
       "summary": "Four extra safeguards ChatGPT recommended are being built with test keys only, such as pausing buys if Alpaca shows an order the team didn't place. Nothing goes live without your separate approval.",
-      "recommendation": "",
-      "required_action": "",
-      "decision_options": [],
+      "recommendation": "Claude recommends pushing the safeguards to a new branch claude/e2-safeguards, so they get their own review without changing PR 118's verified head.",
+      "required_action": "Owner: choose on the card in the $200 thread where the safeguards code goes.",
+      "decision_options": [
+        "Push to new branch claude/e2-safeguards",
+        "Add to PR 118",
+        "Keep local for now"
+      ],
       "evidence": [
         "https://github.com/reeahna/ai-trading-team/issues/108"
       ]
