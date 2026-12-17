@@ -710,12 +710,12 @@
       "owner_decision_recorded": false
     },
     "trading-derivatives-h-opt-1-final-prereg": {
-      "summary": "Timing correction accepted; registration blocked by PR24 findings. No data/account.",
-      "reason": "Timing correction accepted; registration blocked by PR24 findings. No data/account.",
-      "reviewed_at": "2026-12-16T21:03:11.447Z",
+      "summary": "Reconcile section 4.3 cutoff with E-1 and qualify $20 claim.",
+      "reason": "Reconcile section 4.3 cutoff with E-1 and qualify $20 claim.",
+      "reviewed_at": "2026-12-17T18:58:30.032Z",
       "status": "reviewed_recommendation",
-      "reviewed_commit_sha": "3ad412ee3ee233d4ae3752effbe3ccada693d930",
-      "review_link": "https://github.com/reeahna/derivatives-research/pull/23#pullrequestreview-6380363129"
+      "reviewed_commit_sha": "d688154451e8c988faca2c56e2496e7c1c9494c5",
+      "review_link": "https://github.com/reeahna/derivatives-research/pull/23#pullrequestreview-6398115636"
     },
     "trading-e2-decision-gate-sequencing": {
       "summary": "Conditional Option A: operational gates 1,5,6 before release; 2–4 before eligibility or buys. Require independently tested fail-closed prohibition across every buy path, restarts and missing/stale/malformed state; separate owner cutover approval. January 1 target conditional.",
@@ -741,20 +741,20 @@
       "review_link": "https://github.com/reeahna/agent-headquarters/pull/7#pullrequestreview-6380254501"
     },
     "trading-e2-task-formal-sizing": {
-      "summary": "Prior numerical/window fixes verified in static diff; verify partial exits, combined strategy set and exact-head regression evidence.",
-      "reason": "Prior numerical/window fixes verified in static diff; verify partial exits, combined strategy set and exact-head regression evidence.",
-      "reviewed_at": "2026-12-17T18:51:50.022Z",
+      "summary": "Verify combined strategy set and partial exits with exact-head integration evidence.",
+      "reason": "Verify combined strategy set and partial exits with exact-head integration evidence.",
+      "reviewed_at": "2026-12-17T18:58:30.031Z",
       "status": "reviewed_recommendation",
-      "reviewed_commit_sha": "93d41cdbc7361ea1097b78e4af038f8c6aff4145",
-      "review_link": "https://github.com/reeahna/ai-trading-team/pull/117#pullrequestreview-6398015574"
+      "reviewed_commit_sha": "7ac6de637fb1cd7cbf00dcaa72affc99b2716146",
+      "review_link": "https://github.com/reeahna/ai-trading-team/pull/117#pullrequestreview-6398115103"
     },
     "trading-e2-task-overlap-check": {
-      "summary": "Verify combined overlap preserves same-symbol positions across strategies and binds exact approved strategy set.",
-      "reason": "Verify combined overlap preserves same-symbol positions across strategies and binds exact approved strategy set.",
-      "reviewed_at": "2026-12-17T18:51:50.022Z",
+      "summary": "Verify same-symbol positions remain distinct across strategies.",
+      "reason": "Verify same-symbol positions remain distinct across strategies.",
+      "reviewed_at": "2026-12-17T18:58:30.031Z",
       "status": "reviewed_recommendation",
-      "reviewed_commit_sha": "93d41cdbc7361ea1097b78e4af038f8c6aff4145",
-      "review_link": "https://github.com/reeahna/ai-trading-team/pull/117#pullrequestreview-6398015574"
+      "reviewed_commit_sha": "7ac6de637fb1cd7cbf00dcaa72affc99b2716146",
+      "review_link": "https://github.com/reeahna/ai-trading-team/pull/117#pullrequestreview-6398115103"
     },
     "trading-pr-118": {
       "summary": "Fail closed on missing/corrupt consumption history; durable replay prevention and protected verifier.",
@@ -765,12 +765,12 @@
       "review_link": "https://github.com/reeahna/ai-trading-team/pull/118#pullrequestreview-6397902554"
     },
     "trading-derivatives-h-opt-1-runner": {
-      "summary": "Validate expiry distances and strike band from frozen calendar, instrument IDs, predecessor request list and ledger initialization.",
-      "reason": "Validate expiry distances and strike band from frozen calendar, instrument IDs, predecessor request list and ledger initialization.",
-      "reviewed_at": "2026-12-17T18:51:50.022Z",
+      "summary": "Verify nearest expiries against definition universe and exact-head synthetic evidence.",
+      "reason": "Verify nearest expiries against definition universe and exact-head synthetic evidence.",
+      "reviewed_at": "2026-12-17T18:58:30.032Z",
       "status": "reviewed_recommendation",
-      "reviewed_commit_sha": "a9b0ffc456ec03ad9afb1505115e45e656c40667",
-      "review_link": "https://github.com/reeahna/derivatives-research/pull/24#pullrequestreview-6398016005"
+      "reviewed_commit_sha": "8e02da321921b5e5378dfac90ce02d3a4ba221d4",
+      "review_link": "https://github.com/reeahna/derivatives-research/pull/24#pullrequestreview-6398116431"
     },
     "agent-headquarters-office-stage-3-native": {
       "summary": "Accept Stage 3 cloud/synthetic implementation; approve isolated native trial planning only. Native PS5.1/JXA/Safari tests before rollout; cache generation consistency, owner-only settings and loopback curl isolation before Stage 6. No installation, live Relay or merge.",
