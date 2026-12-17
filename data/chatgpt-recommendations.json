@@ -709,12 +709,12 @@
       "owner_decision_recorded": false
     },
     "trading-derivatives-h-opt-1-final-prereg": {
-      "summary": "Verify final text and runner consistency before registration.",
-      "reason": "Verify final text and runner consistency before registration.",
-      "reviewed_at": "2026-12-17T19:09:02.084Z",
+      "summary": "Verified merged; prior limited acceptance review. Remaining registration prerequisites tracked separately in PR25.",
+      "reason": "Verified merged; prior limited acceptance review. Remaining registration prerequisites tracked separately in PR25.",
+      "reviewed_at": "2026-12-17T19:21:42.726Z",
       "status": "reviewed_recommendation",
       "reviewed_commit_sha": "7dd251b19fe68f9d5b63f697020234ec2cc8d3be",
-      "review_link": "https://github.com/reeahna/derivatives-research/pull/23#pullrequestreview-6398276795"
+      "review_link": "https://github.com/reeahna/derivatives-research/pull/23#pullrequestreview-6398395567"
     },
     "trading-e2-decision-gate-sequencing": {
       "summary": "Conditional Option A: operational gates 1,5,6 before release; 2–4 before eligibility or buys. Require independently tested fail-closed prohibition across every buy path, restarts and missing/stale/malformed state; separate owner cutover approval. January 1 target conditional.",
@@ -764,12 +764,12 @@
       "review_link": "https://github.com/reeahna/ai-trading-team/pull/118#pullrequestreview-6398431615"
     },
     "trading-derivatives-h-opt-1-runner": {
-      "summary": "Verify complete definition universe selection and exact-head synthetic evidence.",
-      "reason": "Verify complete definition universe selection and exact-head synthetic evidence.",
-      "reviewed_at": "2026-12-17T19:09:02.084Z",
+      "summary": "Verified merged; prior limited acceptance review. Remaining registration prerequisites tracked separately in PR25.",
+      "reason": "Verified merged; prior limited acceptance review. Remaining registration prerequisites tracked separately in PR25.",
+      "reviewed_at": "2026-12-17T19:21:42.726Z",
       "status": "reviewed_recommendation",
       "reviewed_commit_sha": "4bc60a49db9552d619e19a2570ef06d89c4c8500",
-      "review_link": "https://github.com/reeahna/derivatives-research/pull/24#pullrequestreview-6398277308"
+      "review_link": "https://github.com/reeahna/derivatives-research/pull/24#pullrequestreview-6398396157"
     },
     "agent-headquarters-office-stage-3-native": {
       "summary": "Accept Stage 3 cloud/synthetic implementation; approve isolated native trial planning only. Native PS5.1/JXA/Safari tests before rollout; cache generation consistency, owner-only settings and loopback curl isolation before Stage 6. No installation, live Relay or merge.",
@@ -809,6 +809,14 @@
       "reviewed_commit_sha": "6d83bcba30011df0baaf57eba9562d98525f8ed8",
       "review_link": "https://github.com/reeahna/agent-headquarters/pull/9#pullrequestreview-6398458717",
       "owner_decision_recorded": true
+    },
+    "trading-derivatives-h-opt-1-readiness": {
+      "summary": "Bind actual registered code/text/manifest/input hashes and canonical local run directory; reviewed one-time rerun authorization, durable reservation and exception handling; persist per-date quote quality and cost reports including missing dates; finite definition validation and actual request completion evidence. Synthetic only.",
+      "reason": "Bind actual registered code/text/manifest/input hashes and canonical local run directory; reviewed one-time rerun authorization, durable reservation and exception handling; persist per-date quote quality and cost reports including missing dates; finite definition validation and actual request completion evidence. Synthetic only.",
+      "reviewed_at": "2026-12-17T19:21:42.726Z",
+      "status": "reviewed_recommendation",
+      "reviewed_commit_sha": "ab3e3c250861d1eeee8cc5f39276b5902c7ff8ef",
+      "review_link": "https://github.com/reeahna/derivatives-research/pull/25#pullrequestreview-6398498069"
     }
   }
 }
