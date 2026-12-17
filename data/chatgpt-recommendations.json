@@ -709,12 +709,12 @@
       "owner_decision_recorded": false
     },
     "trading-derivatives-h-opt-1-final-prereg": {
-      "summary": "Reconcile section 4.3 cutoff with E-1 and qualify $20 claim.",
-      "reason": "Reconcile section 4.3 cutoff with E-1 and qualify $20 claim.",
-      "reviewed_at": "2026-12-17T18:58:30.032Z",
+      "summary": "Verify final text and runner consistency before registration.",
+      "reason": "Verify final text and runner consistency before registration.",
+      "reviewed_at": "2026-12-17T19:09:02.084Z",
       "status": "reviewed_recommendation",
-      "reviewed_commit_sha": "d688154451e8c988faca2c56e2496e7c1c9494c5",
-      "review_link": "https://github.com/reeahna/derivatives-research/pull/23#pullrequestreview-6398115636"
+      "reviewed_commit_sha": "7dd251b19fe68f9d5b63f697020234ec2cc8d3be",
+      "review_link": "https://github.com/reeahna/derivatives-research/pull/23#pullrequestreview-6398276795"
     },
     "trading-e2-decision-gate-sequencing": {
       "summary": "Conditional Option A: operational gates 1,5,6 before release; 2–4 before eligibility or buys. Require independently tested fail-closed prohibition across every buy path, restarts and missing/stale/malformed state; separate owner cutover approval. January 1 target conditional.",
@@ -756,20 +756,20 @@
       "review_link": "https://github.com/reeahna/ai-trading-team/pull/117#pullrequestreview-6398115103"
     },
     "trading-pr-118": {
-      "summary": "Fail closed on missing/corrupt consumption history; durable replay prevention and protected verifier.",
-      "reason": "Fail closed on missing/corrupt consumption history; durable replay prevention and protected verifier.",
-      "reviewed_at": "2026-12-17T18:44:41.173Z",
+      "summary": "Protect verifier and pinned key outside agent-writable checkout; durable consumption outside rollback scope.",
+      "reason": "Protect verifier and pinned key outside agent-writable checkout; durable consumption outside rollback scope.",
+      "reviewed_at": "2026-12-17T19:09:02.084Z",
       "status": "reviewed_recommendation",
-      "reviewed_commit_sha": "1b26ef67c6d613bd38d565aa23ef0851cdb01f8d",
-      "review_link": "https://github.com/reeahna/ai-trading-team/pull/118#pullrequestreview-6397902554"
+      "reviewed_commit_sha": "d54e0de6ee74a5f926416bc8e9ac12e4fb87073c",
+      "review_link": "https://github.com/reeahna/ai-trading-team/pull/118#pullrequestreview-6398276255"
     },
     "trading-derivatives-h-opt-1-runner": {
-      "summary": "Verify nearest expiries against definition universe and exact-head synthetic evidence.",
-      "reason": "Verify nearest expiries against definition universe and exact-head synthetic evidence.",
-      "reviewed_at": "2026-12-17T18:58:30.032Z",
+      "summary": "Verify complete definition universe selection and exact-head synthetic evidence.",
+      "reason": "Verify complete definition universe selection and exact-head synthetic evidence.",
+      "reviewed_at": "2026-12-17T19:09:02.084Z",
       "status": "reviewed_recommendation",
-      "reviewed_commit_sha": "8e02da321921b5e5378dfac90ce02d3a4ba221d4",
-      "review_link": "https://github.com/reeahna/derivatives-research/pull/24#pullrequestreview-6398116431"
+      "reviewed_commit_sha": "4bc60a49db9552d619e19a2570ef06d89c4c8500",
+      "review_link": "https://github.com/reeahna/derivatives-research/pull/24#pullrequestreview-6398277308"
     },
     "agent-headquarters-office-stage-3-native": {
       "summary": "Accept Stage 3 cloud/synthetic implementation; approve isolated native trial planning only. Native PS5.1/JXA/Safari tests before rollout; cache generation consistency, owner-only settings and loopback curl isolation before Stage 6. No installation, live Relay or merge.",
@@ -786,20 +786,28 @@
       "status": "reviewed_recommendation"
     },
     "bulletin-pr-183": {
-      "summary": "Narrow broad global filters or document owner policy; add valid public lookalike tests.",
-      "reason": "Narrow broad global filters or document owner policy; add valid public lookalike tests.",
-      "reviewed_at": "2026-12-17T18:59:46.454Z",
+      "summary": "Approve conditional on exact-head CI; narrow filters and lookalike tests address findings.",
+      "reason": "Approve conditional on exact-head CI; narrow filters and lookalike tests address findings.",
+      "reviewed_at": "2026-12-17T19:09:02.084Z",
       "status": "reviewed_recommendation",
-      "reviewed_commit_sha": "2a03902c580eb2fb4a39e1b2db088bf40233ed35",
-      "review_link": "https://github.com/reeahna/web_scraping_event_application/pull/183#pullrequestreview-6398133528"
+      "reviewed_commit_sha": "9637019e735282ec8060bd6835c4eafea863279e",
+      "review_link": "https://github.com/reeahna/web_scraping_event_application/pull/183#pullrequestreview-6398274731"
     },
     "bulletin-pr-184": {
-      "summary": "Allowlist encoding labels, validate zlib signature, distinguish empty body, preserve gzip encoding evidence; add tests.",
-      "reason": "Allowlist encoding labels, validate zlib signature, distinguish empty body, preserve gzip encoding evidence; add tests.",
-      "reviewed_at": "2026-12-17T18:59:46.454Z",
+      "summary": "Approve diagnostics only conditional on CI and downstream still_gzip compatibility.",
+      "reason": "Approve diagnostics only conditional on CI and downstream still_gzip compatibility.",
+      "reviewed_at": "2026-12-17T19:09:02.084Z",
       "status": "reviewed_recommendation",
-      "reviewed_commit_sha": "d58fea8ab73fad3c90b97747903450b321c3b960",
-      "review_link": "https://github.com/reeahna/web_scraping_event_application/pull/184#pullrequestreview-6398133968"
+      "reviewed_commit_sha": "e3b63dfe27fc35694d4c1728403852c99c7d0947",
+      "review_link": "https://github.com/reeahna/web_scraping_event_application/pull/184#pullrequestreview-6398275165"
+    },
+    "agent-headquarters-office-native-trial-plan": {
+      "summary": "Approve cloud kit preparation only; archive hash, safe extraction, local redaction and separate real collector approval.",
+      "reason": "Approve cloud kit preparation only; archive hash, safe extraction, local redaction and separate real collector approval.",
+      "reviewed_at": "2026-12-17T19:09:02.084Z",
+      "status": "reviewed_recommendation",
+      "reviewed_commit_sha": "0a00e87904e35e69d669156a3bdfb0e92f4300da",
+      "review_link": "https://github.com/reeahna/agent-headquarters/pull/9#pullrequestreview-6398275718"
     }
   }
 }

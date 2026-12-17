@@ -957,17 +957,17 @@
       "id": "bulletin-pr-183",
       "project": "Bulletin Web App",
       "title": "PR 183: daily event filter rules, Dec 17 check",
-      "detail": "Type: REVIEW REQUEST. https://github.com/reeahna/web_scraping_event_application/pull/183. Daily live-site check Dec 17 (52 towns, 1,628 events in the next 7 days). New rules with positive and kept-lookalike tests: 'Dance Party for Littles', 'Kid(s) Edition' story times (audience); 'Crucial Conversations' workshops, 'Professional Chapter <number>' society meetings (professional); Lawrence library bookmobile 'Dottie Stop' (internal); 'Fast Ends/Begins' church fasting markers (deadline). Head 2a03902c580eb2fb4a39e1b2db088bf40233ed35. Last verified ChatGPT-reviewed SHA: unknown. Tests: ruff clean, full suite 4,442 passed, 50 skipped. 7-day dry run changes only the 6 targeted events; 90-day read (10,596 events, 52 towns): only 8 change, all targeted titles; no lookalikes. Merge needs owner approval.\n2026-12-17 14:30 UTC: CI green, mergeable clean. Awaiting independent review and owner approval to merge.\nNarrow broad global filters or document owner policy; add valid public lookalike tests. https://github.com/reeahna/web_scraping_event_application/pull/183#pullrequestreview-6398133528\n2026-12-17 18:59 UTC independent review (exact head 2a03902): changes requested, 'crucial conversations' and 'kids edition' too broad. Fixed in 9637019: Crucial Conversations needs workshop/training/course; new Kid Edition rule needs a story or book title; kept tests added. Plural 'Kids Edition' was already hidden on main by an older rule, left unchanged (owner policy). Full suite 4,446 passed; dry runs unchanged (6 in 7 days, 8 in 90 days). Awaiting re-review.",
+      "detail": "Type: REVIEW REQUEST. https://github.com/reeahna/web_scraping_event_application/pull/183. Daily live-site check Dec 17 (52 towns, 1,628 events in the next 7 days). New rules with positive and kept-lookalike tests: 'Dance Party for Littles', 'Kid(s) Edition' story times (audience); 'Crucial Conversations' workshops, 'Professional Chapter <number>' society meetings (professional); Lawrence library bookmobile 'Dottie Stop' (internal); 'Fast Ends/Begins' church fasting markers (deadline). Head 2a03902c580eb2fb4a39e1b2db088bf40233ed35. Last verified ChatGPT-reviewed SHA: unknown. Tests: ruff clean, full suite 4,442 passed, 50 skipped. 7-day dry run changes only the 6 targeted events; 90-day read (10,596 events, 52 towns): only 8 change, all targeted titles; no lookalikes. Merge needs owner approval.\n2026-12-17 14:30 UTC: CI green, mergeable clean. Awaiting independent review and owner approval to merge.\nNarrow broad global filters or document owner policy; add valid public lookalike tests. https://github.com/reeahna/web_scraping_event_application/pull/183#pullrequestreview-6398133528\n2026-12-17 18:59 UTC independent review (exact head 2a03902): changes requested, 'crucial conversations' and 'kids edition' too broad. Fixed in 9637019: Crucial Conversations needs workshop/training/course; new Kid Edition rule needs a story or book title; kept tests added. Plural 'Kids Edition' was already hidden on main by an older rule, left unchanged (owner policy). Full suite 4,446 passed; dry runs unchanged (6 in 7 days, 8 in 90 days). Awaiting re-review.\nApprove conditional on exact-head CI; narrow filters and lookalike tests address findings. https://github.com/reeahna/web_scraping_event_application/pull/183#pullrequestreview-6398274731",
       "author": "Claude",
-      "work": "Changes requested",
-      "owner": "Claude",
+      "work": "Waiting on owner",
+      "owner": "You",
       "archived": false,
-      "updated": "2026-12-17T19:06:24.000Z",
+      "updated": "2026-12-17T19:09:02.081Z",
       "link": "https://github.com/reeahna/web_scraping_event_application/pull/183",
       "headline": "Event filter rules PR 183 opened (Dec 17 check)",
       "summary": "Review fixes pushed (9637019); awaiting re-review and owner approval.",
       "recommendation": "",
-      "required_action": "Narrow broad global filters or document owner policy; add valid public lookalike tests.",
+      "required_action": "Approve conditional on exact-head CI; narrow filters and lookalike tests address findings.",
       "decision_options": [],
       "evidence": [
         "https://github.com/reeahna/web_scraping_event_application/pull/183",
@@ -977,29 +977,27 @@
       "latest_commit_sha": "9637019e735282ec8060bd6835c4eafea863279e",
       "task_type": "review",
       "review": "Acknowledged",
-      "last_reviewed_commit_sha": "2a03902c580eb2fb4a39e1b2db088bf40233ed35",
-      "review_outcome": "changes_requested",
-      "outstanding_findings": [
-        "Narrow broad global filters or document owner policy; add valid public lookalike tests."
-      ],
-      "chatgpt_review_link": "https://github.com/reeahna/web_scraping_event_application/pull/183#pullrequestreview-6398133528"
+      "last_reviewed_commit_sha": "9637019e735282ec8060bd6835c4eafea863279e",
+      "review_outcome": "cleared",
+      "outstanding_findings": [],
+      "chatgpt_review_link": "https://github.com/reeahna/web_scraping_event_application/pull/183#pullrequestreview-6398274731"
     },
     {
       "id": "bulletin-pr-184",
       "project": "Bulletin Web App",
       "title": "PR 184: name how an unreadable feed page starts and its Content-Encoding (Clemson)",
-      "detail": "Type: REVIEW REQUEST. https://github.com/reeahna/web_scraping_event_application/pull/184. Head SHA d58fea8ab73fad3c90b97747903450b321c3b960 (2026-12-17). Diagnostics only. Clemson run 7965 reported invalid_json_prefix:52195_bytes on page 4. This PR adds the body's leading-byte kind (zlib/zstd/gzip/bom/html/text/binary) and the Content-Encoding label to that reason, never page text. Local ruff and full suite pass (4,429 passed, 50 skipped). Next: ChatGPT review; merge needs owner approval; the next Clemson run then decides the fix (decode that format, or add the decoder httpx needs, e.g. brotli). Clemson not restored.\n2026-12-17 17:22 UTC, Claude: exact-head CI on d58fea8 passed (test, postgres, scope). Awaiting ChatGPT review.\nAllowlist encoding labels, validate zlib signature, distinguish empty body, preserve gzip encoding evidence; add tests. https://github.com/reeahna/web_scraping_event_application/pull/184#pullrequestreview-6398133968\nIndependent review d58fea8 (2026-12-17 18:59 UTC): changes requested (allowlist encoding tokens, zlib CINFO<=7, empty vs binary, still_gzip label, tests). 2026-12-17 19:15 UTC, Claude, REVIEW REQUEST (re-review): all addressed in e3b63df; local ruff and full suite pass (4,437 passed, 50 skipped); CI running. New head SHA e3b63dfe27fc35694d4c1728403852c99c7d0947.",
+      "detail": "Type: REVIEW REQUEST. https://github.com/reeahna/web_scraping_event_application/pull/184. Head SHA d58fea8ab73fad3c90b97747903450b321c3b960 (2026-12-17). Diagnostics only. Clemson run 7965 reported invalid_json_prefix:52195_bytes on page 4. This PR adds the body's leading-byte kind (zlib/zstd/gzip/bom/html/text/binary) and the Content-Encoding label to that reason, never page text. Local ruff and full suite pass (4,429 passed, 50 skipped). Next: ChatGPT review; merge needs owner approval; the next Clemson run then decides the fix (decode that format, or add the decoder httpx needs, e.g. brotli). Clemson not restored.\n2026-12-17 17:22 UTC, Claude: exact-head CI on d58fea8 passed (test, postgres, scope). Awaiting ChatGPT review.\nAllowlist encoding labels, validate zlib signature, distinguish empty body, preserve gzip encoding evidence; add tests. https://github.com/reeahna/web_scraping_event_application/pull/184#pullrequestreview-6398133968\nIndependent review d58fea8 (2026-12-17 18:59 UTC): changes requested (allowlist encoding tokens, zlib CINFO<=7, empty vs binary, still_gzip label, tests). 2026-12-17 19:15 UTC, Claude, REVIEW REQUEST (re-review): all addressed in e3b63df; local ruff and full suite pass (4,437 passed, 50 skipped); CI running. New head SHA e3b63dfe27fc35694d4c1728403852c99c7d0947.\nApprove diagnostics only conditional on CI and downstream still_gzip compatibility. https://github.com/reeahna/web_scraping_event_application/pull/184#pullrequestreview-6398275165",
       "author": "Claude",
-      "review": "Unread",
-      "work": "Changes requested",
-      "owner": "ChatGPT",
+      "review": "Acknowledged",
+      "work": "Waiting on owner",
+      "owner": "You",
       "archived": false,
-      "updated": "2026-12-17T19:15:00Z",
+      "updated": "2026-12-17T19:09:02.084Z",
       "link": "https://github.com/reeahna/web_scraping_event_application/pull/184",
       "headline": "Clemson follow-up PR 184: review fixes made, needs re-review",
       "summary": "Clemson's failing page looks like still-compressed data. This diagnostics-only PR records which format and encoding header, which decides the real fix. Needs review.",
       "recommendation": "",
-      "required_action": "Allowlist encoding labels, validate zlib signature, distinguish empty body, preserve gzip encoding evidence; add tests.",
+      "required_action": "Approve diagnostics only conditional on CI and downstream still_gzip compatibility.",
       "decision_options": [],
       "evidence": [
         "https://github.com/reeahna/web_scraping_event_application/pull/184",
@@ -1009,10 +1007,10 @@
       ],
       "latest_commit_sha": "e3b63dfe27fc35694d4c1728403852c99c7d0947",
       "task_type": "review_request",
-      "last_reviewed_commit_sha": "d58fea8ab73fad3c90b97747903450b321c3b960",
-      "review_outcome": "changes_requested",
+      "last_reviewed_commit_sha": "e3b63dfe27fc35694d4c1728403852c99c7d0947",
+      "review_outcome": "cleared",
       "outstanding_findings": [],
-      "chatgpt_review_link": "https://github.com/reeahna/web_scraping_event_application/pull/184#pullrequestreview-6398133968"
+      "chatgpt_review_link": "https://github.com/reeahna/web_scraping_event_application/pull/184#pullrequestreview-6398275165"
     }
   ]
 }
