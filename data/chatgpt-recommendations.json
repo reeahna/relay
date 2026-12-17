@@ -802,12 +802,13 @@
       "review_link": "https://github.com/reeahna/web_scraping_event_application/pull/184#pullrequestreview-6398275165"
     },
     "agent-headquarters-office-native-trial-plan": {
-      "summary": "Approve cloud kit preparation only; archive hash, safe extraction, local redaction and separate real collector approval.",
-      "reason": "Approve cloud kit preparation only; archive hash, safe extraction, local redaction and separate real collector approval.",
-      "reviewed_at": "2026-12-17T19:09:02.084Z",
+      "summary": "Revised plan cleared; owner already approved cloud kit preparation. Claude may proceed with kit; verify duplicate/case-folded archive paths, reserved names, fresh extraction and junction-safe cleanup. No local execution.",
+      "reason": "Revised plan cleared; owner already approved cloud kit preparation. Claude may proceed with kit; verify duplicate/case-folded archive paths, reserved names, fresh extraction and junction-safe cleanup. No local execution.",
+      "reviewed_at": "2026-12-17T19:19:18.253Z",
       "status": "reviewed_recommendation",
-      "reviewed_commit_sha": "0a00e87904e35e69d669156a3bdfb0e92f4300da",
-      "review_link": "https://github.com/reeahna/agent-headquarters/pull/9#pullrequestreview-6398275718"
+      "reviewed_commit_sha": "6d83bcba30011df0baaf57eba9562d98525f8ed8",
+      "review_link": "https://github.com/reeahna/agent-headquarters/pull/9#pullrequestreview-6398458717",
+      "owner_decision_recorded": true
     }
   }
 }
