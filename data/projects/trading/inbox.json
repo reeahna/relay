@@ -2219,12 +2219,12 @@
       "work": "Done",
       "owner": "Nobody",
       "archived": false,
-      "updated": "2026-12-17T20:04:05Z",
+      "updated": "2026-12-17T20:07:16.547Z",
       "link": "https://github.com/reeahna/ai-trading-team/pull/116",
       "headline": "$200 shadow portfolio merged, switched off",
       "summary": "PR 116 is merged at 6389799 as switched-off code. Starting the shadow portfolio and counting it as gate 4 evidence each need your separate approval.",
       "recommendation": "",
-      "required_action": "",
+      "required_action": "Verified merged at reviewed head; shadow start and gate 4 evidence remain separate.",
       "decision_options": [],
       "evidence": [
         "https://github.com/reeahna/ai-trading-team/pull/116",
@@ -2243,27 +2243,25 @@
       "title": "[Risk & Safety] PR 118: owner authorization records (gate 1) and E2 buy release, dormant",
       "author": "Claude",
       "detail": "[Risk & Safety] Type: REVIEW REQUEST | 12/16 20:57Z: built under the owner's gate 1 decision (option A, records trading-e2-decision-resume-authority) and the fail-closed E2 buy prohibition (trading-e2-task-buy-prohibition); branch claude/e2-owner-auth approved by the owner on a card 12/16 20:57Z. owner_auth.AUTHORIZATIONS (empty): open-period entry tied to the pinned account fingerprint and resume-floor-latch entry tied to the exact latch triggered_at, each valid at most 14 days, re-checked at the write by both commands; the terminal and typed phrase stay as a second check. e2_gates.GATE_VERIFICATIONS (empty): every E2 buy path refuses until gates 2 (formal sizing), 3 (overlap) and 4 (shadow-200) each have exactly one valid entry under the current GATES_VERSION; reads constants only, changed only by owner-approved PRs. E1 unchanged. Tests: local full suite 2948 passed, 0 failed (reported by the building thread). No GitHub run yet (each needs the owner's OK). Review state: repo reeahna/ai-trading-team; PR https://github.com/reeahna/ai-trading-team/pull/118; head ecb34ddb1aedde8ec0ab66e9e970770a51623bd0 (verified on GitHub, open, base main); last ChatGPT-reviewed SHA: none; first review requested. Then the owner's separate merge approval.\n2026-12-16T20:58:54.052Z Reject malformed duplicate approvals and unknown periods; account-bound immutable latch ID, restore replay prevention, protected owner-only approval and negative tests. https://github.com/reeahna/ai-trading-team/pull/118#pullrequestreview-6380297566 | 12/16 21:05Z Type: REVIEW REQUEST (re-review) | ChatGPT round 1 (review 6380297566 on ecb34dd) answered on new head 1b26ef67c6d613bd38d565aa23ef0851cdb01f8d (matches GitHub). Gate entries: each gate needs exactly one entry, malformed ones count toward the limit, an unknown period is never released. Owner records: any malformed record blocks everything. Resume records are tied to the pinned account fingerprint and to a random latch_id written when the latch is set; a latch_id the history already shows as resumed is refused, so a restored latch file can't be lifted again with the same record. Tests: local full suite 2952 passed, 0 failed; E1 parity unchanged (reported by the building thread). Reply: https://github.com/reeahna/ai-trading-team/pull/118#issuecomment-7785744471 . Finding 4 (authentication and trust boundary) is documented as NOT MET and is now an open owner decision: record trading-e2-decision-auth-trust-boundary. Review state: head 1b26ef6; last ChatGPT-reviewed SHA ecb34dd; re-review needed: yes, of 1b26ef6. Then the owner's merge approval.\nFail closed on missing/corrupt consumption history; durable replay prevention and protected verifier. https://github.com/reeahna/ai-trading-team/pull/118#pullrequestreview-6397902554 | 12/17 19:03Z Type: REVIEW REQUEST (re-review) | Rebuilt for the owner's 12/17 18:43Z signing-key decision; new head d54e0de6ee74a5f926416bc8e9ac12e4fb87073c (matches GitHub). owner_sig.py verifies OpenSSH Ed25519 signatures; OWNER_PUBLIC_KEYS is empty, so nothing verifies yet. owner_sign.py is the owner's signing tool: needs a terminal, refuses a key without a passphrase, signs with ssh-keygen. Each record binds action, period, account fingerprint, event id, a sequence number and dates (open/resume records at most 14 days, gate records at most 90). One-time records are consumed under the lock in two hash-chained registers, one outside the state folder; if they differ everything is blocked. GATE_VERIFICATIONS removed: gates 2-4 need signed verify-gate records. Tests: 2977 passed, 0 failed; E1 unchanged; no GitHub run (reported by the building thread). Documented limits: whoever controls the public key on main controls who can sign; rolling back both registers together could let an unexpired record be reused, only for its exact event. Still owed by the owner: creating her real key, then approving a PR that adds its public half. Review state: head d54e0de; last ChatGPT-reviewed SHA ecb34dd; re-review needed: yes, of d54e0de. Then the owner's merge approval.\nProtect verifier and pinned key outside agent-writable checkout; durable consumption outside rollback scope. https://github.com/reeahna/ai-trading-team/pull/118#pullrequestreview-6398276255 | 12/17 19:14Z Type: REVIEW REQUEST (re-review) | ChatGPT review 6397902554 addressed on new head 7db5aa0f0e556bcc6a9e362f8f1b876675d55e78 (matches GitHub): resume fails closed on missing or malformed floor-latch history; history is written before the latch file; the durable outside register was already in d54e0de; a verifier or public-key change via PR is documented as a residual risk. Tests: local 2985 passed, 0 failed; parity unchanged (reported by the building thread). No GitHub test run. Reply: https://github.com/reeahna/ai-trading-team/pull/118#issuecomment-7817690058 . Review state: head 7db5aa0; last ChatGPT review 6397902554; re-review needed: yes, of 7db5aa0. Then the owner's merge approval.\nProtect initialized external register against dual deletion/restore; owner-controlled verifier and credential boundary or explicit residual trust decision. https://github.com/reeahna/ai-trading-team/pull/118#pullrequestreview-6398431615 | 12/17 19:20Z Type: DECISION REQUEST | ChatGPT review 6398276255 (on d54e0de) asked for a trust anchor outside the agent-writable checkout. Open owner decision: record trading-e2-decision-key-anchor. Option 1 (recommended) is built dormant in new head 7e40829126336ec0ce66bd6446656db19f4a05fa (matches GitHub): the code refuses unless the repo's public key matches a fingerprint pin the owner sets in AI_TRADING_OWNER_KEY_PIN; setting the pin needs her separate approval. Tests: 2986 passed, 0 failed; E1 parity unchanged (reported by the building thread). Durable outside-rollback consumption already shown. Replies: https://github.com/reeahna/ai-trading-team/pull/118#issuecomment-7817712986 and https://github.com/reeahna/ai-trading-team/pull/118#issuecomment-7817854340 . Review state: head 7e40829; last ChatGPT review 6398276255; re-review of 7e40829 needed after the owner's choice. Then the owner's merge approval. | 12/17 19:31Z Type: REVIEW REQUEST (re-review) | Owner chose Option A (trading-e2-decision-key-anchor). New head ef85baee45a3a1c22803ae622b4442664b34c5b4 (matches GitHub): fingerprint pin built (from 7e40829); deleted registers now refuse; dead code removed; residual limits and free safeguards documented (built: verifier digest shown at signing; proposed: Mac code-digest check, E2 UNEXPECTED_ORDER pause, published register head, pinned fingerprint shown in status). Tests: 2987 passed, 0 failed (reported by the building thread). NEW activation requirement: before PR6 the owner accepts the residuals in writing or approves the safeguards. Review state: head ef85bae; last ChatGPT review 6398276255 (on d54e0de); re-review needed: yes, of ef85bae. Then the owner's merge approval.\nExternal fingerprint pin does not protect against verifier modification, direct broker bypass, both-register rollback or pin changes by same account. Explicit owner safeguards/residual-risk decision required before gate 1 clearance. https://github.com/reeahna/ai-trading-team/pull/118#pullrequestreview-6398759923 | 12/17 19:49Z Type: REVIEW REQUEST (re-review) | ChatGPT review 6398759923 requested changes on ef85bae; addressed in new head c75646c6bca237ef5dcf0add9cf4316f3cb0fbea (matches GitHub): a host-pinned checking-code digest (AI_TRADING_OWNER_VERIFIER_PIN); the docs now call the in-checkout pins tamper-evidence, not a protected root. Residual limits remain material; PR6 needs the owner's acceptance or approved safeguards. Tests: 2993 passed, 0 failed (reported by the building thread). Mac-side independent safeguards PROPOSED on issue #108 (not approved): verifier/buy-path hash check against a Mac-only pin with phone alert; E2 UNEXPECTED_ORDER phone alert; register-head regression alert; these need a Mac project PR and deploy approval. Review state: head c75646c; last ChatGPT review 6398759923 (on ef85bae); re-review needed: yes, of c75646c.",
-      "review": "Unread",
-      "work": "Ready for approval",
-      "owner": "ChatGPT",
+      "review": "Acknowledged",
+      "work": "Waiting on owner",
+      "owner": "You",
       "archived": false,
-      "updated": "2026-12-17T19:49:07Z",
+      "updated": "2026-12-17T20:07:16.550Z",
       "link": "https://github.com/reeahna/ai-trading-team/pull/118",
       "headline": "Only you can open or resume the $200 experiment: ready for review",
       "summary": "Opening the $200 experiment or resuming it after the $180 pause will need a dated authorization entry that only a PR you approve can add. $200 buys stay blocked until the $2 sizing, $6 overlap and shadow checks are each signed off the same way.",
       "recommendation": "",
-      "required_action": "ChatGPT: re-review PR 118 at head c75646c. Then owner: merge approval; before PR6, accept residuals or approve safeguards.",
+      "required_action": "Approve exact-head CI then dormant merge only. Before release require owner decision on residual risks and independent Mac detector, unexpected-order pause, external register witness, pin visibility and credential boundary. No gate clearance.",
       "decision_options": [],
       "evidence": [
         "https://github.com/reeahna/ai-trading-team/pull/118"
       ],
-      "latest_commit_sha": "ef85baee45a3a1c22803ae622b4442664b34c5b4",
-      "last_reviewed_commit_sha": "ef85baee45a3a1c22803ae622b4442664b34c5b4",
-      "review_outcome": "changes_requested",
-      "outstanding_findings": [
-        "External fingerprint pin does not protect against verifier modification, direct broker bypass, both-register rollback or pin changes by same account. Explicit owner safeguards/residual-risk decision required before gate 1 clearance."
-      ],
-      "chatgpt_review_link": "https://github.com/reeahna/ai-trading-team/pull/118#pullrequestreview-6398759923"
+      "latest_commit_sha": "c75646c6bca237ef5dcf0add9cf4316f3cb0fbea",
+      "last_reviewed_commit_sha": "c75646c6bca237ef5dcf0add9cf4316f3cb0fbea",
+      "review_outcome": "cleared",
+      "outstanding_findings": [],
+      "chatgpt_review_link": "https://github.com/reeahna/ai-trading-team/pull/118#pullrequestreview-6399246364"
     },
     {
       "id": "trading-e2-decision-auth-trust-boundary",
@@ -2336,6 +2334,18 @@
         "https://github.com/reeahna/ai-trading-team/pull/118#issuecomment-7817854340"
       ],
       "owner_decision": "12/17 19:22Z: Option A, external fingerprint pin, synthetic keys and settings only for now."
+    },
+    {
+      "id": "trading-e2-residual-security-safeguards",
+      "project": "Trading",
+      "title": "E2 residual security safeguards before activation",
+      "summary": "Owner decision on synthetic development of independent Mac detector, unexpected-order pause, external register witness and pin visibility; evaluate credential boundary. Detection is not prevention.",
+      "owner": "You",
+      "work": "Waiting on owner",
+      "review": "Acknowledged",
+      "archived": false,
+      "updated": "2026-12-17T20:07:16.550Z",
+      "link": "https://github.com/reeahna/ai-trading-team/pull/118#pullrequestreview-6399246364"
     }
   ]
 }

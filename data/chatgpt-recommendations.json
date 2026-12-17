@@ -724,9 +724,9 @@
       "owner_decision_recorded": false
     },
     "trading-pr-116": {
-      "summary": "Dormant merge recommended subject to owner confirming reported exact-head CI 50139782589; no start.",
-      "reason": "Dormant merge recommended subject to owner confirming reported exact-head CI 50139782589; no start.",
-      "reviewed_at": "2026-12-17T19:48:15.016Z",
+      "summary": "Verified merged at reviewed head; shadow start and gate 4 evidence remain separate.",
+      "reason": "Verified merged at reviewed head; shadow start and gate 4 evidence remain separate.",
+      "reviewed_at": "2026-12-17T20:07:16.550Z",
       "status": "reviewed_recommendation",
       "reviewed_commit_sha": "04b82bde529e271a4705175f1ef51cd1e9d7ebbf",
       "review_link": "https://github.com/reeahna/ai-trading-team/pull/116#pullrequestreview-6398944322"
@@ -756,12 +756,12 @@
       "review_link": "https://github.com/reeahna/ai-trading-team/pull/117#pullrequestreview-6398944884"
     },
     "trading-pr-118": {
-      "summary": "External fingerprint pin does not protect against verifier modification, direct broker bypass, both-register rollback or pin changes by same account. Explicit owner safeguards/residual-risk decision required before gate 1 clearance.",
-      "reason": "External fingerprint pin does not protect against verifier modification, direct broker bypass, both-register rollback or pin changes by same account. Explicit owner safeguards/residual-risk decision required before gate 1 clearance.",
-      "reviewed_at": "2026-12-17T19:37:20.891Z",
+      "summary": "Approve exact-head CI then dormant merge only. Before release require owner decision on residual risks and independent Mac detector, unexpected-order pause, external register witness, pin visibility and credential boundary. No gate clearance.",
+      "reason": "Approve exact-head CI then dormant merge only. Before release require owner decision on residual risks and independent Mac detector, unexpected-order pause, external register witness, pin visibility and credential boundary. No gate clearance.",
+      "reviewed_at": "2026-12-17T20:07:16.550Z",
       "status": "reviewed_recommendation",
-      "reviewed_commit_sha": "ef85baee45a3a1c22803ae622b4442664b34c5b4",
-      "review_link": "https://github.com/reeahna/ai-trading-team/pull/118#pullrequestreview-6398759923"
+      "reviewed_commit_sha": "c75646c6bca237ef5dcf0add9cf4316f3cb0fbea",
+      "review_link": "https://github.com/reeahna/ai-trading-team/pull/118#pullrequestreview-6399246364"
     },
     "trading-derivatives-h-opt-1-runner": {
       "summary": "Verified merged; prior limited acceptance review. Remaining registration prerequisites tracked separately in PR25.",
@@ -823,6 +823,12 @@
       "reason": "Recommend A for synthetic development only, conditional on protected verifier/credential boundary and durable replay protection; external fingerprint alone is not sufficient. No real settings or key creation.",
       "reviewed_at": "2026-12-17T19:30:54.270Z",
       "status": "reviewed_recommendation"
+    },
+    "trading-e2-residual-security-safeguards": {
+      "summary": "Approve synthetic safeguard development; do not accept residual risk or activate yet.",
+      "reason": "Independent detection and containment improve safety but do not prevent direct broker bypass.",
+      "status": "reviewed_recommendation",
+      "reviewed_at": "2026-12-17T20:07:16.550Z"
     }
   }
 }
