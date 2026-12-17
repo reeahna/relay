@@ -811,12 +811,12 @@
       "owner_decision_recorded": true
     },
     "trading-derivatives-h-opt-1-readiness": {
-      "summary": "Bind actual committed blobs or clean reviewed checkout and first-run approved code hash; positive source count and adapter evidence. No registration.",
-      "reason": "Bind actual committed blobs or clean reviewed checkout and first-run approved code hash; positive source count and adapter evidence. No registration.",
-      "reviewed_at": "2026-12-17T19:48:15.016Z",
+      "summary": "Approve synthetic readiness package merge only. Verify approved code hash from final merged commit before registration; real-file adapter separately reviewed before data. No registration or account access.",
+      "reason": "Approve synthetic readiness package merge only. Verify approved code hash from final merged commit before registration; real-file adapter separately reviewed before data. No registration or account access.",
+      "reviewed_at": "2026-12-17T20:05:30.290Z",
       "status": "reviewed_recommendation",
-      "reviewed_commit_sha": "116d3340a150c8f3cc386ac8ba45af07d88721f1",
-      "review_link": "https://github.com/reeahna/derivatives-research/pull/25#pullrequestreview-6398945449"
+      "reviewed_commit_sha": "2aab5f9eefce0d40e177421a8f4ac342a133ea23",
+      "review_link": "https://github.com/reeahna/derivatives-research/pull/25#pullrequestreview-6399219401"
     },
     "trading-e2-decision-key-anchor": {
       "summary": "Recommend A for synthetic development only, conditional on protected verifier/credential boundary and durable replay protection; external fingerprint alone is not sufficient. No real settings or key creation.",
