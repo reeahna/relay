@@ -725,12 +725,12 @@
       "owner_decision_recorded": false
     },
     "trading-pr-116": {
-      "summary": "Require expected universe and common completed session, reject stale/empty/partial runs, verify SQLite path isolation.",
-      "reason": "Require expected universe and common completed session, reject stale/empty/partial runs, verify SQLite path isolation.",
-      "reviewed_at": "2026-12-16T21:03:11.447Z",
+      "summary": "Validate full calendar, finite fills, exact universe and start completeness; trusted SQLite parent boundary.",
+      "reason": "Validate full calendar, finite fills, exact universe and start completeness; trusted SQLite parent boundary.",
+      "reviewed_at": "2026-12-17T18:44:41.173Z",
       "status": "reviewed_recommendation",
-      "reviewed_commit_sha": "eceaeb15a7871e19d6d4df72f1f933f6c851ac03",
-      "review_link": "https://github.com/reeahna/ai-trading-team/pull/116#pullrequestreview-6380362721"
+      "reviewed_commit_sha": "b7588d787ed925b4512f324c9ee043245f81ef84",
+      "review_link": "https://github.com/reeahna/ai-trading-team/pull/116#pullrequestreview-6397901467"
     },
     "agent-headquarters-office-prototype": {
       "summary": "Reported path fixes address concern; independent full revised code/test verification remains. Fake only.",
@@ -741,36 +741,50 @@
       "review_link": "https://github.com/reeahna/agent-headquarters/pull/7#pullrequestreview-6380254501"
     },
     "trading-e2-task-formal-sizing": {
-      "summary": "Reconcile loss evidence to positions; strict schema, upward cent rounding, partial exits and combined strategy evidence.",
-      "reason": "Reconcile loss evidence to positions; strict schema, upward cent rounding, partial exits and combined strategy evidence.",
-      "reviewed_at": "2026-12-16T20:55:57.626Z",
+      "summary": "Validate rounding extremes, both window boundaries, fund identity and duplicate positions.",
+      "reason": "Validate rounding extremes, both window boundaries, fund identity and duplicate positions.",
+      "reviewed_at": "2026-12-17T18:44:41.173Z",
       "status": "reviewed_recommendation",
-      "reviewed_commit_sha": "cca07ed0efe06266f80535cbc3740bf5c3024ed2",
-      "review_link": "https://github.com/reeahna/ai-trading-team/pull/117#pullrequestreview-6380254066"
+      "reviewed_commit_sha": "e7dbba0acf936d6b99bd7be294538af5ec2da91f",
+      "review_link": "https://github.com/reeahna/ai-trading-team/pull/117#pullrequestreview-6397901993"
     },
     "trading-e2-task-overlap-check": {
-      "summary": "Reject missing fund/year and malformed positions; reconcile counts, window ends and cross-strategy risk.",
-      "reason": "Reject missing fund/year and malformed positions; reconcile counts, window ends and cross-strategy risk.",
-      "reviewed_at": "2026-12-16T20:55:57.626Z",
+      "summary": "Validate rounding extremes, both window boundaries, fund identity and duplicate positions.",
+      "reason": "Validate rounding extremes, both window boundaries, fund identity and duplicate positions.",
+      "reviewed_at": "2026-12-17T18:44:41.173Z",
       "status": "reviewed_recommendation",
-      "reviewed_commit_sha": "cca07ed0efe06266f80535cbc3740bf5c3024ed2",
-      "review_link": "https://github.com/reeahna/ai-trading-team/pull/117#pullrequestreview-6380254066"
+      "reviewed_commit_sha": "e7dbba0acf936d6b99bd7be294538af5ec2da91f",
+      "review_link": "https://github.com/reeahna/ai-trading-team/pull/117#pullrequestreview-6397901993"
     },
     "trading-pr-118": {
-      "summary": "Reject malformed duplicate approvals and unknown periods; account-bound immutable latch ID, restore replay prevention, protected owner-only approval and negative tests.",
-      "reason": "Reject malformed duplicate approvals and unknown periods; account-bound immutable latch ID, restore replay prevention, protected owner-only approval and negative tests.",
-      "reviewed_at": "2026-12-16T20:58:54.052Z",
+      "summary": "Fail closed on missing/corrupt consumption history; durable replay prevention and protected verifier.",
+      "reason": "Fail closed on missing/corrupt consumption history; durable replay prevention and protected verifier.",
+      "reviewed_at": "2026-12-17T18:44:41.173Z",
       "status": "reviewed_recommendation",
-      "reviewed_commit_sha": "ecb34ddb1aedde8ec0ab66e9e970770a51623bd0",
-      "review_link": "https://github.com/reeahna/ai-trading-team/pull/118#pullrequestreview-6380297566"
+      "reviewed_commit_sha": "1b26ef67c6d613bd38d565aa23ef0851cdb01f8d",
+      "review_link": "https://github.com/reeahna/ai-trading-team/pull/118#pullrequestreview-6397902554"
     },
     "trading-derivatives-h-opt-1-runner": {
-      "summary": "Require frozen date membership and holdout guard on every entry point; validate inputs and enforce one outstanding cost request, finite nonnegative amounts and sticky stop.",
-      "reason": "Require frozen date membership and holdout guard on every entry point; validate inputs and enforce one outstanding cost request, finite nonnegative amounts and sticky stop.",
-      "reviewed_at": "2026-12-16T21:03:11.446Z",
+      "summary": "Correct execution availability cutoff; enforce expiry/manifest identity, valid debit and timestamps.",
+      "reason": "Correct execution availability cutoff; enforce expiry/manifest identity, valid debit and timestamps.",
+      "reviewed_at": "2026-12-17T18:44:41.173Z",
       "status": "reviewed_recommendation",
-      "reviewed_commit_sha": "94e0e66565a5c0249d7466a9367ea6a15a268fa5",
-      "review_link": "https://github.com/reeahna/derivatives-research/pull/24#pullrequestreview-6380362366"
+      "reviewed_commit_sha": "32bd39371c0a516ed22be3f4a7e78bb769bd9d28",
+      "review_link": "https://github.com/reeahna/derivatives-research/pull/24#pullrequestreview-6397902996"
+    },
+    "agent-headquarters-office-stage-3-native": {
+      "summary": "Private exclusive temp directory, canonical paths, explicit live-mode gate, native rollout tests.",
+      "reason": "Private exclusive temp directory, canonical paths, explicit live-mode gate, native rollout tests.",
+      "reviewed_at": "2026-12-17T18:44:41.174Z",
+      "status": "reviewed_recommendation",
+      "reviewed_commit_sha": "87bc73507a521300aaa255e52bf0b4dc090f7369",
+      "review_link": "https://github.com/reeahna/agent-headquarters/pull/8#pullrequestreview-6397903381"
+    },
+    "trading-e2-decision-auth-trust-boundary": {
+      "summary": "Approve synthetic-only owner signing-key design, conditional on protected verifier/public key and durable consumption record outside rollback scope. No real key or activation.",
+      "reason": "Approve synthetic-only owner signing-key design, conditional on protected verifier/public key and durable consumption record outside rollback scope. No real key or activation.",
+      "reviewed_at": "2026-12-17T18:44:41.174Z",
+      "status": "reviewed_recommendation"
     }
   }
 }

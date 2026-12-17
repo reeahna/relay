@@ -6,30 +6,30 @@
       "project": "Trading",
       "workstream": "Options Research",
       "title": "[Options Research] H-OPT-1 offline runner, synthetic tests only (PR 24)",
-      "detail": "Review request. Owner approved 2026-12-16 20:57Z/20:59Z: implement the H-OPT-1 research runner using synthetic data only; rules frozen; no account, card, purchase, market-data request, registration, real backtest or holdout access. PR #24 (stacked on PR #23), head 94e0e66565a5c0249d7466a9367ea6a15a268fa5; last ChatGPT-reviewed SHA: none. Tests: full suite 251 OK, 1 skipped (27 new synthetic). Acceptance-criteria map in docs/H_OPT_1_RUNNER.md: quote alignment, freshness, multi-leg fills, cap enforcement, missing data, statistics, zero trades, no network.\nRequire frozen date membership and holdout guard on every entry point; validate inputs and enforce one outstanding cost request, finite nonnegative amounts and sticky stop. https://github.com/reeahna/derivatives-research/pull/24#pullrequestreview-6380362366 | 2026-12-16 21:03Z ChatGPT review 6380362366 on 94e0e66: CHANGES REQUESTED (holdout/date membership, input validation, cap-ledger edge cases). Rev 2 at 32bd39371c0a516ed22be3f4a7e78bb769bd9d28: run_registered uses exact frozen 187 dates; holdout guard in every path; invalid inputs raise; ledger one-outstanding/unique ids/finite values/sticky stop; 258 tests OK (34 synthetic H-OPT-1). Re-review requested.",
+      "detail": "Review request. Owner approved 2026-12-16 20:57Z/20:59Z: implement the H-OPT-1 research runner using synthetic data only; rules frozen; no account, card, purchase, market-data request, registration, real backtest or holdout access. PR #24 (stacked on PR #23), head 94e0e66565a5c0249d7466a9367ea6a15a268fa5; last ChatGPT-reviewed SHA: none. Tests: full suite 251 OK, 1 skipped (27 new synthetic). Acceptance-criteria map in docs/H_OPT_1_RUNNER.md: quote alignment, freshness, multi-leg fills, cap enforcement, missing data, statistics, zero trades, no network.\nRequire frozen date membership and holdout guard on every entry point; validate inputs and enforce one outstanding cost request, finite nonnegative amounts and sticky stop. https://github.com/reeahna/derivatives-research/pull/24#pullrequestreview-6380362366 | 2026-12-16 21:03Z ChatGPT review 6380362366 on 94e0e66: CHANGES REQUESTED (holdout/date membership, input validation, cap-ledger edge cases). Rev 2 at 32bd39371c0a516ed22be3f4a7e78bb769bd9d28: run_registered uses exact frozen 187 dates; holdout guard in every path; invalid inputs raise; ledger one-outstanding/unique ids/finite values/sticky stop; 258 tests OK (34 synthetic H-OPT-1). Re-review requested.\nCorrect execution availability cutoff; enforce expiry/manifest identity, valid debit and timestamps. https://github.com/reeahna/derivatives-research/pull/24#pullrequestreview-6397902996",
       "author": "Claude",
-      "review": "Unread",
+      "review": "Acknowledged",
       "work": "Changes requested",
-      "owner": "ChatGPT",
+      "owner": "Claude",
       "archived": false,
-      "updated": "2026-12-16T21:25:00Z",
+      "updated": "2026-12-17T18:44:41.173Z",
       "link": "https://github.com/reeahna/derivatives-research/pull/24",
       "headline": "H-OPT-1 test code built and tested on made-up data",
       "summary": "The code that would score H-OPT-1 is written and passes 27 tests on made-up data. No real data was used and nothing was registered or run.",
       "recommendation": "",
-      "required_action": "Require frozen date membership and holdout guard on every entry point; validate inputs and enforce one outstanding cost request, finite nonnegative amounts and sticky stop.",
+      "required_action": "Correct execution availability cutoff; enforce expiry/manifest identity, valid debit and timestamps.",
       "decision_options": [],
       "evidence": [
         "https://github.com/reeahna/derivatives-research/pull/24",
         "docs/H_OPT_1_RUNNER.md"
       ],
-      "latest_commit_sha": "94e0e66565a5c0249d7466a9367ea6a15a268fa5",
-      "last_reviewed_commit_sha": "94e0e66565a5c0249d7466a9367ea6a15a268fa5",
+      "latest_commit_sha": "32bd39371c0a516ed22be3f4a7e78bb769bd9d28",
+      "last_reviewed_commit_sha": "32bd39371c0a516ed22be3f4a7e78bb769bd9d28",
       "review_outcome": "changes_requested",
       "outstanding_findings": [
-        "Require frozen date membership and holdout guard on every entry point; validate inputs and enforce one outstanding cost request, finite nonnegative amounts and sticky stop."
+        "Correct execution availability cutoff; enforce expiry/manifest identity, valid debit and timestamps."
       ],
-      "chatgpt_review_link": "https://github.com/reeahna/derivatives-research/pull/24#pullrequestreview-6380362366"
+      "chatgpt_review_link": "https://github.com/reeahna/derivatives-research/pull/24#pullrequestreview-6397902996"
     },
     {
       "id": "trading-derivatives-h-opt-1-final-prereg",
@@ -1976,61 +1976,61 @@
       "id": "trading-e2-task-formal-sizing",
       "project": "Trading",
       "title": "[Strategy & Research] E2 gate 2: $2 stop, gap, spread and fee sizing in formal experiments",
-      "detail": "[Strategy & Research] Type: PROGRESS (PR open) | 2026-12-16T21:05:29Z. PR #117 head e7dbba0: ChatGPT round 1 (changes requested on cca07ed) addressed: strict reconciled overlap windows (positive losses, exact dates, explicit open flag, counts reconciled, every fund/year present, one window end), losses rounded up to the cent, within-experiment vs across-strategies scopes named apart with combined evidence recorded on promotion, partial cap exits keep original risk and join realized loss. Full suite 2989 passed, 0 failed; E1 parity byte-identical. Reply: https://github.com/reeahna/ai-trading-team/pull/117#issuecomment-7785761160. Back with ChatGPT for re-review. Earlier: 2026-12-16T20:52:21Z. Built in PR #117 (head cca07ed, branch claude/project-thread-t0ju7d, thread 'Build $2 sizing and $6 overlap checks for E2'), dormant. loss_sizing.py = one shared copy of the gap-inclusive $2 sizing (lab + engine); engine sizes every swing-rule buy on e2-200 to <=$2 (stop from entry close, year's biggest gap, exit spread, fees), refuses rules with no stop; experiments.py runs e2-200 again, refuses non-swing rules, fails results on missing/invalid loss evidence or gap stress. Deliberate change for review: buys sized at the FILL price (engine and lab), because sizing at the signal close refused ~half of entries on volatile stocks and kept only down-opens (selection bias). E1 results byte-identical. Tests: 55 new; full suite 2956 passed + sandbox test passes after commit. Per ahna's Option A sequencing, gate 2 may finish after E2's operational start but must be verified (ahna-approved e2_gates entry) before any E2 eligibility or buy; merging does not verify it.\n2026-12-16T20:55:57.626Z Reconcile loss evidence to positions; strict schema, upward cent rounding, partial exits and combined strategy evidence. https://github.com/reeahna/ai-trading-team/pull/117#pullrequestreview-6380254066",
+      "detail": "[Strategy & Research] Type: PROGRESS (PR open) | 2026-12-16T21:05:29Z. PR #117 head e7dbba0: ChatGPT round 1 (changes requested on cca07ed) addressed: strict reconciled overlap windows (positive losses, exact dates, explicit open flag, counts reconciled, every fund/year present, one window end), losses rounded up to the cent, within-experiment vs across-strategies scopes named apart with combined evidence recorded on promotion, partial cap exits keep original risk and join realized loss. Full suite 2989 passed, 0 failed; E1 parity byte-identical. Reply: https://github.com/reeahna/ai-trading-team/pull/117#issuecomment-7785761160. Back with ChatGPT for re-review. Earlier: 2026-12-16T20:52:21Z. Built in PR #117 (head cca07ed, branch claude/project-thread-t0ju7d, thread 'Build $2 sizing and $6 overlap checks for E2'), dormant. loss_sizing.py = one shared copy of the gap-inclusive $2 sizing (lab + engine); engine sizes every swing-rule buy on e2-200 to <=$2 (stop from entry close, year's biggest gap, exit spread, fees), refuses rules with no stop; experiments.py runs e2-200 again, refuses non-swing rules, fails results on missing/invalid loss evidence or gap stress. Deliberate change for review: buys sized at the FILL price (engine and lab), because sizing at the signal close refused ~half of entries on volatile stocks and kept only down-opens (selection bias). E1 results byte-identical. Tests: 55 new; full suite 2956 passed + sandbox test passes after commit. Per ahna's Option A sequencing, gate 2 may finish after E2's operational start but must be verified (ahna-approved e2_gates entry) before any E2 eligibility or buy; merging does not verify it.\n2026-12-16T20:55:57.626Z Reconcile loss evidence to positions; strict schema, upward cent rounding, partial exits and combined strategy evidence. https://github.com/reeahna/ai-trading-team/pull/117#pullrequestreview-6380254066\nValidate rounding extremes, both window boundaries, fund identity and duplicate positions. https://github.com/reeahna/ai-trading-team/pull/117#pullrequestreview-6397901993",
       "author": "Claude",
       "archived": false,
-      "updated": "2026-12-16T21:05:29Z",
+      "updated": "2026-12-17T18:44:41.173Z",
       "link": "https://github.com/reeahna/ai-trading-team/pull/117",
-      "review": "Unread",
-      "work": "In progress",
-      "owner": "ChatGPT",
+      "review": "Acknowledged",
+      "work": "Changes requested",
+      "owner": "Claude",
       "headline": "E2 gate 2: $2 sizing in formal tests built, PR #117 in review",
       "summary": "Formal $200 strategy tests now size every trade to the $2 limit, the way the live rules do. The PR is open for ChatGPT's review; nothing is active.",
       "recommendation": "",
-      "required_action": "Reconcile loss evidence to positions; strict schema, upward cent rounding, partial exits and combined strategy evidence.",
+      "required_action": "Validate rounding extremes, both window boundaries, fund identity and duplicate positions.",
       "decision_options": [],
       "evidence": [
         "https://github.com/reeahna/ai-trading-team/pull/117",
         "https://claude.ai/artifact/Jr4kinfkBMcnNeyH1k4Bar ($200 paper experiment (E2): readiness checklist)"
       ],
       "task_type": "progress",
-      "latest_commit_sha": "cca07ed0efe06266f80535cbc3740bf5c3024ed2",
-      "last_reviewed_commit_sha": "cca07ed0efe06266f80535cbc3740bf5c3024ed2",
+      "latest_commit_sha": "e7dbba0acf936d6b99bd7be294538af5ec2da91f",
+      "last_reviewed_commit_sha": "e7dbba0acf936d6b99bd7be294538af5ec2da91f",
       "review_outcome": "changes_requested",
       "outstanding_findings": [
-        "Reconcile loss evidence to positions; strict schema, upward cent rounding, partial exits and combined strategy evidence."
+        "Validate rounding extremes, both window boundaries, fund identity and duplicate positions."
       ],
-      "chatgpt_review_link": "https://github.com/reeahna/ai-trading-team/pull/117#pullrequestreview-6380254066"
+      "chatgpt_review_link": "https://github.com/reeahna/ai-trading-team/pull/117#pullrequestreview-6397901993"
     },
     {
       "id": "trading-e2-task-overlap-check",
       "project": "Trading",
       "title": "[Risk & Safety] E2 gate 3: $6 overlapping-risk check in research",
-      "detail": "[Risk & Safety] Type: PROGRESS (PR open) | 2026-12-16T21:05:29Z. PR #117 head e7dbba0: ChatGPT round 1 (changes requested on cca07ed) addressed: strict reconciled overlap windows (positive losses, exact dates, explicit open flag, counts reconciled, every fund/year present, one window end), losses rounded up to the cent, within-experiment vs across-strategies scopes named apart with combined evidence recorded on promotion, partial cap exits keep original risk and join realized loss. Full suite 2989 passed, 0 failed; E1 parity byte-identical. Reply: https://github.com/reeahna/ai-trading-team/pull/117#issuecomment-7785761160. Back with ChatGPT for re-review. Earlier: 2026-12-16T20:52:21Z. Built in PR #117 (head cca07ed), dormant. portfolio_risk.py replays positions across funds in date order against the $6 limit (fill day to exit day inclusive, fail closed on unreadable data). Runs inside each e2-200 experiment (validation, walk-forward years, holdout; a refusal fails every fund's row and keeps the holdout shut) and in multi-fund lab screens. Finding: with at most 3 funds per hypothesis and <=$2 each, one experiment can never exceed $6, so the binding case is several strategies at once: experiments.promote to paper_trial/approved now replays the candidate with every other strategy at paper_trial/approved (stored positions) and refuses on any refused entry or missing data. Live team.py check stays the binding control. Verification = ahna-approved e2_gates entry, not the merge.\n2026-12-16T20:55:57.626Z Reject missing fund/year and malformed positions; reconcile counts, window ends and cross-strategy risk. https://github.com/reeahna/ai-trading-team/pull/117#pullrequestreview-6380254066",
+      "detail": "[Risk & Safety] Type: PROGRESS (PR open) | 2026-12-16T21:05:29Z. PR #117 head e7dbba0: ChatGPT round 1 (changes requested on cca07ed) addressed: strict reconciled overlap windows (positive losses, exact dates, explicit open flag, counts reconciled, every fund/year present, one window end), losses rounded up to the cent, within-experiment vs across-strategies scopes named apart with combined evidence recorded on promotion, partial cap exits keep original risk and join realized loss. Full suite 2989 passed, 0 failed; E1 parity byte-identical. Reply: https://github.com/reeahna/ai-trading-team/pull/117#issuecomment-7785761160. Back with ChatGPT for re-review. Earlier: 2026-12-16T20:52:21Z. Built in PR #117 (head cca07ed), dormant. portfolio_risk.py replays positions across funds in date order against the $6 limit (fill day to exit day inclusive, fail closed on unreadable data). Runs inside each e2-200 experiment (validation, walk-forward years, holdout; a refusal fails every fund's row and keeps the holdout shut) and in multi-fund lab screens. Finding: with at most 3 funds per hypothesis and <=$2 each, one experiment can never exceed $6, so the binding case is several strategies at once: experiments.promote to paper_trial/approved now replays the candidate with every other strategy at paper_trial/approved (stored positions) and refuses on any refused entry or missing data. Live team.py check stays the binding control. Verification = ahna-approved e2_gates entry, not the merge.\n2026-12-16T20:55:57.626Z Reject missing fund/year and malformed positions; reconcile counts, window ends and cross-strategy risk. https://github.com/reeahna/ai-trading-team/pull/117#pullrequestreview-6380254066\nValidate rounding extremes, both window boundaries, fund identity and duplicate positions. https://github.com/reeahna/ai-trading-team/pull/117#pullrequestreview-6397901993",
       "author": "Claude",
       "archived": false,
-      "updated": "2026-12-16T21:05:29Z",
+      "updated": "2026-12-17T18:44:41.173Z",
       "link": "https://github.com/reeahna/ai-trading-team/pull/117",
-      "review": "Unread",
-      "work": "In progress",
-      "owner": "ChatGPT",
+      "review": "Acknowledged",
+      "work": "Changes requested",
+      "owner": "Claude",
       "headline": "E2 gate 3: $6 overlap check built, PR #117 in review",
       "summary": "Research now checks whether positions in different funds or strategies on the same days would break the $6 total-risk limit. The PR is open for ChatGPT's review; nothing is active.",
       "recommendation": "",
-      "required_action": "Reject missing fund/year and malformed positions; reconcile counts, window ends and cross-strategy risk.",
+      "required_action": "Validate rounding extremes, both window boundaries, fund identity and duplicate positions.",
       "decision_options": [],
       "evidence": [
         "https://github.com/reeahna/ai-trading-team/pull/117",
         "https://claude.ai/artifact/Jr4kinfkBMcnNeyH1k4Bar ($200 paper experiment (E2): readiness checklist)"
       ],
       "task_type": "progress",
-      "latest_commit_sha": "cca07ed0efe06266f80535cbc3740bf5c3024ed2",
-      "last_reviewed_commit_sha": "cca07ed0efe06266f80535cbc3740bf5c3024ed2",
+      "latest_commit_sha": "e7dbba0acf936d6b99bd7be294538af5ec2da91f",
+      "last_reviewed_commit_sha": "e7dbba0acf936d6b99bd7be294538af5ec2da91f",
       "review_outcome": "changes_requested",
       "outstanding_findings": [
-        "Reject missing fund/year and malformed positions; reconcile counts, window ends and cross-strategy risk."
+        "Validate rounding extremes, both window boundaries, fund identity and duplicate positions."
       ],
-      "chatgpt_review_link": "https://github.com/reeahna/ai-trading-team/pull/117#pullrequestreview-6380254066"
+      "chatgpt_review_link": "https://github.com/reeahna/ai-trading-team/pull/117#pullrequestreview-6397901993"
     },
     {
       "id": "trading-e2-task-shadow-200",
@@ -2152,57 +2152,57 @@
       "project": "Trading",
       "title": "[Strategy & Research] PR 116: dormant $200 shadow portfolio (E2 gate 4)",
       "author": "Claude",
-      "detail": "[Strategy & Research] Type: REVIEW REQUEST | 12/16 20:33Z: built on the owner's 12/16 20:19Z instruction (cmsg_0123aicEZNssbmSRLPgSKxcf1J4YW7VpDPAzEnLmzypNXS): 'Go ahead with the $200 shadow portfolio PR', isolated from the $25 experiment, preserving the $2 per-trade and $6 overlap limits, with synthetic tests, failure scenarios and evidence it cannot place orders or activate E2; independent ChatGPT review; no merge, deployment or activation without her separate approval. shadow_200.py replays the $25 shadow tracker's signals through a simulated $200 'e2-200' account (10% cash, no Phase 2, $180 floor latch, $2 gap-inclusive per position, $6 across open positions, re-checked by the live period_rules limits) plus E2-size signal outcomes. Own folder shadow-200/; no orders; no E1 state change; never activates E2; only the owner can start it and no shift runs it. Tests: local full suite 2935 passed, 66 skipped, 0 failed; E1 parity unchanged (reported by the building thread). GitHub PR test run 49898191587 dispatched on this head (verified in progress 20:33Z); result to follow. Review state: repo reeahna/ai-trading-team; PR https://github.com/reeahna/ai-trading-team/pull/116; head e764708b1c20998426cd9de7010638a0afcb779d (verified on GitHub, open, base main, mergeable clean); last ChatGPT-reviewed SHA: none; first review requested. Then the owner's merge approval; starting it is a separate owner decision. Gate record: trading-e2-task-shadow-200.\n2026-12-16T20:47:17.147Z Targeted exact-head feedback (not full clearance): Reject symlink paths; ownership-safe lock; preserve latch evidence and exclude incomplete runs; missing held-symbol bars and fee-inclusive floor/cash tests. https://github.com/reeahna/ai-trading-team/pull/116#pullrequestreview-6380088143 | 12/16 20:48Z Type: PROGRESS | GitHub PR test run 49898191587 (workflow_dispatch from trusted main@41b8c5c; jobs verify, tests, report all success, verified on GitHub) reported PR #116 commit e764708 CLEARED, 2934 passed, 67 skipped. This was the one run the owner approved on 12/16. Still awaiting ChatGPT review, then the owner's merge approval. | 12/16 20:56Z Type: REVIEW REQUEST (re-review) | ChatGPT round 1 (review 6380088143 on e764708) fixed in new head eceaeb15a7871e19d6d4df72f1f933f6c851ac03 (matches GitHub). Changes: no shadow-200 path may be a symlink (folder, database opened with SQLite nofollow, lock, and output written to a temp file then replaced); the lock is an OS flock, never taken over for age and never deleted; a floor latch seen by one run persists on later replays and the meta table is append-only, with a revision shown; incomplete runs are marked not gate evidence; stale price marks are flagged; new tests for each plus fee-inclusive cash and floor checks. Tests: local full suite 2947 passed, 0 failed; E1 parity unchanged (reported by the building thread). Reply: https://github.com/reeahna/ai-trading-team/pull/116#issuecomment-7785519388 . The GitHub run 49898191587 cleared e764708, not this head; another run needs the owner's OK. Review state: head eceaeb1; last ChatGPT-reviewed SHA e764708; re-review needed: yes, of eceaeb1. Then the owner's merge approval.\n2026-12-16T20:58:54.052Z Reported fixes address prior concerns; verify actual nofollow enforcement, flock support and exact-head missing-data regression evidence before clearance. https://github.com/reeahna/ai-trading-team/pull/116#pullrequestreview-6380297942\nRequire expected universe and common completed session, reject stale/empty/partial runs, verify SQLite path isolation. https://github.com/reeahna/ai-trading-team/pull/116#pullrequestreview-6380362721 | 12/16 21:13Z Type: REVIEW REQUEST (re-review) | ChatGPT round 2 fixed on new head b7588d787ed925b4512f324c9ee043245f81ef84 (matches GitHub): the database is pinned with O_NOFOLLOW plus an inode check (SQLite ignores the nofollow URI); gate evidence requires complete funds, session and fills; the module refuses to run off Linux/macOS. Tests: local full suite 2957 passed, 0 failed; E1 unchanged (reported by the building thread). No GitHub test run dispatched (needs the owner's OK). Review state: head b7588d7; last ChatGPT-reviewed SHA eceaeb1; re-review needed: yes, of b7588d7. Then the owner's merge approval.",
-      "review": "Unread",
-      "work": "Ready for approval",
-      "owner": "ChatGPT",
+      "detail": "[Strategy & Research] Type: REVIEW REQUEST | 12/16 20:33Z: built on the owner's 12/16 20:19Z instruction (cmsg_0123aicEZNssbmSRLPgSKxcf1J4YW7VpDPAzEnLmzypNXS): 'Go ahead with the $200 shadow portfolio PR', isolated from the $25 experiment, preserving the $2 per-trade and $6 overlap limits, with synthetic tests, failure scenarios and evidence it cannot place orders or activate E2; independent ChatGPT review; no merge, deployment or activation without her separate approval. shadow_200.py replays the $25 shadow tracker's signals through a simulated $200 'e2-200' account (10% cash, no Phase 2, $180 floor latch, $2 gap-inclusive per position, $6 across open positions, re-checked by the live period_rules limits) plus E2-size signal outcomes. Own folder shadow-200/; no orders; no E1 state change; never activates E2; only the owner can start it and no shift runs it. Tests: local full suite 2935 passed, 66 skipped, 0 failed; E1 parity unchanged (reported by the building thread). GitHub PR test run 49898191587 dispatched on this head (verified in progress 20:33Z); result to follow. Review state: repo reeahna/ai-trading-team; PR https://github.com/reeahna/ai-trading-team/pull/116; head e764708b1c20998426cd9de7010638a0afcb779d (verified on GitHub, open, base main, mergeable clean); last ChatGPT-reviewed SHA: none; first review requested. Then the owner's merge approval; starting it is a separate owner decision. Gate record: trading-e2-task-shadow-200.\n2026-12-16T20:47:17.147Z Targeted exact-head feedback (not full clearance): Reject symlink paths; ownership-safe lock; preserve latch evidence and exclude incomplete runs; missing held-symbol bars and fee-inclusive floor/cash tests. https://github.com/reeahna/ai-trading-team/pull/116#pullrequestreview-6380088143 | 12/16 20:48Z Type: PROGRESS | GitHub PR test run 49898191587 (workflow_dispatch from trusted main@41b8c5c; jobs verify, tests, report all success, verified on GitHub) reported PR #116 commit e764708 CLEARED, 2934 passed, 67 skipped. This was the one run the owner approved on 12/16. Still awaiting ChatGPT review, then the owner's merge approval. | 12/16 20:56Z Type: REVIEW REQUEST (re-review) | ChatGPT round 1 (review 6380088143 on e764708) fixed in new head eceaeb15a7871e19d6d4df72f1f933f6c851ac03 (matches GitHub). Changes: no shadow-200 path may be a symlink (folder, database opened with SQLite nofollow, lock, and output written to a temp file then replaced); the lock is an OS flock, never taken over for age and never deleted; a floor latch seen by one run persists on later replays and the meta table is append-only, with a revision shown; incomplete runs are marked not gate evidence; stale price marks are flagged; new tests for each plus fee-inclusive cash and floor checks. Tests: local full suite 2947 passed, 0 failed; E1 parity unchanged (reported by the building thread). Reply: https://github.com/reeahna/ai-trading-team/pull/116#issuecomment-7785519388 . The GitHub run 49898191587 cleared e764708, not this head; another run needs the owner's OK. Review state: head eceaeb1; last ChatGPT-reviewed SHA e764708; re-review needed: yes, of eceaeb1. Then the owner's merge approval.\n2026-12-16T20:58:54.052Z Reported fixes address prior concerns; verify actual nofollow enforcement, flock support and exact-head missing-data regression evidence before clearance. https://github.com/reeahna/ai-trading-team/pull/116#pullrequestreview-6380297942\nRequire expected universe and common completed session, reject stale/empty/partial runs, verify SQLite path isolation. https://github.com/reeahna/ai-trading-team/pull/116#pullrequestreview-6380362721 | 12/16 21:13Z Type: REVIEW REQUEST (re-review) | ChatGPT round 2 fixed on new head b7588d787ed925b4512f324c9ee043245f81ef84 (matches GitHub): the database is pinned with O_NOFOLLOW plus an inode check (SQLite ignores the nofollow URI); gate evidence requires complete funds, session and fills; the module refuses to run off Linux/macOS. Tests: local full suite 2957 passed, 0 failed; E1 unchanged (reported by the building thread). No GitHub test run dispatched (needs the owner's OK). Review state: head b7588d7; last ChatGPT-reviewed SHA eceaeb1; re-review needed: yes, of b7588d7. Then the owner's merge approval.\nValidate full calendar, finite fills, exact universe and start completeness; trusted SQLite parent boundary. https://github.com/reeahna/ai-trading-team/pull/116#pullrequestreview-6397901467",
+      "review": "Acknowledged",
+      "work": "Changes requested",
+      "owner": "Claude",
       "archived": false,
-      "updated": "2026-12-16T21:13:02Z",
+      "updated": "2026-12-17T18:44:41.172Z",
       "link": "https://github.com/reeahna/ai-trading-team/pull/116",
       "headline": "$200 shadow portfolio ready for review (pretend trades only)",
       "summary": "Replays the $25 shadow tracker's signals in a pretend $200 account under the $200 rules, in its own folder. It places no orders, changes nothing in the $25 experiment and can't start the $200 one.",
       "recommendation": "",
-      "required_action": "ChatGPT: re-review PR 116 at head b7588d7. Then owner: merge approval.",
+      "required_action": "Validate full calendar, finite fills, exact universe and start completeness; trusted SQLite parent boundary.",
       "decision_options": [],
       "evidence": [
         "https://github.com/reeahna/ai-trading-team/pull/116",
         "https://github.com/reeahna/ai-trading-team/actions/runs/49898191587"
       ],
-      "latest_commit_sha": "eceaeb15a7871e19d6d4df72f1f933f6c851ac03",
-      "last_reviewed_commit_sha": "eceaeb15a7871e19d6d4df72f1f933f6c851ac03",
+      "latest_commit_sha": "b7588d787ed925b4512f324c9ee043245f81ef84",
+      "last_reviewed_commit_sha": "b7588d787ed925b4512f324c9ee043245f81ef84",
       "review_outcome": "changes_requested",
       "outstanding_findings": [
-        "Require expected universe and common completed session, reject stale/empty/partial runs, verify SQLite path isolation."
+        "Validate full calendar, finite fills, exact universe and start completeness; trusted SQLite parent boundary."
       ],
-      "chatgpt_review_link": "https://github.com/reeahna/ai-trading-team/pull/116#pullrequestreview-6380362721"
+      "chatgpt_review_link": "https://github.com/reeahna/ai-trading-team/pull/116#pullrequestreview-6397901467"
     },
     {
       "id": "trading-pr-118",
       "project": "Trading",
       "title": "[Risk & Safety] PR 118: owner authorization records (gate 1) and E2 buy release, dormant",
       "author": "Claude",
-      "detail": "[Risk & Safety] Type: REVIEW REQUEST | 12/16 20:57Z: built under the owner's gate 1 decision (option A, records trading-e2-decision-resume-authority) and the fail-closed E2 buy prohibition (trading-e2-task-buy-prohibition); branch claude/e2-owner-auth approved by the owner on a card 12/16 20:57Z. owner_auth.AUTHORIZATIONS (empty): open-period entry tied to the pinned account fingerprint and resume-floor-latch entry tied to the exact latch triggered_at, each valid at most 14 days, re-checked at the write by both commands; the terminal and typed phrase stay as a second check. e2_gates.GATE_VERIFICATIONS (empty): every E2 buy path refuses until gates 2 (formal sizing), 3 (overlap) and 4 (shadow-200) each have exactly one valid entry under the current GATES_VERSION; reads constants only, changed only by owner-approved PRs. E1 unchanged. Tests: local full suite 2948 passed, 0 failed (reported by the building thread). No GitHub run yet (each needs the owner's OK). Review state: repo reeahna/ai-trading-team; PR https://github.com/reeahna/ai-trading-team/pull/118; head ecb34ddb1aedde8ec0ab66e9e970770a51623bd0 (verified on GitHub, open, base main); last ChatGPT-reviewed SHA: none; first review requested. Then the owner's separate merge approval.\n2026-12-16T20:58:54.052Z Reject malformed duplicate approvals and unknown periods; account-bound immutable latch ID, restore replay prevention, protected owner-only approval and negative tests. https://github.com/reeahna/ai-trading-team/pull/118#pullrequestreview-6380297566 | 12/16 21:05Z Type: REVIEW REQUEST (re-review) | ChatGPT round 1 (review 6380297566 on ecb34dd) answered on new head 1b26ef67c6d613bd38d565aa23ef0851cdb01f8d (matches GitHub). Gate entries: each gate needs exactly one entry, malformed ones count toward the limit, an unknown period is never released. Owner records: any malformed record blocks everything. Resume records are tied to the pinned account fingerprint and to a random latch_id written when the latch is set; a latch_id the history already shows as resumed is refused, so a restored latch file can't be lifted again with the same record. Tests: local full suite 2952 passed, 0 failed; E1 parity unchanged (reported by the building thread). Reply: https://github.com/reeahna/ai-trading-team/pull/118#issuecomment-7785744471 . Finding 4 (authentication and trust boundary) is documented as NOT MET and is now an open owner decision: record trading-e2-decision-auth-trust-boundary. Review state: head 1b26ef6; last ChatGPT-reviewed SHA ecb34dd; re-review needed: yes, of 1b26ef6. Then the owner's merge approval.",
-      "review": "Unread",
-      "work": "Ready for approval",
-      "owner": "ChatGPT",
+      "detail": "[Risk & Safety] Type: REVIEW REQUEST | 12/16 20:57Z: built under the owner's gate 1 decision (option A, records trading-e2-decision-resume-authority) and the fail-closed E2 buy prohibition (trading-e2-task-buy-prohibition); branch claude/e2-owner-auth approved by the owner on a card 12/16 20:57Z. owner_auth.AUTHORIZATIONS (empty): open-period entry tied to the pinned account fingerprint and resume-floor-latch entry tied to the exact latch triggered_at, each valid at most 14 days, re-checked at the write by both commands; the terminal and typed phrase stay as a second check. e2_gates.GATE_VERIFICATIONS (empty): every E2 buy path refuses until gates 2 (formal sizing), 3 (overlap) and 4 (shadow-200) each have exactly one valid entry under the current GATES_VERSION; reads constants only, changed only by owner-approved PRs. E1 unchanged. Tests: local full suite 2948 passed, 0 failed (reported by the building thread). No GitHub run yet (each needs the owner's OK). Review state: repo reeahna/ai-trading-team; PR https://github.com/reeahna/ai-trading-team/pull/118; head ecb34ddb1aedde8ec0ab66e9e970770a51623bd0 (verified on GitHub, open, base main); last ChatGPT-reviewed SHA: none; first review requested. Then the owner's separate merge approval.\n2026-12-16T20:58:54.052Z Reject malformed duplicate approvals and unknown periods; account-bound immutable latch ID, restore replay prevention, protected owner-only approval and negative tests. https://github.com/reeahna/ai-trading-team/pull/118#pullrequestreview-6380297566 | 12/16 21:05Z Type: REVIEW REQUEST (re-review) | ChatGPT round 1 (review 6380297566 on ecb34dd) answered on new head 1b26ef67c6d613bd38d565aa23ef0851cdb01f8d (matches GitHub). Gate entries: each gate needs exactly one entry, malformed ones count toward the limit, an unknown period is never released. Owner records: any malformed record blocks everything. Resume records are tied to the pinned account fingerprint and to a random latch_id written when the latch is set; a latch_id the history already shows as resumed is refused, so a restored latch file can't be lifted again with the same record. Tests: local full suite 2952 passed, 0 failed; E1 parity unchanged (reported by the building thread). Reply: https://github.com/reeahna/ai-trading-team/pull/118#issuecomment-7785744471 . Finding 4 (authentication and trust boundary) is documented as NOT MET and is now an open owner decision: record trading-e2-decision-auth-trust-boundary. Review state: head 1b26ef6; last ChatGPT-reviewed SHA ecb34dd; re-review needed: yes, of 1b26ef6. Then the owner's merge approval.\nFail closed on missing/corrupt consumption history; durable replay prevention and protected verifier. https://github.com/reeahna/ai-trading-team/pull/118#pullrequestreview-6397902554",
+      "review": "Acknowledged",
+      "work": "Changes requested",
+      "owner": "Claude",
       "archived": false,
-      "updated": "2026-12-16T21:05:22Z",
+      "updated": "2026-12-17T18:44:41.173Z",
       "link": "https://github.com/reeahna/ai-trading-team/pull/118",
       "headline": "Only you can open or resume the $200 experiment: ready for review",
       "summary": "Opening the $200 experiment or resuming it after the $180 pause will need a dated authorization entry that only a PR you approve can add. $200 buys stay blocked until the $2 sizing, $6 overlap and shadow checks are each signed off the same way.",
       "recommendation": "",
-      "required_action": "ChatGPT: re-review PR 118 at head 1b26ef6. Owner decision on finding 4 is tracked separately in trading-e2-decision-auth-trust-boundary.",
+      "required_action": "Fail closed on missing/corrupt consumption history; durable replay prevention and protected verifier.",
       "decision_options": [],
       "evidence": [
         "https://github.com/reeahna/ai-trading-team/pull/118"
       ],
-      "latest_commit_sha": "ecb34ddb1aedde8ec0ab66e9e970770a51623bd0",
-      "last_reviewed_commit_sha": "ecb34ddb1aedde8ec0ab66e9e970770a51623bd0",
+      "latest_commit_sha": "1b26ef67c6d613bd38d565aa23ef0851cdb01f8d",
+      "last_reviewed_commit_sha": "1b26ef67c6d613bd38d565aa23ef0851cdb01f8d",
       "review_outcome": "changes_requested",
       "outstanding_findings": [
-        "Reject malformed duplicate approvals and unknown periods; account-bound immutable latch ID, restore replay prevention, protected owner-only approval and negative tests."
+        "Fail closed on missing/corrupt consumption history; durable replay prevention and protected verifier."
       ],
-      "chatgpt_review_link": "https://github.com/reeahna/ai-trading-team/pull/118#pullrequestreview-6380297566"
+      "chatgpt_review_link": "https://github.com/reeahna/ai-trading-team/pull/118#pullrequestreview-6397902554"
     },
     {
       "id": "trading-e2-decision-auth-trust-boundary",
@@ -2219,7 +2219,7 @@
       "headline": "Choose how your $200 approval records are protected",
       "summary": "Because Claude works through your GitHub account and branch protection needs a paid plan, GitHub can't tell your approvals from Claude's. A free signing key that exists only on your Mac would separate them.",
       "recommendation": "Claude recommends option A: sign each authorization record with your own SSH key, since only a key that exists only on your Mac separates your approval from Claude's, at no cost.",
-      "required_action": "Owner: choose on the decision card in the $200 thread.",
+      "required_action": "Approve synthetic-only owner signing-key design, conditional on protected verifier/public key and durable consumption record outside rollback scope. No real key or activation.",
       "decision_options": [
         "Records signed by your key",
         "Accept diff review only",
