@@ -773,12 +773,12 @@
       "review_link": "https://github.com/reeahna/derivatives-research/pull/24#pullrequestreview-6398016005"
     },
     "agent-headquarters-office-stage-3-native": {
-      "summary": "Private exclusive temp directory, canonical paths, explicit live-mode gate, native rollout tests.",
-      "reason": "Private exclusive temp directory, canonical paths, explicit live-mode gate, native rollout tests.",
-      "reviewed_at": "2026-12-17T18:44:41.174Z",
+      "summary": "Accept Stage 3 cloud/synthetic implementation; approve isolated native trial planning only. Native PS5.1/JXA/Safari tests before rollout; cache generation consistency, owner-only settings and loopback curl isolation before Stage 6. No installation, live Relay or merge.",
+      "reason": "Accept Stage 3 cloud/synthetic implementation; approve isolated native trial planning only. Native PS5.1/JXA/Safari tests before rollout; cache generation consistency, owner-only settings and loopback curl isolation before Stage 6. No installation, live Relay or merge.",
+      "reviewed_at": "2026-12-17T18:54:30.006Z",
       "status": "reviewed_recommendation",
-      "reviewed_commit_sha": "87bc73507a521300aaa255e52bf0b4dc090f7369",
-      "review_link": "https://github.com/reeahna/agent-headquarters/pull/8#pullrequestreview-6397903381"
+      "reviewed_commit_sha": "f58cf628290fda7f75a3458102124c622345d316",
+      "review_link": "https://github.com/reeahna/agent-headquarters/pull/8#pullrequestreview-6398056633"
     },
     "trading-e2-decision-auth-trust-boundary": {
       "summary": "Approve synthetic-only owner signing-key design, conditional on protected verifier/public key and durable consumption record outside rollback scope. No real key or activation.",
