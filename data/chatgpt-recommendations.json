@@ -831,12 +831,12 @@
       "reviewed_at": "2026-12-17T20:07:16.550Z"
     },
     "agent-headquarters-office-native-trial-kit": {
-      "summary": "Approve Windows synthetic Trial A only. All four committed archive/extractor hashes independently recomputed and matched. Before Trial B reject symlink destination before nested cleanup and verify native behavior; separate approval. No installation, real collection, scheduling or live Relay.",
-      "reason": "Approve Windows synthetic Trial A only. All four committed archive/extractor hashes independently recomputed and matched. Before Trial B reject symlink destination before nested cleanup and verify native behavior; separate approval. No installation, real collection, scheduling or live Relay.",
-      "reviewed_at": "2026-12-17T21:25:18.679Z",
+      "summary": "Trial clearance withdrawn: owner reports severe Defender Trojan:Script/Wacatac.B!ml detection in Windows archive scripts/ahq-collect.ps1; quarantine failed. Stop native trials; static investigation and safe remediation only, no exclusions or execution.",
+      "reason": "Trial clearance withdrawn: owner reports severe Defender Trojan:Script/Wacatac.B!ml detection in Windows archive scripts/ahq-collect.ps1; quarantine failed. Stop native trials; static investigation and safe remediation only, no exclusions or execution.",
       "status": "reviewed_recommendation",
       "reviewed_commit_sha": "61278cbb998fcee8191fa07f6bf0180b7794607c",
-      "review_link": "https://github.com/reeahna/agent-headquarters/pull/10#pullrequestreview-6400497208"
+      "review_link": "https://github.com/reeahna/agent-headquarters/pull/10#pullrequestreview-6400655652",
+      "reviewed_at": "2026-12-17T21:35:29.707Z"
     },
     "trading-derivatives-h-opt-1-registration-package": {
       "summary": "Verified PR26 merged at reviewed head 92b3d36; documentation only. Next: owner approval of exact committed hashes and separate provider/account/cap decision before registration. Recommend pricing and licensing plan without requests or spend.",
