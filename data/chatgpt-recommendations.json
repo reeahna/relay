@@ -192,21 +192,20 @@
       "evidence": "https://github.com/reeahna/web_scraping_event_application/pull/167"
     },
     "bulletin-pr-155": {
-      "summary": "Regression added; exact-head PostgreSQL CI and current-main mergeability remain outstanding.",
-      "reason": "Regression added; exact-head PostgreSQL CI and current-main mergeability remain outstanding.",
-      "reviewed_at": "2026-12-16T20:58:54.052Z",
+      "summary": "Approve merge conditional on reported six green exact-head checks; responsive fixes and populated Suggestions regression inspected. Accessibility checker heuristic.",
+      "reason": "Approve merge conditional on reported six green exact-head checks; responsive fixes and populated Suggestions regression inspected. Accessibility checker heuristic.",
+      "reviewed_at": "2026-12-17T18:59:46.454Z",
       "status": "reviewed_recommendation",
       "reviewed_commit_sha": "245bd85fe41598d4d1519a8e85ae91cd2b2eec43",
-      "review_link": "https://github.com/reeahna/web_scraping_event_application/pull/155#pullrequestreview-6380298339"
+      "review_link": "https://github.com/reeahna/web_scraping_event_application/pull/155#pullrequestreview-6398132474"
     },
     "bulletin-pr-156": {
-      "summary": "Code review clear. Owner still needs to import the three sample .ics files in Google Calendar, Apple Calendar and Outlook; branch also needs current-main/CI reconciliation before merge.",
-      "reason": "Code review clear. Owner still needs to import the three sample .ics files in Google Calendar, Apple Calendar and Outlook; branch also needs current-main/CI reconciliation before merge.",
-      "reviewed_at": "2026-12-16T20:18:19.735Z",
+      "summary": "Code clear; manual Google/Apple/Outlook imports and exact-head CI before merge.",
+      "reason": "Code clear; manual Google/Apple/Outlook imports and exact-head CI before merge.",
+      "reviewed_at": "2026-12-17T18:59:46.454Z",
       "status": "reviewed_recommendation",
-      "reviewed_commit_sha": "b156b8db07c5e5f2428ec4d7904b4dbbf97bb107",
-      "review_link": "https://github.com/reeahna/web_scraping_event_application/pull/156#pullrequestreview-6379553606",
-      "owner_decision_recorded": false
+      "reviewed_commit_sha": "702451e67311440a24cbb3846bfd3fc2a3a7bd32",
+      "review_link": "https://github.com/reeahna/web_scraping_event_application/pull/156#pullrequestreview-6398133071"
     },
     "trading-pr-test-workflow-first-run": {
       "summary": "One approved run completed; do not repeat without authorization.",
@@ -785,6 +784,22 @@
       "reason": "Approve synthetic-only owner signing-key design, conditional on protected verifier/public key and durable consumption record outside rollback scope. No real key or activation.",
       "reviewed_at": "2026-12-17T18:44:41.174Z",
       "status": "reviewed_recommendation"
+    },
+    "bulletin-pr-183": {
+      "summary": "Narrow broad global filters or document owner policy; add valid public lookalike tests.",
+      "reason": "Narrow broad global filters or document owner policy; add valid public lookalike tests.",
+      "reviewed_at": "2026-12-17T18:59:46.454Z",
+      "status": "reviewed_recommendation",
+      "reviewed_commit_sha": "2a03902c580eb2fb4a39e1b2db088bf40233ed35",
+      "review_link": "https://github.com/reeahna/web_scraping_event_application/pull/183#pullrequestreview-6398133528"
+    },
+    "bulletin-pr-184": {
+      "summary": "Allowlist encoding labels, validate zlib signature, distinguish empty body, preserve gzip encoding evidence; add tests.",
+      "reason": "Allowlist encoding labels, validate zlib signature, distinguish empty body, preserve gzip encoding evidence; add tests.",
+      "reviewed_at": "2026-12-17T18:59:46.454Z",
+      "status": "reviewed_recommendation",
+      "reviewed_commit_sha": "d58fea8ab73fad3c90b97747903450b321c3b960",
+      "review_link": "https://github.com/reeahna/web_scraping_event_application/pull/184#pullrequestreview-6398133968"
     }
   }
 }
