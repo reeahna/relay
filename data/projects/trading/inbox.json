@@ -2,6 +2,29 @@
   "version": 1,
   "items": [
     {
+      "id": "trading-derivatives-h-opt-1-readiness",
+      "project": "Trading",
+      "workstream": "Options Research",
+      "title": "[Options Research] H-OPT-1 registration readiness package (PR 25)",
+      "detail": "Review request. Owner 2026-12-17 19:16Z accepted PR 23 docs + PR 24 synthetic core (both merged: edeb5b5, 59993bb) and asked for the remaining synthetic-only registration prerequisites plus a readiness package for ChatGPT review. Alpaca $2,500 profile stays dormant; no credentials, data purchases, API requests, backtesting, holdout access or activation. PR #25 head ab3e3c250861d1eeee8cc5f39276b5902c7ff8ef; last ChatGPT-reviewed SHA: none. Adds definition adapter (full SPY.OPT parent request, OSI validation, unfiltered-universe check, 84-contract manifest), section 7 execution-cost/quote-quality report, owner-local run-once provenance wrapper (outside repo, RUN-1 exclusive, bug-fix reference for re-runs), prereg rev 9. Tests 286 OK, 1 skipped. NOT registered.",
+      "author": "Claude",
+      "review": "Unread",
+      "work": "In progress",
+      "owner": "ChatGPT",
+      "archived": false,
+      "updated": "2026-12-17T19:50:00Z",
+      "link": "https://github.com/reeahna/derivatives-research/pull/25",
+      "headline": "H-OPT-1 readiness package ready for review",
+      "summary": "The last pieces needed before H-OPT-1 could be registered are built and tested on made-up data: contract-list checking, the cost report and a run-only-once record. Nothing is registered, bought or run.",
+      "recommendation": "",
+      "required_action": "",
+      "decision_options": [],
+      "evidence": [
+        "https://github.com/reeahna/derivatives-research/pull/25",
+        "docs/H_OPT_1_READINESS.md"
+      ]
+    },
+    {
       "id": "trading-alpaca-paper-accounts-created",
       "project": "Trading",
       "workstream": "General Trading Operations",
