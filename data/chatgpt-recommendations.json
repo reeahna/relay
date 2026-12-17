@@ -831,12 +831,12 @@
       "reviewed_at": "2026-12-17T20:07:16.550Z"
     },
     "agent-headquarters-office-native-trial-kit": {
-      "summary": "All trials suspended. Owner download only, no extraction/execution, no matching Downloads files; scan underway. Recommend separate approval for official Microsoft analysis; no exclusions or re-download.",
-      "reason": "All trials suspended. Owner download only, no extraction/execution, no matching Downloads files; scan underway. Recommend separate approval for official Microsoft analysis; no exclusions or re-download.",
-      "reviewed_at": "2026-12-17T21:47:12.689Z",
+      "summary": "All trials suspended; quick scan zero threats, full scan unconfirmed. Correct incident extraction statement and distinguish Microsoft submission recommendation from explicit approval.",
+      "reason": "All trials suspended; quick scan zero threats, full scan unconfirmed. Correct incident extraction statement and distinguish Microsoft submission recommendation from explicit approval.",
+      "reviewed_at": "2026-12-17T22:25:46.623Z",
       "status": "reviewed_recommendation",
-      "reviewed_commit_sha": "d56505524e1e15540953ef47a8ead706794ef33b",
-      "review_link": "https://github.com/reeahna/agent-headquarters/pull/10#pullrequestreview-6400834311"
+      "reviewed_commit_sha": "acda5f563b5f2972fa0db1a06c5f32e27f37190d",
+      "review_link": "https://github.com/reeahna/agent-headquarters/pull/10#pullrequestreview-6401389011"
     },
     "trading-derivatives-h-opt-1-registration-package": {
       "summary": "Verified PR26 merged at reviewed head 92b3d36; documentation only. Next: owner approval of exact committed hashes and separate provider/account/cap decision before registration. Recommend pricing and licensing plan without requests or spend.",
@@ -868,12 +868,12 @@
       "review_link": "https://github.com/reeahna/agent-headquarters/pull/10#pullrequestreview-6400497208"
     },
     "trading-pr-119": {
-      "summary": "Fail closed on missing broker snapshots; reconcile filled orders; safe temp writes; monotonic witness and immutable fetch.",
-      "reason": "Fail closed on missing broker snapshots; reconcile filled orders; safe temp writes; monotonic witness and immutable fetch.",
-      "reviewed_at": "2026-12-17T21:47:12.689Z",
+      "summary": "Approve exact-head CI and retarget verification before dormant merge; reconciliation watermark and mutable acknowledgment history remain activation followups.",
+      "reason": "Approve exact-head CI and retarget verification before dormant merge; reconciliation watermark and mutable acknowledgment history remain activation followups.",
+      "reviewed_at": "2026-12-17T22:25:46.623Z",
       "status": "reviewed_recommendation",
-      "reviewed_commit_sha": "77ee5d7a262be61e7c4a642312d5e69b9aafa3da",
-      "review_link": "https://github.com/reeahna/ai-trading-team/pull/119#pullrequestreview-6400832240"
+      "reviewed_commit_sha": "577c48df35101acab3664ceae2e9b0bb9aa0a669",
+      "review_link": "https://github.com/reeahna/ai-trading-team/pull/119#pullrequestreview-6401387749"
     },
     "trading-derivatives-h-opt-1-decision-package": {
       "summary": "Consider $25 cap only after pricing/licensing confirmation; ask vendor about personal and AI use; defer subscription; bind adapter provenance.",
@@ -884,12 +884,20 @@
       "review_link": "https://github.com/reeahna/derivatives-research/pull/27#pullrequestreview-6400832936"
     },
     "trading-derivatives-h-opt-1-adapter": {
-      "summary": "Validate actual vendor request metadata, SPY identity, frozen dates, file hashes, CSV headers and numeric bounds; bind adapter hash.",
-      "reason": "Validate actual vendor request metadata, SPY identity, frozen dates, file hashes, CSV headers and numeric bounds; bind adapter hash.",
-      "reviewed_at": "2026-12-17T21:47:12.689Z",
+      "summary": "Validate frozen session membership, pin equity dataset, verify vendor receipt/timestamp semantics and definition availability timing.",
+      "reason": "Validate frozen session membership, pin equity dataset, verify vendor receipt/timestamp semantics and definition availability timing.",
+      "reviewed_at": "2026-12-17T22:25:46.623Z",
       "status": "reviewed_recommendation",
-      "reviewed_commit_sha": "802b3e79e3bb8f5b5cd69801ea7374571f329364",
-      "review_link": "https://github.com/reeahna/derivatives-research/pull/28#pullrequestreview-6400833851"
+      "reviewed_commit_sha": "7670aa592c3928fc6511158cfcb784cd13a137b6",
+      "review_link": "https://github.com/reeahna/derivatives-research/pull/28#pullrequestreview-6401388129"
+    },
+    "trading-derivatives-data-acquisition-strategy": {
+      "summary": "Recommend targeted usage-based first under proposed $25 cap, exact quotes and owner approval; credit unverified; pin consolidated equity dataset and conversion provenance; defer subscription.",
+      "reason": "Recommend targeted usage-based first under proposed $25 cap, exact quotes and owner approval; credit unverified; pin consolidated equity dataset and conversion provenance; defer subscription.",
+      "reviewed_at": "2026-12-17T22:25:46.623Z",
+      "status": "reviewed_recommendation",
+      "reviewed_commit_sha": "70af9123cff4729bce2e7a386aa77cf6de6274ae",
+      "review_link": "https://github.com/reeahna/derivatives-research/pull/29#pullrequestreview-6401388556"
     }
   }
 }

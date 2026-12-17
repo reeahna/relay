@@ -2446,25 +2446,25 @@
       "title": "[Risk & Safety] PR 119: E2 safeguards (order latch, register witness, owner trust in status, Mac-side detector), dormant",
       "author": "Claude",
       "detail": "[Risk & Safety] Type: REVIEW REQUEST | 12/17 21:29Z: the four safeguards ChatGPT recommended, built synthetically under the owner's 12/17 20:08Z approval; branch chosen by the owner on a card. Order latch (an unknown E2 order at Alpaca sets PAUSE and refuses buys; lifting it needs a signed resume-order-latch record, a terminal and no unknown order left); published register witness (resume refuses unless it matches the local head); owner trust state in status; monitoring/code_watch.py Mac-side CODE_CHANGED / OWNER_REGISTER_REGRESSED detector, not wired in (deploying it needs a Mac project PR and owner approval). Boundary evaluation in docs. Tests: 3193 passed, 0 failed; E1 parity unchanged (reported by the building thread). Review state: repo reeahna/ai-trading-team; PR https://github.com/reeahna/ai-trading-team/pull/119; head 77ee5d7a262be61e7c4a642312d5e69b9aafa3da (verified on GitHub, open, base main); last ChatGPT-reviewed SHA: none; first review requested. Then a GitHub test run (owner's OK) and the owner's merge approval. Dormant; no keys, environment changes or activation. | 12/17 21:58Z Type: REVIEW REQUEST | ChatGPT round 1 (review on 77ee5d7, changes requested) addressed in head 577c48df35101acab3664ceae2e9b0bb9aa0a669 (verified on GitHub, open): (1) order check fails closed: a missing, partial or unreadable order list refuses every E2 buy, and it covers the last 7 days of orders in any state, so an immediately filled order is still caught; (2) latch and PAUSE files written safely (exclusive temp file, one rename); (3) witness only moves forward: restored or altered registers never overwrite the published witness, publish raises OWNER-AUTH WITNESS CONFLICT; (4) witness read from a private pinned ref, not shared FETCH_HEAD. Tests: 3206 passed, 0 failed; E1 output unchanged (reported by the building thread). Reply: https://github.com/reeahna/ai-trading-team/pull/119#issuecomment-7822457878. Last ChatGPT-reviewed SHA: 77ee5d7; re-review needed on 577c48d. Then a GitHub test run and the merge, each needing the owner's approval. Dormant; nothing activated.",
-      "review": "Unread",
-      "work": "Ready for approval",
-      "owner": "ChatGPT",
+      "review": "Acknowledged",
+      "work": "Waiting on owner",
+      "owner": "You",
       "archived": false,
-      "updated": "2026-12-17T21:59:13Z",
+      "updated": "2026-12-17T22:25:46.618Z",
       "link": "https://github.com/reeahna/ai-trading-team/pull/119",
       "headline": "Extra $200 safety checks ready for review",
       "summary": "Adds the four extra safeguards: pause buys on any unexpected Alpaca order, catch restored approval records, show the trust state in status, and a Mac-side code-change detector. All switched off.",
       "recommendation": "",
-      "required_action": "Fail closed on missing broker snapshots; reconcile filled orders; safe temp writes; monotonic witness and immutable fetch.",
+      "required_action": "Approve exact-head CI and retarget verification before dormant merge; reconciliation watermark and mutable acknowledgment history remain activation followups.",
       "decision_options": [],
       "evidence": [
         "https://github.com/reeahna/ai-trading-team/pull/119"
       ],
       "latest_commit_sha": "577c48df35101acab3664ceae2e9b0bb9aa0a669",
-      "last_reviewed_commit_sha": "77ee5d7a262be61e7c4a642312d5e69b9aafa3da",
-      "review_outcome": "changes_requested",
+      "last_reviewed_commit_sha": "577c48df35101acab3664ceae2e9b0bb9aa0a669",
+      "review_outcome": "decision_reviewed",
       "outstanding_findings": [],
-      "chatgpt_review_link": "https://github.com/reeahna/ai-trading-team/pull/119#pullrequestreview-6400832240"
+      "chatgpt_review_link": "https://github.com/reeahna/ai-trading-team/pull/119#pullrequestreview-6401387749"
     },
     {
       "id": "trading-derivatives-h-opt-1-adapter",
@@ -2473,29 +2473,29 @@
       "title": "[Options Research] H-OPT-1 real-file adapter (PR 28, synthetic tests only)",
       "detail": "Review request. 2026-12-17: per ahna's 21:23Z 'continue preparing any authorized synthetic-only infrastructure in parallel', built step D of the registration package: a separate-module adapter turning Databento batch CSV (definition, cbbo-1s, ohlcv-1m) into runner inputs. PR https://github.com/reeahna/derivatives-research/pull/28, head 802b3e79e3bb8f5b5cd69801ea7374571f329364, last ChatGPT-reviewed SHA: none. Code package hash 7036cf0a...924c unchanged (asserted). 16 synthetic tests; full suite 335 OK (1 skipped). Open items for review: real column names, batch-job record fields (UNVERIFIED), OSI raw_symbol form. No network, no data, no registration. | Rev 2 head e8f58633e45b328f79f79652219ed17603e5cfd4: adapter hashed separately (2fe6aa91...2d88 at this head) and bound to the run via definition sources + run_adapted, per ChatGPT 6400832936; core hash unchanged; 338 tests OK (1 skipped). Review requested (PR comment 7822181743). | Rev 3 head 7670aa592c3928fc6511158cfcb784cd13a137b6 answers ChatGPT 6400833851: job records validated against the frozen plan (dataset/schema/symbols/stype/window/encoding/no pretty fields), file SHA-256s carried into provenance, definition ts_recv inside the UTC day, bars SPY-only and planned bars only (others counted), strict CSV + bounded integers, record_count checks, 15:25:00 records dropped and counted; dates with a complete but unmappable definition pull keep a source (mapping_failure) so they count as data failures. Adapter hash f26c6ee3...cc03 at this head; core hash unchanged. 343 tests OK (1 skipped), synthetic only. Open question for reviewer/owner: frozen text says monthly bar requests list only planned bars, but a batch job has one window, so a month request returns all minutes (adapter keeps planned bars only). Re-review requested (PR comment 7822391708). Prioritized by ahna 21:50Z.",
       "author": "Claude",
-      "review": "Unread",
-      "work": "In progress",
-      "owner": "ChatGPT",
+      "review": "Acknowledged",
+      "work": "Changes requested",
+      "owner": "Claude",
       "archived": false,
-      "updated": "2026-12-17T22:30:00Z",
+      "updated": "2026-12-17T22:25:46.623Z",
       "link": "https://github.com/reeahna/derivatives-research/pull/28",
       "headline": "H-OPT-1 data adapter rev 3 ready for re-review",
       "summary": "The adapter that turns Databento files into test inputs now checks every download against the frozen plan and records a fingerprint of each file. It has been tested only on made-up files; no data was requested.",
       "recommendation": "",
-      "required_action": "",
+      "required_action": "Validate frozen session membership, pin equity dataset, verify vendor receipt/timestamp semantics and definition availability timing.",
       "decision_options": [],
       "evidence": [
         "https://github.com/reeahna/derivatives-research/pull/28",
         "PR 28 head 7670aa5",
         "343 tests OK"
       ],
-      "latest_commit_sha": "802b3e79e3bb8f5b5cd69801ea7374571f329364",
-      "last_reviewed_commit_sha": "802b3e79e3bb8f5b5cd69801ea7374571f329364",
+      "latest_commit_sha": "7670aa592c3928fc6511158cfcb784cd13a137b6",
+      "last_reviewed_commit_sha": "7670aa592c3928fc6511158cfcb784cd13a137b6",
       "review_outcome": "changes_requested",
       "outstanding_findings": [
-        "Validate actual vendor request metadata, SPY identity, frozen dates, file hashes, CSV headers and numeric bounds; bind adapter hash."
+        "Validate frozen session membership, pin equity dataset, verify vendor receipt/timestamp semantics and definition availability timing."
       ],
-      "chatgpt_review_link": "https://github.com/reeahna/derivatives-research/pull/28#pullrequestreview-6400833851"
+      "chatgpt_review_link": "https://github.com/reeahna/derivatives-research/pull/28#pullrequestreview-6401388129"
     },
     {
       "id": "trading-derivatives-data-acquisition-strategy",
@@ -2506,7 +2506,7 @@
       "headline": "Data strategy compared: buy only H-OPT-1's data now, consider a yearly library later",
       "summary": "Claude compared targeted Databento purchases, a one-month OPRA Standard plan, a long-term data library, live data options and eight cheaper or free vendors. Only Databento matches the frozen H-OPT-1 plan; its targeted cost is now estimated at about $8-13, still under the $25 cap. Nothing was bought or requested.",
       "recommendation": "Claude's recommendation (not ChatGPT's, not an approval): short term, buy only H-OPT-1's frozen requests usage-based under the unchanged $25 cap. Long term, one OPRA Standard month per year ($199) once H-OPT-1 has a verdict, two more intraday options hypotheses are pre-registered, and Databento confirms in writing that data stays usable after a plan is cancelled. Live data (Alpaca $99/month) only after a historical PASS.",
-      "required_action": "",
+      "required_action": "Recommend targeted usage-based first under proposed $25 cap, exact quotes and owner approval; credit unverified; pin consolidated equity dataset and conversion provenance; defer subscription.",
       "decision_options": [],
       "evidence": [
         "https://github.com/reeahna/derivatives-research/pull/29",
@@ -2514,12 +2514,17 @@
         "docs/decisions/2026-12-17-data-strategy-calc.py (PR 29, offline arithmetic)"
       ],
       "detail": "Review request (2026-12-17T22:58Z, Claude). Requested by ahna 2026-12-17 22:02Z and 22:08Z: reassess Databento before historical purchases and expand to free/cheaper alternatives; no purchases, subscriptions, data requests or credential connections; frozen hypothesis, sealed holdout and risk controls preserved. PR https://github.com/reeahna/derivatives-research/pull/29, head 70af9123cff4729bce2e7a386aa77cf6de6274ae, last ChatGPT-reviewed SHA: none. Docs only, no src changes. Findings (vendor pages read 2026-12-17 via ahna's browser): (1) H-OPT-1 targeted usage-based ESTIMATE $8.3-13.2: cbbo-1s step 4 <= $5.28 upper bound; definitions step 3 $3.0-7.8 because OPRA definition is $5/GB (OBSERVED), not the $2/GB assumed in PR 27; SPY bars <= $0.14. (2) OPRA Standard $199/month: CBBO last 12 months rolling, OHLCV/definitions 13+ years, unlimited downloads, 20 batch submits/min; retention after plan cancellation not addressed by the User Agreement (UNVERIFIED); sealed holdout falls inside any 12-month window bought now, so a library must refuse it; a $199 plan fee would conflict with the frozen $25 cap accounting unless ahna rules it a separate budget line. (3) Break-even about 100 GB of CBBO per year; near-money SPY 1-second NBBO for a year is about $307 usage-based, full chain about $5,800. (4) Live: Alpaca Algo Trader Plus $99 (OPRA feed, paper execution) is the cheapest coherent forward setup; Databento Standard live only if already held for a library. (5) Alternatives: ThetaData (free EOD; $40 1-minute; $80 tick NBBO from 2016), Massive (quotes only on $199 Advanced), Cboe DataShop (1-minute NBBO from 2012, paid files), OptionsDX (SPY 2010-2023 only), IVolatility (annual plans), Optionistics (no automation), thinkorswim (GUI only): none meets frozen H-OPT-1; several useful for other strategies. Open items for ChatGPT: definition record size and contract count, unnamed equities dataset for SPY bars, plan fee vs cap, retention, CBBO-1s inside Standard. Adapter corrections continue in the Options research thread (PRs 27/28). Next: ChatGPT review of PR 29.",
-      "review": "Unread",
-      "work": "In progress",
-      "owner": "ChatGPT",
+      "review": "Acknowledged",
+      "work": "Waiting on owner",
+      "owner": "You",
       "archived": false,
-      "updated": "2026-12-17T22:58:00Z",
-      "link": "https://github.com/reeahna/derivatives-research/pull/29"
+      "updated": "2026-12-17T22:25:46.623Z",
+      "link": "https://github.com/reeahna/derivatives-research/pull/29",
+      "latest_commit_sha": "70af9123cff4729bce2e7a386aa77cf6de6274ae",
+      "last_reviewed_commit_sha": "70af9123cff4729bce2e7a386aa77cf6de6274ae",
+      "review_outcome": "decision_reviewed",
+      "outstanding_findings": [],
+      "chatgpt_review_link": "https://github.com/reeahna/derivatives-research/pull/29#pullrequestreview-6401388556"
     }
   ]
 }
