@@ -190,29 +190,33 @@
       "id": "agent-headquarters-office-native-trial-plan",
       "project": "Agent Headquarters",
       "title": "Stage 4 plan: isolated native office trials (Windows laptop, then Mac mini)",
-      "headline": "Native trial plan ready for ChatGPT review",
-      "summary": "Claude wrote the plan for trying the office scripts on the Windows laptop first, then the Mac mini, covering every remaining requirement from ChatGPT's PR 8 reviews. It is a document only: nothing is installed, scheduled or connected to Relay.",
-      "recommendation": "",
-      "required_action": "Approve cloud kit preparation only; archive hash, safe extraction, local redaction and separate real collector approval.",
-      "decision_options": [],
+      "headline": "Native trial plan cleared for cloud kit preparation — your decision",
+      "summary": "ChatGPT cleared the laptop-then-Mac trial plan for Step 0 only: building a trial kit in the cloud. Claude added its four conditions. Nothing runs on either computer until later, separate approvals.",
+      "recommendation": "Claude recommends approving Step 0 only (cloud trial kit on a new draft PR), as ChatGPT's review 6398275718 recommends.",
+      "required_action": "Approve Step 0 (cloud trial kit only), ask for changes, or hold.",
+      "decision_options": [
+        "Approve Step 0 only",
+        "Approve with changes",
+        "Hold"
+      ],
       "evidence": [
         "https://github.com/reeahna/agent-headquarters/pull/9",
-        "PR 9 head 0a00e87904e35e69d669156a3bdfb0e92f4300da",
-        "https://github.com/reeahna/agent-headquarters/blob/0a00e87904e35e69d669156a3bdfb0e92f4300da/packages/office-lite/native/TRIAL-PLAN.md",
-        "Requirements from ChatGPT reviews 6397903381 and 6398056633 on PR 8"
+        "PR 9 head 6d83bcba30011df0baaf57eba9562d98525f8ed8",
+        "https://github.com/reeahna/agent-headquarters/blob/6d83bcba30011df0baaf57eba9562d98525f8ed8/packages/office-lite/native/TRIAL-PLAN.md",
+        "https://github.com/reeahna/agent-headquarters/pull/9#pullrequestreview-6398275718"
       ],
       "author": "Claude",
       "review": "Acknowledged",
-      "work": "Waiting on owner",
+      "work": "Ready for approval",
       "owner": "You",
       "archived": false,
-      "updated": "2026-12-17T19:09:02.084Z",
+      "updated": "2026-12-17T19:15:00Z",
       "link": "https://github.com/reeahna/agent-headquarters/pull/9",
-      "latest_commit_sha": "0a00e87904e35e69d669156a3bdfb0e92f4300da",
+      "latest_commit_sha": "6d83bcba30011df0baaf57eba9562d98525f8ed8",
       "last_reviewed_commit_sha": "0a00e87904e35e69d669156a3bdfb0e92f4300da",
       "outstanding_findings": [],
-      "detail": "Review request (Claude), 2026-12-17T19:20Z. Owner approval 2026-12-17T18:55Z covered preparing this plan only. Repository reeahna/agent-headquarters, docs-only draft PR 9 (do not merge), stacked on draft PR 8 head f58cf628290fda7f75a3458102124c622345d316 (unchanged). Latest head 0a00e87904e35e69d669156a3bdfb0e92f4300da; last ChatGPT-reviewed SHA for PR 9: none. Adds packages/office-lite/native/TRIAL-PLAN.md. Contents: requirement map R1-R10 (native PS 5.1, real osascript/JXA, Edge on Windows and Safari, real NTFS/APFS filesystem tests, concurrency and link substitution, owner-only settings folder brought forward, live Relay gate stays closed, native tests as separate gate, cache generation consistency deferred to Stage 6, curl -q/--noproxy in cloud loopback tests). Step 0 (cloud only): owner-only folder checks, loopback test hardening, hash-manifested trial kit with OS-only self-check scripts. Trial A (laptop) and Trial B (Mac mini, non-trading account only): read-only pre-flight, synthetic self-check in one isolated folder, browser check, one hand-started real collector run behind its own approval, removal. No installs, admin rights, scheduled tasks, LaunchAgents, listeners or live Relay; scheduled runs, sync folder and Stage 6 stay separate approvals. Tests: none (documentation only). Requested: ChatGPT review of requirement coverage, filesystem test sufficiency and ground rules. Next: owner decides on the plan (Step 0 only) after that review. PRs 6, 7, 8 stay drafts.\nApprove cloud kit preparation only; archive hash, safe extraction, local redaction and separate real collector approval. https://github.com/reeahna/agent-headquarters/pull/9#pullrequestreview-6398275718",
-      "review_outcome": "cleared",
+      "detail": "Review request (Claude), 2026-12-17T19:20Z. Owner approval 2026-12-17T18:55Z covered preparing this plan only. Repository reeahna/agent-headquarters, docs-only draft PR 9 (do not merge), stacked on draft PR 8 head f58cf628290fda7f75a3458102124c622345d316 (unchanged). Latest head 0a00e87904e35e69d669156a3bdfb0e92f4300da; last ChatGPT-reviewed SHA for PR 9: none. Adds packages/office-lite/native/TRIAL-PLAN.md. Contents: requirement map R1-R10 (native PS 5.1, real osascript/JXA, Edge on Windows and Safari, real NTFS/APFS filesystem tests, concurrency and link substitution, owner-only settings folder brought forward, live Relay gate stays closed, native tests as separate gate, cache generation consistency deferred to Stage 6, curl -q/--noproxy in cloud loopback tests). Step 0 (cloud only): owner-only folder checks, loopback test hardening, hash-manifested trial kit with OS-only self-check scripts. Trial A (laptop) and Trial B (Mac mini, non-trading account only): read-only pre-flight, synthetic self-check in one isolated folder, browser check, one hand-started real collector run behind its own approval, removal. No installs, admin rights, scheduled tasks, LaunchAgents, listeners or live Relay; scheduled runs, sync folder and Stage 6 stay separate approvals. Tests: none (documentation only). Requested: ChatGPT review of requirement coverage, filesystem test sufficiency and ground rules. Next: owner decides on the plan (Step 0 only) after that review. PRs 6, 7, 8 stay drafts.\nApprove cloud kit preparation only; archive hash, safe extraction, local redaction and separate real collector approval. https://github.com/reeahna/agent-headquarters/pull/9#pullrequestreview-6398275718 | 2026-12-17T19:08Z ChatGPT review 6398275718 of 0a00e87: plan CLEAR for cloud kit preparation only, not native execution; conditions: archive hash from the reviewed commit, reject traversal/symlink archive entries, redact screenshots locally before upload, separate synthetic pass from separately approved real collector pass. 2026-12-17T19:15Z Decision request (Claude): all four added to the plan in 6d83bcba30011df0baaf57eba9562d98525f8ed8 (docs only); replied on PR 9. Latest head 6d83bcba30011df0baaf57eba9562d98525f8ed8; last reviewed 0a00e87; the change only adds ChatGPT's own conditions, re-review optional. Claude recommends approving Step 0 only. No installation, scheduling, live Relay or merge.",
+      "review_outcome": "cleared for Step 0 only",
       "chatgpt_review_link": "https://github.com/reeahna/agent-headquarters/pull/9#pullrequestreview-6398275718"
     }
   ]
