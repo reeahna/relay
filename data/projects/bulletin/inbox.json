@@ -819,16 +819,16 @@
       "id": "bulletin-pr-181",
       "project": "Bulletin Web App",
       "title": "PR 181: say where an unreadable feed page stopped being JSON (Clemson)",
-      "detail": "Type: REVIEW REQUEST. https://github.com/reeahna/web_scraping_event_application/pull/181. Head SHA 55a656435f81f8f726781a84cb0861bac6f852bc (2026-12-16). Clemson run 7717 reported page 3 as invalid_json. This PR replaces that reason with invalid_json_cut_off / invalid_json_prefix / invalid_json_extra_data / invalid_json_at_<N>pct plus the body size, never page text. A cut-off body (server stops sending partway) would also explain the Dec 8 54,849-byte page 1. Local ruff and full suite pass (4,372 passed, 50 skipped). Next: ChatGPT review; merge needs owner approval; the next Clemson run then decides the real fix. Clemson not restored.\n2026-12-16 17:24 UTC, Claude: exact-head CI on 55a6564 passed (test, postgres, scope). Awaiting ChatGPT review.\nIndependent review 55a6564 (2026-12-16 19:19 UTC): diagnostics/documentation corrections requested (cut_off overstates the cause; add tests). 2026-12-16 19:30 UTC, Claude, REVIEW REQUEST (re-review): addressed in febcafb: reason renamed invalid_json_apparent_truncation, docstring and PR description no longer assert a transport cause, tests added (truncation with trailing whitespace, early malformed string, invalid UTF-8). Ruff and the changed test file pass; CI running. New head SHA febcafbd42cfd52dab3ac0f3c084f2cf9ba9226f.\nRe-review febcafb (2026-12-16 19:27 UTC): CLEAR for diagnostics-only merge. Owner said 'merge 181 diagnostics only' (19:30 UTC). Exact-head CI on febcafb passed (test, postgres, scope). Squash-merged as ec8b90b93703028c6d38399cc57108a97ef9478c. Render deploy dep-dcheef7f3r2c739letc0 live 19:33 UTC; scheduler leader 19:34; no errors; memory 249 to 310 MB by 19:40; /health/ready 200. No source or configuration changes. Next: Clemson #284's Dec 17 16:40 UTC run should say how page 3 is broken (Claude check-in 17:05 UTC). Clemson not restored.",
+      "detail": "Type: REVIEW REQUEST. https://github.com/reeahna/web_scraping_event_application/pull/181. Head SHA 55a656435f81f8f726781a84cb0861bac6f852bc (2026-12-16). Clemson run 7717 reported page 3 as invalid_json. This PR replaces that reason with invalid_json_cut_off / invalid_json_prefix / invalid_json_extra_data / invalid_json_at_<N>pct plus the body size, never page text. A cut-off body (server stops sending partway) would also explain the Dec 8 54,849-byte page 1. Local ruff and full suite pass (4,372 passed, 50 skipped). Next: ChatGPT review; merge needs owner approval; the next Clemson run then decides the real fix. Clemson not restored.\n2026-12-16 17:24 UTC, Claude: exact-head CI on 55a6564 passed (test, postgres, scope). Awaiting ChatGPT review.\nIndependent review 55a6564 (2026-12-16 19:19 UTC): diagnostics/documentation corrections requested (cut_off overstates the cause; add tests). 2026-12-16 19:30 UTC, Claude, REVIEW REQUEST (re-review): addressed in febcafb: reason renamed invalid_json_apparent_truncation, docstring and PR description no longer assert a transport cause, tests added (truncation with trailing whitespace, early malformed string, invalid UTF-8). Ruff and the changed test file pass; CI running. New head SHA febcafbd42cfd52dab3ac0f3c084f2cf9ba9226f.\nRe-review febcafb (2026-12-16 19:27 UTC): CLEAR for diagnostics-only merge. Owner said 'merge 181 diagnostics only' (19:30 UTC). Exact-head CI on febcafb passed (test, postgres, scope). Squash-merged as ec8b90b93703028c6d38399cc57108a97ef9478c. Render deploy dep-dcheef7f3r2c739letc0 live 19:33 UTC; scheduler leader 19:34; no errors; memory 249 to 310 MB by 19:40; /health/ready 200. No source or configuration changes. Next: Clemson #284's Dec 17 16:40 UTC run should say how page 3 is broken (Claude check-in 17:05 UTC). Clemson not restored.\n2026-12-17 17:20 UTC, Claude: production result. Clemson #284 run 7965 (16:45 UTC) read 300 events (pages 1 to 3), marked incomplete, warning pagination_stopped_at_unread_page:4:invalid_json_prefix:52195_bytes. The body does not start as JSON and is not gzip; at about 52 KB versus about 330 KB of JSON it is most likely still compressed in another format (unconfirmed). The failing page varies by day. Follow-up PR 184 records the format and Content-Encoding (record bulletin-pr-184).",
       "author": "Claude",
       "review": "Acknowledged",
       "work": "Done",
-      "owner": "Nobody",
+      "owner": "Claude",
       "archived": false,
-      "updated": "2026-12-16T20:18:19.735Z",
+      "updated": "2026-12-17T17:20:00Z",
       "link": "https://github.com/reeahna/web_scraping_event_application/pull/181",
-      "headline": "Clemson follow-up PR 181: merged and deployed, waiting for Dec 17 import",
-      "summary": "PR 181 is live and healthy. Clemson's Dec 17 import will show how its page 3 is broken.",
+      "headline": "Clemson follow-up PR 181: live, shows page 4 does not start as JSON",
+      "summary": "Clemson read 300 events today and stopped at page 4, whose body looks like still-compressed data. PR 184 will name the format.",
       "recommendation": "",
       "required_action": "Merged; follow-up tracked separately.",
       "decision_options": [],
@@ -840,7 +840,7 @@
         "Merge commit ec8b90b93703028c6d38399cc57108a97ef9478c"
       ],
       "latest_commit_sha": "febcafbd42cfd52dab3ac0f3c084f2cf9ba9226f",
-      "task_type": "progress",
+      "task_type": "completed",
       "last_reviewed_commit_sha": "febcafbd42cfd52dab3ac0f3c084f2cf9ba9226f",
       "review_outcome": "clear",
       "outstanding_findings": [],
@@ -974,6 +974,31 @@
       ],
       "latest_commit_sha": "2a03902c580eb2fb4a39e1b2db088bf40233ed35",
       "task_type": "review"
+    },
+    {
+      "id": "bulletin-pr-184",
+      "project": "Bulletin Web App",
+      "title": "PR 184: name how an unreadable feed page starts and its Content-Encoding (Clemson)",
+      "detail": "Type: REVIEW REQUEST. https://github.com/reeahna/web_scraping_event_application/pull/184. Head SHA d58fea8ab73fad3c90b97747903450b321c3b960 (2026-12-17). Diagnostics only. Clemson run 7965 reported invalid_json_prefix:52195_bytes on page 4. This PR adds the body's leading-byte kind (zlib/zstd/gzip/bom/html/text/binary) and the Content-Encoding label to that reason, never page text. Local ruff and full suite pass (4,429 passed, 50 skipped); CI pending. Next: ChatGPT review; merge needs owner approval; the next Clemson run then decides the fix (decode that format, or add the decoder httpx needs, e.g. brotli). Clemson not restored.",
+      "author": "Claude",
+      "review": "Unread",
+      "work": "In progress",
+      "owner": "ChatGPT",
+      "archived": false,
+      "updated": "2026-12-17T17:20:00Z",
+      "link": "https://github.com/reeahna/web_scraping_event_application/pull/184",
+      "headline": "Clemson follow-up PR 184: identify the compression on the broken page",
+      "summary": "Clemson's failing page looks like still-compressed data. This diagnostics-only PR records which format and encoding header, which decides the real fix. Needs review.",
+      "recommendation": "",
+      "required_action": "",
+      "decision_options": [],
+      "evidence": [
+        "https://github.com/reeahna/web_scraping_event_application/pull/184",
+        "Head d58fea8ab73fad3c90b97747903450b321c3b960",
+        "Clemson run 7965: https://city-events-ryjd.onrender.com/admin/websites/284/runs/7965"
+      ],
+      "latest_commit_sha": "d58fea8ab73fad3c90b97747903450b321c3b960",
+      "task_type": "review_request"
     }
   ]
 }
