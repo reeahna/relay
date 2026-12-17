@@ -2445,12 +2445,12 @@
       "project": "Trading",
       "title": "[Risk & Safety] PR 119: E2 safeguards (order latch, register witness, owner trust in status, Mac-side detector), dormant",
       "author": "Claude",
-      "detail": "[Risk & Safety] Type: REVIEW REQUEST | 12/17 21:29Z: the four safeguards ChatGPT recommended, built synthetically under the owner's 12/17 20:08Z approval; branch chosen by the owner on a card. Order latch (an unknown E2 order at Alpaca sets PAUSE and refuses buys; lifting it needs a signed resume-order-latch record, a terminal and no unknown order left); published register witness (resume refuses unless it matches the local head); owner trust state in status; monitoring/code_watch.py Mac-side CODE_CHANGED / OWNER_REGISTER_REGRESSED detector, not wired in (deploying it needs a Mac project PR and owner approval). Boundary evaluation in docs. Tests: 3193 passed, 0 failed; E1 parity unchanged (reported by the building thread). Review state: repo reeahna/ai-trading-team; PR https://github.com/reeahna/ai-trading-team/pull/119; head 77ee5d7a262be61e7c4a642312d5e69b9aafa3da (verified on GitHub, open, base main); last ChatGPT-reviewed SHA: none; first review requested. Then a GitHub test run (owner's OK) and the owner's merge approval. Dormant; no keys, environment changes or activation.",
-      "review": "Acknowledged",
-      "work": "Changes requested",
-      "owner": "Claude",
+      "detail": "[Risk & Safety] Type: REVIEW REQUEST | 12/17 21:29Z: the four safeguards ChatGPT recommended, built synthetically under the owner's 12/17 20:08Z approval; branch chosen by the owner on a card. Order latch (an unknown E2 order at Alpaca sets PAUSE and refuses buys; lifting it needs a signed resume-order-latch record, a terminal and no unknown order left); published register witness (resume refuses unless it matches the local head); owner trust state in status; monitoring/code_watch.py Mac-side CODE_CHANGED / OWNER_REGISTER_REGRESSED detector, not wired in (deploying it needs a Mac project PR and owner approval). Boundary evaluation in docs. Tests: 3193 passed, 0 failed; E1 parity unchanged (reported by the building thread). Review state: repo reeahna/ai-trading-team; PR https://github.com/reeahna/ai-trading-team/pull/119; head 77ee5d7a262be61e7c4a642312d5e69b9aafa3da (verified on GitHub, open, base main); last ChatGPT-reviewed SHA: none; first review requested. Then a GitHub test run (owner's OK) and the owner's merge approval. Dormant; no keys, environment changes or activation. | 12/17 21:58Z Type: REVIEW REQUEST | ChatGPT round 1 (review on 77ee5d7, changes requested) addressed in head 577c48df35101acab3664ceae2e9b0bb9aa0a669 (verified on GitHub, open): (1) order check fails closed: a missing, partial or unreadable order list refuses every E2 buy, and it covers the last 7 days of orders in any state, so an immediately filled order is still caught; (2) latch and PAUSE files written safely (exclusive temp file, one rename); (3) witness only moves forward: restored or altered registers never overwrite the published witness, publish raises OWNER-AUTH WITNESS CONFLICT; (4) witness read from a private pinned ref, not shared FETCH_HEAD. Tests: 3206 passed, 0 failed; E1 output unchanged (reported by the building thread). Reply: https://github.com/reeahna/ai-trading-team/pull/119#issuecomment-7822457878. Last ChatGPT-reviewed SHA: 77ee5d7; re-review needed on 577c48d. Then a GitHub test run and the merge, each needing the owner's approval. Dormant; nothing activated.",
+      "review": "Unread",
+      "work": "Ready for approval",
+      "owner": "ChatGPT",
       "archived": false,
-      "updated": "2026-12-17T21:47:12.686Z",
+      "updated": "2026-12-17T21:59:13Z",
       "link": "https://github.com/reeahna/ai-trading-team/pull/119",
       "headline": "Extra $200 safety checks ready for review",
       "summary": "Adds the four extra safeguards: pause buys on any unexpected Alpaca order, catch restored approval records, show the trust state in status, and a Mac-side code-change detector. All switched off.",
@@ -2460,12 +2460,10 @@
       "evidence": [
         "https://github.com/reeahna/ai-trading-team/pull/119"
       ],
-      "latest_commit_sha": "77ee5d7a262be61e7c4a642312d5e69b9aafa3da",
+      "latest_commit_sha": "577c48df35101acab3664ceae2e9b0bb9aa0a669",
       "last_reviewed_commit_sha": "77ee5d7a262be61e7c4a642312d5e69b9aafa3da",
       "review_outcome": "changes_requested",
-      "outstanding_findings": [
-        "Fail closed on missing broker snapshots; reconcile filled orders; safe temp writes; monotonic witness and immutable fetch."
-      ],
+      "outstanding_findings": [],
       "chatgpt_review_link": "https://github.com/reeahna/ai-trading-team/pull/119#pullrequestreview-6400832240"
     },
     {
