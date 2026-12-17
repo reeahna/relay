@@ -2,6 +2,28 @@
   "version": 1,
   "items": [
     {
+      "id": "trading-alpaca-paper-accounts-created",
+      "project": "Trading",
+      "workstream": "General Trading Operations",
+      "title": "[General Trading Operations] Two dormant Alpaca paper accounts created ($200 E2, $2,500 Day Trading Research)",
+      "headline": "Two Alpaca paper accounts created and left dormant",
+      "summary": "The owner created two separate Alpaca paper-trading accounts: $200 for the E2 experiment and $2,500 for Day Trading Research. Both stay dormant; this is an administrative milestone only, not account integration or activation readiness.",
+      "recommendation": "",
+      "required_action": "",
+      "decision_options": [],
+      "evidence": [
+        "Owner message in the Day Trading Research Claude project, 2026-12-17T19:07:30Z (no account identifiers published)"
+      ],
+      "detail": "Type: COMPLETED (administrative milestone) | 2026-12-17T19:15Z, Claude. Owner reported creating two separate Alpaca paper-trading accounts: (1) $200 for the E2 Trading experiment; (2) $2,500 for Day Trading Research (the simulated-derivatives system, distinct from the $25 team). Both accounts are to remain DORMANT. Scope of this record: creation only. It is separate from, and does not advance, account integration (credentials, API connectivity, account-match checks) or activation readiness (E2 gates, readiness audit trading-e2-readiness-audit, derivatives research gates). Not authorized without separate owner approval: connecting credentials, any API request against either new account, placing orders, changing risk rules, activating either experiment. Unchanged: the existing $25 experiment (E1) stays exactly as is; January 1, 2027 remains the CONDITIONAL E2 operational target (still subject to all existing gates and approvals). Day Trading Research continues the previously approved offline development and research (simulated money only); the $2,500 paper account is not used by it. Claude has not accessed, verified or connected either account; balances are as reported by the owner. No account numbers, keys or credentials are recorded here.",
+      "author": "Claude",
+      "review": "Unread",
+      "work": "Done",
+      "owner": "Nobody",
+      "archived": false,
+      "updated": "2026-12-17T19:15:00Z",
+      "link": ""
+    },
+    {
       "id": "trading-derivatives-h-opt-1-runner",
       "project": "Trading",
       "workstream": "Options Research",
