@@ -741,20 +741,20 @@
       "review_link": "https://github.com/reeahna/agent-headquarters/pull/7#pullrequestreview-6380254501"
     },
     "trading-e2-task-formal-sizing": {
-      "summary": "Validate rounding extremes, both window boundaries, fund identity and duplicate positions.",
-      "reason": "Validate rounding extremes, both window boundaries, fund identity and duplicate positions.",
-      "reviewed_at": "2026-12-17T18:44:41.173Z",
+      "summary": "Prior numerical/window fixes verified in static diff; verify partial exits, combined strategy set and exact-head regression evidence.",
+      "reason": "Prior numerical/window fixes verified in static diff; verify partial exits, combined strategy set and exact-head regression evidence.",
+      "reviewed_at": "2026-12-17T18:51:50.022Z",
       "status": "reviewed_recommendation",
-      "reviewed_commit_sha": "e7dbba0acf936d6b99bd7be294538af5ec2da91f",
-      "review_link": "https://github.com/reeahna/ai-trading-team/pull/117#pullrequestreview-6397901993"
+      "reviewed_commit_sha": "93d41cdbc7361ea1097b78e4af038f8c6aff4145",
+      "review_link": "https://github.com/reeahna/ai-trading-team/pull/117#pullrequestreview-6398015574"
     },
     "trading-e2-task-overlap-check": {
-      "summary": "Validate rounding extremes, both window boundaries, fund identity and duplicate positions.",
-      "reason": "Validate rounding extremes, both window boundaries, fund identity and duplicate positions.",
-      "reviewed_at": "2026-12-17T18:44:41.173Z",
+      "summary": "Verify combined overlap preserves same-symbol positions across strategies and binds exact approved strategy set.",
+      "reason": "Verify combined overlap preserves same-symbol positions across strategies and binds exact approved strategy set.",
+      "reviewed_at": "2026-12-17T18:51:50.022Z",
       "status": "reviewed_recommendation",
-      "reviewed_commit_sha": "e7dbba0acf936d6b99bd7be294538af5ec2da91f",
-      "review_link": "https://github.com/reeahna/ai-trading-team/pull/117#pullrequestreview-6397901993"
+      "reviewed_commit_sha": "93d41cdbc7361ea1097b78e4af038f8c6aff4145",
+      "review_link": "https://github.com/reeahna/ai-trading-team/pull/117#pullrequestreview-6398015574"
     },
     "trading-pr-118": {
       "summary": "Fail closed on missing/corrupt consumption history; durable replay prevention and protected verifier.",
@@ -765,12 +765,12 @@
       "review_link": "https://github.com/reeahna/ai-trading-team/pull/118#pullrequestreview-6397902554"
     },
     "trading-derivatives-h-opt-1-runner": {
-      "summary": "Correct execution availability cutoff; enforce expiry/manifest identity, valid debit and timestamps.",
-      "reason": "Correct execution availability cutoff; enforce expiry/manifest identity, valid debit and timestamps.",
-      "reviewed_at": "2026-12-17T18:44:41.173Z",
+      "summary": "Validate expiry distances and strike band from frozen calendar, instrument IDs, predecessor request list and ledger initialization.",
+      "reason": "Validate expiry distances and strike band from frozen calendar, instrument IDs, predecessor request list and ledger initialization.",
+      "reviewed_at": "2026-12-17T18:51:50.022Z",
       "status": "reviewed_recommendation",
-      "reviewed_commit_sha": "32bd39371c0a516ed22be3f4a7e78bb769bd9d28",
-      "review_link": "https://github.com/reeahna/derivatives-research/pull/24#pullrequestreview-6397902996"
+      "reviewed_commit_sha": "a9b0ffc456ec03ad9afb1505115e45e656c40667",
+      "review_link": "https://github.com/reeahna/derivatives-research/pull/24#pullrequestreview-6398016005"
     },
     "agent-headquarters-office-stage-3-native": {
       "summary": "Private exclusive temp directory, canonical paths, explicit live-mode gate, native rollout tests.",
