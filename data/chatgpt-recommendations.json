@@ -192,17 +192,17 @@
       "evidence": "https://github.com/reeahna/web_scraping_event_application/pull/167"
     },
     "bulletin-pr-155": {
-      "summary": "Approve merge conditional on reported six green exact-head checks; responsive fixes and populated Suggestions regression inspected. Accessibility checker heuristic.",
-      "reason": "Approve merge conditional on reported six green exact-head checks; responsive fixes and populated Suggestions regression inspected. Accessibility checker heuristic.",
-      "reviewed_at": "2026-12-17T18:59:46.454Z",
+      "summary": "Verified merged; preserve postmerge follow-up separately.",
+      "reason": "Verified merged; preserve postmerge follow-up separately.",
+      "reviewed_at": "2026-12-17T19:48:15.016Z",
       "status": "reviewed_recommendation",
       "reviewed_commit_sha": "245bd85fe41598d4d1519a8e85ae91cd2b2eec43",
       "review_link": "https://github.com/reeahna/web_scraping_event_application/pull/155#pullrequestreview-6398132474"
     },
     "bulletin-pr-156": {
-      "summary": "Code clear; manual Google/Apple/Outlook imports and exact-head CI before merge.",
-      "reason": "Code clear; manual Google/Apple/Outlook imports and exact-head CI before merge.",
-      "reviewed_at": "2026-12-17T18:59:46.454Z",
+      "summary": "Verified merged; final head differs from last reviewed head, no inferred clearance. Calendar compatibility evidence not independently verified.",
+      "reason": "Verified merged; final head differs from last reviewed head, no inferred clearance. Calendar compatibility evidence not independently verified.",
+      "reviewed_at": "2026-12-17T19:48:15.016Z",
       "status": "reviewed_recommendation",
       "reviewed_commit_sha": "702451e67311440a24cbb3846bfd3fc2a3a7bd32",
       "review_link": "https://github.com/reeahna/web_scraping_event_application/pull/156#pullrequestreview-6398133071"
@@ -724,12 +724,12 @@
       "owner_decision_recorded": false
     },
     "trading-pr-116": {
-      "summary": "Static clearance for owner merge decision only conditional on trusted exact-head CI; no gate 4 verification or shadow start.",
-      "reason": "Static clearance for owner merge decision only conditional on trusted exact-head CI; no gate 4 verification or shadow start.",
-      "reviewed_at": "2026-12-17T19:37:20.891Z",
+      "summary": "Dormant merge recommended subject to owner confirming reported exact-head CI 50139782589; no start.",
+      "reason": "Dormant merge recommended subject to owner confirming reported exact-head CI 50139782589; no start.",
+      "reviewed_at": "2026-12-17T19:48:15.016Z",
       "status": "reviewed_recommendation",
       "reviewed_commit_sha": "04b82bde529e271a4705175f1ef51cd1e9d7ebbf",
-      "review_link": "https://github.com/reeahna/ai-trading-team/pull/116#pullrequestreview-6398758923"
+      "review_link": "https://github.com/reeahna/ai-trading-team/pull/116#pullrequestreview-6398944322"
     },
     "agent-headquarters-office-prototype": {
       "summary": "Reported path fixes address concern; independent full revised code/test verification remains. Fake only.",
@@ -740,20 +740,20 @@
       "review_link": "https://github.com/reeahna/agent-headquarters/pull/7#pullrequestreview-6380254501"
     },
     "trading-e2-task-formal-sizing": {
-      "summary": "Static clearance for owner merge decision only conditional on trusted exact-head CI; no gate 2 verification.",
-      "reason": "Static clearance for owner merge decision only conditional on trusted exact-head CI; no gate 2 verification.",
-      "reviewed_at": "2026-12-17T19:37:20.891Z",
+      "summary": "Dormant merge recommended subject to owner confirming reported CI 50139782442; no gate verification.",
+      "reason": "Dormant merge recommended subject to owner confirming reported CI 50139782442; no gate verification.",
+      "reviewed_at": "2026-12-17T19:48:15.016Z",
       "status": "reviewed_recommendation",
       "reviewed_commit_sha": "44d47401f9840c96688876fb0b07ddf5a29f57d7",
-      "review_link": "https://github.com/reeahna/ai-trading-team/pull/117#pullrequestreview-6398759419"
+      "review_link": "https://github.com/reeahna/ai-trading-team/pull/117#pullrequestreview-6398944884"
     },
     "trading-e2-task-overlap-check": {
-      "summary": "Static clearance for owner merge decision only conditional on trusted exact-head CI; no gate 3 verification.",
-      "reason": "Static clearance for owner merge decision only conditional on trusted exact-head CI; no gate 3 verification.",
-      "reviewed_at": "2026-12-17T19:37:20.891Z",
+      "summary": "Dormant merge recommended subject to owner confirming reported CI 50139782442; no gate verification.",
+      "reason": "Dormant merge recommended subject to owner confirming reported CI 50139782442; no gate verification.",
+      "reviewed_at": "2026-12-17T19:48:15.016Z",
       "status": "reviewed_recommendation",
       "reviewed_commit_sha": "44d47401f9840c96688876fb0b07ddf5a29f57d7",
-      "review_link": "https://github.com/reeahna/ai-trading-team/pull/117#pullrequestreview-6398759419"
+      "review_link": "https://github.com/reeahna/ai-trading-team/pull/117#pullrequestreview-6398944884"
     },
     "trading-pr-118": {
       "summary": "External fingerprint pin does not protect against verifier modification, direct broker bypass, both-register rollback or pin changes by same account. Explicit owner safeguards/residual-risk decision required before gate 1 clearance.",
@@ -786,17 +786,17 @@
       "status": "reviewed_recommendation"
     },
     "bulletin-pr-183": {
-      "summary": "Approve conditional on exact-head CI; narrow filters and lookalike tests address findings.",
-      "reason": "Approve conditional on exact-head CI; narrow filters and lookalike tests address findings.",
-      "reviewed_at": "2026-12-17T19:09:02.084Z",
+      "summary": "Verified merged; preserve postmerge follow-up separately.",
+      "reason": "Verified merged; preserve postmerge follow-up separately.",
+      "reviewed_at": "2026-12-17T19:48:15.016Z",
       "status": "reviewed_recommendation",
       "reviewed_commit_sha": "9637019e735282ec8060bd6835c4eafea863279e",
       "review_link": "https://github.com/reeahna/web_scraping_event_application/pull/183#pullrequestreview-6398274731"
     },
     "bulletin-pr-184": {
-      "summary": "Approve diagnostics only conditional on CI and downstream still_gzip compatibility.",
-      "reason": "Approve diagnostics only conditional on CI and downstream still_gzip compatibility.",
-      "reviewed_at": "2026-12-17T19:09:02.084Z",
+      "summary": "Verified merged; preserve postmerge follow-up separately.",
+      "reason": "Verified merged; preserve postmerge follow-up separately.",
+      "reviewed_at": "2026-12-17T19:48:15.016Z",
       "status": "reviewed_recommendation",
       "reviewed_commit_sha": "e3b63dfe27fc35694d4c1728403852c99c7d0947",
       "review_link": "https://github.com/reeahna/web_scraping_event_application/pull/184#pullrequestreview-6398275165"
@@ -811,12 +811,12 @@
       "owner_decision_recorded": true
     },
     "trading-derivatives-h-opt-1-readiness": {
-      "summary": "Rerun auth caller-supplied, code commit claim not verified, run dir ancestor/temp symlink protections, source receipt provenance and full quote quality reporting need fixes. Synthetic only.",
-      "reason": "Rerun auth caller-supplied, code commit claim not verified, run dir ancestor/temp symlink protections, source receipt provenance and full quote quality reporting need fixes. Synthetic only.",
-      "reviewed_at": "2026-12-17T19:37:20.891Z",
+      "summary": "Bind actual committed blobs or clean reviewed checkout and first-run approved code hash; positive source count and adapter evidence. No registration.",
+      "reason": "Bind actual committed blobs or clean reviewed checkout and first-run approved code hash; positive source count and adapter evidence. No registration.",
+      "reviewed_at": "2026-12-17T19:48:15.016Z",
       "status": "reviewed_recommendation",
-      "reviewed_commit_sha": "2e1d8fc034a7d834cc512fee632e483818bbc3a5",
-      "review_link": "https://github.com/reeahna/derivatives-research/pull/25#pullrequestreview-6398760816"
+      "reviewed_commit_sha": "116d3340a150c8f3cc386ac8ba45af07d88721f1",
+      "review_link": "https://github.com/reeahna/derivatives-research/pull/25#pullrequestreview-6398945449"
     },
     "trading-e2-decision-key-anchor": {
       "summary": "Recommend A for synthetic development only, conditional on protected verifier/credential boundary and durable replay protection; external fingerprint alone is not sufficient. No real settings or key creation.",
