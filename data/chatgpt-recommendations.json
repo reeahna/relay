@@ -724,12 +724,12 @@
       "owner_decision_recorded": false
     },
     "trading-pr-116": {
-      "summary": "Validate full calendar, finite fills, exact universe and start completeness; trusted SQLite parent boundary.",
-      "reason": "Validate full calendar, finite fills, exact universe and start completeness; trusted SQLite parent boundary.",
-      "reviewed_at": "2026-12-17T18:44:41.173Z",
+      "summary": "Reject empty expected bars/universe and invalid start bars before evaluation.",
+      "reason": "Reject empty expected bars/universe and invalid start bars before evaluation.",
+      "reviewed_at": "2026-12-17T19:17:54.698Z",
       "status": "reviewed_recommendation",
-      "reviewed_commit_sha": "b7588d787ed925b4512f324c9ee043245f81ef84",
-      "review_link": "https://github.com/reeahna/ai-trading-team/pull/116#pullrequestreview-6397901467"
+      "reviewed_commit_sha": "d13b8d9e56f7af50b3f4499fff20673a5a47d7d0",
+      "review_link": "https://github.com/reeahna/ai-trading-team/pull/116#pullrequestreview-6398430456"
     },
     "agent-headquarters-office-prototype": {
       "summary": "Reported path fixes address concern; independent full revised code/test verification remains. Fake only.",
@@ -740,28 +740,28 @@
       "review_link": "https://github.com/reeahna/agent-headquarters/pull/7#pullrequestreview-6380254501"
     },
     "trading-e2-task-formal-sizing": {
-      "summary": "Verify combined strategy set and partial exits with exact-head integration evidence.",
-      "reason": "Verify combined strategy set and partial exits with exact-head integration evidence.",
-      "reviewed_at": "2026-12-17T18:58:30.031Z",
+      "summary": "Reported exact-head CI 2998 pass/67 skip; prior partial exit evidence addressed. Remaining E2 eligibility scope integration finding.",
+      "reason": "Reported exact-head CI 2998 pass/67 skip; prior partial exit evidence addressed. Remaining E2 eligibility scope integration finding.",
+      "reviewed_at": "2026-12-17T19:17:54.698Z",
       "status": "reviewed_recommendation",
       "reviewed_commit_sha": "7ac6de637fb1cd7cbf00dcaa72affc99b2716146",
-      "review_link": "https://github.com/reeahna/ai-trading-team/pull/117#pullrequestreview-6398115103"
+      "review_link": "https://github.com/reeahna/ai-trading-team/pull/117#pullrequestreview-6398431003"
     },
     "trading-e2-task-overlap-check": {
-      "summary": "Verify same-symbol positions remain distinct across strategies.",
-      "reason": "Verify same-symbol positions remain distinct across strategies.",
-      "reviewed_at": "2026-12-17T18:58:30.031Z",
+      "summary": "Fail closed for E2-eligible strategies lacking evidence; test mixed E1/E2 status.",
+      "reason": "Fail closed for E2-eligible strategies lacking evidence; test mixed E1/E2 status.",
+      "reviewed_at": "2026-12-17T19:17:54.698Z",
       "status": "reviewed_recommendation",
       "reviewed_commit_sha": "7ac6de637fb1cd7cbf00dcaa72affc99b2716146",
-      "review_link": "https://github.com/reeahna/ai-trading-team/pull/117#pullrequestreview-6398115103"
+      "review_link": "https://github.com/reeahna/ai-trading-team/pull/117#pullrequestreview-6398431003"
     },
     "trading-pr-118": {
-      "summary": "Protect verifier and pinned key outside agent-writable checkout; durable consumption outside rollback scope.",
-      "reason": "Protect verifier and pinned key outside agent-writable checkout; durable consumption outside rollback scope.",
-      "reviewed_at": "2026-12-17T19:09:02.084Z",
+      "summary": "Protect initialized external register against dual deletion/restore; owner-controlled verifier and credential boundary or explicit residual trust decision.",
+      "reason": "Protect initialized external register against dual deletion/restore; owner-controlled verifier and credential boundary or explicit residual trust decision.",
+      "reviewed_at": "2026-12-17T19:17:54.698Z",
       "status": "reviewed_recommendation",
-      "reviewed_commit_sha": "d54e0de6ee74a5f926416bc8e9ac12e4fb87073c",
-      "review_link": "https://github.com/reeahna/ai-trading-team/pull/118#pullrequestreview-6398276255"
+      "reviewed_commit_sha": "7db5aa0f0e556bcc6a9e362f8f1b876675d55e78",
+      "review_link": "https://github.com/reeahna/ai-trading-team/pull/118#pullrequestreview-6398431615"
     },
     "trading-derivatives-h-opt-1-runner": {
       "summary": "Verify complete definition universe selection and exact-head synthetic evidence.",
