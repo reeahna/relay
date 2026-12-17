@@ -811,8 +811,8 @@
       "owner_decision_recorded": true
     },
     "trading-derivatives-h-opt-1-readiness": {
-      "summary": "Approve synthetic readiness package merge only. Verify approved code hash from final merged commit before registration; real-file adapter separately reviewed before data. No registration or account access.",
-      "reason": "Approve synthetic readiness package merge only. Verify approved code hash from final merged commit before registration; real-file adapter separately reviewed before data. No registration or account access.",
+      "summary": "Verified merged at reviewed head; registration and real-file adapter remain separate.",
+      "reason": "Verified merged at reviewed head; registration and real-file adapter remain separate.",
       "reviewed_at": "2026-12-17T20:05:30.290Z",
       "status": "reviewed_recommendation",
       "reviewed_commit_sha": "2aab5f9eefce0d40e177421a8f4ac342a133ea23",
@@ -829,6 +829,22 @@
       "reason": "Independent detection and containment improve safety but do not prevent direct broker bypass.",
       "status": "reviewed_recommendation",
       "reviewed_at": "2026-12-17T20:07:16.550Z"
+    },
+    "agent-headquarters-office-native-trial-kit": {
+      "summary": "Validate all extraction ancestors and owner ACLs, exclusive fresh staging, cleanup boundary, macOS root ownership and archive method claims; independently verify archive hashes before trial.",
+      "reason": "Validate all extraction ancestors and owner ACLs, exclusive fresh staging, cleanup boundary, macOS root ownership and archive method claims; independently verify archive hashes before trial.",
+      "reviewed_at": "2026-12-17T20:16:51.832Z",
+      "status": "reviewed_recommendation",
+      "reviewed_commit_sha": "94e5b3e1507d583f7dac40c79a0c5497b84df32b",
+      "review_link": "https://github.com/reeahna/agent-headquarters/pull/10#pullrequestreview-6399407050"
+    },
+    "trading-derivatives-h-opt-1-registration-package": {
+      "summary": "Reconcile registration versus data/account/cap approval sequencing and verify exact committed hashes. No registration or data.",
+      "reason": "Reconcile registration versus data/account/cap approval sequencing and verify exact committed hashes. No registration or data.",
+      "reviewed_at": "2026-12-17T20:16:51.832Z",
+      "status": "reviewed_recommendation",
+      "reviewed_commit_sha": "ea170ce071f32d2980997cfc813e34aa685a6bb4",
+      "review_link": "https://github.com/reeahna/derivatives-research/pull/26#pullrequestreview-6399407734"
     }
   }
 }

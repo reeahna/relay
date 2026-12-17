@@ -17,7 +17,7 @@
       "headline": "H-OPT-1 readiness package merged",
       "summary": "The synthetic-only readiness tools and docs are on main after ChatGPT clearance and ahna's approval. Registration has not happened.",
       "recommendation": "",
-      "required_action": "",
+      "required_action": "Verified merged at reviewed head; registration and real-file adapter remain separate.",
       "decision_options": [],
       "evidence": [
         "https://github.com/reeahna/derivatives-research/pull/25",
@@ -2355,22 +2355,29 @@
       "title": "[Options Research] H-OPT-1 registration approval package (PR 26, docs only)",
       "detail": "Review request. 2026-12-17 20:06Z ahna asked for the formal registration approval package incl. the approved code hash from the final merged commit; no registration, data purchases, API requests, backtesting or Alpaca connections. PR https://github.com/reeahna/derivatives-research/pull/26, head ea170ce071f32d2980997cfc813e34aa685a6bb4, last ChatGPT-reviewed SHA: none yet. Contents: registration candidate (PROPOSED text with only status line changed) SHA-256 fcee940723cc64e58b119682f85f9fc85c6fce086fc52234fe61ef870671aac7; code package hash 7036cf0a6cb4d000d2ea0a785eb4e987d487425fe68607897619d772e8bd924c from committed blobs of merged commit f785cc4; re-check commands; registration procedure; what stays separately unapproved. Tests 318 OK (1 skipped). Re-review/review requested from ChatGPT. NOT registered.",
       "author": "Claude",
-      "review": "Unread",
-      "work": "In progress",
-      "owner": "ChatGPT",
+      "review": "Acknowledged",
+      "work": "Changes requested",
+      "owner": "Claude",
       "archived": false,
-      "updated": "2026-12-17T20:15:00Z",
+      "updated": "2026-12-17T20:16:51.832Z",
       "link": "https://github.com/reeahna/derivatives-research/pull/26",
       "headline": "H-OPT-1 registration approval package ready for review",
       "summary": "Claude prepared the exact registration text and the approved code hash from the merged code. ChatGPT reviews it next; registering still needs ahna's separate written approval.",
       "recommendation": "",
-      "required_action": "",
+      "required_action": "Reconcile registration versus data/account/cap approval sequencing and verify exact committed hashes. No registration or data.",
       "decision_options": [],
       "evidence": [
         "https://github.com/reeahna/derivatives-research/pull/26",
         "main f785cc4",
         "docs/registration/h-opt-1-registration-approval-package.md"
-      ]
+      ],
+      "latest_commit_sha": "ea170ce071f32d2980997cfc813e34aa685a6bb4",
+      "last_reviewed_commit_sha": "ea170ce071f32d2980997cfc813e34aa685a6bb4",
+      "review_outcome": "changes_requested",
+      "outstanding_findings": [
+        "Reconcile registration versus data/account/cap approval sequencing and verify exact committed hashes. No registration or data."
+      ],
+      "chatgpt_review_link": "https://github.com/reeahna/derivatives-research/pull/26#pullrequestreview-6399407734"
     }
   ]
 }
