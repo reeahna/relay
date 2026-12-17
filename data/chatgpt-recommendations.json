@@ -724,12 +724,12 @@
       "owner_decision_recorded": false
     },
     "trading-pr-116": {
-      "summary": "Reject empty expected bars/universe and invalid start bars before evaluation.",
-      "reason": "Reject empty expected bars/universe and invalid start bars before evaluation.",
-      "reviewed_at": "2026-12-17T19:17:54.698Z",
+      "summary": "Static clearance for dormant merge conditional on exact-head CI; no start or gate verification.",
+      "reason": "Static clearance for dormant merge conditional on exact-head CI; no start or gate verification.",
+      "reviewed_at": "2026-12-17T19:30:54.269Z",
       "status": "reviewed_recommendation",
-      "reviewed_commit_sha": "d13b8d9e56f7af50b3f4499fff20673a5a47d7d0",
-      "review_link": "https://github.com/reeahna/ai-trading-team/pull/116#pullrequestreview-6398430456"
+      "reviewed_commit_sha": "04b82bde529e271a4705175f1ef51cd1e9d7ebbf",
+      "review_link": "https://github.com/reeahna/ai-trading-team/pull/116#pullrequestreview-6398655836"
     },
     "agent-headquarters-office-prototype": {
       "summary": "Reported path fixes address concern; independent full revised code/test verification remains. Fake only.",
@@ -740,20 +740,20 @@
       "review_link": "https://github.com/reeahna/agent-headquarters/pull/7#pullrequestreview-6380254501"
     },
     "trading-e2-task-formal-sizing": {
-      "summary": "Reported exact-head CI 2998 pass/67 skip; prior partial exit evidence addressed. Remaining E2 eligibility scope integration finding.",
-      "reason": "Reported exact-head CI 2998 pass/67 skip; prior partial exit evidence addressed. Remaining E2 eligibility scope integration finding.",
-      "reviewed_at": "2026-12-17T19:17:54.698Z",
+      "summary": "Static clearance conditional on exact-head CI; no gate verification.",
+      "reason": "Static clearance conditional on exact-head CI; no gate verification.",
+      "reviewed_at": "2026-12-17T19:30:54.269Z",
       "status": "reviewed_recommendation",
-      "reviewed_commit_sha": "7ac6de637fb1cd7cbf00dcaa72affc99b2716146",
-      "review_link": "https://github.com/reeahna/ai-trading-team/pull/117#pullrequestreview-6398431003"
+      "reviewed_commit_sha": "44d47401f9840c96688876fb0b07ddf5a29f57d7",
+      "review_link": "https://github.com/reeahna/ai-trading-team/pull/117#pullrequestreview-6398656296"
     },
     "trading-e2-task-overlap-check": {
-      "summary": "Fail closed for E2-eligible strategies lacking evidence; test mixed E1/E2 status.",
-      "reason": "Fail closed for E2-eligible strategies lacking evidence; test mixed E1/E2 status.",
-      "reviewed_at": "2026-12-17T19:17:54.698Z",
+      "summary": "Explicit scope and missing evidence refusal addressed; exact-head CI before merge.",
+      "reason": "Explicit scope and missing evidence refusal addressed; exact-head CI before merge.",
+      "reviewed_at": "2026-12-17T19:30:54.270Z",
       "status": "reviewed_recommendation",
-      "reviewed_commit_sha": "7ac6de637fb1cd7cbf00dcaa72affc99b2716146",
-      "review_link": "https://github.com/reeahna/ai-trading-team/pull/117#pullrequestreview-6398431003"
+      "reviewed_commit_sha": "44d47401f9840c96688876fb0b07ddf5a29f57d7",
+      "review_link": "https://github.com/reeahna/ai-trading-team/pull/117#pullrequestreview-6398656296"
     },
     "trading-pr-118": {
       "summary": "Protect initialized external register against dual deletion/restore; owner-controlled verifier and credential boundary or explicit residual trust decision.",
@@ -811,12 +811,18 @@
       "owner_decision_recorded": true
     },
     "trading-derivatives-h-opt-1-readiness": {
-      "summary": "Bind actual registered code/text/manifest/input hashes and canonical local run directory; reviewed one-time rerun authorization, durable reservation and exception handling; persist per-date quote quality and cost reports including missing dates; finite definition validation and actual request completion evidence. Synthetic only.",
-      "reason": "Bind actual registered code/text/manifest/input hashes and canonical local run directory; reviewed one-time rerun authorization, durable reservation and exception handling; persist per-date quote quality and cost reports including missing dates; finite definition validation and actual request completion evidence. Synthetic only.",
-      "reviewed_at": "2026-12-17T19:21:42.726Z",
+      "summary": "Bind approved registration hash and reviewed rerun record to old/new code; refuse pending first run, validate filenames and local permissions. No data.",
+      "reason": "Bind approved registration hash and reviewed rerun record to old/new code; refuse pending first run, validate filenames and local permissions. No data.",
+      "reviewed_at": "2026-12-17T19:30:54.270Z",
       "status": "reviewed_recommendation",
-      "reviewed_commit_sha": "ab3e3c250861d1eeee8cc5f39276b5902c7ff8ef",
-      "review_link": "https://github.com/reeahna/derivatives-research/pull/25#pullrequestreview-6398498069"
+      "reviewed_commit_sha": "4b701ad42bd5932d951da70cbc3576f247ce1a90",
+      "review_link": "https://github.com/reeahna/derivatives-research/pull/25#pullrequestreview-6398656783"
+    },
+    "trading-e2-decision-key-anchor": {
+      "summary": "Recommend A for synthetic development only, conditional on protected verifier/credential boundary and durable replay protection; external fingerprint alone is not sufficient. No real settings or key creation.",
+      "reason": "Recommend A for synthetic development only, conditional on protected verifier/credential boundary and durable replay protection; external fingerprint alone is not sufficient. No real settings or key creation.",
+      "reviewed_at": "2026-12-17T19:30:54.270Z",
+      "status": "reviewed_recommendation"
     }
   }
 }
