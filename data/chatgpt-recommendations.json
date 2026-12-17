@@ -831,12 +831,12 @@
       "reviewed_at": "2026-12-17T20:07:16.550Z"
     },
     "agent-headquarters-office-native-trial-kit": {
-      "summary": "Fix macOS concurrent publication and own-staging cleanup; verify exact archive/extractor hashes before trial.",
-      "reason": "Fix macOS concurrent publication and own-staging cleanup; verify exact archive/extractor hashes before trial.",
-      "reviewed_at": "2026-12-17T21:12:22.053Z",
+      "summary": "Approve Windows synthetic Trial A only. All four committed archive/extractor hashes independently recomputed and matched. Before Trial B reject symlink destination before nested cleanup and verify native behavior; separate approval. No installation, real collection, scheduling or live Relay.",
+      "reason": "Approve Windows synthetic Trial A only. All four committed archive/extractor hashes independently recomputed and matched. Before Trial B reject symlink destination before nested cleanup and verify native behavior; separate approval. No installation, real collection, scheduling or live Relay.",
+      "reviewed_at": "2026-12-17T21:25:18.679Z",
       "status": "reviewed_recommendation",
-      "reviewed_commit_sha": "344a83cfc80b9a4fae26710408295af96b22c1cd",
-      "review_link": "https://github.com/reeahna/agent-headquarters/pull/10#pullrequestreview-6400304918"
+      "reviewed_commit_sha": "61278cbb998fcee8191fa07f6bf0180b7794607c",
+      "review_link": "https://github.com/reeahna/agent-headquarters/pull/10#pullrequestreview-6400497208"
     },
     "trading-derivatives-h-opt-1-registration-package": {
       "summary": "Verified PR26 merged at reviewed head 92b3d36; documentation only. Next: owner approval of exact committed hashes and separate provider/account/cap decision before registration. Recommend pricing and licensing plan without requests or spend.",
@@ -859,6 +859,13 @@
       "reason": "Verified PR26 merged at reviewed head 92b3d36; documentation only. Next: owner approval of exact committed hashes and separate provider/account/cap decision before registration. Recommend pricing and licensing plan without requests or spend.",
       "status": "reviewed_recommendation",
       "reviewed_at": "2026-12-17T21:22:29.133Z"
+    },
+    "agent-headquarters-trial-b-cleanup-followup": {
+      "summary": "Resolve macOS cleanup boundary before Trial B; not a Windows Trial A blocker.",
+      "reason": "Nested cleanup must not traverse a substituted destination symlink.",
+      "status": "reviewed_recommendation",
+      "reviewed_at": "2026-12-17T21:25:18.679Z",
+      "review_link": "https://github.com/reeahna/agent-headquarters/pull/10#pullrequestreview-6400497208"
     }
   }
 }
