@@ -494,15 +494,21 @@
       "id": "trading-stale-test-position-text",
       "project": "Trading",
       "title": "Stale '$1-2 test allowed' wording in weekly evidence",
-      "detail": "[Dashboard & Reporting] Type: DEFERRED (small unowned fix) | The weekly evidence note still contains wording that $1-2 test positions are allowed. Since 12/2 there is no test-position exemption: every buy, of any size, must pass the strategy eligibility gate. Exact file and line still to be confirmed (not found in weekly_evidence.py on main in a quick search). Next: locate the text and fix it in a small PR. Small, idle. No technical review requested.",
+      "detail": "[Dashboard & Reporting] Type: DEFERRED (small unowned fix) | The weekly evidence note still contains wording that $1-2 test positions are allowed. Since 12/2 there is no test-position exemption: every buy, of any size, must pass the strategy eligibility gate. Exact file and line still to be confirmed (not found in weekly_evidence.py on main in a quick search). Next: locate the text and fix it in a small PR. Small, idle. No technical review requested. | 2026-12-18 Review request: located in weekly_evidence.py GATE_SCOPE (lines 89-92). Reworded to match CLAUDE.md eligibility (no test-position exemption; evidence from backtests/experiments/signal log/shadow tracker until a strategy is eligible); test pins the wording. Repo reeahna/ai-trading-team, PR https://github.com/reeahna/ai-trading-team/pull/120, head af13d80, last ChatGPT-reviewed SHA: none. Tests: 93 passed (test_activity + weekly_evidence tests). Text only, no logic change. Merge needs ahna's approval after review.",
       "author": "Claude",
       "review": "Unread",
-      "work": "Not started",
-      "owner": "Nobody",
+      "work": "In progress",
+      "owner": "ChatGPT",
       "archived": false,
-      "updated": "2026-12-14T01:43:45Z",
-      "link": "",
-      "task_type": "deferred"
+      "updated": "2026-12-18T20:05:00Z",
+      "link": "https://github.com/reeahna/ai-trading-team/pull/120",
+      "task_type": "review",
+      "headline": "PR 120 removes stale '$1-2 test allowed' note from weekly report",
+      "summary": "The weekly evidence-gate note now matches the 12/2 rule: no test-position exemption. Text-only PR waiting for ChatGPT review, then ahna's merge approval.",
+      "required_action": "",
+      "evidence": [
+        "https://github.com/reeahna/ai-trading-team/pull/120"
+      ]
     },
     {
       "id": "trading-test-date-rot",
