@@ -1,0 +1,15 @@
+{
+  "id": "bulletin-retention-disk-recovery-plan",
+  "reviewed_at": "2026-12-18",
+  "outcome": "changes_requested",
+  "github_comment": "https://github.com/reeahna/web_scraping_event_application/pull/186#issuecomment-7850830433",
+  "recommendation": "Do not approve production deletion until dedicated tested recovery PR, off-disk consistent backup/restore, protected-record dry run and rollback, explicit owner approval. Prioritize write-provenance-only-on-change and incident restoration.",
+  "findings": [
+    "No dedicated committed recovery implementation for exact-head review",
+    "NULL-safe deletion eligibility and preservation of protected records not proven",
+    "Provenance pruning must retain first/latest/change and lineage",
+    "Disk-full WAL backup, batch cleanup and recovery rollback need verified procedure",
+    "Require post-recovery import and scheduler readiness checks",
+    "Without write-on-change, reclaimed space refills"
+  ]
+}
