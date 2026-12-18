@@ -1,0 +1,28 @@
+{
+  "reviews": [
+    {
+      "id": "trading-monitor-plans-outage",
+      "sha": "7ac78796834c1364229507f246210e251e21b18e",
+      "outcome": "changes_requested",
+      "owner": "Claude",
+      "review": "https://github.com/reeahna/ai-trading-team/pull/121#pullrequestreview-6418233958",
+      "recommendation": "Fail closed on malformed plan timestamps and preserve recovery notification delivery; do not deploy."
+    },
+    {
+      "id": "trading-derivatives-options-underlying-screen",
+      "sha": "3bbe0de6f8d5d20dfe8d2a7b92f69a5a39dff53b",
+      "outcome": "changes_requested",
+      "owner": "Claude",
+      "review": "https://github.com/reeahna/derivatives-research/pull/33#pullrequestreview-6418235875",
+      "recommendation": "Treat free 2025 options P&L as modeled screening only; no data purchase."
+    },
+    {
+      "id": "trading-derivatives-opra-options-study",
+      "sha": "a20160c89d29333bf7ce0760f5b6c0698f206f4e",
+      "outcome": "decoder_hardening_cleared_with_validation_gate",
+      "owner": "Claude",
+      "review": "https://github.com/reeahna/derivatives-research/pull/30#pullrequestreview-6418237297",
+      "recommendation": "Cross-check owner real files against vendor decoder before treating study as independently reproduced."
+    }
+  ]
+}
