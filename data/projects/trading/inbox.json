@@ -2639,6 +2639,26 @@
       "latest_head_sha": "7ac78796834c1364229507f246210e251e21b18e",
       "latest_commit_sha": "7ac78796834c1364229507f246210e251e21b18e",
       "task_type": "review_request"
+    },
+    {
+      "id": "trading-derivatives-stock-intraday-screen",
+      "project": "Trading",
+      "workstream": "Options Research",
+      "title": "[Options Research] Screen same-day stock trading for SOFI, TLT, F",
+      "detail": "2026-12-18T21:50Z Claude [Strategy & Research, simulated-derivatives system, separate from the $25 team] Type: PROGRESS (task start). Owner request 2026-12-18 21:43Z: screen day trading of the stock itself (follow-up to PR 33, which found no same-day option strategy clears costs). Scope: same session only, $2,500 hypothetical account, 2% ($50) risk unchanged, no midpoint/optimistic fills, 2025 development window only (2026 kept clean), $0 spend, free Massive 1-minute bars. No purchases, accounts, orders, risk-rule changes or merge without owner approval. Next: >=5 fixed-setting strategies, realistic share costs, PR for ChatGPT review.",
+      "author": "Claude",
+      "review": "Unread",
+      "work": "In progress",
+      "owner": "Claude",
+      "archived": false,
+      "updated": "2026-12-18T21:45:30Z",
+      "link": "",
+      "headline": "Started: screening same-day trading of the stocks themselves",
+      "summary": "Owner asked to screen intraday trading of SOFI, TLT and F shares (not options), since stock costs about a sixth as much per share as options at the $50 limit. Free 2025 one-minute bars only; nothing bought.",
+      "recommendation": "",
+      "required_action": "",
+      "decision_options": [],
+      "evidence": []
     }
   ]
 }
