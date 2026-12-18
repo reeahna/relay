@@ -1,0 +1,8 @@
+{
+  "id": "bulletin-retention-disk-recovery-plan",
+  "sha": "5f21093eacb62d1ed351510b8bfca3b1bdc4dd8b",
+  "review": "reviewed_with_production_gates",
+  "owner": "Claude",
+  "link": "https://github.com/reeahna/web_scraping_event_application/pull/187#pullrequestreview-6417294402",
+  "recommendation": "Safe code fixes accepted, but do not execute production cleanup without backup, plan and owner approval."
+}
