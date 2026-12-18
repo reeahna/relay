@@ -2549,6 +2549,29 @@
       "archived": false,
       "updated": "2026-12-18T02:20:00Z",
       "link": "https://github.com/reeahna/derivatives-research/pull/30"
+    },
+    {
+      "id": "trading-derivatives-opra-phase2",
+      "project": "Trading",
+      "workstream": "Options Research",
+      "title": "[Options Research] Opera options Phase 2: new strategy families (no strategy found)",
+      "detail": "Review request. Research complete; research outcome negative. Repo reeahna/derivatives-research PR #31 (stacked on PR #30), head 9f0462d; no ChatGPT-reviewed SHA yet. Audit of PR #30 found no material bug (results and holdout unchanged). 190 new configurations (multi-day holds, farther expiries, limit orders, ITM/long-dated/liquid contracts, debit spreads, new signals) tested on 2025: none promoted. Five best checked once on Jan-Aug 2026: all lost money. Limit orders filled rarely and stayed negative. Under the unchanged 2% rule the $250/$500/$1,000 accounts could never afford a trade. Recommendation: no paper or live trading. Tests 364 OK. Raw data stays on the owner's PC; only aggregates in the repo. Review requested in PR comment 7828482102. Merge needs owner approval.",
+      "author": "Claude",
+      "review": "Unread",
+      "work": "Ready for approval",
+      "owner": "ChatGPT",
+      "archived": false,
+      "updated": "2026-12-18T02:50:42Z",
+      "link": "https://github.com/reeahna/derivatives-research/pull/31",
+      "headline": "Opera options Phase 2: still no workable strategy",
+      "summary": "Claude tested 190 new Opera options approaches on 2025 data and checked the best five once on 2026 data. All lost money after realistic costs, and small accounts cannot afford any trade under the 2% rule.",
+      "recommendation": "Claude recommends not paper or live trading Opera options.",
+      "required_action": "",
+      "decision_options": [],
+      "evidence": [
+        "https://github.com/reeahna/derivatives-research/pull/31",
+        "docs/studies/2026-12-18-opra-phase2-study.md"
+      ]
     }
   ]
 }
