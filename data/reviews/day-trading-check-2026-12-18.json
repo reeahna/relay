@@ -1,0 +1,30 @@
+{
+  "review_date": "2026-12-18",
+  "scope": "day-trading",
+  "reviews": [
+    {
+      "id": "trading-derivatives-data-acquisition-strategy",
+      "sha": "9e444e69cdd22ea730cfd571856792e06b68e425",
+      "outcome": "documentation_cleared_with_gates",
+      "owner": "You",
+      "url": "https://github.com/reeahna/derivatives-research/pull/29#pullrequestreview-6418534850",
+      "recommendation": "Keep historic purchase documentation; no new spend or registration."
+    },
+    {
+      "id": "trading-derivatives-opra-options-study",
+      "sha": "5eb97435ddff35327fc482e1669d2431cca6286a",
+      "outcome": "research_record_reviewed",
+      "owner": "You",
+      "url": "https://github.com/reeahna/derivatives-research/pull/30#pullrequestreview-6418499542",
+      "recommendation": "Preserve research; vendor parity reported, no trading clearance."
+    },
+    {
+      "id": "trading-derivatives-options-underlying-screen",
+      "sha": "9e67fec45fe8ed8f27839fff2902d6e0e1311fa0",
+      "outcome": "research_memo_reviewed",
+      "owner": "You",
+      "url": "https://github.com/reeahna/derivatives-research/pull/33#pullrequestreview-6418500695",
+      "recommendation": "No paid purchase; intraday-only, $112 ceiling."
+    }
+  ]
+}
