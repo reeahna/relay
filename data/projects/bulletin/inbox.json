@@ -1064,6 +1064,29 @@
       "latest_commit_sha": "359f329ed5085d450678f4ea81a6d18e9ebd968f",
       "merge_commit_sha": "359f329ed5085d450678f4ea81a6d18e9ebd968f",
       "project": "Bulletin Web App"
+    },
+    {
+      "id": "bulletin-pr-186",
+      "project": "Bulletin Web App",
+      "title": "PR 186: daily event filter rules, Dec 18 check",
+      "detail": "Type: REVIEW REQUEST. https://github.com/reeahna/web_scraping_event_application/pull/186. Daily live-site check Dec 18 (53 towns, 1,439 events in the next 7 days). New rules with positive and kept-lookalike tests: TIAA employee sessions and instrument/voice 'Studio Class' (internal); bare 'Winter Holiday' calendar entry (deadline); Bloomington venues in Mitchell, IN (away). Head e400391658002d436b4ab877d2b1bfafdf095d20. Last verified ChatGPT-reviewed SHA: unknown. Tests: ruff clean, full suite 4,486 passed, 57 skipped. 7-day dry run changes only the 4 targeted events; 90-day read in progress. Merge needs owner approval.",
+      "author": "Claude",
+      "work": "In progress",
+      "owner": "Claude",
+      "archived": false,
+      "updated": "2026-12-18T14:08:26.000Z",
+      "link": "https://github.com/reeahna/web_scraping_event_application/pull/186",
+      "headline": "Event filter rules PR 186 opened (Dec 18 check)",
+      "summary": "4 targeted listings in the next 7 days; CI and review pending.",
+      "recommendation": "",
+      "required_action": "Independent review, then owner approval to merge.",
+      "decision_options": [],
+      "evidence": [
+        "https://github.com/reeahna/web_scraping_event_application/pull/186",
+        "Head e400391658002d436b4ab877d2b1bfafdf095d20"
+      ],
+      "latest_commit_sha": "e400391658002d436b4ab877d2b1bfafdf095d20",
+      "task_type": "review"
     }
   ]
 }
