@@ -2667,6 +2667,28 @@
       "required_action": "",
       "decision_options": [],
       "evidence": []
+    },
+    {
+      "id": "trading-derivatives-intraday-options-strategy-search",
+      "project": "Trading",
+      "workstream": "Options Research",
+      "author": "Claude",
+      "title": "[Options Research] Find a credible intraday options strategy ($2,500, $50 risk, free data first)",
+      "headline": "New research started: search for a same-day options strategy that can beat trading costs",
+      "summary": "Claude started ahna's next research phase: review all past options results, test new same-day ideas on free data (including free real 1-minute option trade prices for SPY), and recommend at most one next experiment. Nothing is being bought or traded.",
+      "recommendation": "",
+      "required_action": "",
+      "decision_options": [],
+      "evidence": [
+        "PR 30, 31, 33 (reeahna/derivatives-research)"
+      ],
+      "review": "Unread",
+      "work": "In progress",
+      "owner": "Claude",
+      "archived": false,
+      "link": "",
+      "detail": "Progress (2026-12-18, Claude). Simulated-derivatives system, separate from the $25 team. Owner request 21:44Z: day trading only, $2,500 hypothetical, $50 max risk, $112 data ceiling (not purchase approval), research only. Plan: classify past results (real option quotes vs simulated), research new hypotheses with economic rationale, compare underlyings, free-data screen on 2025 development data only (2026 untouched), ranked shortlist, one recommended next experiment with gates, then a PR for ChatGPT review. Data so far: free Massive 1-minute stock bars (SPY/QQQ/IWM 2025) and free Massive 1-minute OPTION trade bars (real traded prices, not quotes) for SPY 0DTE contracts; $0, no purchases.",
+      "updated": "2026-12-18T21:55:01Z"
     }
   ]
 }
