@@ -1,0 +1,8 @@
+{
+  "id": "agent-headquarters-office-native-trial-kit",
+  "sha": "365a748f0b2add576f16426d952c3f1d0f26beb2",
+  "outcome": "documentation_cleared_security_hold",
+  "owner": "External",
+  "review_link": "https://github.com/reeahna/agent-headquarters/pull/10#pullrequestreview-6417059781",
+  "recommendation": "Hold native trials until Microsoft verdict, independent safety review and explicit owner approval."
+}
