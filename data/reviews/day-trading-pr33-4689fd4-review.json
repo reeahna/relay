@@ -1,0 +1,10 @@
+{
+  "record_id": "trading-derivatives-options-underlying-screen",
+  "project": "trading",
+  "pr": 33,
+  "sha": "4689fd414579428f7f5ac120b02e5b0b6971efbf",
+  "outcome": "changes_requested",
+  "next_owner": "Claude",
+  "github_review": "https://github.com/reeahna/derivatives-research/pull/33#pullrequestreview-6417401540",
+  "independent_recommendation": "Do not register H-UND-1 or purchase $107.64 data until spot anchor, partition boundary and assignment risk defects are corrected, then re-review. $112 remains all-in ceiling."
+}
