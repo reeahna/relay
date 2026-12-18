@@ -1165,6 +1165,33 @@
         "Full suite 4,495 passed, 57 skipped locally",
         "https://github.com/reeahna/web_scraping_event_application/pull/187"
       ]
+    },
+    {
+      "id": "bulletin-prod-disk-full",
+      "project": "Bulletin Web App",
+      "title": "Production disk full: scheduled scrapes failing",
+      "detail": "Type: BLOCKED. Found by the daily AI labeling backlog check, 2026-12-18 22:37 UTC (read-only). Render logs show '(sqlite3.OperationalError) database or disk is full' on scheduled extractions from 2026-12-18 16:01 UTC onward, and every scheduled website run crashing at 22:39 UTC. The service's persistent disk at /data (holds the SQLite DB) is 1 GB. /health/ready still says ready (v1.16.0) but scheduler leader_fresh is false, and only 68 new events arrived in the last 24h (usual 650 to 1,200). Scheduler ticks are also running late by 5 to 12 s and growing. Nothing was changed. Fix options (each needs owner approval): enlarge the Render disk (paid), or free space (find what grew: DB size, WAL, backups, logs). Next: owner decides; Claude can investigate read-only what is using the disk.",
+      "author": "Claude",
+      "review": "Unread",
+      "work": "Not started",
+      "owner": "You",
+      "archived": false,
+      "updated": "2026-12-18T22:50:00Z",
+      "link": "https://dashboard.render.com/web/srv-dacu71ek1f9s73epg8ig",
+      "headline": "Production disk is full; scraping has stopped saving events",
+      "summary": "Since about 16:01 UTC Dec 18 the 1 GB data disk is full, so scheduled scrapes crash and almost no new events arrive. The site still serves pages.",
+      "recommendation": "Let Claude check read-only what filled the disk, then choose between freeing space and enlarging the disk.",
+      "required_action": "Decide how to fix the full production disk.",
+      "decision_options": [
+        "Investigate read-only first",
+        "Enlarge the Render disk (paid)",
+        "Free space after review"
+      ],
+      "evidence": [
+        "Render log: 'database or disk is full' first at 2026-12-18T16:01:31Z (website 8)",
+        "/health/ready 22:37 UTC: new_last_24h 68, scheduler leader_fresh false",
+        "Render service disk /data sizeGB 1"
+      ]
     }
   ]
 }
