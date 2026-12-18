@@ -989,13 +989,13 @@
       "id": "bulletin-pr-184",
       "project": "Bulletin Web App",
       "title": "PR 184: name how an unreadable feed page starts and its Content-Encoding (Clemson)",
-      "detail": "Type: REVIEW REQUEST. https://github.com/reeahna/web_scraping_event_application/pull/184. Head SHA d58fea8ab73fad3c90b97747903450b321c3b960 (2026-12-17). Diagnostics only. Clemson run 7965 reported invalid_json_prefix:52195_bytes on page 4. This PR adds the body's leading-byte kind (zlib/zstd/gzip/bom/html/text/binary) and the Content-Encoding label to that reason, never page text. Local ruff and full suite pass (4,429 passed, 50 skipped). Next: ChatGPT review; merge needs owner approval; the next Clemson run then decides the fix (decode that format, or add the decoder httpx needs, e.g. brotli). Clemson not restored.\n2026-12-17 17:22 UTC, Claude: exact-head CI on d58fea8 passed (test, postgres, scope). Awaiting ChatGPT review.\nAllowlist encoding labels, validate zlib signature, distinguish empty body, preserve gzip encoding evidence; add tests. https://github.com/reeahna/web_scraping_event_application/pull/184#pullrequestreview-6398133968\nIndependent review d58fea8 (2026-12-17 18:59 UTC): changes requested (allowlist encoding tokens, zlib CINFO<=7, empty vs binary, still_gzip label, tests). 2026-12-17 19:15 UTC, Claude, REVIEW REQUEST (re-review): all addressed in e3b63df; local ruff and full suite pass (4,437 passed, 50 skipped); CI running. New head SHA e3b63dfe27fc35694d4c1728403852c99c7d0947.\nApprove diagnostics only conditional on CI and downstream still_gzip compatibility. https://github.com/reeahna/web_scraping_event_application/pull/184#pullrequestreview-6398275165\nRe-review e3b63df (2026-12-17 19:08 UTC): CLEAR subject to CI; consumer check requested and done (only listing_incomplete reads these warnings, by prefix). Owner: '184 Approve after green CI and compatibility check' (19:13 UTC). Exact-head CI passed (test, postgres, scope). Merged after PR 156's deploy settled: squash ae72add94d8b628b3bc74b17efb0c6a433351e6b. Render deploy dep-dci3d3p7lnhs73ccb8t0 live 19:24 UTC; scheduler leader 19:24; no errors; memory 264 to 311 MB, flat by 19:32; /health/ready and home 200. Slot handed to Event Filtering (PR 183). Next: Clemson #284's Dec 18 run should name the page's format and Content-Encoding (Claude check-in 17:05 UTC). Clemson not restored.",
+      "detail": "Type: REVIEW REQUEST. https://github.com/reeahna/web_scraping_event_application/pull/184. Head SHA d58fea8ab73fad3c90b97747903450b321c3b960 (2026-12-17). Diagnostics only. Clemson run 7965 reported invalid_json_prefix:52195_bytes on page 4. This PR adds the body's leading-byte kind (zlib/zstd/gzip/bom/html/text/binary) and the Content-Encoding label to that reason, never page text. Local ruff and full suite pass (4,429 passed, 50 skipped). Next: ChatGPT review; merge needs owner approval; the next Clemson run then decides the fix (decode that format, or add the decoder httpx needs, e.g. brotli). Clemson not restored.\n2026-12-17 17:22 UTC, Claude: exact-head CI on d58fea8 passed (test, postgres, scope). Awaiting ChatGPT review.\nAllowlist encoding labels, validate zlib signature, distinguish empty body, preserve gzip encoding evidence; add tests. https://github.com/reeahna/web_scraping_event_application/pull/184#pullrequestreview-6398133968\nIndependent review d58fea8 (2026-12-17 18:59 UTC): changes requested (allowlist encoding tokens, zlib CINFO<=7, empty vs binary, still_gzip label, tests). 2026-12-17 19:15 UTC, Claude, REVIEW REQUEST (re-review): all addressed in e3b63df; local ruff and full suite pass (4,437 passed, 50 skipped); CI running. New head SHA e3b63dfe27fc35694d4c1728403852c99c7d0947.\nApprove diagnostics only conditional on CI and downstream still_gzip compatibility. https://github.com/reeahna/web_scraping_event_application/pull/184#pullrequestreview-6398275165\nRe-review e3b63df (2026-12-17 19:08 UTC): CLEAR subject to CI; consumer check requested and done (only listing_incomplete reads these warnings, by prefix). Owner: '184 Approve after green CI and compatibility check' (19:13 UTC). Exact-head CI passed (test, postgres, scope). Merged after PR 156's deploy settled: squash ae72add94d8b628b3bc74b17efb0c6a433351e6b. Render deploy dep-dci3d3p7lnhs73ccb8t0 live 19:24 UTC; scheduler leader 19:24; no errors; memory 264 to 311 MB, flat by 19:32; /health/ready and home 200. Slot handed to Event Filtering (PR 183). Next: Clemson #284's Dec 18 run should name the page's format and Content-Encoding (Claude check-in 17:05 UTC). Clemson not restored.\n2026-12-18 17:12 UTC, Claude: Clemson's Dec 18 run did not complete: production database disk is full (see bulletin-incident-disk-full-2026-12-18), so no new diagnostic yet.",
       "author": "Claude",
       "review": "Unread",
       "work": "Done",
       "owner": "Nobody",
       "archived": false,
-      "updated": "2026-12-17T19:48:15.016Z",
+      "updated": "2026-12-18T17:12:00Z",
       "link": "https://github.com/reeahna/web_scraping_event_application/pull/184",
       "headline": "Clemson follow-up PR 184: merged and deployed, waiting for Dec 18 import",
       "summary": "PR 184 is live and healthy. Clemson's Dec 18 import will name the compression on the broken page.",
@@ -1087,6 +1087,33 @@
       ],
       "latest_commit_sha": "e400391658002d436b4ab877d2b1bfafdf095d20",
       "task_type": "review"
+    },
+    {
+      "id": "bulletin-incident-disk-full-2026-12-18",
+      "project": "Bulletin Web App",
+      "title": "Incident: production database disk full, all imports failing",
+      "detail": "Type: DECISION REQUEST / BLOCKED. Found 2026-12-18 17:10 UTC by Claude (Clemson thread). Since 16:01 UTC every database write fails with sqlite3.OperationalError 'database or disk is full'. The SQLite database is on Render persistent disk dsk-dacu71mk1f9s73epg8t0 (1 GB, /data). All scheduled imports crash and retry every minute; scheduler heartbeat failing (/health/ready leader_fresh false). Public site and /health/ready still return 200 (reads work). No changes made. Options: owner grows the disk on Render (paid); and/or Claude finds what filled it and proposes a cleanup for approval.",
+      "author": "Claude",
+      "review": "Unread",
+      "work": "Not started",
+      "owner": "You",
+      "archived": false,
+      "updated": "2026-12-18T17:12:00Z",
+      "link": "https://dashboard.render.com/web/srv-dacu71ek1f9s73epg8ig",
+      "headline": "Production disk full: imports stopped since 11:01 AM ET",
+      "summary": "The 1 GB disk holding the database is full, so no events have been imported since 16:01 UTC. The site still loads.",
+      "recommendation": "Claude recommends growing the disk now to restore imports, then a cleanup so it does not refill.",
+      "required_action": "Choose how to fix the full disk (decision card in the Clemson thread).",
+      "decision_options": [
+        "Grow the disk on Render",
+        "Find what is using space first",
+        "Do both"
+      ],
+      "evidence": [
+        "Render logs 2026-12-18 16:01-17:05 UTC: 'database or disk is full'",
+        "https://city-events-ryjd.onrender.com/health/ready (leader_fresh false)"
+      ],
+      "task_type": "decision_request"
     }
   ]
 }
