@@ -1,0 +1,35 @@
+{
+  "reviewed_at": "2026-12-18",
+  "reviews": [
+    {
+      "project": "relay",
+      "record": "relay-pr-3",
+      "pr": "https://github.com/reeahna/relay/pull/3",
+      "sha": "be31232582136abb490e642c565de657faefdff5",
+      "outcome": "changes_requested",
+      "link": "https://github.com/reeahna/relay/pull/3#pullrequestreview-6417043079",
+      "owner": "ChatGPT",
+      "recommendation": "Fix commit reconciliation for legacy PR records before merge."
+    },
+    {
+      "project": "agent-headquarters",
+      "record": "agent-headquarters-office-native-trial-kit",
+      "pr": "https://github.com/reeahna/agent-headquarters/pull/10",
+      "sha": "d70642a4b17eef56d8ef3565a8027c6e956063d2",
+      "outcome": "documentation_correction_requested",
+      "link": "https://github.com/reeahna/agent-headquarters/pull/10#pullrequestreview-6417041664",
+      "owner": "Claude",
+      "recommendation": "Correct scan timestamp; maintain native trial hold pending Microsoft verdict and owner decision."
+    },
+    {
+      "project": "bulletin",
+      "record": "bulletin-retention-disk-recovery-plan",
+      "pr": "https://github.com/reeahna/web_scraping_event_application/pull/187",
+      "sha": "2ec9cd12d0e38dd249c068aebe39af1932f916b6",
+      "outcome": "changes_requested",
+      "link": "https://github.com/reeahna/web_scraping_event_application/pull/187#pullrequestreview-6417008688",
+      "owner": "Claude",
+      "recommendation": "Fix backup filesystem validation and provenance lookback before production recovery."
+    }
+  ]
+}
