@@ -1,0 +1,20 @@
+{
+  "reviews": [
+    {
+      "record_id": "trading-derivatives-options-underlying-screen",
+      "sha": "685098514889e5e5d949e44d8a1c0d2a319b5547",
+      "outcome": "draft_reviewed_data_verification_pending",
+      "next_owner": "Claude",
+      "url": "https://github.com/reeahna/derivatives-research/pull/33#pullrequestreview-6417459840",
+      "recommendation": "Verify warmup data availability, split adjustment and SHA before registration; no spending."
+    },
+    {
+      "record_id": "trading-derivatives-opra-options-study",
+      "sha": "c4e8b5480ef4edc9f9a3e41a40bf0ef093ce0efd",
+      "outcome": "changes_requested",
+      "next_owner": "Claude",
+      "url": "https://github.com/reeahna/derivatives-research/pull/30#pullrequestreview-6417462268",
+      "recommendation": "Harden DBN parsing and mapping conflicts, cross-check against vendor decoder; preserve holdout."
+    }
+  ]
+}
