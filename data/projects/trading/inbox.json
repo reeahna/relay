@@ -2607,6 +2607,34 @@
         "docs/studies/2026-12-18-intraday-options-strategy-screen.md @ 3bbe0de",
         "docs/results/intraday-screen-2025.json"
       ]
+    },
+    {
+      "id": "trading-monitor-plans-unreadable-2026-12-18",
+      "project": "Trading",
+      "workstream": "Mac Mini & Infrastructure",
+      "author": "Claude",
+      "title": "[Mac Mini & Infrastructure] PLANS_UNREADABLE alerts Dec 18 and Dec 7: investigation and PR 121",
+      "headline": "Dec 18 alert was a brief GitHub-side outage; monitor recovered by itself; PR 121 adds an all-clear and an extended-outage alert",
+      "summary": "From 3:07 to 3:10 PM ET on Dec 18 GitHub refused connections and returned 503 errors while Alpaca kept working, so the Mac mini monitor raised PLANS_UNREADABLE and closed it by itself at 3:11 with the latest plans. The Dec 7 alert was the home internet/DNS dropping. Nothing was traded and the account was all cash; PR 121 adds a recovery push, a stronger alert for long outages and a guard against older plans.",
+      "recommendation": "Claude's recommendation (not ChatGPT's, not an approval): review PR 121; deploy it to the Mac mini only with ahna's separate approval. No urgent action: the monitor is healthy today.",
+      "required_action": "",
+      "decision_options": [],
+      "evidence": [
+        "Mac mini monitor.log 2026-12-18 14:58-15:13 ET (read-only)",
+        "status.json 20:13Z: all checks 0 failures, open_events empty, account.match true",
+        "monitor.db (read-only): event 9fd5e762c5ece1f3 resolved 20:11Z, notified 20:09Z",
+        "https://github.com/reeahna/ai-trading-team/pull/121"
+      ],
+      "detail": "2026-12-18T20:43:15Z Type: REVIEW REQUEST. Incident: PLANS_UNREADABLE at 3:09 PM ET 2026-12-18 (and 2026-12-07). Read-only investigation of the live Mac mini monitor (pid 785, checkout 87f63ae); nothing stopped, restarted or edited. Findings: (1) GitHub connectivity recovered at 3:11 PM ET; one status push timed out at 3:12, publishing OK from 3:13. (2) Monitor holds dashboard-data dbfcb10 (latest on GitHub), plans as_of 19:50:15Z; no positions, plans or pending buys; account match true. (3) The alert auto-resolved (PR 98) but no recovery notification is sent. (4) Dec 18 was GitHub-side: connection refused after ~50 ms plus HTTP 503, DNS fine, Alpaca checks never failed; GitHub's status page showed no incident at ~3:15 PM ET, so not confirmed from GitHub's side. Dec 7 was home internet/DNS (Could not resolve host plus Alpaca connection errors). Not a monitor bug. (5) Alert after 3 failed reads, single blips ignored, one alert per outage; no escalation for long outages; no all-clear. (6) Stale plans cannot authorize trades: monitor has no order code and team.py buy fails closed without the monitor's receipt of the exact plan fingerprint; but nothing stopped an older plans file replacing a newer one. (7) Yes, a long outage should alert more strongly. PR: https://github.com/reeahna/ai-trading-team/pull/121, branch claude/project-thread-ebyuc9, head 7ac78796834c1364229507f246210e251e21b18e; last ChatGPT-reviewed SHA: none; outstanding findings: none yet; re-review needed: first review requested. Changes (monitor only, alerts only): one ntfy all-clear when a sent fault alert closes itself; one critical EXTENDED OUTAGE PLANS_UNREADABLE after 30 min unreadable (setting plans_outage_escalate_minutes, 0=off); refuse a plans file older than the one held. No schema, settings.json, trading rule, risk limit, eligibility or E2 change. Tests: new tests/test_monitor_plans_outage.py 13 synthetic tests (9 fail on main without the change). Full suite on the Mac: 2982 passed, 1 skipped, 2 failed + 3 errors all ModuleNotFoundError cryptography in test_period_rules.py (E2 code; package missing from the Mac test venv), unrelated. Not run: E2 modules needing cryptography, macOS deploy-script tests, Linux-only lab isolation test. Not deployed; deployment needs ahna's approval.",
+      "review": "Unread",
+      "work": "Ready for approval",
+      "owner": "ChatGPT",
+      "archived": false,
+      "updated": "2026-12-18T20:43:15Z",
+      "link": "https://github.com/reeahna/ai-trading-team/pull/121",
+      "latest_head_sha": "7ac78796834c1364229507f246210e251e21b18e",
+      "latest_commit_sha": "7ac78796834c1364229507f246210e251e21b18e",
+      "task_type": "review_request"
     }
   ]
 }
