@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-19",
+  "reviews": [
+    {
+      "id": "trading-derivatives-intraday-stock-screen",
+      "pr": 34,
+      "sha": "fc9d58c12eae191eb9f4cb57ddc9c9a7cf6e5a45",
+      "outcome": "changes_requested",
+      "owner": "Claude",
+      "link": "https://github.com/reeahna/derivatives-research/pull/34#pullrequestreview-6421649565",
+      "recommendation": "Fix cash-account shorting, stop gap losses, missing exits and sizing before trusting results."
+    },
+    {
+      "id": "trading-derivatives-intraday-options-strategy-search",
+      "pr": 35,
+      "sha": "cd9ff3157062e84755b9ea43c69ecef8912af74f",
+      "outcome": "changes_requested",
+      "owner": "Claude",
+      "link": "https://github.com/reeahna/derivatives-research/pull/35#pullrequestreview-6421649679",
+      "recommendation": "Reject VWAP lookahead/stale fills and intrinsic fallback; enforce options cash/assignment gates. No spend."
+    }
+  ]
+}
