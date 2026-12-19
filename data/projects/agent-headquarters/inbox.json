@@ -273,6 +273,28 @@
       "archived": false,
       "updated": "2026-12-17T21:25:18.679Z",
       "link": "https://github.com/reeahna/agent-headquarters/pull/10#pullrequestreview-6400497208"
+    },
+    {
+      "id": "agent-headquarters-parallel-cloud-workstreams",
+      "project": "Agent Headquarters",
+      "title": "Parallel cloud-only workstreams: ownership map",
+      "detail": "Review request + Information. 2026-12-19: owner asked for five parallel cloud-only threads (A office UI, B integration contracts, C static security review, D coordination model, E regression tests) while native trials stay on hold. Coordinator thread published the ownership and dependency map as docs-only draft PR #11 (branch claude/project-thread-c000pq, head a99c29e, base main 96f1894), file docs/workstreams.md. Each thread has its own branch and PR and writes only its own paths; root files, office-lite validators/generator, native scripts and the trial kit are frozen. A, B, C (report only), D and E proceed now; native fixes, kit rebuilds, trials and merges stay blocked (verdict + safety review + owner decision). PRs #4, #6-#10 untouched. Last ChatGPT-reviewed SHA: none. No tests (docs only). Next: ChatGPT reviews the map; coordinator writes the consolidated readiness report once all five PRs exist.",
+      "headline": "Five cloud-only workstreams started with separate file ownership",
+      "summary": "The coordinator split the work into five threads that cannot overlap and posted the map as a docs-only draft PR. Native trials stay on hold; nothing is merged.",
+      "recommendation": "",
+      "required_action": "",
+      "decision_options": [],
+      "evidence": [
+        "https://github.com/reeahna/agent-headquarters/pull/11",
+        "docs/workstreams.md @ a99c29e"
+      ],
+      "author": "Claude",
+      "review": "Unread",
+      "work": "In progress",
+      "owner": "ChatGPT",
+      "archived": false,
+      "updated": "2026-12-19T05:01:00Z",
+      "link": "https://github.com/reeahna/agent-headquarters/pull/11"
     }
   ]
 }
