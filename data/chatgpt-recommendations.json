@@ -908,12 +908,12 @@
       "review_link": "https://github.com/reeahna/web_scraping_event_application/pull/186#pullrequestreview-6424869206"
     },
     "bulletin-pr-187": {
-      "summary": "Fail closed unknown disk free space; measured budget not substitute for headroom. Rebase, backup/restore evidence and CI; no deletion.",
-      "reason": "Fail closed unknown disk free space; measured budget not substitute for headroom. Rebase, backup/restore evidence and CI; no deletion.",
-      "reviewed_at": "2026-12-19T16:38:00Z",
+      "summary": "PostgreSQL page-size guard reviewed; mergeable now true. Unknown SQLite disk headroom must fail closed; verified backup/restore and actual free space required before execution.",
+      "reason": "PostgreSQL page-size guard reviewed; mergeable now true. Unknown SQLite disk headroom must fail closed; verified backup/restore and actual free space required before execution.",
+      "reviewed_at": "2026-12-19T16:40:00Z",
       "status": "reviewed_recommendation",
-      "reviewed_commit_sha": "0ee5519ea99566de20376b32311870b4ad1dbdfa",
-      "review_link": "https://github.com/reeahna/web_scraping_event_application/pull/187#pullrequestreview-6424869322"
+      "reviewed_commit_sha": "f4b0c30d09f6d6d077a05418f3e650bc5d9cf844",
+      "review_link": "https://github.com/reeahna/web_scraping_event_application/pull/187#pullrequestreview-6424874170"
     },
     "bulletin-pr-188": {
       "summary": "Accept docs-only expansion plan; no onboarding or cleanup approval.",
@@ -1181,6 +1181,12 @@
       "summary": "Recommend approving existing dormant $200 research-only shadow start and separate journal update, with 10 consecutive completed NYSE sessions, newest retry authoritative, missing/failed session resets after bounded journal grace. Evidence collection only, not gate signature or trading activation.",
       "reason": "Recommend approving existing dormant $200 research-only shadow start and separate journal update, with 10 consecutive completed NYSE sessions, newest retry authoritative, missing/failed session resets after bounded journal grace. Evidence collection only, not gate signature or trading activation.",
       "reviewed_at": "2026-12-19T16:27:00Z",
+      "status": "reviewed_recommendation"
+    },
+    "trading-derivatives-options-research": {
+      "summary": "Workstream index reviewed against current research backlog and verified merges #34–38. Existing daily collector and approved H-EXIT-1 shadow continue; Nanos untestable, no candidate cleared. Claude refresh index with current negative intraday results, exact merged scopes, and propose distinct preregistered hypotheses using existing data only for owner review. No new data calls, backtests, holdout, spend or trading.",
+      "reason": "Workstream index reviewed against current research backlog and verified merges #34–38. Existing daily collector and approved H-EXIT-1 shadow continue; Nanos untestable, no candidate cleared. Claude refresh index with current negative intraday results, exact merged scopes, and propose distinct preregistered hypotheses using existing data only for owner review. No new data calls, backtests, holdout, spend or trading.",
+      "reviewed_at": "2026-12-19T16:40:00Z",
       "status": "reviewed_recommendation"
     }
   }
