@@ -994,6 +994,46 @@
       "status": "reviewed_recommendation",
       "reviewed_commit_sha": "7a48e9d48027a7a4874b1f5add0b2bda7ddb971d",
       "review_link": "https://github.com/reeahna/agent-headquarters/pull/16#pullrequestreview-6424636511"
+    },
+    "trading-monitor-plans-unreadable-2026-12-18": {
+      "summary": "Reject future/conflicting plan timestamps; crash-safe recovery queue and expiry visibility.",
+      "reason": "Reject future/conflicting plan timestamps; crash-safe recovery queue and expiry visibility.",
+      "reviewed_at": "2026-12-19T15:50:00Z",
+      "status": "reviewed_recommendation",
+      "reviewed_commit_sha": "054b42c4ac3c9b970f531e6adbd9445631dedd08",
+      "review_link": "https://github.com/reeahna/ai-trading-team/pull/121#pullrequestreview-6424643817"
+    },
+    "trading-pr-122": {
+      "summary": "Rotate pause ID for new emergency pause; fail closed on interrupted marker/history write.",
+      "reason": "Rotate pause ID for new emergency pause; fail closed on interrupted marker/history write.",
+      "reviewed_at": "2026-12-19T15:50:00Z",
+      "status": "reviewed_recommendation",
+      "reviewed_commit_sha": "0f79e04c218cbb9e4c6ab8836aae1c3b0a261de9",
+      "review_link": "https://github.com/reeahna/ai-trading-team/pull/122#pullrequestreview-6424644055"
+    },
+    "trading-pr-123": {
+      "summary": "Recheck account/ledger under cutover lock; compare exact opening row; integrate signed pause and resolve conflicts.",
+      "reason": "Recheck account/ledger under cutover lock; compare exact opening row; integrate signed pause and resolve conflicts.",
+      "reviewed_at": "2026-12-19T15:50:00Z",
+      "status": "reviewed_recommendation",
+      "reviewed_commit_sha": "e45367d072beeb8cb5ce3458f87eef3342cf7041",
+      "review_link": "https://github.com/reeahna/ai-trading-team/pull/123#pullrequestreview-6424644348"
+    },
+    "trading-pr-124": {
+      "summary": "Latest failed code check must invalidate verifier; fresh witness, trusted pin file, resolve conflicts.",
+      "reason": "Latest failed code check must invalidate verifier; fresh witness, trusted pin file, resolve conflicts.",
+      "reviewed_at": "2026-12-19T15:50:00Z",
+      "status": "reviewed_recommendation",
+      "reviewed_commit_sha": "c4aa419b6d98421da279abbe4bc869a3f2f90827",
+      "review_link": "https://github.com/reeahna/ai-trading-team/pull/124#pullrequestreview-6424644636"
+    },
+    "trading-pr-125": {
+      "summary": "Strict stage and overlap evidence; actual consecutive market sessions and retry policy for shadow evidence.",
+      "reason": "Strict stage and overlap evidence; actual consecutive market sessions and retry policy for shadow evidence.",
+      "reviewed_at": "2026-12-19T15:50:00Z",
+      "status": "reviewed_recommendation",
+      "reviewed_commit_sha": "75cebe895b5e8acf6be6c3d81cf9c3b9c983f639",
+      "review_link": "https://github.com/reeahna/ai-trading-team/pull/125#pullrequestreview-6424644907"
     }
   }
 }
