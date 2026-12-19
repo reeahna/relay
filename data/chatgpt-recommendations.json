@@ -1226,12 +1226,12 @@
       "status": "reviewed_recommendation"
     },
     "agent-headquarters-hub-collector-epoch-ordering": {
-      "summary": "Authority generation/handover, fail-closed legacy overlaps, epoch uniqueness and recovery, fencing before all state effects; docs only.",
-      "reason": "Authority generation/handover, fail-closed legacy overlaps, epoch uniqueness and recovery, fencing before all state effects; docs only.",
-      "reviewed_at": "2026-12-19T16:55:00Z",
+      "summary": "Normal equal-epoch reply must not trigger restart; explicit recovery for lost-state equality, stable separate lock file across atomic rename, full canonical envelope conflict check. Docs only.",
+      "reason": "Normal equal-epoch reply must not trigger restart; explicit recovery for lost-state equality, stable separate lock file across atomic rename, full canonical envelope conflict check. Docs only.",
+      "reviewed_at": "2026-12-19T16:59:00Z",
       "status": "reviewed_recommendation",
-      "reviewed_commit_sha": "dca0d2943e3e06843848028058e619a796e3fc2d",
-      "review_link": "https://github.com/reeahna/agent-headquarters/pull/20#pullrequestreview-6424985050"
+      "reviewed_commit_sha": "c1ddb12c0a1979b2f9a4f5f01d0974e37bbcc6cb",
+      "review_link": "https://github.com/reeahna/agent-headquarters/pull/20#pullrequestreview-6424999161"
     },
     "bulletin-prod-disk-full": {
       "summary": "Owner explicitly does not want increased hosting cost. Reject paid expansion as default. Reported 575 MiB removable and /tmp 59 GB free support testing a consistent backup, cleanup and compaction on separate copy, with verified off-server backup/restore, protected-row and integrity checks, actual size and tested rollback on full-disk replica. No production deletion, replacement, resize, deployment or import resume without separate approval.",
