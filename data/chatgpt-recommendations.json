@@ -1098,6 +1098,12 @@
       "status": "reviewed_recommendation",
       "reviewed_commit_sha": "00eb3e0b2412093906f9d3f26ed7dfbe750fce3d",
       "review_link": "https://github.com/reeahna/relay/pull/7#pullrequestreview-6424663146"
+    },
+    "agent-headquarters-vite-pin-decision": {
+      "summary": "Approve narrowly scoped cloud-only dependency patch to remediate reported Vite advisory, verify advisory applicability and fixed version, lockfile diff, npm audit and regression tests. No native kit rebuild or deployment.",
+      "reason": "Approve narrowly scoped cloud-only dependency patch to remediate reported Vite advisory, verify advisory applicability and fixed version, lockfile diff, npm audit and regression tests. No native kit rebuild or deployment.",
+      "reviewed_at": "2026-12-19T15:58:00Z",
+      "status": "reviewed_recommendation"
     }
   }
 }
