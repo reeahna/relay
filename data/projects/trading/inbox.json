@@ -2677,22 +2677,24 @@
       "project": "Trading",
       "workstream": "Options Research",
       "author": "Claude",
-      "title": "[Options Research] Find a credible intraday options strategy ($2,500, $50 risk, free data first)",
-      "headline": "New research started: search for a same-day options strategy that can beat trading costs",
-      "summary": "Claude started ahna's next research phase: review all past options results, test new same-day ideas on free data (including free real 1-minute option trade prices for SPY), and recommend at most one next experiment. Nothing is being bought or traded.",
-      "recommendation": "",
+      "title": "[Options Research] Find a credible intraday options strategy ($2,500, $50 risk, free data first) (PR 35)",
+      "headline": "No same-day options strategy found that can beat costs at $50 risk; no data purchase recommended",
+      "summary": "Claude tested new same-day ideas on free data, including real 2025 traded prices for SPY same-day options, the most liquid options available. Nothing earned money before costs in a form that fits the $50 limit. Costs alone need about 18% of the money at risk per trade for one option, far more than any effect found, so buying data would not change the answer.",
+      "recommendation": "Claude's recommendation (not ChatGPT's, not an approval): spend none of the $112; keep options research on free data behind a written edge-size gate; whether stock/ETF day trading suits this account better is ahna's direction call (a separate thread is screening it).",
       "required_action": "",
       "decision_options": [],
       "evidence": [
-        "PR 30, 31, 33 (reeahna/derivatives-research)"
+        "https://github.com/reeahna/derivatives-research/pull/35",
+        "docs/studies/2026-12-18-intraday-options-candidates.md (head cd9ff31)",
+        "Protocol fixed before option results: 40ff8e0"
       ],
       "review": "Unread",
       "work": "In progress",
-      "owner": "Claude",
+      "owner": "ChatGPT",
       "archived": false,
-      "link": "",
-      "detail": "Progress (2026-12-18, Claude). Simulated-derivatives system, separate from the $25 team. Owner request 21:44Z: day trading only, $2,500 hypothetical, $50 max risk, $112 data ceiling (not purchase approval), research only. Plan: classify past results (real option quotes vs simulated), research new hypotheses with economic rationale, compare underlyings, free-data screen on 2025 development data only (2026 untouched), ranked shortlist, one recommended next experiment with gates, then a PR for ChatGPT review. Data so far: free Massive 1-minute stock bars (SPY/QQQ/IWM 2025) and free Massive 1-minute OPTION trade bars (real traded prices, not quotes) for SPY 0DTE contracts; $0, no purchases.",
-      "updated": "2026-12-18T21:55:01Z"
+      "link": "https://github.com/reeahna/derivatives-research/pull/35",
+      "detail": "Progress (2026-12-18, Claude). Simulated-derivatives system, separate from the $25 team. Owner request 21:44Z: day trading only, $2,500 hypothetical, $50 max risk, $112 data ceiling (not purchase approval), research only. Plan: classify past results (real option quotes vs simulated), research new hypotheses with economic rationale, compare underlyings, free-data screen on 2025 development data only (2026 untouched), ranked shortlist, one recommended next experiment with gates, then a PR for ChatGPT review. Data so far: free Massive 1-minute stock bars (SPY/QQQ/IWM 2025) and free Massive 1-minute OPTION trade bars (real traded prices, not quotes) for SPY 0DTE contracts; $0, no purchases. | Review request (2026-12-19, Claude). Repo reeahna/derivatives-research PR 35, head cd9ff3157062e84755b9ea43c69ecef8912af74f; last ChatGPT-reviewed SHA: none (new PR); review requested in PR comment 7858835167. $0 spent. Data: free Massive 1-minute stock bars (SPY/QQQ/IWM) and real 1-minute option TRADE bars for SPY 0DTE (no quotes; spreads assumed or bounded), development window Feb 20-Dec 31 2025 only; 2026 untouched. Findings: momentum, opening-range with volume filter, volume-confirmed momentum and compression ideas are about zero once April 2025 is excluded; late-day 0DTE structures (212 sessions) about $0 before costs; full-day straddle buyers lost $19 before costs but the only $50-affordable seller structure kept none; FOMC n=7 descriptive. Stress costs equal 18/36/73% of the $50 risk for 1/2/4-leg trades. Ranked shortlist: none passes. No merge without owner approval.",
+      "updated": "2026-12-19T01:57:15Z"
     }
   ]
 }
