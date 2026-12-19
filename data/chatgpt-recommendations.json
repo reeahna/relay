@@ -732,12 +732,12 @@
       "review_link": "https://github.com/reeahna/ai-trading-team/pull/116#pullrequestreview-6398944322"
     },
     "agent-headquarters-office-prototype": {
-      "summary": "Reported path fixes address concern; independent full revised code/test verification remains. Fake only.",
-      "reason": "Reported path fixes address concern; independent full revised code/test verification remains. Fake only.",
-      "reviewed_at": "2026-12-16T20:55:57.626Z",
+      "summary": "Prior fake-only clearance remains; new merge context would reintroduce Vite 7.3.7. Rebase on current main, pin office-lite 7.3.8, regenerate lock, audit and combined tests.",
+      "reason": "Prior fake-only clearance remains; new merge context would reintroduce Vite 7.3.7. Rebase on current main, pin office-lite 7.3.8, regenerate lock, audit and combined tests.",
+      "reviewed_at": "2026-12-19T16:42:00Z",
       "status": "reviewed_recommendation",
       "reviewed_commit_sha": "b916322409e85f13ffea52c0040a7412cf76c55c",
-      "review_link": "https://github.com/reeahna/agent-headquarters/pull/7#pullrequestreview-6380254501"
+      "review_link": "https://github.com/reeahna/agent-headquarters/pull/7#pullrequestreview-6424878202"
     },
     "trading-e2-task-formal-sizing": {
       "summary": "Verified merged at reviewed head; activation gate remains separate.",
@@ -932,7 +932,10 @@
       "reviewed_at": "2026-12-19T16:38:00Z",
       "status": "reviewed_recommendation",
       "reviewed_commit_sha": "58c03b42e2e52f7bbbb906705832e5536991007e",
-      "review_link": "https://github.com/reeahna/web_scraping_event_application/pull/189#pullrequestreview-6424673424"
+      "review_link": "https://github.com/reeahna/web_scraping_event_application/pull/189#pullrequestreview-6424673424",
+      "merge_verified": true,
+      "merge_commit_sha": "9d6ca2ba99bb929ec4d3b42b51aa5da4dd800772",
+      "merge_verified_at": "2026-12-19T16:42:00Z"
     },
     "bulletin-pr-190": {
       "summary": "Duration not identity; preserve ambiguous long runs, restrict to verified repeated exhibition pattern. Rebase and both-engine CI.",
@@ -1000,12 +1003,12 @@
       "review_link": "https://github.com/reeahna/agent-headquarters/pull/15#pullrequestreview-6424636334"
     },
     "agent-headquarters-cloud-office-ui": {
-      "summary": "Recommend a clean main-based synthetic-only UI PR, excluding native PR7/8 stack, with dependency inventory and full combined tests; do not merge held native branches to obtain UI. Owner approve rebase/reimplementation scope, not deployment.",
-      "reason": "Recommend a clean main-based synthetic-only UI PR, excluding native PR7/8 stack, with dependency inventory and full combined tests; do not merge held native branches to obtain UI. Owner approve rebase/reimplementation scope, not deployment.",
-      "reviewed_at": "2026-12-19T16:36:00Z",
+      "summary": "Restack excludes native PR8; scoped UI cleared. Owner already approved sequence, so Claude fix #7 Vite, retarget #16 and submit exact integrated head before merge.",
+      "reason": "Restack excludes native PR8; scoped UI cleared. Owner already approved sequence, so Claude fix #7 Vite, retarget #16 and submit exact integrated head before merge.",
+      "reviewed_at": "2026-12-19T16:42:00Z",
       "status": "reviewed_recommendation",
-      "reviewed_commit_sha": "019dcd1bc2f62d8deced8612ec8e0dff16782aa1",
-      "review_link": "https://github.com/reeahna/agent-headquarters/pull/16#pullrequestreview-6424673115"
+      "reviewed_commit_sha": "07a55fea537944b516598a65dc44060131dd5d70",
+      "review_link": "https://github.com/reeahna/agent-headquarters/pull/16#pullrequestreview-6424878388"
     },
     "trading-monitor-plans-unreadable-2026-12-18": {
       "summary": "Same-as-of plan rollback blocked; urgent-only updates accepted. Code scope only; no deploy; urgent history monotonic source revision before use as E2 witness.",
@@ -1146,12 +1149,12 @@
       "review_link": "https://github.com/reeahna/agent-headquarters/pull/18#pullrequestreview-6424868981"
     },
     "agent-headquarters-fix-activity-arrival-order": {
-      "summary": "Rebase merge conflict, combine v3 migration with #18, full tests; document cross-collector/old-epoch limitation and follow-up.",
-      "reason": "Rebase merge conflict, combine v3 migration with #18, full tests; document cross-collector/old-epoch limitation and follow-up.",
-      "reviewed_at": "2026-12-19T16:38:00Z",
+      "summary": "Scoped cloud activity fix cleared; documented cross-collector/epoch limitations. Coordinate #18/#19 combined v3 migration and tests before merging second.",
+      "reason": "Scoped cloud activity fix cleared; documented cross-collector/epoch limitations. Coordinate #18/#19 combined v3 migration and tests before merging second.",
+      "reviewed_at": "2026-12-19T16:42:00Z",
       "status": "reviewed_recommendation",
-      "reviewed_commit_sha": "a59f109c72ca64fe20f86b331ec663e5fa8991c5",
-      "review_link": "https://github.com/reeahna/agent-headquarters/pull/19#pullrequestreview-6424869094"
+      "reviewed_commit_sha": "3990a7ad1448c764dc8f3e2c8994ae06e948f624",
+      "review_link": "https://github.com/reeahna/agent-headquarters/pull/19#pullrequestreview-6424878612"
     },
     "bulletin-incident-disk-full-2026-12-18": {
       "summary": "Recommend owner-approved 1→2 GB disk expansion for initial headroom, after confirming actual incremental price and resize constraints in Render. Full disk and failed writes make zero-headroom cleanup unsafe. No spending authorized.",
@@ -1187,6 +1190,18 @@
       "summary": "Workstream index reviewed against current research backlog and verified merges #34–38. Existing daily collector and approved H-EXIT-1 shadow continue; Nanos untestable, no candidate cleared. Claude refresh index with current negative intraday results, exact merged scopes, and propose distinct preregistered hypotheses using existing data only for owner review. No new data calls, backtests, holdout, spend or trading.",
       "reason": "Workstream index reviewed against current research backlog and verified merges #34–38. Existing daily collector and approved H-EXIT-1 shadow continue; Nanos untestable, no candidate cleared. Claude refresh index with current negative intraday results, exact merged scopes, and propose distinct preregistered hypotheses using existing data only for owner review. No new data calls, backtests, holdout, spend or trading.",
       "reviewed_at": "2026-12-19T16:40:00Z",
+      "status": "reviewed_recommendation"
+    },
+    "agent-headquarters-collector-epoch-source-authority": {
+      "summary": "Before live integration, design explicit collector epoch and authoritative source rules for session lifecycle, status and activity. Test A→B→late A, never-seen old epoch after restart, equal-seq conflicts and stale heartbeat. Cloud-only design proposal, no implementation or native work without owner scope approval.",
+      "reason": "Before live integration, design explicit collector epoch and authoritative source rules for session lifecycle, status and activity. Test A→B→late A, never-seen old epoch after restart, equal-seq conflicts and stale heartbeat. Cloud-only design proposal, no implementation or native work without owner scope approval.",
+      "reviewed_at": "2026-12-19T16:42:00Z",
+      "status": "reviewed_recommendation"
+    },
+    "bulletin-pr-189-postmerge-followup": {
+      "summary": "Verify actual deployment and public UX after production disk recovery; no deploy authorized by this record.",
+      "reason": "Verify actual deployment and public UX after production disk recovery; no deploy authorized by this record.",
+      "reviewed_at": "2026-12-19T16:42:00Z",
       "status": "reviewed_recommendation"
     }
   }
