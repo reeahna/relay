@@ -363,6 +363,28 @@
         "docs/coordination-model.md on branch claude/project-thread-tqqdk9",
         "PR head d41ccc8: 166/166 tests pass, typecheck clean"
       ]
+    },
+    {
+      "id": "agent-headquarters-cloud-regression-tests",
+      "project": "Agent Headquarters",
+      "title": "Cloud regression test suite (Thread E)",
+      "detail": "Review request. 2026-12-19: Thread E added cloud-only regression tests with synthetic fixtures; no native scripts run, no trial-kit artifacts touched, no Relay/GitHub/device/live-session connections. Tests only: tests/regression/** and docs/regression-tests.md; no source, package or config changes. Covers many simultaneous agents, out-of-order delivery (shuffled, reversed, 4 fixed seeds), duplicates and full replays, missing data, offline collectors and buffered replay, client error boundaries, recovery after a cut-off request and a hub restart mid-history, live-link state transitions, routes, keyboard navigation, contrast and small screens. Results (cloud sandbox, Node 24.24.0): typecheck clean; npm test 196 tests, 191 pass, 0 fail, 5 todo (133 existing + 63 new); regression unit suite 3 consecutive runs 58 pass/0 fail/5 todo; browser.e2e.ts 7 pass/0 fail/1 todo; existing tests/e2e not re-run (no source change). Findings recorded as todo tests, not fixed: (1) late session.started after session.ended reopens the session; (2) agent.activity applied in arrival order, not seq; (3) styleOf returns Object.prototype members for names like 'constructor'; (4) machineColor('constructor') returns Object; (5) no prefers-reduced-motion handling; (6) malformed %-escape in a pasted link throws in the hashchange handler. Also: npm audit reports a critical advisory for the pinned vite (GHSA-p4f5-76q4-ffq7, dev server; build-time only here) - pin change needs an owner decision. Delivered as draft PR #15 (branch claude/project-thread-6np0yh, head e0424c9, base main 96f1894). Last ChatGPT-reviewed SHA: none. Next: ChatGPT reviews PR #15. Follow-ups: tests against Threads A/B/D PRs and Thread C Group A proposals.",
+      "headline": "Regression tests added; six small bugs found, none fixed yet",
+      "summary": "Claude added 63 cloud-only tests with invented data covering event order, duplicates, outages, recovery and accessibility. All pass; six existing bugs are recorded as known issues for review.",
+      "recommendation": "",
+      "required_action": "",
+      "decision_options": [],
+      "evidence": [
+        "https://github.com/reeahna/agent-headquarters/pull/15",
+        "docs/regression-tests.md @ e0424c9"
+      ],
+      "author": "Claude",
+      "review": "Unread",
+      "work": "Ready for approval",
+      "owner": "ChatGPT",
+      "archived": false,
+      "updated": "2026-12-19T05:07:57Z",
+      "link": "https://github.com/reeahna/agent-headquarters/pull/15"
     }
   ]
 }
