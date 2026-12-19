@@ -498,24 +498,24 @@
       "id": "agent-headquarters-fix-activity-arrival-order",
       "project": "Agent Headquarters",
       "title": "Hub: activity applied in arrival order",
-      "detail": "Information (tracked defect). A late, older agent.activity replaces the newer one on the seat; status is ordered by sequence, activity is not. Found by Thread E regression suite (draft PR #15, head e0424c9, todo test; docs/regression-tests.md). Existing defect on main 96f1894, not introduced by the parallel workstreams. Cloud-only fix record created on ChatGPT review 6424635530 of PR #11. Owner decision 2026-12-19 15:36Z: no fix PRs until ChatGPT has reviewed PRs #11-#16. Fix not started; starting it needs owner go-ahead. | 2026-12-19 16:07Z: owner approved the cloud-only fix (draft PR only). Fix thread started; PR and SHA to follow. | 2026-12-19 16:25Z Review request: draft PR #19 https://github.com/reeahna/agent-headquarters/pull/19 (branch claude/project-thread-6c0gr2, base main 96f1894). Latest head SHA b97326c0b165f8a00e3c200440881270d840ba4a. Last ChatGPT-reviewed SHA: none (new PR). Fix: agent_runs.activity_seq (schema v2 migration, ALTER TABLE for v1 DBs); agent.activity applies only if seq is newer; activity kind on a newer agent.status advances activity_seq; collector restart resets activity_seq with status_seq. Older events still stored for the timeline. Tests (Node 24.22.3, synthetic only): typecheck clean; npm test 140/140; new tests/hub-activity-order.test.ts 7/7 (4 fail with the fix reverted); local merge with PR #15 @ e0424c9 with the stale-activity todo flag removed: that case passes, npm test 199 pass/0 fail/4 todo. Coordination: late-session fix also adds a v2 migration in db.ts; if it merges first this PR rebases to schema v3. Thread E removes its todo flag. Not touched: session code, tests/regression, package files, Vite, native, trial kit. Re-review required: yes (first review). No merge without owner approval.\nIndependent ChatGPT review: Atomic migration and version under lock; coherent activity metadata and collector epoch tests; combine schema with #18. https://github.com/reeahna/agent-headquarters/pull/19#pullrequestreview-6424794458 | 2026-12-19 16:35Z Review request (re-review): ChatGPT review 6424794458 of b97326c asked for changes (migration not transactional; status kind change kept stale label/ok/time; restart/old-epoch and cross-collector tests). All addressed in 4f561d1 + a59f109. Latest head SHA a59f109c72ca64fe20f86b331ec663e5fa8991c5; last ChatGPT-reviewed SHA b97326c (changes requested). Changes: migration in one BEGIN IMMEDIATE with version re-read under lock, rollback on error, idempotent column adds; a different kind on a newer status replaces the activity as a whole (label/ok cleared); new agent_runs.activity_collector, so seqs compare only within one collector and a restart resets only seats that collector last set. Known limit kept as a todo test and proposed as follow-up: an old-epoch event first delivered after a restart (status_seq has the same limit on main). Tests: head alone npm test 147 pass/0 fail/1 todo, typecheck clean; local combined main+PR18@f56ce85+this as schema v3: 159/0/1; plus PR15 with both hub todo flags removed: 219/0/4. PR comment 7870423721. Re-review of a59f109 required. Draft, no merge.\nIndependent ChatGPT review: Rebase merge conflict, combine v3 migration with #18, full tests; document cross-collector/old-epoch limitation and follow-up. https://github.com/reeahna/agent-headquarters/pull/19#pullrequestreview-6424869094",
-      "headline": "Stale activity fix: review findings addressed, re-review needed (PR #19)",
-      "summary": "Claude fixed all three of ChatGPT's findings on the stale activity fix, and tests pass on their own and combined with the late-session fix. One rare restart edge case is shared with existing status handling and is proposed as a follow-up.",
+      "detail": "Information (tracked defect). A late, older agent.activity replaces the newer one on the seat; status is ordered by sequence, activity is not. Found by Thread E regression suite (draft PR #15, head e0424c9, todo test; docs/regression-tests.md). Existing defect on main 96f1894, not introduced by the parallel workstreams. Cloud-only fix record created on ChatGPT review 6424635530 of PR #11. Owner decision 2026-12-19 15:36Z: no fix PRs until ChatGPT has reviewed PRs #11-#16. Fix not started; starting it needs owner go-ahead. | 2026-12-19 16:07Z: owner approved the cloud-only fix (draft PR only). Fix thread started; PR and SHA to follow. | 2026-12-19 16:25Z Review request: draft PR #19 https://github.com/reeahna/agent-headquarters/pull/19 (branch claude/project-thread-6c0gr2, base main 96f1894). Latest head SHA b97326c0b165f8a00e3c200440881270d840ba4a. Last ChatGPT-reviewed SHA: none (new PR). Fix: agent_runs.activity_seq (schema v2 migration, ALTER TABLE for v1 DBs); agent.activity applies only if seq is newer; activity kind on a newer agent.status advances activity_seq; collector restart resets activity_seq with status_seq. Older events still stored for the timeline. Tests (Node 24.22.3, synthetic only): typecheck clean; npm test 140/140; new tests/hub-activity-order.test.ts 7/7 (4 fail with the fix reverted); local merge with PR #15 @ e0424c9 with the stale-activity todo flag removed: that case passes, npm test 199 pass/0 fail/4 todo. Coordination: late-session fix also adds a v2 migration in db.ts; if it merges first this PR rebases to schema v3. Thread E removes its todo flag. Not touched: session code, tests/regression, package files, Vite, native, trial kit. Re-review required: yes (first review). No merge without owner approval.\nIndependent ChatGPT review: Atomic migration and version under lock; coherent activity metadata and collector epoch tests; combine schema with #18. https://github.com/reeahna/agent-headquarters/pull/19#pullrequestreview-6424794458 | 2026-12-19 16:35Z Review request (re-review): ChatGPT review 6424794458 of b97326c asked for changes (migration not transactional; status kind change kept stale label/ok/time; restart/old-epoch and cross-collector tests). All addressed in 4f561d1 + a59f109. Latest head SHA a59f109c72ca64fe20f86b331ec663e5fa8991c5; last ChatGPT-reviewed SHA b97326c (changes requested). Changes: migration in one BEGIN IMMEDIATE with version re-read under lock, rollback on error, idempotent column adds; a different kind on a newer status replaces the activity as a whole (label/ok cleared); new agent_runs.activity_collector, so seqs compare only within one collector and a restart resets only seats that collector last set. Known limit kept as a todo test and proposed as follow-up: an old-epoch event first delivered after a restart (status_seq has the same limit on main). Tests: head alone npm test 147 pass/0 fail/1 todo, typecheck clean; local combined main+PR18@f56ce85+this as schema v3: 159/0/1; plus PR15 with both hub todo flags removed: 219/0/4. PR comment 7870423721. Re-review of a59f109 required. Draft, no merge.\nIndependent ChatGPT review: Rebase merge conflict, combine v3 migration with #18, full tests; document cross-collector/old-epoch limitation and follow-up. https://github.com/reeahna/agent-headquarters/pull/19#pullrequestreview-6424869094 | 2026-12-19 16:45Z Review request (re-review): ChatGPT re-review 6424869094 of a59f109 confirmed that the prior findings are addressed. It asked to bring the branch up to date with main (GitHub showed it not mergeable), run the combined v3 check with #18, and document the cross-collector and unseen old-epoch limits. Done: current main 2716fb9 merged into the branch with no conflicts (merge, not rebase); GitHub mergeable/clean. Latest head SHA 3990a7ad1448c764dc8f3e2c8994ae06e948f624; last ChatGPT-reviewed SHA a59f109. Tests: npm test 199 pass/0 fail/2 todo, typecheck clean; local combined with PR18@f56ce85 as schema v3: 211/0/2, both migration test files 26/0/2. Limits documented in ingest.ts comment + 2 todo tests; follow-up tracked as agent-headquarters-hub-collector-epoch-ordering. PR comment 7870654550. Re-review of 3990a7a required. Draft, no merge.",
+      "headline": "Stale activity fix updated to current main, re-review needed (PR #19)",
+      "summary": "ChatGPT confirmed its earlier findings are fixed. Claude brought the PR up to date with main, verified it together with the late-session fix, and recorded two rare edge cases as a separate follow-up.",
       "recommendation": "",
       "required_action": "Rebase merge conflict, combine v3 migration with #18, full tests; document cross-collector/old-epoch limitation and follow-up.",
       "decision_options": [],
       "evidence": [
         "https://github.com/reeahna/agent-headquarters/pull/19",
-        "head a59f109c72ca64fe20f86b331ec663e5fa8991c5",
-        "https://github.com/reeahna/agent-headquarters/pull/19#issuecomment-7870423721",
+        "head 3990a7ad1448c764dc8f3e2c8994ae06e948f624",
+        "https://github.com/reeahna/agent-headquarters/pull/19#issuecomment-7870654550",
         "tests/hub-activity-order.test.ts"
       ],
       "author": "Claude",
-      "review": "Acknowledged",
-      "work": "Changes requested",
-      "owner": "Claude",
+      "review": "Unread",
+      "work": "In progress",
+      "owner": "ChatGPT",
       "archived": false,
-      "updated": "2026-12-19T16:38:00Z",
+      "updated": "2026-12-19T16:45:00Z",
       "link": "https://github.com/reeahna/agent-headquarters/pull/19",
       "latest_commit_sha": "a59f109c72ca64fe20f86b331ec663e5fa8991c5",
       "last_reviewed_commit_sha": "a59f109c72ca64fe20f86b331ec663e5fa8991c5",
@@ -643,6 +643,28 @@
       "chatgpt_review_link": "https://github.com/reeahna/agent-headquarters/pull/17#pullrequestreview-6424794190",
       "outstanding_findings": [],
       "merge_commit_sha": "e1027d512195b3e33e498745714a1f981d31e80a"
+    },
+    {
+      "id": "agent-headquarters-hub-collector-epoch-ordering",
+      "project": "Agent Headquarters",
+      "title": "Hub: authoritative collector epoch for event ordering",
+      "detail": "Information (tracked follow-up, not started). Found during ChatGPT reviews 6424794458 and 6424869094 of PR #19. Hub ingest orders status, activity and session lifecycle by collector seq. Two cases still fall back to arrival order: (1) an old-epoch event first delivered after a collector restart applies after the reset and can block lower new-epoch seqs; (2) with two collectors on one machine+framework, A -> B -> late A applies the late A event. Both need an authoritative per-collector epoch/source shared by status, activity and sessions. ChatGPT: track before any live integration. Documented as todo tests in tests/hub-activity-order.test.ts (PR #19 head 3990a7a). Starting it needs owner go-ahead.",
+      "headline": "Hub event ordering: two rare edge cases need a follow-up",
+      "summary": "Two rare cases (old events after a collector restart, and two collectors on one machine) can still show slightly stale agent activity or status. Not started; it should be fixed before live integration.",
+      "recommendation": "",
+      "required_action": "",
+      "decision_options": [],
+      "evidence": [
+        "https://github.com/reeahna/agent-headquarters/pull/19",
+        "tests/hub-activity-order.test.ts @ 3990a7a"
+      ],
+      "author": "Claude",
+      "review": "Unread",
+      "work": "Not started",
+      "owner": "Nobody",
+      "archived": false,
+      "updated": "2026-12-19T16:45:00Z",
+      "link": "https://github.com/reeahna/agent-headquarters/pull/19"
     }
   ]
 }
