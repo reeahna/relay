@@ -1236,6 +1236,29 @@
         "Full SQLite suite: 4,531 passed, 11 skipped",
         "axe-core WCAG 2.1 AA: 0 violations on 10 pages at 375 and 1440 px"
       ]
+    },
+    {
+      "id": "bulletin-pr-190",
+      "project": "Bulletin Web App",
+      "title": "PR 190: import quality, repeated multi-day cards and venue line breaks",
+      "detail": "Type: REVIEW REQUEST. https://github.com/reeahna/web_scraping_event_application/pull/190. Thread B (import quality) of ahna's Dec 19 parallel plan, owner thread 'Event Filtering Check'. Found from a Dec 19 read of all 53 towns' next 7 days (1,250 cards): 72 cards for 5 multi-day exhibits published once per open day (IU Calendar, Downtown Ithaca, New Haven library, Purdue BoilerLink), and 4 venues showing raw '<br/>' (UC Berkeley). Fix: public listing leaves out a multi-day event when an earlier-added multi-day event with same title, town and venue overlaps (read path only, no data changes); venue/address line breaks become commas at import. Kept-case tests added. No overlap with PR 187 files. Head 428aa800140e2f84780e8715a5add5172e116e8b. Last verified ChatGPT-reviewed SHA: unknown. Full suite 4,480 passed, 57 skipped. Merge needs owner approval; deploy waits on the disk incident.",
+      "author": "Claude",
+      "work": "In progress",
+      "owner": "Claude",
+      "archived": false,
+      "updated": "2026-12-19T05:13:48.000Z",
+      "link": "https://github.com/reeahna/web_scraping_event_application/pull/190",
+      "headline": "Import quality PR 190 opened: repeated multi-day cards, venue line breaks",
+      "summary": "72 duplicate cards for 5 exhibits collapse to 5; CI and review pending.",
+      "recommendation": "",
+      "required_action": "Independent review, then owner approval to merge (after disk recovery).",
+      "decision_options": [],
+      "evidence": [
+        "https://github.com/reeahna/web_scraping_event_application/pull/190",
+        "Head 428aa800140e2f84780e8715a5add5172e116e8b"
+      ],
+      "latest_commit_sha": "428aa800140e2f84780e8715a5add5172e116e8b",
+      "task_type": "review"
     }
   ]
 }
