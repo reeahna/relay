@@ -1260,6 +1260,29 @@
       ],
       "latest_commit_sha": "428aa800140e2f84780e8715a5add5172e116e8b",
       "task_type": "review"
+    },
+    {
+      "id": "bulletin-pr-191",
+      "project": "Bulletin Web App",
+      "title": "PR 191: daily event filter rules, Dec 19 check",
+      "detail": "Type: REVIEW REQUEST. https://github.com/reeahna/web_scraping_event_application/pull/191. Daily live-site check Dec 19 (53 towns, 1,246 events; imports still stopped, 21 new titles). New rule with kept-lookalike tests: bare observance markers '<observance> Begins/Ends' (Kwanzaa, Eid, Ramadan, Lent, Advent, Passover, Hanukkah, Diwali, '... History Month') as deadline/notice. Dry runs: 1 of 1,246 (7 days) and 5 of 10,581 (90 days) change, all targeted (Pittsburgh). Head affedd13a0ed6bbb41d82a0d54c13783b705b0d1. Last verified ChatGPT-reviewed SHA: unknown. Full suite 4,485 passed, 57 skipped. Merge needs owner approval; deploy waits on the disk incident.",
+      "author": "Claude",
+      "work": "In progress",
+      "owner": "Claude",
+      "archived": false,
+      "updated": "2026-12-19T14:09:35.000Z",
+      "link": "https://github.com/reeahna/web_scraping_event_application/pull/191",
+      "headline": "Event filter rules PR 191 opened (Dec 19 check)",
+      "summary": "5 targeted markers in 90 days; CI and review pending.",
+      "recommendation": "",
+      "required_action": "Independent review, then owner approval to merge (after disk recovery).",
+      "decision_options": [],
+      "evidence": [
+        "https://github.com/reeahna/web_scraping_event_application/pull/191",
+        "Head affedd13a0ed6bbb41d82a0d54c13783b705b0d1"
+      ],
+      "latest_commit_sha": "affedd13a0ed6bbb41d82a0d54c13783b705b0d1",
+      "task_type": "review"
     }
   ]
 }
