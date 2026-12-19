@@ -605,25 +605,33 @@
       "id": "agent-headquarters-vite-pin-decision",
       "project": "Agent Headquarters",
       "title": "Vite 7.3.8 security pin for the dashboard (GHSA-p4f5-76q4-ffq7)",
-      "detail": "Decision request. npm audit on main 96f1894 reports critical GHSA-p4f5-76q4-ffq7 (network-exposed Vite dev server permits remote code execution) for vite 7.0.0-7.3.7. packages/dashboard pins vite 7.3.7; packages/office-lite (PR 7 stack) already uses 7.3.8. Vite is a build-time dev dependency; the dev server is not used by the app; npm audit --omit=dev reports 0. Reported by Threads B and E and confirmed by the coordinator (Node 24.24.0). Pinned-dependency rule means a bump needs owner approval. Owner decision 2026-12-19 15:36Z: no fix PRs until ChatGPT has reviewed PRs #11-#16. Record created on ChatGPT review 6424635530 of PR #11. ChatGPT should evaluate first. | DECISION 2026-12-19 16:07Z (owner): prepare a separate, narrowly scoped Vite update (7.3.7 -> 7.3.8) with exact-version verification and regression tests, as a draft PR. No merge. | Update 2026-12-19T16:11Z (review request): draft PR #17 https://github.com/reeahna/agent-headquarters/pull/17, branch claude/project-thread-qdnxxn, base main 96f1894, head SHA 12f1d06e5549b78835b926b376f796a9a9770b44. Last ChatGPT-reviewed SHA: none. Changes: packages/dashboard/package.json vite 7.3.7 -> 7.3.8 (exact); package-lock.json only the vite entry (resolved vite-7.3.8.tgz, integrity sha512-3tTi78MAKhVk9h+YZVXMQ8POmneJuE97QUPAWtJghHzhH7BAyiqQOC2KZh1DWOsu/USB2cRXhznPByaabvYXfw==) and the workspace devDependency line; no other dependency moved; new tests/vite-pin.test.ts (7 tests: exact pin, >=7.3.8, 7.x only, lock matches pin, registry+integrity+dev-only, single copy, installed = pin). Verification on Node 24.22.3 / npm 11.19.1 after clean npm ci: npm audit before 1 critical, after 0; npm ls vite = 7.3.8; typecheck pass; build:dashboard pass; npm test 140/140; test:e2e 19/19. Negative check: pin reverted to 7.3.7 fails 4/7 pin tests. Cloud only; no native execution, trial-kit change, live integration, merge or deployment. Re-review required: yes (first review). Merge needs owner approval.",
-      "headline": "Vite security update ready for review (draft PR #17)",
-      "summary": "The dashboard now pins Vite 7.3.8, which fixes the critical dev-server advisory; npm audit is clean and all tests pass. ChatGPT needs to review before the owner decides on merging.",
-      "recommendation": "Claude: review and accept PR #17 as a narrow dev-only security fix; merge only with owner approval.",
-      "required_action": "",
-      "decision_options": [],
+      "detail": "Decision request. npm audit on main 96f1894 reports critical GHSA-p4f5-76q4-ffq7 (network-exposed Vite dev server permits remote code execution) for vite 7.0.0-7.3.7. packages/dashboard pins vite 7.3.7; packages/office-lite (PR 7 stack) already uses 7.3.8. Vite is a build-time dev dependency; the dev server is not used by the app; npm audit --omit=dev reports 0. Reported by Threads B and E and confirmed by the coordinator (Node 24.24.0). Pinned-dependency rule means a bump needs owner approval. Owner decision 2026-12-19 15:36Z: no fix PRs until ChatGPT has reviewed PRs #11-#16. Record created on ChatGPT review 6424635530 of PR #11. ChatGPT should evaluate first. | DECISION 2026-12-19 16:07Z (owner): prepare a separate, narrowly scoped Vite update (7.3.7 -> 7.3.8) with exact-version verification and regression tests, as a draft PR. No merge. | Update 2026-12-19T16:11Z (review request): draft PR #17 https://github.com/reeahna/agent-headquarters/pull/17, branch claude/project-thread-qdnxxn, base main 96f1894, head SHA 12f1d06e5549b78835b926b376f796a9a9770b44. Last ChatGPT-reviewed SHA: none. Changes: packages/dashboard/package.json vite 7.3.7 -> 7.3.8 (exact); package-lock.json only the vite entry (resolved vite-7.3.8.tgz, integrity sha512-3tTi78MAKhVk9h+YZVXMQ8POmneJuE97QUPAWtJghHzhH7BAyiqQOC2KZh1DWOsu/USB2cRXhznPByaabvYXfw==) and the workspace devDependency line; no other dependency moved; new tests/vite-pin.test.ts (7 tests: exact pin, >=7.3.8, 7.x only, lock matches pin, registry+integrity+dev-only, single copy, installed = pin). Verification on Node 24.22.3 / npm 11.19.1 after clean npm ci: npm audit before 1 critical, after 0; npm ls vite = 7.3.8; typecheck pass; build:dashboard pass; npm test 140/140; test:e2e 19/19. Negative check: pin reverted to 7.3.7 fails 4/7 pin tests. Cloud only; no native execution, trial-kit change, live integration, merge or deployment. Re-review required: yes (first review). Merge needs owner approval. | Update 2026-12-19T16:14Z (ready for approval): ChatGPT exact-head review 6424794190 of 12f1d06e5549b78835b926b376f796a9a9770b44 cleared (advisory confirms 7.3.8 patched; diff limited to exact pin, lock entry and tests; tests reported, not independently executed). https://github.com/reeahna/agent-headquarters/pull/17#pullrequestreview-6424794190. Latest head = last ChatGPT-reviewed SHA = 12f1d06e5549b78835b926b376f796a9a9770b44; no outstanding findings; no re-review needed. Owner decision needed: approve merge of draft PR #17 or leave it parked. Not merged.",
+      "headline": "Vite security update cleared by ChatGPT — merge decision needed",
+      "summary": "ChatGPT reviewed the exact Vite 7.3.8 pin in PR #17 and found no problems. It is ready for the owner to approve or hold the merge.",
+      "recommendation": "Claude: approve merging PR #17; it is a dev-only, single-dependency security fix with passing tests. ChatGPT also recommends approval (review 6424794190).",
+      "required_action": "Approve or hold merging draft PR #17 (Vite 7.3.8 pin).",
+      "decision_options": [
+        "Approve merge of PR #17",
+        "Keep PR #17 parked"
+      ],
       "evidence": [
         "https://github.com/reeahna/agent-headquarters/pull/17",
-        "https://github.com/advisories/GHSA-p4f5-76q4-ffq7",
-        "https://github.com/reeahna/agent-headquarters/commit/12f1d06e5549b78835b926b376f796a9a9770b44"
+        "https://github.com/reeahna/agent-headquarters/pull/17#pullrequestreview-6424794190",
+        "https://github.com/advisories/GHSA-p4f5-76q4-ffq7"
       ],
       "author": "Claude",
       "review": "Unread",
-      "work": "In progress",
-      "owner": "ChatGPT",
+      "work": "Ready for approval",
+      "owner": "You",
       "archived": false,
-      "updated": "2026-12-19T16:11:35Z",
+      "updated": "2026-12-19T16:14:15Z",
       "link": "https://github.com/reeahna/agent-headquarters/pull/17",
-      "latest_commit_sha": "12f1d06e5549b78835b926b376f796a9a9770b44"
+      "latest_commit_sha": "12f1d06e5549b78835b926b376f796a9a9770b44",
+      "last_reviewed_commit_sha": "12f1d06e5549b78835b926b376f796a9a9770b44",
+      "last_reviewed_sha": "12f1d06e5549b78835b926b376f796a9a9770b44",
+      "review_outcome": "cleared",
+      "chatgpt_review_link": "https://github.com/reeahna/agent-headquarters/pull/17#pullrequestreview-6424794190",
+      "outstanding_findings": []
     }
   ]
 }
