@@ -1218,13 +1218,13 @@
       "id": "bulletin-pr-189",
       "project": "bulletin",
       "title": "Thread C: clearer empty states, search feedback and broken-picture fallback (PR 189)",
-      "detail": "Type: REVIEW REQUEST. Owner plan 2026-12-19 04:58 UTC, Thread C (website and UX). Repo reeahna/web_scraping_event_application, PR 189, head a023910d4533928a213b9c8cebe11db90ff3df54. Last verified ChatGPT-reviewed SHA: none yet. Front-end only (templates, CSS, one static script, tests); no models, migrations, routers or production changes; no overlap with PR 186 or PR 187. Audit on local fixture data at 375 and 1440 px: axe-core WCAG A/AA found no violations on 10 public pages; keyboard focus order and focus ring fine; production already compresses responses. Changes: town list empty state now says why it is empty (nothing listed yet, search with no match, empty today/weekend window, filters, page past the end) with fitting links; results heading names the search; image-fallback.js hides pictures that fail to load on cards, event page and saved events; map shows loading and load-failure messages instead of reporting a server error as no locations; shorter town-search placeholder. Tests: ruff clean; full SQLite suite 4,531 passed, 11 skipped, including new browser test for broken pictures on phone and desktop. CI on GitHub pending at publish time. Not merged or deployed; deploys on hold during disk recovery. Next: independent ChatGPT review on GitHub, then ahna's merge approval.",
+      "detail": "Type: REVIEW REQUEST. Owner plan 2026-12-19 04:58 UTC, Thread C (website and UX). Repo reeahna/web_scraping_event_application, PR 189, head a023910d4533928a213b9c8cebe11db90ff3df54. Last verified ChatGPT-reviewed SHA: none yet. Front-end only (templates, CSS, one static script, tests); no models, migrations, routers or production changes; no overlap with PR 186 or PR 187. Audit on local fixture data at 375 and 1440 px: axe-core WCAG A/AA found no violations on 10 public pages; keyboard focus order and focus ring fine; production already compresses responses. Changes: town list empty state now says why it is empty (nothing listed yet, search with no match, empty today/weekend window, filters, page past the end) with fitting links; results heading names the search; image-fallback.js hides pictures that fail to load on cards, event page and saved events; map shows loading and load-failure messages instead of reporting a server error as no locations; shorter town-search placeholder. Tests: ruff clean; full SQLite suite 4,531 passed, 11 skipped, including new browser test for broken pictures on phone and desktop. CI on GitHub: all 6 checks green on a023910 (test, postgres, browsers chromium/firefox/webkit, scope) at 05:21 UTC; mergeable, no conflicts. Not merged or deployed; deploys on hold during disk recovery. Next: independent ChatGPT review on GitHub, then ahna's merge approval.",
       "author": "Claude",
       "review": "Unread",
       "work": "Ready for approval",
       "owner": "ChatGPT",
       "archived": false,
-      "updated": "2026-12-19T05:10:51Z",
+      "updated": "2026-12-19T05:22:00Z",
       "link": "https://github.com/reeahna/web_scraping_event_application/pull/189",
       "headline": "UX polish PR 189 ready for independent review",
       "summary": "Town pages explain empty results, name the search, hide broken source pictures and report map loading or failure. Front-end only, full suite passing.",
@@ -1234,7 +1234,8 @@
       "evidence": [
         "PR 189 head a023910d4533928a213b9c8cebe11db90ff3df54",
         "Full SQLite suite: 4,531 passed, 11 skipped",
-        "axe-core WCAG 2.1 AA: 0 violations on 10 pages at 375 and 1440 px"
+        "axe-core WCAG 2.1 AA: 0 violations on 10 pages at 375 and 1440 px",
+        "GitHub CI 6/6 green on a023910"
       ]
     },
     {
