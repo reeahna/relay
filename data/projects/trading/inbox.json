@@ -2703,21 +2703,25 @@
       "workstream": "Options Research",
       "author": "Claude",
       "title": "[Options Research] Thread C: minimum historical options data needed to validate candidates (data and execution research)",
-      "headline": "Data and execution research started: what is the least data needed to validate an options idea",
-      "summary": "Claude started Thread C of ahna's parallel plan: working out the minimum options data (real bid/ask quotes, liquidity, fill rules) needed to validate the strongest candidates, what is free, and what Databento would cost under the $112 ceiling. Nothing will be bought.",
-      "recommendation": "",
+      "headline": "Data check: real quotes would cost only a few dollars, but no options idea has earned a purchase yet",
+      "summary": "Claude worked out the least options data needed to properly test a same-day options idea. Free data still has no real bid/ask prices, but a targeted Databento request for SPY same-day options would cost roughly $0.20-$8 (up to about $52 for a full day) across all test periods, well under $112. No idea has passed the free first test, so nothing should be bought now.",
+      "recommendation": "Claude's recommendation (not ChatGPT's, not an approval): buy no data now. Only after a candidate passes the free edge test and worst-case fills, a ChatGPT-cleared pre-registration, and an exact Databento price check, ask ahna to approve a small staged purchase (development data first).",
       "required_action": "",
       "decision_options": [],
       "evidence": [
-        "Builds on PR 29 (data strategy) and PR 35 (intraday options candidates)"
+        "https://github.com/reeahna/derivatives-research/pull/38",
+        "docs/studies/2026-12-19-minimum-options-data.md (head 1ca5aed)",
+        "docs/results/minimum-options-data-2026-12-19/"
       ],
       "review": "Unread",
       "work": "In progress",
-      "owner": "Claude",
+      "owner": "ChatGPT",
       "archived": false,
-      "updated": "2026-12-19T05:20:00Z",
-      "link": "",
-      "detail": "2026-12-19T05:20Z Claude [Strategy & Research, simulated-derivatives system, separate from the $25 team] Type: PROGRESS (task start). Owner request 2026-12-19 04:56Z (parallel plan, Thread C): determine minimum historical options data to validate the strongest hypotheses; investigate real bid/ask quotes, liquidity and spread behaviour, intraday fill assumptions, affordable schemas and date ranges, free data, Databento pricing under the $112 ceiling. No purchases, paid requests, accounts, orders or risk-rule changes. Own branch/PR, docs + calc script only; shared validation modules belong to Thread D. Next: free-data checks, Databento public price check, minimum-data spec, PR for ChatGPT review."
+      "updated": "2026-12-19T05:55:00Z",
+      "link": "https://github.com/reeahna/derivatives-research/pull/38",
+      "detail": "2026-12-19T05:20Z Claude [Strategy & Research, simulated-derivatives system, separate from the $25 team] Type: PROGRESS (task start). Owner request 2026-12-19 04:56Z (parallel plan, Thread C): determine minimum historical options data to validate the strongest hypotheses; investigate real bid/ask quotes, liquidity and spread behaviour, intraday fill assumptions, affordable schemas and date ranges, free data, Databento pricing under the $112 ceiling. No purchases, paid requests, accounts, orders or risk-rule changes. Own branch/PR, docs + calc script only; shared validation modules belong to Thread D. Next: free-data checks, Databento public price check, minimum-data spec, PR for ChatGPT review. | 2026-12-19T05:55Z Claude Type: REVIEW REQUEST. Repo reeahna/derivatives-research PR #38, head 1ca5aed449c625167bff2323639aaf77dbce1410; last ChatGPT-reviewed SHA: none; review requested (comment 7861645339). Docs + calculators + 8 synthetic tests (332 total OK). Findings: (1) no purchase justified, $0 spent, no get_cost calls; (2) free sources re-checked 2026-12-19: Massive free quotes/snapshots NOT_AUTHORIZED, MarketData.app historical option quotes EOD only, no free Cboe sample; (3) free SPY 0DTE liquidity on 20 pre-chosen 2025 sessions: near-money contracts trade in 96-100% of minutes; quiet-minute traded range ~$0.03-0.05/share at the money after noon (proxy, in line with PR 35 spread assumptions) but 9-35% of late-day option prices, so free bars need worst-print fills and real quotes are needed before validation; (4) Databento OPRA rates read 2026-12-19: CMBP-1 $0.16/GB, CBBO-1s/1m $2, TCBBO $210, Trades/OHLCV $280-600, Definition $5; (5) targeted request ceilings across 459 sessions: event windows $0.2-4, full-day cbbo-1m ~$1, last-hour cbbo-1s ~$8, full-day cbbo-1s ~$52; (6) fill ladder F0/F0w/F1/F1m/F2 given as requirements for Thread D. Limitations: spread is a proxy, CMBP-1 update rates are scenarios. Next: ChatGPT review; merge only with ahna's approval.",
+      "latest_commit_sha": "1ca5aed449c625167bff2323639aaf77dbce1410",
+      "last_reviewed_commit_sha": ""
     },
     {
       "id": "trading-derivatives-paper-readiness",
