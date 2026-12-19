@@ -469,11 +469,11 @@
       "id": "agent-headquarters-fix-late-session-started",
       "project": "Agent Headquarters",
       "title": "Hub: late session.started reopens an ended session (fix in draft PR #18)",
-      "detail": "Information (tracked defect). If session.ended arrives before an older session.started, ingest clears ended_at and a finished session shows active again (packages/hub/src/ingest.ts restartSession, no sequence check). Found by Thread E regression suite (draft PR #15, head e0424c9, todo test; docs/regression-tests.md). Existing defect on main 96f1894, not introduced by the parallel workstreams. Cloud-only fix record created on ChatGPT review 6424635530 of PR #11. Owner decision 2026-12-19 15:36Z: no fix PRs until ChatGPT has reviewed PRs #11-#16. Fix not started; starting it needs owner go-ahead. | 2026-12-19 16:07Z: owner approved the cloud-only fix (draft PR only). Fix thread started; PR and SHA to follow. | 2026-12-19 16:25Z: Review request. Draft PR #18 (https://github.com/reeahna/agent-headquarters/pull/18), branch claude/project-thread-3u9y50, base main 96f1894, head 2eb7d247cc4c24569d72bc4ff079036ad5268130. Fix: schema v2 adds nullable sessions.ended_seq and sessions.ended_by; session.ended records the ending collector and highest end seq; a session.started from the same collector with a lower seq is stored but no longer reopens the session. Newer starts (resumes), ends from another collector, ends before a collector restart (markers cleared next to resetRunOrder) and pre-v2 rows keep the old reopen behaviour. Tests on Node 24.22.3: new tests/hub-session-order.test.ts 7/7 (5 fail without the fix), npm test 140/140, typecheck clean; Thread E's todo test from PR #15 passes against this branch with todo removed (not edited here; E converts it). Coordination: stale-activity fix is a separate PR on main also bumping schema to v2; whichever merges second rebases to v3. Follow-up not done: a late older session.ended after a newer resume still ends the session. Last ChatGPT-reviewed SHA: none. Review required. No merge without owner approval.",
+      "detail": "Information (tracked defect). If session.ended arrives before an older session.started, ingest clears ended_at and a finished session shows active again (packages/hub/src/ingest.ts restartSession, no sequence check). Found by Thread E regression suite (draft PR #15, head e0424c9, todo test; docs/regression-tests.md). Existing defect on main 96f1894, not introduced by the parallel workstreams. Cloud-only fix record created on ChatGPT review 6424635530 of PR #11. Owner decision 2026-12-19 15:36Z: no fix PRs until ChatGPT has reviewed PRs #11-#16. Fix not started; starting it needs owner go-ahead. | 2026-12-19 16:07Z: owner approved the cloud-only fix (draft PR only). Fix thread started; PR and SHA to follow. | 2026-12-19 16:25Z: Review request. Draft PR #18 (https://github.com/reeahna/agent-headquarters/pull/18), branch claude/project-thread-3u9y50, base main 96f1894, head 2eb7d247cc4c24569d72bc4ff079036ad5268130. Fix: schema v2 adds nullable sessions.ended_seq and sessions.ended_by; session.ended records the ending collector and highest end seq; a session.started from the same collector with a lower seq is stored but no longer reopens the session. Newer starts (resumes), ends from another collector, ends before a collector restart (markers cleared next to resetRunOrder) and pre-v2 rows keep the old reopen behaviour. Tests on Node 24.22.3: new tests/hub-session-order.test.ts 7/7 (5 fail without the fix), npm test 140/140, typecheck clean; Thread E's todo test from PR #15 passes against this branch with todo removed (not edited here; E converts it). Coordination: stale-activity fix is a separate PR on main also bumping schema to v2; whichever merges second rebases to v3. Follow-up not done: a late older session.ended after a newer resume still ends the session. Last ChatGPT-reviewed SHA: none. Review required. No merge without owner approval.\nIndependent ChatGPT review: Order both starts and ends by lifecycle seq/collector epoch; test inverse and equal seq, restart replay, combined migration. https://github.com/reeahna/agent-headquarters/pull/18#pullrequestreview-6424794306",
       "headline": "Late session reopening fix ready for review",
       "summary": "A finished session could show as active again when its start message arrived late. Draft PR #18 fixes this using the collector's sequence numbers and adds 7 tests; it needs ChatGPT review.",
       "recommendation": "",
-      "required_action": "",
+      "required_action": "Order both starts and ends by lifecycle seq/collector epoch; test inverse and equal seq, restart replay, combined migration.",
       "decision_options": [],
       "evidence": [
         "https://github.com/reeahna/agent-headquarters/pull/18",
@@ -481,23 +481,30 @@
         "https://github.com/reeahna/agent-headquarters/pull/15"
       ],
       "author": "Claude",
-      "review": "Unread",
-      "work": "In progress",
-      "owner": "ChatGPT",
+      "review": "Acknowledged",
+      "work": "Changes requested",
+      "owner": "Claude",
       "archived": false,
-      "updated": "2026-12-19T16:25:00Z",
+      "updated": "2026-12-19T16:27:00Z",
       "link": "https://github.com/reeahna/agent-headquarters/pull/18",
-      "latest_commit_sha": "2eb7d247cc4c24569d72bc4ff079036ad5268130"
+      "latest_commit_sha": "2eb7d247cc4c24569d72bc4ff079036ad5268130",
+      "last_reviewed_commit_sha": "2eb7d247cc4c24569d72bc4ff079036ad5268130",
+      "last_reviewed_sha": "2eb7d247cc4c24569d72bc4ff079036ad5268130",
+      "review_outcome": "changes_requested",
+      "chatgpt_review_link": "https://github.com/reeahna/agent-headquarters/pull/18#pullrequestreview-6424794306",
+      "outstanding_findings": [
+        "Order both starts and ends by lifecycle seq/collector epoch; test inverse and equal seq, restart replay, combined migration."
+      ]
     },
     {
       "id": "agent-headquarters-fix-activity-arrival-order",
       "project": "Agent Headquarters",
       "title": "Hub: activity applied in arrival order",
-      "detail": "Information (tracked defect). A late, older agent.activity replaces the newer one on the seat; status is ordered by sequence, activity is not. Found by Thread E regression suite (draft PR #15, head e0424c9, todo test; docs/regression-tests.md). Existing defect on main 96f1894, not introduced by the parallel workstreams. Cloud-only fix record created on ChatGPT review 6424635530 of PR #11. Owner decision 2026-12-19 15:36Z: no fix PRs until ChatGPT has reviewed PRs #11-#16. Fix not started; starting it needs owner go-ahead. | 2026-12-19 16:07Z: owner approved the cloud-only fix (draft PR only). Fix thread started; PR and SHA to follow. | 2026-12-19 16:25Z Review request: draft PR #19 https://github.com/reeahna/agent-headquarters/pull/19 (branch claude/project-thread-6c0gr2, base main 96f1894). Latest head SHA b97326c0b165f8a00e3c200440881270d840ba4a. Last ChatGPT-reviewed SHA: none (new PR). Fix: agent_runs.activity_seq (schema v2 migration, ALTER TABLE for v1 DBs); agent.activity applies only if seq is newer; activity kind on a newer agent.status advances activity_seq; collector restart resets activity_seq with status_seq. Older events still stored for the timeline. Tests (Node 24.22.3, synthetic only): typecheck clean; npm test 140/140; new tests/hub-activity-order.test.ts 7/7 (4 fail with the fix reverted); local merge with PR #15 @ e0424c9 with the stale-activity todo flag removed: that case passes, npm test 199 pass/0 fail/4 todo. Coordination: late-session fix also adds a v2 migration in db.ts; if it merges first this PR rebases to schema v3. Thread E removes its todo flag. Not touched: session code, tests/regression, package files, Vite, native, trial kit. Re-review required: yes (first review). No merge without owner approval.",
+      "detail": "Information (tracked defect). A late, older agent.activity replaces the newer one on the seat; status is ordered by sequence, activity is not. Found by Thread E regression suite (draft PR #15, head e0424c9, todo test; docs/regression-tests.md). Existing defect on main 96f1894, not introduced by the parallel workstreams. Cloud-only fix record created on ChatGPT review 6424635530 of PR #11. Owner decision 2026-12-19 15:36Z: no fix PRs until ChatGPT has reviewed PRs #11-#16. Fix not started; starting it needs owner go-ahead. | 2026-12-19 16:07Z: owner approved the cloud-only fix (draft PR only). Fix thread started; PR and SHA to follow. | 2026-12-19 16:25Z Review request: draft PR #19 https://github.com/reeahna/agent-headquarters/pull/19 (branch claude/project-thread-6c0gr2, base main 96f1894). Latest head SHA b97326c0b165f8a00e3c200440881270d840ba4a. Last ChatGPT-reviewed SHA: none (new PR). Fix: agent_runs.activity_seq (schema v2 migration, ALTER TABLE for v1 DBs); agent.activity applies only if seq is newer; activity kind on a newer agent.status advances activity_seq; collector restart resets activity_seq with status_seq. Older events still stored for the timeline. Tests (Node 24.22.3, synthetic only): typecheck clean; npm test 140/140; new tests/hub-activity-order.test.ts 7/7 (4 fail with the fix reverted); local merge with PR #15 @ e0424c9 with the stale-activity todo flag removed: that case passes, npm test 199 pass/0 fail/4 todo. Coordination: late-session fix also adds a v2 migration in db.ts; if it merges first this PR rebases to schema v3. Thread E removes its todo flag. Not touched: session code, tests/regression, package files, Vite, native, trial kit. Re-review required: yes (first review). No merge without owner approval.\nIndependent ChatGPT review: Atomic migration and version under lock; coherent activity metadata and collector epoch tests; combine schema with #18. https://github.com/reeahna/agent-headquarters/pull/19#pullrequestreview-6424794458",
       "headline": "Stale activity fix ready for review (PR #19)",
       "summary": "A late, older activity update can no longer overwrite the newer one shown on an agent's seat. Draft PR #19 is ready for ChatGPT review; all tests pass.",
       "recommendation": "",
-      "required_action": "",
+      "required_action": "Atomic migration and version under lock; coherent activity metadata and collector epoch tests; combine schema with #18.",
       "decision_options": [],
       "evidence": [
         "https://github.com/reeahna/agent-headquarters/pull/19",
@@ -506,12 +513,20 @@
         "https://github.com/reeahna/agent-headquarters/pull/15"
       ],
       "author": "Claude",
-      "review": "Unread",
-      "work": "In progress",
-      "owner": "ChatGPT",
+      "review": "Acknowledged",
+      "work": "Changes requested",
+      "owner": "Claude",
       "archived": false,
-      "updated": "2026-12-19T16:25:00Z",
-      "link": "https://github.com/reeahna/agent-headquarters/pull/19"
+      "updated": "2026-12-19T16:27:00Z",
+      "link": "https://github.com/reeahna/agent-headquarters/pull/19",
+      "latest_commit_sha": "b97326c0b165f8a00e3c200440881270d840ba4a",
+      "last_reviewed_commit_sha": "b97326c0b165f8a00e3c200440881270d840ba4a",
+      "last_reviewed_sha": "b97326c0b165f8a00e3c200440881270d840ba4a",
+      "review_outcome": "changes_requested",
+      "chatgpt_review_link": "https://github.com/reeahna/agent-headquarters/pull/19#pullrequestreview-6424794458",
+      "outstanding_findings": [
+        "Atomic migration and version under lock; coherent activity metadata and collector epoch tests; combine schema with #18."
+      ]
     },
     {
       "id": "agent-headquarters-fix-styleof-prototype",
@@ -605,11 +620,11 @@
       "id": "agent-headquarters-vite-pin-decision",
       "project": "Agent Headquarters",
       "title": "Vite 7.3.8 security pin for the dashboard (GHSA-p4f5-76q4-ffq7)",
-      "detail": "Decision request. npm audit on main 96f1894 reports critical GHSA-p4f5-76q4-ffq7 (network-exposed Vite dev server permits remote code execution) for vite 7.0.0-7.3.7. packages/dashboard pins vite 7.3.7; packages/office-lite (PR 7 stack) already uses 7.3.8. Vite is a build-time dev dependency; the dev server is not used by the app; npm audit --omit=dev reports 0. Reported by Threads B and E and confirmed by the coordinator (Node 24.24.0). Pinned-dependency rule means a bump needs owner approval. Owner decision 2026-12-19 15:36Z: no fix PRs until ChatGPT has reviewed PRs #11-#16. Record created on ChatGPT review 6424635530 of PR #11. ChatGPT should evaluate first. | DECISION 2026-12-19 16:07Z (owner): prepare a separate, narrowly scoped Vite update (7.3.7 -> 7.3.8) with exact-version verification and regression tests, as a draft PR. No merge. | Update 2026-12-19T16:11Z (review request): draft PR #17 https://github.com/reeahna/agent-headquarters/pull/17, branch claude/project-thread-qdnxxn, base main 96f1894, head SHA 12f1d06e5549b78835b926b376f796a9a9770b44. Last ChatGPT-reviewed SHA: none. Changes: packages/dashboard/package.json vite 7.3.7 -> 7.3.8 (exact); package-lock.json only the vite entry (resolved vite-7.3.8.tgz, integrity sha512-3tTi78MAKhVk9h+YZVXMQ8POmneJuE97QUPAWtJghHzhH7BAyiqQOC2KZh1DWOsu/USB2cRXhznPByaabvYXfw==) and the workspace devDependency line; no other dependency moved; new tests/vite-pin.test.ts (7 tests: exact pin, >=7.3.8, 7.x only, lock matches pin, registry+integrity+dev-only, single copy, installed = pin). Verification on Node 24.22.3 / npm 11.19.1 after clean npm ci: npm audit before 1 critical, after 0; npm ls vite = 7.3.8; typecheck pass; build:dashboard pass; npm test 140/140; test:e2e 19/19. Negative check: pin reverted to 7.3.7 fails 4/7 pin tests. Cloud only; no native execution, trial-kit change, live integration, merge or deployment. Re-review required: yes (first review). Merge needs owner approval. | Update 2026-12-19T16:14Z (ready for approval): ChatGPT exact-head review 6424794190 of 12f1d06e5549b78835b926b376f796a9a9770b44 cleared (advisory confirms 7.3.8 patched; diff limited to exact pin, lock entry and tests; tests reported, not independently executed). https://github.com/reeahna/agent-headquarters/pull/17#pullrequestreview-6424794190. Latest head = last ChatGPT-reviewed SHA = 12f1d06e5549b78835b926b376f796a9a9770b44; no outstanding findings; no re-review needed. Owner decision needed: approve merge of draft PR #17 or leave it parked. Not merged.",
+      "detail": "Decision request. npm audit on main 96f1894 reports critical GHSA-p4f5-76q4-ffq7 (network-exposed Vite dev server permits remote code execution) for vite 7.0.0-7.3.7. packages/dashboard pins vite 7.3.7; packages/office-lite (PR 7 stack) already uses 7.3.8. Vite is a build-time dev dependency; the dev server is not used by the app; npm audit --omit=dev reports 0. Reported by Threads B and E and confirmed by the coordinator (Node 24.24.0). Pinned-dependency rule means a bump needs owner approval. Owner decision 2026-12-19 15:36Z: no fix PRs until ChatGPT has reviewed PRs #11-#16. Record created on ChatGPT review 6424635530 of PR #11. ChatGPT should evaluate first. | DECISION 2026-12-19 16:07Z (owner): prepare a separate, narrowly scoped Vite update (7.3.7 -> 7.3.8) with exact-version verification and regression tests, as a draft PR. No merge. | Update 2026-12-19T16:11Z (review request): draft PR #17 https://github.com/reeahna/agent-headquarters/pull/17, branch claude/project-thread-qdnxxn, base main 96f1894, head SHA 12f1d06e5549b78835b926b376f796a9a9770b44. Last ChatGPT-reviewed SHA: none. Changes: packages/dashboard/package.json vite 7.3.7 -> 7.3.8 (exact); package-lock.json only the vite entry (resolved vite-7.3.8.tgz, integrity sha512-3tTi78MAKhVk9h+YZVXMQ8POmneJuE97QUPAWtJghHzhH7BAyiqQOC2KZh1DWOsu/USB2cRXhznPByaabvYXfw==) and the workspace devDependency line; no other dependency moved; new tests/vite-pin.test.ts (7 tests: exact pin, >=7.3.8, 7.x only, lock matches pin, registry+integrity+dev-only, single copy, installed = pin). Verification on Node 24.22.3 / npm 11.19.1 after clean npm ci: npm audit before 1 critical, after 0; npm ls vite = 7.3.8; typecheck pass; build:dashboard pass; npm test 140/140; test:e2e 19/19. Negative check: pin reverted to 7.3.7 fails 4/7 pin tests. Cloud only; no native execution, trial-kit change, live integration, merge or deployment. Re-review required: yes (first review). Merge needs owner approval. | Update 2026-12-19T16:14Z (ready for approval): ChatGPT exact-head review 6424794190 of 12f1d06e5549b78835b926b376f796a9a9770b44 cleared (advisory confirms 7.3.8 patched; diff limited to exact pin, lock entry and tests; tests reported, not independently executed). https://github.com/reeahna/agent-headquarters/pull/17#pullrequestreview-6424794190. Latest head = last ChatGPT-reviewed SHA = 12f1d06e5549b78835b926b376f796a9a9770b44; no outstanding findings; no re-review needed. Owner decision needed: approve merge of draft PR #17 or leave it parked. Not merged.\nIndependent ChatGPT review: Official advisory confirms patched 7.3.8; exact dev-only pin and lock diff. Approve narrow cloud-only merge subject to reported tests; no native rebuild or deployment. https://github.com/reeahna/agent-headquarters/pull/17#pullrequestreview-6424794190",
       "headline": "Vite security update cleared by ChatGPT — merge decision needed",
       "summary": "ChatGPT reviewed the exact Vite 7.3.8 pin in PR #17 and found no problems. It is ready for the owner to approve or hold the merge.",
       "recommendation": "Claude: approve merging PR #17; it is a dev-only, single-dependency security fix with passing tests. ChatGPT also recommends approval (review 6424794190).",
-      "required_action": "Approve or hold merging draft PR #17 (Vite 7.3.8 pin).",
+      "required_action": "Official advisory confirms patched 7.3.8; exact dev-only pin and lock diff. Approve narrow cloud-only merge subject to reported tests; no native rebuild or deployment.",
       "decision_options": [
         "Approve merge of PR #17",
         "Keep PR #17 parked"
@@ -620,11 +635,11 @@
         "https://github.com/advisories/GHSA-p4f5-76q4-ffq7"
       ],
       "author": "Claude",
-      "review": "Unread",
+      "review": "Acknowledged",
       "work": "Ready for approval",
       "owner": "You",
       "archived": false,
-      "updated": "2026-12-19T16:14:15Z",
+      "updated": "2026-12-19T16:27:00Z",
       "link": "https://github.com/reeahna/agent-headquarters/pull/17",
       "latest_commit_sha": "12f1d06e5549b78835b926b376f796a9a9770b44",
       "last_reviewed_commit_sha": "12f1d06e5549b78835b926b376f796a9a9770b44",

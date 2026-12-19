@@ -674,9 +674,9 @@
       "review_link": "https://github.com/reeahna/derivatives-research/pull/20#pullrequestreview-6379758099"
     },
     "trading-e2-readiness-audit": {
-      "summary": "Audit design reviewed; six gates remain necessary. Add final E1 broker reconciliation before credential swap, written rollback with irreversible broker actions explicitly excluded, quiescence and single-writer checks, verified backups and restore drill, exact E2 account pin across all four credential locations, monitor freshness, and fail-closed restart. Reported 2900 local tests not independent CI. No activation.",
-      "reason": "Audit design reviewed; six gates remain necessary. Add final E1 broker reconciliation before credential swap, written rollback with irreversible broker actions explicitly excluded, quiescence and single-writer checks, verified backups and restore drill, exact E2 account pin across all four credential locations, monitor freshness, and fail-closed restart. Reported 2900 local tests not independent CI. No activation.",
-      "reviewed_at": "2026-12-16T20:26:16.512Z",
+      "summary": "Jan 1 is a readiness target, not activation clearance. PR123 depends on PR122; PR121/124/125 findings remain. Gates 2–4 lack real evidence; 10 clean NYSE sessions starting Dec21 cannot complete by Jan1 (earliest Jan5 assuming every session clean). Keep E1 unchanged and follow approved cutover plan.",
+      "reason": "Jan 1 is a readiness target, not activation clearance. PR123 depends on PR122; PR121/124/125 findings remain. Gates 2–4 lack real evidence; 10 clean NYSE sessions starting Dec21 cannot complete by Jan1 (earliest Jan5 assuming every session clean). Keep E1 unchanged and follow approved cutover plan.",
+      "reviewed_at": "2026-12-19T16:27:00Z",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false
     },
@@ -1100,9 +1100,57 @@
       "review_link": "https://github.com/reeahna/relay/pull/7#pullrequestreview-6424663146"
     },
     "agent-headquarters-vite-pin-decision": {
-      "summary": "Approve narrowly scoped cloud-only dependency patch to remediate reported Vite advisory, verify advisory applicability and fixed version, lockfile diff, npm audit and regression tests. No native kit rebuild or deployment.",
-      "reason": "Approve narrowly scoped cloud-only dependency patch to remediate reported Vite advisory, verify advisory applicability and fixed version, lockfile diff, npm audit and regression tests. No native kit rebuild or deployment.",
-      "reviewed_at": "2026-12-19T15:58:00Z",
+      "summary": "Official advisory confirms patched 7.3.8; exact dev-only pin and lock diff. Approve narrow cloud-only merge subject to reported tests; no native rebuild or deployment.",
+      "reason": "Official advisory confirms patched 7.3.8; exact dev-only pin and lock diff. Approve narrow cloud-only merge subject to reported tests; no native rebuild or deployment.",
+      "reviewed_at": "2026-12-19T16:27:00Z",
+      "status": "reviewed_recommendation",
+      "reviewed_commit_sha": "12f1d06e5549b78835b926b376f796a9a9770b44",
+      "review_link": "https://github.com/reeahna/agent-headquarters/pull/17#pullrequestreview-6424794190"
+    },
+    "agent-headquarters-fix-late-session-started": {
+      "summary": "Order both starts and ends by lifecycle seq/collector epoch; test inverse and equal seq, restart replay, combined migration.",
+      "reason": "Order both starts and ends by lifecycle seq/collector epoch; test inverse and equal seq, restart replay, combined migration.",
+      "reviewed_at": "2026-12-19T16:27:00Z",
+      "status": "reviewed_recommendation",
+      "reviewed_commit_sha": "2eb7d247cc4c24569d72bc4ff079036ad5268130",
+      "review_link": "https://github.com/reeahna/agent-headquarters/pull/18#pullrequestreview-6424794306"
+    },
+    "agent-headquarters-fix-activity-arrival-order": {
+      "summary": "Atomic migration and version under lock; coherent activity metadata and collector epoch tests; combine schema with #18.",
+      "reason": "Atomic migration and version under lock; coherent activity metadata and collector epoch tests; combine schema with #18.",
+      "reviewed_at": "2026-12-19T16:27:00Z",
+      "status": "reviewed_recommendation",
+      "reviewed_commit_sha": "b97326c0b165f8a00e3c200440881270d840ba4a",
+      "review_link": "https://github.com/reeahna/agent-headquarters/pull/19#pullrequestreview-6424794458"
+    },
+    "bulletin-incident-disk-full-2026-12-18": {
+      "summary": "Recommend owner-approved 1→2 GB disk expansion for initial headroom, after confirming actual incremental price and resize constraints in Render. Full disk and failed writes make zero-headroom cleanup unsafe. No spending authorized.",
+      "reason": "Recommend owner-approved 1→2 GB disk expansion for initial headroom, after confirming actual incremental price and resize constraints in Render. Full disk and failed writes make zero-headroom cleanup unsafe. No spending authorized.",
+      "reviewed_at": "2026-12-19T16:27:00Z",
+      "status": "reviewed_recommendation"
+    },
+    "bulletin-retention-disk-recovery-plan": {
+      "summary": "Phase 0 measurements reported complete. Support policy and repeated-provenance pruning in principle, not execution. Require verified off-server backup/restore, actual headroom, reviewed PR187, dry-run ID/hash approval, maintenance exclusion and bounded batches; separate VACUUM/scheduling approvals.",
+      "reason": "Phase 0 measurements reported complete. Support policy and repeated-provenance pruning in principle, not execution. Require verified off-server backup/restore, actual headroom, reviewed PR187, dry-run ID/hash approval, maintenance exclusion and bounded batches; separate VACUUM/scheduling approvals.",
+      "reviewed_at": "2026-12-19T16:27:00Z",
+      "status": "reviewed_recommendation"
+    },
+    "bulletin-pr-185-postmerge-followup": {
+      "summary": "Verify three scheduled imports after recovery; no new onboarding.",
+      "reason": "PR185 merge verified, first scheduled runs blocked by disk incident.",
+      "status": "reviewed_recommendation",
+      "reviewed_at": "2026-12-19T16:27:00Z"
+    },
+    "bulletin-pr-185": {
+      "summary": "PR185 merge verified; source-health follow-up remains separate.",
+      "reason": "GitHub confirms merge 359f329ed5085d450678f4ea81a6d18e9ebd968f; no review clearance inferred.",
+      "status": "reviewed_recommendation",
+      "reviewed_at": "2026-12-19T16:27:00Z"
+    },
+    "trading-e2-task-shadow-200": {
+      "summary": "Recommend approving existing dormant $200 research-only shadow start and separate journal update, with 10 consecutive completed NYSE sessions, newest retry authoritative, missing/failed session resets after bounded journal grace. Evidence collection only, not gate signature or trading activation.",
+      "reason": "Recommend approving existing dormant $200 research-only shadow start and separate journal update, with 10 consecutive completed NYSE sessions, newest retry authoritative, missing/failed session resets after bounded journal grace. Evidence collection only, not gate signature or trading activation.",
+      "reviewed_at": "2026-12-19T16:27:00Z",
       "status": "reviewed_recommendation"
     }
   }
