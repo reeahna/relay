@@ -96,26 +96,68 @@
       "id": "relay-pr-3-v2",
       "project": "Relay",
       "title": "PR #3: Relay v2 task and event model",
-      "detail": "ChatGPT reviewed exact SHA 55d9d3d2fb497919f180bff79cefeb374014f5ae; changes requested on stale review inheritance, incomplete multi-project migration, concurrent-write semantics and test/browser coverage. GitHub review https://github.com/reeahna/relay/pull/3#pullrequestreview-6379026905. Coordinate with PRs #6/#7; no merge or deployment.",
+      "detail": "ChatGPT reviewed exact SHA 55d9d3d2fb497919f180bff79cefeb374014f5ae; changes requested on stale review inheritance, incomplete multi-project migration, concurrent-write semantics and test/browser coverage. GitHub review https://github.com/reeahna/relay/pull/3#pullrequestreview-6379026905. Coordinate with PRs #6/#7; no merge or deployment.\nChatGPT technical self-review: Reconcile all PR-linked legacy records on SHA mismatch; migration coverage and dashboard filters remain. https://github.com/reeahna/relay/pull/3#pullrequestreview-6417043079",
       "link": "https://github.com/reeahna/relay/pull/3",
       "review": "Acknowledged",
-      "work": "In progress",
-      "owner": "Claude",
+      "work": "Changes requested",
+      "owner": "ChatGPT",
       "archived": false,
       "task_type": "review_request",
-      "latest_commit_sha": "55d9d3d2fb497919f180bff79cefeb374014f5ae",
-      "last_reviewed_commit_sha": "55d9d3d2fb497919f180bff79cefeb374014f5ae",
+      "latest_commit_sha": "be31232582136abb490e642c565de657faefdff5",
+      "last_reviewed_commit_sha": "be31232582136abb490e642c565de657faefdff5",
       "review_outcome": "changes_requested",
       "outstanding_findings": [
-        "Stale cleared status when v1 head differs from v2 reviewed SHA",
-        "Incomplete migration of live multi-project records",
-        "No concurrency guarantee across v1/v2 writers",
-        "Missing migration/browser regression tests"
+        "Reconcile all PR-linked legacy records on SHA mismatch; migration coverage and dashboard filters remain."
       ],
-      "chatgpt_review_link": "https://github.com/reeahna/relay/pull/3#pullrequestreview-6379026905",
+      "chatgpt_review_link": "https://github.com/reeahna/relay/pull/3#pullrequestreview-6417043079",
       "summary": "Relay v2 PR3 reviewed; four blocking findings assigned to Claude.",
-      "required_action": "Claude revises PR3 and requests exact-head re-review; no merge.",
-      "updated": "2026-12-16T19:55:00Z"
+      "required_action": "Reconcile all PR-linked legacy records on SHA mismatch; migration coverage and dashboard filters remain.",
+      "updated": "2026-12-19T15:55:00Z",
+      "last_reviewed_sha": "be31232582136abb490e642c565de657faefdff5"
+    },
+    {
+      "id": "relay-pr-6-sync",
+      "project": "Relay",
+      "title": "Relay development PR 6",
+      "link": "https://github.com/reeahna/relay/pull/6",
+      "author": "ChatGPT",
+      "archived": false,
+      "latest_commit_sha": "a4918ad8b16d644f50b2e003c4015f27bdfbdce7",
+      "last_reviewed_commit_sha": "a4918ad8b16d644f50b2e003c4015f27bdfbdce7",
+      "last_reviewed_sha": "a4918ad8b16d644f50b2e003c4015f27bdfbdce7",
+      "review_outcome": "changes_requested",
+      "chatgpt_review_link": "https://github.com/reeahna/relay/pull/6#pullrequestreview-6424662890",
+      "outstanding_findings": [
+        "Require consistent manifest snapshot, bounded loading, evidence authentication and durable retry; no migration."
+      ],
+      "review": "Acknowledged",
+      "work": "Changes requested",
+      "owner": "ChatGPT",
+      "updated": "2026-12-19T15:55:00Z",
+      "required_action": "Require consistent manifest snapshot, bounded loading, evidence authentication and durable retry; no migration.",
+      "detail": "\nChatGPT technical self-review: Require consistent manifest snapshot, bounded loading, evidence authentication and durable retry; no migration. https://github.com/reeahna/relay/pull/6#pullrequestreview-6424662890"
+    },
+    {
+      "id": "relay-pr-7-event-pilot",
+      "project": "Relay",
+      "title": "Relay development PR 7",
+      "link": "https://github.com/reeahna/relay/pull/7",
+      "author": "ChatGPT",
+      "archived": false,
+      "latest_commit_sha": "00eb3e0b2412093906f9d3f26ed7dfbe750fce3d",
+      "last_reviewed_commit_sha": "00eb3e0b2412093906f9d3f26ed7dfbe750fce3d",
+      "last_reviewed_sha": "00eb3e0b2412093906f9d3f26ed7dfbe750fce3d",
+      "review_outcome": "changes_requested",
+      "chatgpt_review_link": "https://github.com/reeahna/relay/pull/7#pullrequestreview-6424663146",
+      "outstanding_findings": [
+        "Quarantine conflicting IDs, project-scoped fold, stale review invalidation, evidence authentication and Jekyll preview."
+      ],
+      "review": "Acknowledged",
+      "work": "Changes requested",
+      "owner": "ChatGPT",
+      "updated": "2026-12-19T15:55:00Z",
+      "required_action": "Quarantine conflicting IDs, project-scoped fold, stale review invalidation, evidence authentication and Jekyll preview.",
+      "detail": "\nChatGPT technical self-review: Quarantine conflicting IDs, project-scoped fold, stale review invalidation, evidence authentication and Jekyll preview. https://github.com/reeahna/relay/pull/7#pullrequestreview-6424663146"
     }
   ]
 }

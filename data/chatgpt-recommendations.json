@@ -658,12 +658,12 @@
       "owner_decision_recorded": false
     },
     "relay-pr-3-v2": {
-      "summary": "Continue PR3 after fixing review-state correctness and migration tests; do not merge yet.",
-      "reason": "New head can inherit old cleared status; initial v2 task snapshot stale and Trading-only; conflict safety not established. Integrate with #6/#7 only after design reconciliation.",
-      "reviewed_commit_sha": "55d9d3d2fb497919f180bff79cefeb374014f5ae",
-      "evidence": "https://github.com/reeahna/relay/pull/3#pullrequestreview-6379026905",
+      "summary": "Reconcile all PR-linked legacy records on SHA mismatch; migration coverage and dashboard filters remain.",
+      "reason": "Reconcile all PR-linked legacy records on SHA mismatch; migration coverage and dashboard filters remain.",
+      "reviewed_at": "2026-12-19T15:55:00Z",
       "status": "reviewed_recommendation",
-      "owner_decision_recorded": false
+      "reviewed_commit_sha": "be31232582136abb490e642c565de657faefdff5",
+      "review_link": "https://github.com/reeahna/relay/pull/3#pullrequestreview-6417043079"
     },
     "trading-derivatives-options-phase2": {
       "summary": "Design cleared for public terms check and preregistration only; no purchase. Owner already approved investigation; PR23 handles resulting plan.",
@@ -1082,6 +1082,22 @@
       "status": "reviewed_recommendation",
       "reviewed_commit_sha": "1ca5aed449c625167bff2323639aaf77dbce1410",
       "review_link": "https://github.com/reeahna/derivatives-research/pull/38#pullrequestreview-6424654396"
+    },
+    "relay-pr-6-sync": {
+      "summary": "Require consistent manifest snapshot, bounded loading, evidence authentication and durable retry; no migration.",
+      "reason": "Require consistent manifest snapshot, bounded loading, evidence authentication and durable retry; no migration.",
+      "reviewed_at": "2026-12-19T15:55:00Z",
+      "status": "reviewed_recommendation",
+      "reviewed_commit_sha": "a4918ad8b16d644f50b2e003c4015f27bdfbdce7",
+      "review_link": "https://github.com/reeahna/relay/pull/6#pullrequestreview-6424662890"
+    },
+    "relay-pr-7-event-pilot": {
+      "summary": "Quarantine conflicting IDs, project-scoped fold, stale review invalidation, evidence authentication and Jekyll preview.",
+      "reason": "Quarantine conflicting IDs, project-scoped fold, stale review invalidation, evidence authentication and Jekyll preview.",
+      "reviewed_at": "2026-12-19T15:55:00Z",
+      "status": "reviewed_recommendation",
+      "reviewed_commit_sha": "00eb3e0b2412093906f9d3f26ed7dfbe750fce3d",
+      "review_link": "https://github.com/reeahna/relay/pull/7#pullrequestreview-6424663146"
     }
   }
 }
