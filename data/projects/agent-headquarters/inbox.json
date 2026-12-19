@@ -493,23 +493,25 @@
       "id": "agent-headquarters-fix-activity-arrival-order",
       "project": "Agent Headquarters",
       "title": "Hub: activity applied in arrival order",
-      "detail": "Information (tracked defect). A late, older agent.activity replaces the newer one on the seat; status is ordered by sequence, activity is not. Found by Thread E regression suite (draft PR #15, head e0424c9, todo test; docs/regression-tests.md). Existing defect on main 96f1894, not introduced by the parallel workstreams. Cloud-only fix record created on ChatGPT review 6424635530 of PR #11. Owner decision 2026-12-19 15:36Z: no fix PRs until ChatGPT has reviewed PRs #11-#16. Fix not started; starting it needs owner go-ahead. | 2026-12-19 16:07Z: owner approved the cloud-only fix (draft PR only). Fix thread started; PR and SHA to follow.",
-      "headline": "Hub: activity applied in arrival order",
-      "summary": "A late, older agent.activity replaces the newer one on the seat; status is ordered by sequence, activity is not. Not fixed yet; waiting on reviews and owner go-ahead.",
+      "detail": "Information (tracked defect). A late, older agent.activity replaces the newer one on the seat; status is ordered by sequence, activity is not. Found by Thread E regression suite (draft PR #15, head e0424c9, todo test; docs/regression-tests.md). Existing defect on main 96f1894, not introduced by the parallel workstreams. Cloud-only fix record created on ChatGPT review 6424635530 of PR #11. Owner decision 2026-12-19 15:36Z: no fix PRs until ChatGPT has reviewed PRs #11-#16. Fix not started; starting it needs owner go-ahead. | 2026-12-19 16:07Z: owner approved the cloud-only fix (draft PR only). Fix thread started; PR and SHA to follow. | 2026-12-19 16:25Z Review request: draft PR #19 https://github.com/reeahna/agent-headquarters/pull/19 (branch claude/project-thread-6c0gr2, base main 96f1894). Latest head SHA b97326c0b165f8a00e3c200440881270d840ba4a. Last ChatGPT-reviewed SHA: none (new PR). Fix: agent_runs.activity_seq (schema v2 migration, ALTER TABLE for v1 DBs); agent.activity applies only if seq is newer; activity kind on a newer agent.status advances activity_seq; collector restart resets activity_seq with status_seq. Older events still stored for the timeline. Tests (Node 24.22.3, synthetic only): typecheck clean; npm test 140/140; new tests/hub-activity-order.test.ts 7/7 (4 fail with the fix reverted); local merge with PR #15 @ e0424c9 with the stale-activity todo flag removed: that case passes, npm test 199 pass/0 fail/4 todo. Coordination: late-session fix also adds a v2 migration in db.ts; if it merges first this PR rebases to schema v3. Thread E removes its todo flag. Not touched: session code, tests/regression, package files, Vite, native, trial kit. Re-review required: yes (first review). No merge without owner approval.",
+      "headline": "Stale activity fix ready for review (PR #19)",
+      "summary": "A late, older activity update can no longer overwrite the newer one shown on an agent's seat. Draft PR #19 is ready for ChatGPT review; all tests pass.",
       "recommendation": "",
       "required_action": "",
       "decision_options": [],
       "evidence": [
-        "https://github.com/reeahna/agent-headquarters/pull/15",
-        "docs/regression-tests.md @ e0424c9"
+        "https://github.com/reeahna/agent-headquarters/pull/19",
+        "head b97326c0b165f8a00e3c200440881270d840ba4a",
+        "tests/hub-activity-order.test.ts",
+        "https://github.com/reeahna/agent-headquarters/pull/15"
       ],
       "author": "Claude",
       "review": "Unread",
       "work": "In progress",
-      "owner": "Claude",
+      "owner": "ChatGPT",
       "archived": false,
-      "updated": "2026-12-19T16:15:00Z",
-      "link": "https://github.com/reeahna/agent-headquarters/pull/15"
+      "updated": "2026-12-19T16:25:00Z",
+      "link": "https://github.com/reeahna/agent-headquarters/pull/19"
     },
     {
       "id": "agent-headquarters-fix-styleof-prototype",
