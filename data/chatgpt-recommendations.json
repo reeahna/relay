@@ -921,7 +921,10 @@
       "reviewed_at": "2026-12-19T15:57:00Z",
       "status": "reviewed_recommendation",
       "reviewed_commit_sha": "33e386427c38fe6baf56d0ffd8c29631d533b6d6",
-      "review_link": "https://github.com/reeahna/web_scraping_event_application/pull/188#pullrequestreview-6424673281"
+      "review_link": "https://github.com/reeahna/web_scraping_event_application/pull/188#pullrequestreview-6424673281",
+      "merge_commit_sha": "0f423debd577dbc75b185b6a6b28c7c3af0c31ab",
+      "merge_verified": true,
+      "merge_verified_at": "2026-12-19T16:36:00Z"
     },
     "bulletin-pr-189": {
       "summary": "Prior findings resolved; Claude reports exact-head CI green. Independently unavailable check-runs; merge only after verified CI and disk recovery.",
@@ -953,7 +956,10 @@
       "reviewed_at": "2026-12-19T16:30:00Z",
       "status": "reviewed_recommendation",
       "reviewed_commit_sha": "af0009b2a9380112d69fb53f4f84dbdb3da449a1",
-      "review_link": "https://github.com/reeahna/agent-headquarters/pull/11#pullrequestreview-6424800364"
+      "review_link": "https://github.com/reeahna/agent-headquarters/pull/11#pullrequestreview-6424800364",
+      "merge_commit_sha": "90ef8c14221f8838bf277ef5c6c5ee340931ff82",
+      "merge_verified": true,
+      "merge_verified_at": "2026-12-19T16:36:00Z"
     },
     "agent-headquarters-integration-contracts": {
       "summary": "Preserve unresolved findings separately from dismissed GitHub reviews; conflicting decisive IDs must fail closed.",
@@ -969,7 +975,10 @@
       "reviewed_at": "2026-12-19T15:57:00Z",
       "status": "reviewed_recommendation",
       "reviewed_commit_sha": "082fd3fd04e0c48ef4f6879af8383830e1472162",
-      "review_link": "https://github.com/reeahna/agent-headquarters/pull/13#pullrequestreview-6424672831"
+      "review_link": "https://github.com/reeahna/agent-headquarters/pull/13#pullrequestreview-6424672831",
+      "merge_commit_sha": "d6d445c70904126f21ff6e3bcf04e55386f49a87",
+      "merge_verified": true,
+      "merge_verified_at": "2026-12-19T16:36:00Z"
     },
     "agent-headquarters-coordination-model": {
       "summary": "Synthetic model clearance; no live integration or native run.",
@@ -977,7 +986,10 @@
       "reviewed_at": "2026-12-19T16:20:00Z",
       "status": "reviewed_recommendation",
       "reviewed_commit_sha": "cc82dd9f1e8f69c2cd86f92d2d00a6fadceabc28",
-      "review_link": "https://github.com/reeahna/agent-headquarters/pull/14#pullrequestreview-6424786000"
+      "review_link": "https://github.com/reeahna/agent-headquarters/pull/14#pullrequestreview-6424786000",
+      "merge_commit_sha": "2716fb944defc36104ffa2e73bd6fa9d068a71dc",
+      "merge_verified": true,
+      "merge_verified_at": "2026-12-19T16:36:00Z"
     },
     "agent-headquarters-cloud-regression-tests": {
       "summary": "Approve test-only draft scope, subject to exact-head evidence; six TODOs are not passing tests and must be tracked separately.",
@@ -988,9 +1000,9 @@
       "review_link": "https://github.com/reeahna/agent-headquarters/pull/15#pullrequestreview-6424636334"
     },
     "agent-headquarters-cloud-office-ui": {
-      "summary": "Accept synthetic cloud UI scope only, reported tests; no native rebuild or stacked merge.",
-      "reason": "Accept synthetic cloud UI scope only, reported tests; no native rebuild or stacked merge.",
-      "reviewed_at": "2026-12-19T15:57:00Z",
+      "summary": "Recommend a clean main-based synthetic-only UI PR, excluding native PR7/8 stack, with dependency inventory and full combined tests; do not merge held native branches to obtain UI. Owner approve rebase/reimplementation scope, not deployment.",
+      "reason": "Recommend a clean main-based synthetic-only UI PR, excluding native PR7/8 stack, with dependency inventory and full combined tests; do not merge held native branches to obtain UI. Owner approve rebase/reimplementation scope, not deployment.",
+      "reviewed_at": "2026-12-19T16:36:00Z",
       "status": "reviewed_recommendation",
       "reviewed_commit_sha": "019dcd1bc2f62d8deced8612ec8e0dff16782aa1",
       "review_link": "https://github.com/reeahna/agent-headquarters/pull/16#pullrequestreview-6424673115"
@@ -1049,7 +1061,10 @@
       "reviewed_at": "2026-12-19T16:20:00Z",
       "status": "reviewed_recommendation",
       "reviewed_commit_sha": "878938ff6ed54ee5493b010b6dfcd737ef143cde",
-      "review_link": "https://github.com/reeahna/derivatives-research/pull/34#pullrequestreview-6424786226"
+      "review_link": "https://github.com/reeahna/derivatives-research/pull/34#pullrequestreview-6424786226",
+      "merge_commit_sha": "5c12c79555c4dbda660ebc46f4b53b04fe48aa51",
+      "merge_verified": true,
+      "merge_verified_at": "2026-12-19T16:36:00Z"
     },
     "trading-derivatives-intraday-options-strategy-search": {
       "summary": "Accept negative options development screen only; no executable returns, purchase or holdout.",
@@ -1057,7 +1072,10 @@
       "reviewed_at": "2026-12-19T16:20:00Z",
       "status": "reviewed_recommendation",
       "reviewed_commit_sha": "18a9365d33a9d3cf29bbc6b81ffcd317f4625dca",
-      "review_link": "https://github.com/reeahna/derivatives-research/pull/35#pullrequestreview-6424786441"
+      "review_link": "https://github.com/reeahna/derivatives-research/pull/35#pullrequestreview-6424786441",
+      "merge_commit_sha": "1a7a028eeafca19675b121b939b29849fea719fd",
+      "merge_verified": true,
+      "merge_verified_at": "2026-12-19T16:36:00Z"
     },
     "trading-derivatives-paper-readiness": {
       "summary": "Accept dormant architecture only; test UNKNOWN close duplication, sender restart and broker semantics before implementation clearance.",
@@ -1065,7 +1083,10 @@
       "reviewed_at": "2026-12-19T16:20:00Z",
       "status": "reviewed_recommendation",
       "reviewed_commit_sha": "a7495a14465612393343dc27899714ccd2f170fa",
-      "review_link": "https://github.com/reeahna/derivatives-research/pull/36#pullrequestreview-6424786718"
+      "review_link": "https://github.com/reeahna/derivatives-research/pull/36#pullrequestreview-6424786718",
+      "merge_commit_sha": "d86e626c0f56aa3aee779b43f06c6ea6549509a6",
+      "merge_verified": true,
+      "merge_verified_at": "2026-12-19T16:36:00Z"
     },
     "trading-derivatives-validation-risk-framework": {
       "summary": "Accept synthetic framework; verify calendar and broker cutoff before real validation.",
@@ -1073,7 +1094,10 @@
       "reviewed_at": "2026-12-19T16:20:00Z",
       "status": "reviewed_recommendation",
       "reviewed_commit_sha": "23d1bc8193ac7eeda657aa9a7fd4e27c69304ffc",
-      "review_link": "https://github.com/reeahna/derivatives-research/pull/37#pullrequestreview-6424786861"
+      "review_link": "https://github.com/reeahna/derivatives-research/pull/37#pullrequestreview-6424786861",
+      "merge_commit_sha": "ba4042f05fd61d00cc1673fff4a1cc4fa4320d60",
+      "merge_verified": true,
+      "merge_verified_at": "2026-12-19T16:36:00Z"
     },
     "trading-derivatives-options-data-minimum": {
       "summary": "Accept planning estimates only; no purchase.",
@@ -1081,7 +1105,10 @@
       "reviewed_at": "2026-12-19T16:20:00Z",
       "status": "reviewed_recommendation",
       "reviewed_commit_sha": "830c7f7227c81be5fb38760e015021e585e03bc3",
-      "review_link": "https://github.com/reeahna/derivatives-research/pull/38#pullrequestreview-6424786966"
+      "review_link": "https://github.com/reeahna/derivatives-research/pull/38#pullrequestreview-6424786966",
+      "merge_commit_sha": "4b8032d25c144ed70c67cbafb2e29e01e3aa169d",
+      "merge_verified": true,
+      "merge_verified_at": "2026-12-19T16:36:00Z"
     },
     "relay-pr-6-sync": {
       "summary": "Require consistent manifest snapshot, bounded loading, evidence authentication and durable retry; no migration.",
@@ -1105,7 +1132,10 @@
       "reviewed_at": "2026-12-19T16:27:00Z",
       "status": "reviewed_recommendation",
       "reviewed_commit_sha": "12f1d06e5549b78835b926b376f796a9a9770b44",
-      "review_link": "https://github.com/reeahna/agent-headquarters/pull/17#pullrequestreview-6424794190"
+      "review_link": "https://github.com/reeahna/agent-headquarters/pull/17#pullrequestreview-6424794190",
+      "merge_commit_sha": "e1027d512195b3e33e498745714a1f981d31e80a",
+      "merge_verified": true,
+      "merge_verified_at": "2026-12-19T16:36:00Z"
     },
     "agent-headquarters-fix-late-session-started": {
       "summary": "Order both starts and ends by lifecycle seq/collector epoch; test inverse and equal seq, restart replay, combined migration.",
