@@ -948,20 +948,20 @@
       "review_link": "https://github.com/reeahna/web_scraping_event_application/pull/191#pullrequestreview-6424616428"
     },
     "agent-headquarters-parallel-cloud-workstreams": {
-      "summary": "Accept cloud-only round 2 planning record; combined migration tests before merge.",
-      "reason": "Accept cloud-only round 2 planning record; combined migration tests before merge.",
-      "reviewed_at": "2026-12-19T16:20:00Z",
+      "summary": "Accept planning record; combined migration tests currently 152/154, both fixes and v3 tests must clear before merge.",
+      "reason": "Accept planning record; combined migration tests currently 152/154, both fixes and v3 tests must clear before merge.",
+      "reviewed_at": "2026-12-19T16:30:00Z",
       "status": "reviewed_recommendation",
-      "reviewed_commit_sha": "bf605f4c44da678eb34e6ea5cd96103b926a442b",
-      "review_link": "https://github.com/reeahna/agent-headquarters/pull/11#pullrequestreview-6424785555"
+      "reviewed_commit_sha": "af0009b2a9380112d69fb53f4f84dbdb3da449a1",
+      "review_link": "https://github.com/reeahna/agent-headquarters/pull/11#pullrequestreview-6424800364"
     },
     "agent-headquarters-integration-contracts": {
-      "summary": "Recompute per-reviewer state after dismissal and dedupe by actual review ID.",
-      "reason": "Recompute per-reviewer state after dismissal and dedupe by actual review ID.",
-      "reviewed_at": "2026-12-19T16:20:00Z",
+      "summary": "Preserve unresolved findings separately from dismissed GitHub reviews; conflicting decisive IDs must fail closed.",
+      "reason": "Preserve unresolved findings separately from dismissed GitHub reviews; conflicting decisive IDs must fail closed.",
+      "reviewed_at": "2026-12-19T16:30:00Z",
       "status": "reviewed_recommendation",
-      "reviewed_commit_sha": "2c4bfa0bf48576264ad3fc524ba4a16708e22201",
-      "review_link": "https://github.com/reeahna/agent-headquarters/pull/12#pullrequestreview-6424785783"
+      "reviewed_commit_sha": "87da1f7d2796664bac33c0a48aeddb70664c53e4",
+      "review_link": "https://github.com/reeahna/agent-headquarters/pull/12#pullrequestreview-6424800494"
     },
     "agent-headquarters-native-static-security-review": {
       "summary": "Accept docs-only report; native hold and pretrial blockers remain.",
