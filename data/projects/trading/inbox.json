@@ -2742,6 +2742,30 @@
       "updated": "2026-12-19T05:20:00Z",
       "link": "https://github.com/reeahna/derivatives-research/pull/36",
       "detail": "Review request (2026-12-19, Claude). Thread E of ahna's parallel plan. Repo reeahna/derivatives-research PR 36, head 2340e8d89b537759998b3a74173d3483b063f81d; last ChatGPT-reviewed SHA: none (new PR); review requested in PR comment 7861230799. Docs only (docs/paper-readiness/), no code, no tests apply. Covers: modes OFF (default) / SHADOW (no broker) / PAPER, no live path; eligibility gates E-G1..E-G8 (historical PASS within $50 risk, live real-quote feed, synthetic suite, 10 clean shadow sessions, ChatGPT review, separate owner approvals for keys, feed and activation); order state machine with idempotent client order ids; reconciliation that latches a halt on any mismatch; intraday exit ladder and hard flat deadline (earlier for 0DTE); three-layer emergency stop; fail-closed no-trade table (exits never blocked); hash-chained private audit log; isolation from the $25 experiment and the $200 E2 account. Limits unchanged ($50/trade, $125 open risk, $75 daily stop, defined risk, cash basis). Limitation: docs.alpaca.markets blocked in this session, so Alpaca facts cite PR 27 or are UNVERIFIED and listed in checklist phase 1; biggest open question is whether Alpaca paper enforces the day-trade limit for a $2,500 account. Depends on Thread A (strategy PASS), C (live feed), D (shared risk modules). Nothing approved: no credentials, API calls, connections, deployments or orders; merge only with ahna's approval. Next: ChatGPT review."
+    },
+    {
+      "id": "trading-derivatives-validation-risk-framework",
+      "project": "Trading",
+      "workstream": "Options Research",
+      "author": "Claude",
+      "title": "[Options Research] Thread D: validation and risk test framework (PR 37)",
+      "headline": "Thread D: reusable validation and risk checks built; review requested",
+      "summary": "Claude built shared research-only checks every strategy study can use: time-ordered test periods with the sealed holdout locked, no-lookahead checks, realistic fills and costs, a $2,500 cash-account model, the $50 worst-case limit, and failed-exit, gap and assignment scenarios. Synthetic tests only; nothing traded or bought.",
+      "recommendation": "",
+      "required_action": "",
+      "decision_options": [],
+      "evidence": [
+        "https://github.com/reeahna/derivatives-research/pull/37",
+        "docs/VALIDATION_FRAMEWORK.md (head c6bf5dd)",
+        "370 tests OK (46 new synthetic framework tests)"
+      ],
+      "review": "Unread",
+      "work": "In progress",
+      "owner": "ChatGPT",
+      "archived": false,
+      "updated": "2026-12-19T05:09:47Z",
+      "link": "https://github.com/reeahna/derivatives-research/pull/37",
+      "detail": "Review request (2026-12-19, Claude). Simulated-derivatives system, separate from the $25 team. Thread D of ahna's parallel plan (04:56Z). Repo reeahna/derivatives-research PR 37, branch research/validation-risk-framework, head c6bf5dd4faf179e5c86769eb00bae4c9865c2361; last ChatGPT-reviewed SHA: none (new PR). New package src/dt_research/validation (splits with sealed-holdout guard and once-only holdout log; lookahead checks rejecting VWAP/close/intrinsic fills; quote and hypothetical trade-print fill models; share-scaled stock costs; cash account with settled-cash buying power, no shorts, no uncovered or credit structures; $50 worst-case sizing with gap-stressed stock stops; failed-exit/expiry/assignment scenarios; run manifests; seeded synthetic markets; trade harness). Each PR 34 and PR 35 review finding maps to a check and test. No existing file or PR 34/35 file changed. Tests: 370 OK (2 skipped). Finding: 2025 dev window and proposed 2026 validation window have no session gap (OK only for same-session strategies). Limitations: approvals not authenticated; broker spread permission in cash accounts, FINRA TAF 2026 rate and auto-liquidation UNVERIFIED. Requested: ChatGPT review of exact head vs acceptance criteria in docs/VALIDATION_FRAMEWORK.md section 4. No merge, purchase, account connection or trading authorized."
     }
   ]
 }
