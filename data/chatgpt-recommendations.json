@@ -911,9 +911,9 @@
       "review_link": "https://github.com/reeahna/web_scraping_event_application/pull/186#pullrequestreview-6424985283"
     },
     "bulletin-pr-187": {
-      "summary": "Headroom checks fixed; reconcile branch, revise runbook for $0 backup/copy cleanup/compaction and tested restoration; no production mutation.",
-      "reason": "Headroom checks fixed; reconcile branch, revise runbook for $0 backup/copy cleanup/compaction and tested restoration; no production mutation.",
-      "reviewed_at": "2026-12-19T16:55:00Z",
+      "summary": "Final GitHub recheck: mergeable=true at same reviewed head; earlier mergeability warning superseded. Revise runbook for $0 backup/copy cleanup/compaction and tested restoration; no production mutation.",
+      "reason": "Final GitHub recheck: mergeable=true at same reviewed head; earlier mergeability warning superseded. Revise runbook for $0 backup/copy cleanup/compaction and tested restoration; no production mutation.",
+      "reviewed_at": "2026-12-19T16:58:00Z",
       "status": "reviewed_recommendation",
       "reviewed_commit_sha": "3a83734c67ec884f6b4ca72d9685d4b43164ea56",
       "review_link": "https://github.com/reeahna/web_scraping_event_application/pull/187#pullrequestreview-6424985556"
@@ -941,9 +941,9 @@
       "merge_verified_at": "2026-12-19T16:42:00Z"
     },
     "bulletin-pr-190": {
-      "summary": "Date shapes still hide distinct long courses; restrict to verified source/series pattern or explicit owner policy; resolve conflict and both-engine CI.",
-      "reason": "Date shapes still hide distinct long courses; restrict to verified source/series pattern or explicit owner policy; resolve conflict and both-engine CI.",
-      "reviewed_at": "2026-12-19T16:55:00Z",
+      "summary": "Final GitHub recheck: mergeable=true at same reviewed head; earlier mergeability warning superseded. Date shapes still hide distinct long courses; restrict to verified source/series pattern or explicit owner policy; verify both-engine CI.",
+      "reason": "Final GitHub recheck: mergeable=true at same reviewed head; earlier mergeability warning superseded. Date shapes still hide distinct long courses; restrict to verified source/series pattern or explicit owner policy; verify both-engine CI.",
+      "reviewed_at": "2026-12-19T16:58:00Z",
       "status": "reviewed_recommendation",
       "reviewed_commit_sha": "31012f335a205882971d03b5b276a19cf827a731",
       "review_link": "https://github.com/reeahna/web_scraping_event_application/pull/190#pullrequestreview-6424985749"
@@ -1034,33 +1034,33 @@
       "merge_verified_at": "2026-12-19T16:55:00Z"
     },
     "trading-pr-122": {
-      "summary": "Pause race addressed; map flock failure to fail-closed marker, resolve main conflict and verify integrated pin/tests.",
-      "reason": "Pause race addressed; map flock failure to fail-closed marker, resolve main conflict and verify integrated pin/tests.",
-      "reviewed_at": "2026-12-19T16:55:00Z",
+      "summary": "Final GitHub recheck: mergeable=true at same reviewed head; earlier mergeability warning superseded. Flock failure must fail closed; verify integrated owner_pause pin and tests.",
+      "reason": "Final GitHub recheck: mergeable=true at same reviewed head; earlier mergeability warning superseded. Flock failure must fail closed; verify integrated owner_pause pin and tests.",
+      "reviewed_at": "2026-12-19T16:58:00Z",
       "status": "reviewed_recommendation",
       "reviewed_commit_sha": "52e6c3f2712bd0444bd6d349185e75d6b735e88b",
       "review_link": "https://github.com/reeahna/ai-trading-team/pull/122#pullrequestreview-6424983725"
     },
     "trading-pr-123": {
-      "summary": "Resolve main conflict, integrate corrected #122/#125, signed resume test and truthful partial-effect reporting.",
-      "reason": "Resolve main conflict, integrate corrected #122/#125, signed resume test and truthful partial-effect reporting.",
-      "reviewed_at": "2026-12-19T16:55:00Z",
+      "summary": "Final GitHub recheck: mergeable=true at same reviewed head; earlier mergeability warning superseded. Integrate corrected #122/#125, signed resume test and truthful partial-effect reporting.",
+      "reason": "Final GitHub recheck: mergeable=true at same reviewed head; earlier mergeability warning superseded. Integrate corrected #122/#125, signed resume test and truthful partial-effect reporting.",
+      "reviewed_at": "2026-12-19T16:58:00Z",
       "status": "reviewed_recommendation",
       "reviewed_commit_sha": "c2ecfb07a90316d67557d910beaeb5d38a57199a",
       "review_link": "https://github.com/reeahna/ai-trading-team/pull/123#pullrequestreview-6424983889"
     },
     "trading-pr-124": {
-      "summary": "Resolve main conflict; integrate #122 and verify owner_pause mutation/full tests; no pin/deploy.",
-      "reason": "Resolve main conflict; integrate #122 and verify owner_pause mutation/full tests; no pin/deploy.",
-      "reviewed_at": "2026-12-19T16:55:00Z",
+      "summary": "Final GitHub recheck: mergeable=true at same reviewed head; earlier mergeability warning superseded. Verify integrated #122 owner_pause mutation and full suite; no pin/deploy.",
+      "reason": "Final GitHub recheck: mergeable=true at same reviewed head; earlier mergeability warning superseded. Verify integrated #122 owner_pause mutation and full suite; no pin/deploy.",
+      "reviewed_at": "2026-12-19T16:58:00Z",
       "status": "reviewed_recommendation",
       "reviewed_commit_sha": "1165619e8067c59adb1a5319bb1082eeb1927eb0",
       "review_link": "https://github.com/reeahna/ai-trading-team/pull/124#pullrequestreview-6424984055"
     },
     "trading-pr-125": {
-      "summary": "Malformed symbol and shadow SQLite error findings remain; fixture calls clear without required pause_id. Test signed resume and full integration.",
-      "reason": "Malformed symbol and shadow SQLite error findings remain; fixture calls clear without required pause_id. Test signed resume and full integration.",
-      "reviewed_at": "2026-12-19T16:55:00Z",
+      "summary": "Final GitHub recheck: mergeable=true at same reviewed head; earlier mergeability warning superseded. Malformed symbol and shadow SQLite errors remain; fix clear() missing pause_id and test signed resume in full integration.",
+      "reason": "Final GitHub recheck: mergeable=true at same reviewed head; earlier mergeability warning superseded. Malformed symbol and shadow SQLite errors remain; fix clear() missing pause_id and test signed resume in full integration.",
+      "reviewed_at": "2026-12-19T16:58:00Z",
       "status": "reviewed_recommendation",
       "reviewed_commit_sha": "2d9d73169c80fdfda873da0ccd8ec0cb30e02b78",
       "review_link": "https://github.com/reeahna/ai-trading-team/pull/125#pullrequestreview-6424984244"

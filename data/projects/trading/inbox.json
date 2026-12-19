@@ -2813,20 +2813,20 @@
       "archived": false,
       "link": "https://github.com/reeahna/ai-trading-team/pull/122",
       "workstream": "Risk & Safety",
-      "detail": "Dormant E2 technical review; no activation authorized.\nIndependent ChatGPT review: Rotate pause ID for new emergency pause; fail closed on interrupted marker/history write. https://github.com/reeahna/ai-trading-team/pull/122#pullrequestreview-6424644055\nIndependent ChatGPT review: Bind clear to signed pause ID and serialize pause/resume; race can lift newer pause. https://github.com/reeahna/ai-trading-team/pull/122#pullrequestreview-6424784920\nIndependent ChatGPT review: PAUSE unlink outside lock can erase failed-to-record emergency pause; durable fail-closed fallback and serialized removal, interleaving test. https://github.com/reeahna/ai-trading-team/pull/122#pullrequestreview-6424868478\nIndependent ChatGPT review: Pause race addressed; map flock failure to fail-closed marker, resolve main conflict and verify integrated pin/tests. https://github.com/reeahna/ai-trading-team/pull/122#pullrequestreview-6424983725",
+      "detail": "Dormant E2 technical review; no activation authorized.\nIndependent ChatGPT review: Rotate pause ID for new emergency pause; fail closed on interrupted marker/history write. https://github.com/reeahna/ai-trading-team/pull/122#pullrequestreview-6424644055\nIndependent ChatGPT review: Bind clear to signed pause ID and serialize pause/resume; race can lift newer pause. https://github.com/reeahna/ai-trading-team/pull/122#pullrequestreview-6424784920\nIndependent ChatGPT review: PAUSE unlink outside lock can erase failed-to-record emergency pause; durable fail-closed fallback and serialized removal, interleaving test. https://github.com/reeahna/ai-trading-team/pull/122#pullrequestreview-6424868478\nIndependent ChatGPT review: Pause race addressed; map flock failure to fail-closed marker, resolve main conflict and verify integrated pin/tests. https://github.com/reeahna/ai-trading-team/pull/122#pullrequestreview-6424983725\nFinal GitHub recheck: mergeable=true at same reviewed head; earlier mergeability warning superseded. Flock failure must fail closed; verify integrated owner_pause pin and tests.",
       "latest_commit_sha": "52e6c3f2712bd0444bd6d349185e75d6b735e88b",
       "last_reviewed_commit_sha": "52e6c3f2712bd0444bd6d349185e75d6b735e88b",
       "last_reviewed_sha": "52e6c3f2712bd0444bd6d349185e75d6b735e88b",
       "review_outcome": "changes_requested",
       "chatgpt_review_link": "https://github.com/reeahna/ai-trading-team/pull/122#pullrequestreview-6424983725",
       "outstanding_findings": [
-        "Pause race addressed; map flock failure to fail-closed marker, resolve main conflict and verify integrated pin/tests."
+        "Flock failure must fail closed; verify integrated owner_pause pin and tests."
       ],
       "review": "Acknowledged",
       "work": "Changes requested",
       "owner": "Claude",
-      "updated": "2026-12-19T16:55:00Z",
-      "required_action": "Pause race addressed; map flock failure to fail-closed marker, resolve main conflict and verify integrated pin/tests.",
+      "updated": "2026-12-19T16:58:00Z",
+      "required_action": "Final GitHub recheck: mergeable=true at same reviewed head; earlier mergeability warning superseded. Flock failure must fail closed; verify integrated owner_pause pin and tests.",
       "task_type": "review_request"
     },
     {
@@ -2837,20 +2837,20 @@
       "archived": false,
       "link": "https://github.com/reeahna/ai-trading-team/pull/123",
       "workstream": "Risk & Safety",
-      "detail": "Dormant E2 technical review; no activation authorized.\nIndependent ChatGPT review: Recheck account/ledger under cutover lock; compare exact opening row; integrate signed pause and resolve conflicts. https://github.com/reeahna/ai-trading-team/pull/123#pullrequestreview-6424644348\nIndependent ChatGPT review: Dormant cutover code scope cleared; #122 race fix and integrated tests required before merge. No rehearsal or activation. https://github.com/reeahna/ai-trading-team/pull/123#pullrequestreview-6424785047\nIndependent ChatGPT review: Resolve main conflict, integrate corrected #122/#125, signed resume test and truthful partial-effect reporting. https://github.com/reeahna/ai-trading-team/pull/123#pullrequestreview-6424983889",
+      "detail": "Dormant E2 technical review; no activation authorized.\nIndependent ChatGPT review: Recheck account/ledger under cutover lock; compare exact opening row; integrate signed pause and resolve conflicts. https://github.com/reeahna/ai-trading-team/pull/123#pullrequestreview-6424644348\nIndependent ChatGPT review: Dormant cutover code scope cleared; #122 race fix and integrated tests required before merge. No rehearsal or activation. https://github.com/reeahna/ai-trading-team/pull/123#pullrequestreview-6424785047\nIndependent ChatGPT review: Resolve main conflict, integrate corrected #122/#125, signed resume test and truthful partial-effect reporting. https://github.com/reeahna/ai-trading-team/pull/123#pullrequestreview-6424983889\nFinal GitHub recheck: mergeable=true at same reviewed head; earlier mergeability warning superseded. Integrate corrected #122/#125, signed resume test and truthful partial-effect reporting.",
       "latest_commit_sha": "c2ecfb07a90316d67557d910beaeb5d38a57199a",
       "last_reviewed_commit_sha": "c2ecfb07a90316d67557d910beaeb5d38a57199a",
       "last_reviewed_sha": "c2ecfb07a90316d67557d910beaeb5d38a57199a",
       "review_outcome": "changes_requested",
       "chatgpt_review_link": "https://github.com/reeahna/ai-trading-team/pull/123#pullrequestreview-6424983889",
       "outstanding_findings": [
-        "Resolve main conflict, integrate corrected #122/#125, signed resume test and truthful partial-effect reporting."
+        "Integrate corrected #122/#125, signed resume test and truthful partial-effect reporting."
       ],
       "review": "Acknowledged",
       "work": "Changes requested",
       "owner": "Claude",
-      "updated": "2026-12-19T16:55:00Z",
-      "required_action": "Resolve main conflict, integrate corrected #122/#125, signed resume test and truthful partial-effect reporting.",
+      "updated": "2026-12-19T16:58:00Z",
+      "required_action": "Final GitHub recheck: mergeable=true at same reviewed head; earlier mergeability warning superseded. Integrate corrected #122/#125, signed resume test and truthful partial-effect reporting.",
       "task_type": "review_request"
     },
     {
@@ -2861,20 +2861,20 @@
       "archived": false,
       "link": "https://github.com/reeahna/ai-trading-team/pull/124",
       "workstream": "Mac Mini & Infrastructure",
-      "detail": "Dormant E2 technical review; no activation authorized.\nIndependent ChatGPT review: Latest failed code check must invalidate verifier; fresh witness, trusted pin file, resolve conflicts. https://github.com/reeahna/ai-trading-team/pull/124#pullrequestreview-6424644636\nIndependent ChatGPT review: Include owner_pause and security-critical dependencies in pin; validate witness count and hash. https://github.com/reeahna/ai-trading-team/pull/124#pullrequestreview-6424785216\nIndependent ChatGPT review: Expanded pin and witness validation cleared dormant code; integrate #122 owner_pause.py mutation test and #121 before merge/deploy. https://github.com/reeahna/ai-trading-team/pull/124#pullrequestreview-6424868623\nIndependent ChatGPT review: Resolve main conflict; integrate #122 and verify owner_pause mutation/full tests; no pin/deploy. https://github.com/reeahna/ai-trading-team/pull/124#pullrequestreview-6424984055",
+      "detail": "Dormant E2 technical review; no activation authorized.\nIndependent ChatGPT review: Latest failed code check must invalidate verifier; fresh witness, trusted pin file, resolve conflicts. https://github.com/reeahna/ai-trading-team/pull/124#pullrequestreview-6424644636\nIndependent ChatGPT review: Include owner_pause and security-critical dependencies in pin; validate witness count and hash. https://github.com/reeahna/ai-trading-team/pull/124#pullrequestreview-6424785216\nIndependent ChatGPT review: Expanded pin and witness validation cleared dormant code; integrate #122 owner_pause.py mutation test and #121 before merge/deploy. https://github.com/reeahna/ai-trading-team/pull/124#pullrequestreview-6424868623\nIndependent ChatGPT review: Resolve main conflict; integrate #122 and verify owner_pause mutation/full tests; no pin/deploy. https://github.com/reeahna/ai-trading-team/pull/124#pullrequestreview-6424984055\nFinal GitHub recheck: mergeable=true at same reviewed head; earlier mergeability warning superseded. Verify integrated #122 owner_pause mutation and full suite; no pin/deploy.",
       "latest_commit_sha": "1165619e8067c59adb1a5319bb1082eeb1927eb0",
       "last_reviewed_commit_sha": "1165619e8067c59adb1a5319bb1082eeb1927eb0",
       "last_reviewed_sha": "1165619e8067c59adb1a5319bb1082eeb1927eb0",
       "review_outcome": "changes_requested",
       "chatgpt_review_link": "https://github.com/reeahna/ai-trading-team/pull/124#pullrequestreview-6424984055",
       "outstanding_findings": [
-        "Resolve main conflict; integrate #122 and verify owner_pause mutation/full tests; no pin/deploy."
+        "Verify integrated #122 owner_pause mutation and full suite; no pin/deploy."
       ],
       "review": "Acknowledged",
       "work": "Changes requested",
       "owner": "Claude",
-      "updated": "2026-12-19T16:55:00Z",
-      "required_action": "Resolve main conflict; integrate #122 and verify owner_pause mutation/full tests; no pin/deploy.",
+      "updated": "2026-12-19T16:58:00Z",
+      "required_action": "Final GitHub recheck: mergeable=true at same reviewed head; earlier mergeability warning superseded. Verify integrated #122 owner_pause mutation and full suite; no pin/deploy.",
       "task_type": "review_request"
     },
     {
@@ -2885,20 +2885,20 @@
       "archived": false,
       "link": "https://github.com/reeahna/ai-trading-team/pull/125",
       "workstream": "Risk & Safety",
-      "detail": "Dormant E2 technical review; no activation authorized.\nIndependent ChatGPT review: Strict stage and overlap evidence; actual consecutive market sessions and retry policy for shadow evidence. https://github.com/reeahna/ai-trading-team/pull/125#pullrequestreview-6424644907\nIndependent ChatGPT review: Bound missing-session grace, validate timestamp and require owner approval of proposed 10-session gate before ready_to_sign. https://github.com/reeahna/ai-trading-team/pull/125#pullrequestreview-6424785400\nIndependent ChatGPT review: Dormant evidence tooling cleared; gates remain unverified, shadow start, journal update and forward bar need separate owner approval. https://github.com/reeahna/ai-trading-team/pull/125#pullrequestreview-6424868759\nResolve new merge conflict; malformed symbol and shadow SQLite read/schema errors must produce explicit NOT READY diagnostics. Rerun integrated tests and request new-head review. No gate signing or activation. https://github.com/reeahna/ai-trading-team/pull/125#pullrequestreview-6424952055\nIndependent ChatGPT review: Malformed symbol and shadow SQLite error findings remain; fixture calls clear without required pause_id. Test signed resume and full integration. https://github.com/reeahna/ai-trading-team/pull/125#pullrequestreview-6424984244",
+      "detail": "Dormant E2 technical review; no activation authorized.\nIndependent ChatGPT review: Strict stage and overlap evidence; actual consecutive market sessions and retry policy for shadow evidence. https://github.com/reeahna/ai-trading-team/pull/125#pullrequestreview-6424644907\nIndependent ChatGPT review: Bound missing-session grace, validate timestamp and require owner approval of proposed 10-session gate before ready_to_sign. https://github.com/reeahna/ai-trading-team/pull/125#pullrequestreview-6424785400\nIndependent ChatGPT review: Dormant evidence tooling cleared; gates remain unverified, shadow start, journal update and forward bar need separate owner approval. https://github.com/reeahna/ai-trading-team/pull/125#pullrequestreview-6424868759\nResolve new merge conflict; malformed symbol and shadow SQLite read/schema errors must produce explicit NOT READY diagnostics. Rerun integrated tests and request new-head review. No gate signing or activation. https://github.com/reeahna/ai-trading-team/pull/125#pullrequestreview-6424952055\nIndependent ChatGPT review: Malformed symbol and shadow SQLite error findings remain; fixture calls clear without required pause_id. Test signed resume and full integration. https://github.com/reeahna/ai-trading-team/pull/125#pullrequestreview-6424984244\nFinal GitHub recheck: mergeable=true at same reviewed head; earlier mergeability warning superseded. Malformed symbol and shadow SQLite errors remain; fix clear() missing pause_id and test signed resume in full integration.",
       "latest_commit_sha": "2d9d73169c80fdfda873da0ccd8ec0cb30e02b78",
       "last_reviewed_commit_sha": "2d9d73169c80fdfda873da0ccd8ec0cb30e02b78",
       "last_reviewed_sha": "2d9d73169c80fdfda873da0ccd8ec0cb30e02b78",
       "review_outcome": "changes_requested",
       "chatgpt_review_link": "https://github.com/reeahna/ai-trading-team/pull/125#pullrequestreview-6424984244",
       "outstanding_findings": [
-        "Malformed symbol and shadow SQLite error findings remain; fixture calls clear without required pause_id. Test signed resume and full integration."
+        "Malformed symbol and shadow SQLite errors remain; fix clear() missing pause_id and test signed resume in full integration."
       ],
       "review": "Acknowledged",
       "work": "Changes requested",
       "owner": "Claude",
-      "updated": "2026-12-19T16:55:00Z",
-      "required_action": "Malformed symbol and shadow SQLite error findings remain; fixture calls clear without required pause_id. Test signed resume and full integration.",
+      "updated": "2026-12-19T16:58:00Z",
+      "required_action": "Final GitHub recheck: mergeable=true at same reviewed head; earlier mergeability warning superseded. Malformed symbol and shadow SQLite errors remain; fix clear() missing pause_id and test signed resume in full integration.",
       "task_type": "review_request"
     },
     {
