@@ -916,20 +916,20 @@
       "review_link": "https://github.com/reeahna/web_scraping_event_application/pull/187#pullrequestreview-6424615512"
     },
     "bulletin-pr-188": {
-      "summary": "Approve docs-only staged plan; no onboarding until recovery, actual filesystem headroom and individual owner approval.",
-      "reason": "Approve docs-only staged plan; no onboarding until recovery, actual filesystem headroom and individual owner approval.",
-      "reviewed_at": "2026-12-19T15:45:00Z",
+      "summary": "Accept docs-only expansion plan; no onboarding or cleanup approval.",
+      "reason": "Accept docs-only expansion plan; no onboarding or cleanup approval.",
+      "reviewed_at": "2026-12-19T15:57:00Z",
       "status": "reviewed_recommendation",
-      "reviewed_commit_sha": "c2b4168915a8ef1dee597157615f2615537069e2",
-      "review_link": "https://github.com/reeahna/web_scraping_event_application/pull/188#pullrequestreview-6424615754"
+      "reviewed_commit_sha": "33e386427c38fe6baf56d0ffd8c29631d533b6d6",
+      "review_link": "https://github.com/reeahna/web_scraping_event_application/pull/188#pullrequestreview-6424673281"
     },
     "bulletin-pr-189": {
-      "summary": "Validate map response and test success/failure/empty; verify past-end link preserves filters and returns to page one.",
-      "reason": "Validate map response and test success/failure/empty; verify past-end link preserves filters and returns to page one.",
-      "reviewed_at": "2026-12-19T15:45:00Z",
+      "summary": "Prior findings addressed; exact-head browser CI and production recovery gate still required.",
+      "reason": "Prior findings addressed; exact-head browser CI and production recovery gate still required.",
+      "reviewed_at": "2026-12-19T15:57:00Z",
       "status": "reviewed_recommendation",
-      "reviewed_commit_sha": "a023910d4533928a213b9c8cebe11db90ff3df54",
-      "review_link": "https://github.com/reeahna/web_scraping_event_application/pull/189#pullrequestreview-6424615919"
+      "reviewed_commit_sha": "58c03b42e2e52f7bbbb906705832e5536991007e",
+      "review_link": "https://github.com/reeahna/web_scraping_event_application/pull/189#pullrequestreview-6424673424"
     },
     "bulletin-pr-190": {
       "summary": "Require stronger duplicate identity; test overlapping distinct sessions, missing venue and nontransitive overlaps.",
@@ -948,36 +948,36 @@
       "review_link": "https://github.com/reeahna/web_scraping_event_application/pull/191#pullrequestreview-6424616428"
     },
     "agent-headquarters-parallel-cloud-workstreams": {
-      "summary": "Separate static report from native stack; distinguish TODOs and track fixes/dependency decision.",
-      "reason": "Separate static report from native stack; distinguish TODOs and track fixes/dependency decision.",
-      "reviewed_at": "2026-12-19T15:48:00Z",
+      "summary": "Accept planning doc only; refresh head table before live readiness use.",
+      "reason": "Accept planning doc only; refresh head table before live readiness use.",
+      "reviewed_at": "2026-12-19T15:57:00Z",
       "status": "reviewed_recommendation",
-      "reviewed_commit_sha": "0ad7ab9340c6c3cd9947a8e1a5852305db022fe7",
-      "review_link": "https://github.com/reeahna/agent-headquarters/pull/11#pullrequestreview-6424635530"
+      "reviewed_commit_sha": "fc7d549d7437b28cced15e38abe9b458598c2e2c",
+      "review_link": "https://github.com/reeahna/agent-headquarters/pull/11#pullrequestreview-6424672509"
     },
     "agent-headquarters-integration-contracts": {
-      "summary": "Fix actor attribution, exact SHA/trusted review gates, closed-state preservation and Relay status mapping.",
-      "reason": "Fix actor attribution, exact SHA/trusted review gates, closed-state preservation and Relay status mapping.",
-      "reviewed_at": "2026-12-19T15:48:00Z",
+      "summary": "Actual review dismissal webhook ignored; bind dismissal to review ID and recompute state.",
+      "reason": "Actual review dismissal webhook ignored; bind dismissal to review ID and recompute state.",
+      "reviewed_at": "2026-12-19T15:57:00Z",
       "status": "reviewed_recommendation",
-      "reviewed_commit_sha": "c6f05b6ca31a68a5a472daef55b40bbfe5f5d00e",
-      "review_link": "https://github.com/reeahna/agent-headquarters/pull/12#pullrequestreview-6424635779"
+      "reviewed_commit_sha": "7ff0fc9b6f691526f3ff9e5d14f53f2b8ed27062",
+      "review_link": "https://github.com/reeahna/agent-headquarters/pull/12#pullrequestreview-6424672655"
     },
     "agent-headquarters-native-static-security-review": {
-      "summary": "Elevated build/command handling and shipped test hooks are pretrial blockers; isolate docs; hold unchanged.",
-      "reason": "Elevated build/command handling and shipped test hooks are pretrial blockers; isolate docs; hold unchanged.",
-      "reviewed_at": "2026-12-19T15:48:00Z",
+      "summary": "Accept docs-only report; native hold and pretrial blockers remain.",
+      "reason": "Accept docs-only report; native hold and pretrial blockers remain.",
+      "reviewed_at": "2026-12-19T15:57:00Z",
       "status": "reviewed_recommendation",
-      "reviewed_commit_sha": "8c6b5fb06c5b860e71c802c2b24a93b7e17ff53e",
-      "review_link": "https://github.com/reeahna/agent-headquarters/pull/13#pullrequestreview-6424635929"
+      "reviewed_commit_sha": "082fd3fd04e0c48ef4f6879af8383830e1472162",
+      "review_link": "https://github.com/reeahna/agent-headquarters/pull/13#pullrequestreview-6424672831"
     },
     "agent-headquarters-coordination-model": {
-      "summary": "Reject conflicting event IDs, malformed event types and prior-holder self-review; define denial resubmission.",
-      "reason": "Reject conflicting event IDs, malformed event types and prior-holder self-review; define denial resubmission.",
-      "reviewed_at": "2026-12-19T15:48:00Z",
+      "summary": "Fingerprint map fails own-property tracking for __proto__ event ID; use safe map or reject reserved IDs.",
+      "reason": "Fingerprint map fails own-property tracking for __proto__ event ID; use safe map or reject reserved IDs.",
+      "reviewed_at": "2026-12-19T15:57:00Z",
       "status": "reviewed_recommendation",
-      "reviewed_commit_sha": "d41ccc84024be51add8f9315d4434a1df5605780",
-      "review_link": "https://github.com/reeahna/agent-headquarters/pull/14#pullrequestreview-6424636141"
+      "reviewed_commit_sha": "fe4df5312aaba5e1f66776c042f78b71313ec7d7",
+      "review_link": "https://github.com/reeahna/agent-headquarters/pull/14#pullrequestreview-6424672998"
     },
     "agent-headquarters-cloud-regression-tests": {
       "summary": "Approve test-only draft scope, subject to exact-head evidence; six TODOs are not passing tests and must be tracked separately.",
@@ -988,12 +988,12 @@
       "review_link": "https://github.com/reeahna/agent-headquarters/pull/15#pullrequestreview-6424636334"
     },
     "agent-headquarters-cloud-office-ui": {
-      "summary": "Validate nested sessionStorage memory, reject corrupt values and disclose truncated changes. No native rebuild.",
-      "reason": "Validate nested sessionStorage memory, reject corrupt values and disclose truncated changes. No native rebuild.",
-      "reviewed_at": "2026-12-19T15:48:00Z",
+      "summary": "Accept synthetic cloud UI scope only, reported tests; no native rebuild or stacked merge.",
+      "reason": "Accept synthetic cloud UI scope only, reported tests; no native rebuild or stacked merge.",
+      "reviewed_at": "2026-12-19T15:57:00Z",
       "status": "reviewed_recommendation",
-      "reviewed_commit_sha": "7a48e9d48027a7a4874b1f5add0b2bda7ddb971d",
-      "review_link": "https://github.com/reeahna/agent-headquarters/pull/16#pullrequestreview-6424636511"
+      "reviewed_commit_sha": "019dcd1bc2f62d8deced8612ec8e0dff16782aa1",
+      "review_link": "https://github.com/reeahna/agent-headquarters/pull/16#pullrequestreview-6424673115"
     },
     "trading-monitor-plans-unreadable-2026-12-18": {
       "summary": "Reject future/conflicting plan timestamps; crash-safe recovery queue and expiry visibility.",
