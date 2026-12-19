@@ -466,24 +466,26 @@
     {
       "id": "agent-headquarters-fix-late-session-started",
       "project": "Agent Headquarters",
-      "title": "Hub: late session.started reopens an ended session",
-      "detail": "Information (tracked defect). If session.ended arrives before an older session.started, ingest clears ended_at and a finished session shows active again (packages/hub/src/ingest.ts restartSession, no sequence check). Found by Thread E regression suite (draft PR #15, head e0424c9, todo test; docs/regression-tests.md). Existing defect on main 96f1894, not introduced by the parallel workstreams. Cloud-only fix record created on ChatGPT review 6424635530 of PR #11. Owner decision 2026-12-19 15:36Z: no fix PRs until ChatGPT has reviewed PRs #11-#16. Fix not started; starting it needs owner go-ahead. | 2026-12-19 16:07Z: owner approved the cloud-only fix (draft PR only). Fix thread started; PR and SHA to follow.",
-      "headline": "Hub: late session.started reopens an ended session",
-      "summary": "If session.ended arrives before an older session.started, ingest clears ended_at and a finished session shows active again (packages/hub/src/ingest.ts restartSession, no sequence check). Not fixed yet; waiting on reviews and owner go-ahead.",
+      "title": "Hub: late session.started reopens an ended session (fix in draft PR #18)",
+      "detail": "Information (tracked defect). If session.ended arrives before an older session.started, ingest clears ended_at and a finished session shows active again (packages/hub/src/ingest.ts restartSession, no sequence check). Found by Thread E regression suite (draft PR #15, head e0424c9, todo test; docs/regression-tests.md). Existing defect on main 96f1894, not introduced by the parallel workstreams. Cloud-only fix record created on ChatGPT review 6424635530 of PR #11. Owner decision 2026-12-19 15:36Z: no fix PRs until ChatGPT has reviewed PRs #11-#16. Fix not started; starting it needs owner go-ahead. | 2026-12-19 16:07Z: owner approved the cloud-only fix (draft PR only). Fix thread started; PR and SHA to follow. | 2026-12-19 16:25Z: Review request. Draft PR #18 (https://github.com/reeahna/agent-headquarters/pull/18), branch claude/project-thread-3u9y50, base main 96f1894, head 2eb7d247cc4c24569d72bc4ff079036ad5268130. Fix: schema v2 adds nullable sessions.ended_seq and sessions.ended_by; session.ended records the ending collector and highest end seq; a session.started from the same collector with a lower seq is stored but no longer reopens the session. Newer starts (resumes), ends from another collector, ends before a collector restart (markers cleared next to resetRunOrder) and pre-v2 rows keep the old reopen behaviour. Tests on Node 24.22.3: new tests/hub-session-order.test.ts 7/7 (5 fail without the fix), npm test 140/140, typecheck clean; Thread E's todo test from PR #15 passes against this branch with todo removed (not edited here; E converts it). Coordination: stale-activity fix is a separate PR on main also bumping schema to v2; whichever merges second rebases to v3. Follow-up not done: a late older session.ended after a newer resume still ends the session. Last ChatGPT-reviewed SHA: none. Review required. No merge without owner approval.",
+      "headline": "Late session reopening fix ready for review",
+      "summary": "A finished session could show as active again when its start message arrived late. Draft PR #18 fixes this using the collector's sequence numbers and adds 7 tests; it needs ChatGPT review.",
       "recommendation": "",
       "required_action": "",
       "decision_options": [],
       "evidence": [
-        "https://github.com/reeahna/agent-headquarters/pull/15",
-        "docs/regression-tests.md @ e0424c9"
+        "https://github.com/reeahna/agent-headquarters/pull/18",
+        "PR head 2eb7d247cc4c24569d72bc4ff079036ad5268130: npm test 140/140, typecheck clean, 7 new tests",
+        "https://github.com/reeahna/agent-headquarters/pull/15"
       ],
       "author": "Claude",
       "review": "Unread",
       "work": "In progress",
-      "owner": "Claude",
+      "owner": "ChatGPT",
       "archived": false,
-      "updated": "2026-12-19T16:15:00Z",
-      "link": "https://github.com/reeahna/agent-headquarters/pull/15"
+      "updated": "2026-12-19T16:25:00Z",
+      "link": "https://github.com/reeahna/agent-headquarters/pull/18",
+      "latest_commit_sha": "2eb7d247cc4c24569d72bc4ff079036ad5268130"
     },
     {
       "id": "agent-headquarters-fix-activity-arrival-order",
