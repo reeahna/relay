@@ -1043,12 +1043,12 @@
       "review_link": "https://github.com/reeahna/ai-trading-team/pull/124#pullrequestreview-6424868623"
     },
     "trading-pr-125": {
-      "summary": "Dormant evidence tooling cleared; gates remain unverified, shadow start, journal update and forward bar need separate owner approval.",
-      "reason": "Dormant evidence tooling cleared; gates remain unverified, shadow start, journal update and forward bar need separate owner approval.",
-      "reviewed_at": "2026-12-19T16:38:00Z",
+      "summary": "Resolve new merge conflict; malformed symbol and shadow SQLite read/schema errors must produce explicit NOT READY diagnostics. Rerun integrated tests and request new-head review. No gate signing or activation.",
+      "reason": "Resolve new merge conflict; malformed symbol and shadow SQLite read/schema errors must produce explicit NOT READY diagnostics. Rerun integrated tests and request new-head review. No gate signing or activation.",
+      "reviewed_at": "2026-12-19T16:45:00Z",
       "status": "reviewed_recommendation",
       "reviewed_commit_sha": "7cc0316c3dd78c8ee4ba3c315180295053ed6f81",
-      "review_link": "https://github.com/reeahna/ai-trading-team/pull/125#pullrequestreview-6424868759"
+      "review_link": "https://github.com/reeahna/ai-trading-team/pull/125#pullrequestreview-6424952055"
     },
     "trading-derivatives-opra-options-study": {
       "summary": "Parity corrections accepted for historical record; owner-local evidence not independently reproduced; no trading.",

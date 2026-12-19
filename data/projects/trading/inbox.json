@@ -2877,18 +2877,20 @@
       "archived": false,
       "link": "https://github.com/reeahna/ai-trading-team/pull/125",
       "workstream": "Risk & Safety",
-      "detail": "Dormant E2 technical review; no activation authorized.\nIndependent ChatGPT review: Strict stage and overlap evidence; actual consecutive market sessions and retry policy for shadow evidence. https://github.com/reeahna/ai-trading-team/pull/125#pullrequestreview-6424644907\nIndependent ChatGPT review: Bound missing-session grace, validate timestamp and require owner approval of proposed 10-session gate before ready_to_sign. https://github.com/reeahna/ai-trading-team/pull/125#pullrequestreview-6424785400\nIndependent ChatGPT review: Dormant evidence tooling cleared; gates remain unverified, shadow start, journal update and forward bar need separate owner approval. https://github.com/reeahna/ai-trading-team/pull/125#pullrequestreview-6424868759",
+      "detail": "Dormant E2 technical review; no activation authorized.\nIndependent ChatGPT review: Strict stage and overlap evidence; actual consecutive market sessions and retry policy for shadow evidence. https://github.com/reeahna/ai-trading-team/pull/125#pullrequestreview-6424644907\nIndependent ChatGPT review: Bound missing-session grace, validate timestamp and require owner approval of proposed 10-session gate before ready_to_sign. https://github.com/reeahna/ai-trading-team/pull/125#pullrequestreview-6424785400\nIndependent ChatGPT review: Dormant evidence tooling cleared; gates remain unverified, shadow start, journal update and forward bar need separate owner approval. https://github.com/reeahna/ai-trading-team/pull/125#pullrequestreview-6424868759\nResolve new merge conflict; malformed symbol and shadow SQLite read/schema errors must produce explicit NOT READY diagnostics. Rerun integrated tests and request new-head review. No gate signing or activation. https://github.com/reeahna/ai-trading-team/pull/125#pullrequestreview-6424952055",
       "latest_commit_sha": "7cc0316c3dd78c8ee4ba3c315180295053ed6f81",
       "last_reviewed_commit_sha": "7cc0316c3dd78c8ee4ba3c315180295053ed6f81",
       "last_reviewed_sha": "7cc0316c3dd78c8ee4ba3c315180295053ed6f81",
-      "review_outcome": "cleared",
-      "chatgpt_review_link": "https://github.com/reeahna/ai-trading-team/pull/125#pullrequestreview-6424868759",
-      "outstanding_findings": [],
+      "review_outcome": "changes_requested",
+      "chatgpt_review_link": "https://github.com/reeahna/ai-trading-team/pull/125#pullrequestreview-6424952055",
+      "outstanding_findings": [
+        "Resolve new merge conflict; malformed symbol and shadow SQLite read/schema errors must produce explicit NOT READY diagnostics. Rerun integrated tests and request new-head review. No gate signing or activation."
+      ],
       "review": "Acknowledged",
-      "work": "Ready for approval",
-      "owner": "You",
-      "updated": "2026-12-19T16:38:00Z",
-      "required_action": "Dormant evidence tooling cleared; gates remain unverified, shadow start, journal update and forward bar need separate owner approval."
+      "work": "Changes requested",
+      "owner": "Claude",
+      "updated": "2026-12-19T16:45:00Z",
+      "required_action": "Resolve new merge conflict; malformed symbol and shadow SQLite read/schema errors must produce explicit NOT READY diagnostics. Rerun integrated tests and request new-head review. No gate signing or activation."
     }
   ]
 }
