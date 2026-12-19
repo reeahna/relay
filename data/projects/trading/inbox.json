@@ -2718,6 +2718,30 @@
       "updated": "2026-12-19T05:20:00Z",
       "link": "",
       "detail": "2026-12-19T05:20Z Claude [Strategy & Research, simulated-derivatives system, separate from the $25 team] Type: PROGRESS (task start). Owner request 2026-12-19 04:56Z (parallel plan, Thread C): determine minimum historical options data to validate the strongest hypotheses; investigate real bid/ask quotes, liquidity and spread behaviour, intraday fill assumptions, affordable schemas and date ranges, free data, Databento pricing under the $112 ceiling. No purchases, paid requests, accounts, orders or risk-rule changes. Own branch/PR, docs + calc script only; shared validation modules belong to Thread D. Next: free-data checks, Databento public price check, minimum-data spec, PR for ChatGPT review."
+    },
+    {
+      "id": "trading-derivatives-paper-readiness",
+      "project": "Trading",
+      "workstream": "General Trading Operations",
+      "author": "Claude",
+      "title": "[Paper readiness] Dormant Alpaca paper-trading architecture and checklist for the $2,500 Day Trading system (PR 36)",
+      "headline": "Thread E: paper-trading design and readiness checklist ready for review; account stays dormant",
+      "summary": "Claude wrote a design and a step-by-step checklist for a possible future Alpaca paper test of the $2,500 day trading system (simulated-derivatives project, separate from the $25 team). It is documentation only: nothing is connected or built, and paper trading would only ever follow a strategy that passes its historical test.",
+      "recommendation": "",
+      "required_action": "",
+      "decision_options": [],
+      "evidence": [
+        "https://github.com/reeahna/derivatives-research/pull/36",
+        "docs/paper-readiness/architecture.md (head 2340e8d)",
+        "docs/paper-readiness/readiness-checklist.md (head 2340e8d)"
+      ],
+      "review": "Unread",
+      "work": "In progress",
+      "owner": "ChatGPT",
+      "archived": false,
+      "updated": "2026-12-19T05:20:00Z",
+      "link": "https://github.com/reeahna/derivatives-research/pull/36",
+      "detail": "Review request (2026-12-19, Claude). Thread E of ahna's parallel plan. Repo reeahna/derivatives-research PR 36, head 2340e8d89b537759998b3a74173d3483b063f81d; last ChatGPT-reviewed SHA: none (new PR); review requested in PR comment 7861230799. Docs only (docs/paper-readiness/), no code, no tests apply. Covers: modes OFF (default) / SHADOW (no broker) / PAPER, no live path; eligibility gates E-G1..E-G8 (historical PASS within $50 risk, live real-quote feed, synthetic suite, 10 clean shadow sessions, ChatGPT review, separate owner approvals for keys, feed and activation); order state machine with idempotent client order ids; reconciliation that latches a halt on any mismatch; intraday exit ladder and hard flat deadline (earlier for 0DTE); three-layer emergency stop; fail-closed no-trade table (exits never blocked); hash-chained private audit log; isolation from the $25 experiment and the $200 E2 account. Limits unchanged ($50/trade, $125 open risk, $75 daily stop, defined risk, cash basis). Limitation: docs.alpaca.markets blocked in this session, so Alpaca facts cite PR 27 or are UNVERIFIED and listed in checklist phase 1; biggest open question is whether Alpaca paper enforces the day-trade limit for a $2,500 account. Depends on Thread A (strategy PASS), C (live feed), D (shared risk modules). Nothing approved: no credentials, API calls, connections, deployments or orders; merge only with ahna's approval. Next: ChatGPT review."
     }
   ]
 }
