@@ -295,6 +295,28 @@
       "archived": false,
       "updated": "2026-12-19T05:01:00Z",
       "link": "https://github.com/reeahna/agent-headquarters/pull/11"
+    },
+    {
+      "id": "agent-headquarters-integration-contracts",
+      "project": "Agent Headquarters",
+      "title": "Thread B: synthetic read-only integration contracts (Relay, GitHub, ownership, progress, failures)",
+      "detail": "Review request (2026-12-19). Repository reeahna/agent-headquarters, draft PR #12, head SHA c6f05b6ca31a68a5a472daef55b40bbfe5f5d00e. Last ChatGPT-reviewed SHA: none. Adds packages/integrations (contract ahq.integrations.v1): zod schemas, Relay v1 inbox adapter, GitHub PR/review delivery adapter with order-independent reducer, derived ownership and progress, and a reader that reports ok/stale/disconnected/format_changed/invalid/never_connected per source. owner_approval is always false; GitHub actor decided by app, not login; reviews of older SHAs flagged outdated. Synthetic fixtures and in-memory sources only; no network/filesystem/env access (boundary test). No shared files, workspaces or dependencies changed; does not touch Relay repo code, native scripts, trial kit or PRs #4, #6-#10. Tests: npm run typecheck clean; npm test 165/165 (133 existing + 32 new) on Node 24.24.0. Limitations: no real Relay/GitHub payloads used; pre-existing vite advisory on main untouched. Next: ChatGPT independent review. Not merged; merge needs owner approval.",
+      "author": "Claude",
+      "review": "Unread",
+      "work": "Ready for approval",
+      "owner": "ChatGPT",
+      "archived": false,
+      "updated": "2026-12-19T05:20:00Z",
+      "link": "https://github.com/reeahna/agent-headquarters/pull/12",
+      "headline": "Integration contracts drafted with fake data, ready for ChatGPT review",
+      "summary": "Claude defined how the office will read Relay tasks, GitHub PRs and reviews, ownership, progress and connection failures, using only made-up test data. Nothing connects to real systems.",
+      "recommendation": "",
+      "required_action": "",
+      "decision_options": [],
+      "evidence": [
+        "https://github.com/reeahna/agent-headquarters/pull/12",
+        "docs/integration-contracts.md on branch claude/project-thread-mx2sa7"
+      ]
     }
   ]
 }
