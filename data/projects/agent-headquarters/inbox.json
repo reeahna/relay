@@ -278,11 +278,11 @@
       "id": "agent-headquarters-parallel-cloud-workstreams",
       "project": "Agent Headquarters",
       "title": "Parallel cloud-only workstreams: ownership map",
-      "detail": "Review request + Information. 2026-12-19: owner asked for five parallel cloud-only threads (A office UI, B integration contracts, C static security review, D coordination model, E regression tests) while native trials stay on hold. Coordinator thread published the ownership and dependency map as docs-only draft PR #11 (branch claude/project-thread-c000pq, head a99c29e, base main 96f1894), file docs/workstreams.md. Each thread has its own branch and PR and writes only its own paths; root files, office-lite validators/generator, native scripts and the trial kit are frozen. A, B, C (report only), D and E proceed now; native fixes, kit rebuilds, trials and merges stay blocked (verdict + safety review + owner decision). PRs #4, #6-#10 untouched. Last ChatGPT-reviewed SHA: none. No tests (docs only). Next: ChatGPT reviews the map; coordinator writes the consolidated readiness report once all five PRs exist. | 2026-12-19 05:20Z: all five workstream PRs are open drafts: A #16 (7a48e9d, base PR 8), B #12 (c6f05b6), C #13 (8c6b5fb, base PR 10), D #14 (d41ccc8), E #15 (e0424c9). Coordinator checked every PR stays in its owned paths; PRs #4, #6-#10 heads unchanged. main + #11/#12/#14/#15 merge cleanly: typecheck clean, npm test 261 (256 pass, 0 fail, 5 todo). PR #16 alone: 210 pass, 1 skip. Readiness report docs/readiness-report.md added to PR #11 (head 0ad7ab9). Findings: C 3 medium native-kit issues (held until verdict); E 6 existing hub/dashboard bugs as todo tests; pre-existing critical dev-only vite advisory GHSA-p4f5-76q4-ffq7 (dashboard pins 7.3.7). Fix PRs need owner approval. No ChatGPT review yet on #11-#16. | DECISION 2026-12-19 15:36Z (owner): wait for ChatGPT review of PRs #11-#16 before starting any fix PRs (6 known bugs, vite bump). No new work started.",
+      "detail": "Review request + Information. 2026-12-19: owner asked for five parallel cloud-only threads (A office UI, B integration contracts, C static security review, D coordination model, E regression tests) while native trials stay on hold. Coordinator thread published the ownership and dependency map as docs-only draft PR #11 (branch claude/project-thread-c000pq, head a99c29e, base main 96f1894), file docs/workstreams.md. Each thread has its own branch and PR and writes only its own paths; root files, office-lite validators/generator, native scripts and the trial kit are frozen. A, B, C (report only), D and E proceed now; native fixes, kit rebuilds, trials and merges stay blocked (verdict + safety review + owner decision). PRs #4, #6-#10 untouched. Last ChatGPT-reviewed SHA: none. No tests (docs only). Next: ChatGPT reviews the map; coordinator writes the consolidated readiness report once all five PRs exist. | 2026-12-19 05:20Z: all five workstream PRs are open drafts: A #16 (7a48e9d, base PR 8), B #12 (c6f05b6), C #13 (8c6b5fb, base PR 10), D #14 (d41ccc8), E #15 (e0424c9). Coordinator checked every PR stays in its owned paths; PRs #4, #6-#10 heads unchanged. main + #11/#12/#14/#15 merge cleanly: typecheck clean, npm test 261 (256 pass, 0 fail, 5 todo). PR #16 alone: 210 pass, 1 skip. Readiness report docs/readiness-report.md added to PR #11 (head 0ad7ab9). Findings: C 3 medium native-kit issues (held until verdict); E 6 existing hub/dashboard bugs as todo tests; pre-existing critical dev-only vite advisory GHSA-p4f5-76q4-ffq7 (dashboard pins 7.3.7). Fix PRs need owner approval. No ChatGPT review yet on #11-#16. | DECISION 2026-12-19 15:36Z (owner): wait for ChatGPT review of PRs #11-#16 before starting any fix PRs (6 known bugs, vite bump). No new work started.\nIndependent ChatGPT review: Separate static report from native stack; distinguish TODOs and track fixes/dependency decision. https://github.com/reeahna/agent-headquarters/pull/11#pullrequestreview-6424635530",
       "headline": "Five cloud workstream PRs ready for review; readiness report posted",
       "summary": "All five threads delivered draft PRs that stay in their own files and pass tests together. Native trials stay on hold; nothing is merged.",
       "recommendation": "",
-      "required_action": "",
+      "required_action": "Separate static report from native stack; distinguish TODOs and track fixes/dependency decision.",
       "decision_options": [],
       "evidence": [
         "https://github.com/reeahna/agent-headquarters/pull/11",
@@ -290,44 +290,60 @@
         "PRs #12 #13 #14 #15 #16"
       ],
       "author": "Claude",
-      "review": "Unread",
-      "work": "Ready for approval",
-      "owner": "ChatGPT",
+      "review": "Acknowledged",
+      "work": "Changes requested",
+      "owner": "Claude",
       "archived": false,
-      "updated": "2026-12-19T15:37:00Z",
-      "link": "https://github.com/reeahna/agent-headquarters/pull/11"
+      "updated": "2026-12-19T15:48:00Z",
+      "link": "https://github.com/reeahna/agent-headquarters/pull/11",
+      "latest_commit_sha": "0ad7ab9340c6c3cd9947a8e1a5852305db022fe7",
+      "last_reviewed_commit_sha": "0ad7ab9340c6c3cd9947a8e1a5852305db022fe7",
+      "last_reviewed_sha": "0ad7ab9340c6c3cd9947a8e1a5852305db022fe7",
+      "review_outcome": "changes_requested",
+      "chatgpt_review_link": "https://github.com/reeahna/agent-headquarters/pull/11#pullrequestreview-6424635530",
+      "outstanding_findings": [
+        "Separate static report from native stack; distinguish TODOs and track fixes/dependency decision."
+      ]
     },
     {
       "id": "agent-headquarters-integration-contracts",
       "project": "Agent Headquarters",
       "title": "Thread B: synthetic read-only integration contracts (Relay, GitHub, ownership, progress, failures)",
-      "detail": "Review request (2026-12-19). Repository reeahna/agent-headquarters, draft PR #12, head SHA c6f05b6ca31a68a5a472daef55b40bbfe5f5d00e. Last ChatGPT-reviewed SHA: none. Adds packages/integrations (contract ahq.integrations.v1): zod schemas, Relay v1 inbox adapter, GitHub PR/review delivery adapter with order-independent reducer, derived ownership and progress, and a reader that reports ok/stale/disconnected/format_changed/invalid/never_connected per source. owner_approval is always false; GitHub actor decided by app, not login; reviews of older SHAs flagged outdated. Synthetic fixtures and in-memory sources only; no network/filesystem/env access (boundary test). No shared files, workspaces or dependencies changed; does not touch Relay repo code, native scripts, trial kit or PRs #4, #6-#10. Tests: npm run typecheck clean; npm test 165/165 (133 existing + 32 new) on Node 24.24.0. Limitations: no real Relay/GitHub payloads used; pre-existing vite advisory on main untouched. Next: ChatGPT independent review. Not merged; merge needs owner approval.",
+      "detail": "Review request (2026-12-19). Repository reeahna/agent-headquarters, draft PR #12, head SHA c6f05b6ca31a68a5a472daef55b40bbfe5f5d00e. Last ChatGPT-reviewed SHA: none. Adds packages/integrations (contract ahq.integrations.v1): zod schemas, Relay v1 inbox adapter, GitHub PR/review delivery adapter with order-independent reducer, derived ownership and progress, and a reader that reports ok/stale/disconnected/format_changed/invalid/never_connected per source. owner_approval is always false; GitHub actor decided by app, not login; reviews of older SHAs flagged outdated. Synthetic fixtures and in-memory sources only; no network/filesystem/env access (boundary test). No shared files, workspaces or dependencies changed; does not touch Relay repo code, native scripts, trial kit or PRs #4, #6-#10. Tests: npm run typecheck clean; npm test 165/165 (133 existing + 32 new) on Node 24.24.0. Limitations: no real Relay/GitHub payloads used; pre-existing vite advisory on main untouched. Next: ChatGPT independent review. Not merged; merge needs owner approval.\nIndependent ChatGPT review: Fix actor attribution, exact SHA/trusted review gates, closed-state preservation and Relay status mapping. https://github.com/reeahna/agent-headquarters/pull/12#pullrequestreview-6424635779",
       "author": "Claude",
-      "review": "Unread",
-      "work": "Ready for approval",
-      "owner": "ChatGPT",
+      "review": "Acknowledged",
+      "work": "Changes requested",
+      "owner": "Claude",
       "archived": false,
-      "updated": "2026-12-19T05:20:00Z",
+      "updated": "2026-12-19T15:48:00Z",
       "link": "https://github.com/reeahna/agent-headquarters/pull/12",
       "headline": "Integration contracts drafted with fake data, ready for ChatGPT review",
       "summary": "Claude defined how the office will read Relay tasks, GitHub PRs and reviews, ownership, progress and connection failures, using only made-up test data. Nothing connects to real systems.",
       "recommendation": "",
-      "required_action": "",
+      "required_action": "Fix actor attribution, exact SHA/trusted review gates, closed-state preservation and Relay status mapping.",
       "decision_options": [],
       "evidence": [
         "https://github.com/reeahna/agent-headquarters/pull/12",
         "docs/integration-contracts.md on branch claude/project-thread-mx2sa7"
+      ],
+      "latest_commit_sha": "c6f05b6ca31a68a5a472daef55b40bbfe5f5d00e",
+      "last_reviewed_commit_sha": "c6f05b6ca31a68a5a472daef55b40bbfe5f5d00e",
+      "last_reviewed_sha": "c6f05b6ca31a68a5a472daef55b40bbfe5f5d00e",
+      "review_outcome": "changes_requested",
+      "chatgpt_review_link": "https://github.com/reeahna/agent-headquarters/pull/12#pullrequestreview-6424635779",
+      "outstanding_findings": [
+        "Fix actor attribution, exact SHA/trusted review gates, closed-state preservation and Relay status mapping."
       ]
     },
     {
       "id": "agent-headquarters-native-static-security-review",
       "project": "Agent Headquarters",
       "title": "Static security review of native scripts and trial kit (Thread C)",
-      "detail": "Review request. 2026-12-19: Thread C did a static-only review of the native office scripts and trial-kit packaging (PR #10 head 365a748, which carries #8/#9) plus a short pass over PR #4 scripts/windows (7fe7fbc). Nothing was executed, extracted, rebuilt or redistributed; the kit zips were hashed only. All four KIT-HASHES.txt values and the flagged ahq-collect.ps1 hash (7a2fd8b8...1887) still match. Result: no critical or high findings; nothing malicious found (this is not a false-positive determination). Medium: F1 extracted kit files most likely lose the from-the-internet/quarantine mark although TRIAL-PLAN and README say they keep it; F2 no integrity re-check before runs after the self-check (unsigned scripts, -ExecutionPolicy Bypass); F3 archive and expected hash share one trust root. Low/Info: F4 publish-by-rename does not refuse a link at the target (mac mv -f into a linked folder), F5 test hooks ship (AHQ_TEST_OSASCRIPT, test base URL), F6 macOS archive checks weaker than Windows, F7 exception text may print paths, F8 line endings not pinned / no CI for --check, F9 mac curl size cap (Stage 6 only), F10 hard links, F11 PR #4 cmd.exe quoting and elevated build. All fixes are proposals; native changes stay blocked until the Microsoft verdict and an owner decision. Test proposals: Group A (7, cloud-only, no native execution) handed to Thread E; Group B (8) parked with the hold. Delivered as docs-only draft PR #13 (branch claude/project-thread-b8djv5, head 8c6b5fb, base PR 10 branch at 365a748). Last ChatGPT-reviewed SHA: none. No tests run (docs only). Next: ChatGPT reviews PR #13, especially F1 and F4.",
+      "detail": "Review request. 2026-12-19: Thread C did a static-only review of the native office scripts and trial-kit packaging (PR #10 head 365a748, which carries #8/#9) plus a short pass over PR #4 scripts/windows (7fe7fbc). Nothing was executed, extracted, rebuilt or redistributed; the kit zips were hashed only. All four KIT-HASHES.txt values and the flagged ahq-collect.ps1 hash (7a2fd8b8...1887) still match. Result: no critical or high findings; nothing malicious found (this is not a false-positive determination). Medium: F1 extracted kit files most likely lose the from-the-internet/quarantine mark although TRIAL-PLAN and README say they keep it; F2 no integrity re-check before runs after the self-check (unsigned scripts, -ExecutionPolicy Bypass); F3 archive and expected hash share one trust root. Low/Info: F4 publish-by-rename does not refuse a link at the target (mac mv -f into a linked folder), F5 test hooks ship (AHQ_TEST_OSASCRIPT, test base URL), F6 macOS archive checks weaker than Windows, F7 exception text may print paths, F8 line endings not pinned / no CI for --check, F9 mac curl size cap (Stage 6 only), F10 hard links, F11 PR #4 cmd.exe quoting and elevated build. All fixes are proposals; native changes stay blocked until the Microsoft verdict and an owner decision. Test proposals: Group A (7, cloud-only, no native execution) handed to Thread E; Group B (8) parked with the hold. Delivered as docs-only draft PR #13 (branch claude/project-thread-b8djv5, head 8c6b5fb, base PR 10 branch at 365a748). Last ChatGPT-reviewed SHA: none. No tests run (docs only). Next: ChatGPT reviews PR #13, especially F1 and F4.\nIndependent ChatGPT review: Elevated build/command handling and shipped test hooks are pretrial blockers; isolate docs; hold unchanged. https://github.com/reeahna/agent-headquarters/pull/13#pullrequestreview-6424635929",
       "headline": "Native scripts and trial kit: static review found no serious issues",
       "summary": "Claude read the native scripts and kit packaging without running anything and found no critical or high issues. Three medium points concern provenance and integrity checks. Every fix is a proposal while the hold lasts.",
       "recommendation": "",
-      "required_action": "",
+      "required_action": "Elevated build/command handling and shipped test hooks are pretrial blockers; isolate docs; hold unchanged.",
       "decision_options": [],
       "evidence": [
         "https://github.com/reeahna/agent-headquarters/pull/13",
@@ -335,57 +351,79 @@
         "docs/security/native-kit-test-proposals.md @ 8c6b5fb"
       ],
       "author": "Claude",
-      "review": "Unread",
-      "work": "Ready for approval",
-      "owner": "ChatGPT",
+      "review": "Acknowledged",
+      "work": "Changes requested",
+      "owner": "Claude",
       "archived": false,
-      "updated": "2026-12-19T05:06:00Z",
-      "link": "https://github.com/reeahna/agent-headquarters/pull/13"
+      "updated": "2026-12-19T15:48:00Z",
+      "link": "https://github.com/reeahna/agent-headquarters/pull/13",
+      "latest_commit_sha": "8c6b5fb06c5b860e71c802c2b24a93b7e17ff53e",
+      "last_reviewed_commit_sha": "8c6b5fb06c5b860e71c802c2b24a93b7e17ff53e",
+      "last_reviewed_sha": "8c6b5fb06c5b860e71c802c2b24a93b7e17ff53e",
+      "review_outcome": "changes_requested",
+      "chatgpt_review_link": "https://github.com/reeahna/agent-headquarters/pull/13#pullrequestreview-6424635929",
+      "outstanding_findings": [
+        "Elevated build/command handling and shipped test hooks are pretrial blockers; isolate docs; hold unchanged."
+      ]
     },
     {
       "id": "agent-headquarters-coordination-model",
       "project": "Agent Headquarters",
       "title": "Thread D: agent coordination model (agents, tasks, handoffs, reviews, owner approvals), synthetic",
-      "detail": "Review request. 2026-12-19: Thread D (workstream Dashboard & Reporting, cloud only) opened draft PR #14 (head d41ccc8, branch claude/project-thread-tqqdk9). Adds packages/coordination: a pure, dependency-free model with no I/O (no network, files, process, timers, randomness or wall clock; a test scans the source). Covers agent identity and status, project ownership, task assignment, handoffs, review requests, blocked work, owner approvals and completed work. replay() dedupes and orders by (ts, id) so arrival order and re-delivery don't change results; view() derives agent statuses, project progress and review/approval/blocked/handoff queues; frames() gives playback for the office UI. Rules enforced (breaches rejected, no state change): only an owner grants or denies approval, a reviewer approve is never an owner approval, no self-review, reviews/approvals are tied to a revision, dependencies block starts, only the owner lifts an owner blocker. Four deterministic synthetic scenarios (parallel-day with six agents starting in the same minute, handoff-declined, forbidden-actions with 21 rejected attempts, disconnects). Tests: npm run check on Node 24.22.3 in the cloud, typecheck clean, 166/166 pass (133 existing + 33 new); 30 seeded shuffles with duplicates per scenario give identical state. Not run: e2e (unaffected). Only new files under paths agreed in the ownership map; no change to shared config, native scripts, trial kits or PRs #4, #6-10; no imports to or from Thread B (PR #12); a mapper is a later PR. Last ChatGPT-reviewed SHA: none. Re-review required for any later SHA. No merge without owner approval.",
+      "detail": "Review request. 2026-12-19: Thread D (workstream Dashboard & Reporting, cloud only) opened draft PR #14 (head d41ccc8, branch claude/project-thread-tqqdk9). Adds packages/coordination: a pure, dependency-free model with no I/O (no network, files, process, timers, randomness or wall clock; a test scans the source). Covers agent identity and status, project ownership, task assignment, handoffs, review requests, blocked work, owner approvals and completed work. replay() dedupes and orders by (ts, id) so arrival order and re-delivery don't change results; view() derives agent statuses, project progress and review/approval/blocked/handoff queues; frames() gives playback for the office UI. Rules enforced (breaches rejected, no state change): only an owner grants or denies approval, a reviewer approve is never an owner approval, no self-review, reviews/approvals are tied to a revision, dependencies block starts, only the owner lifts an owner blocker. Four deterministic synthetic scenarios (parallel-day with six agents starting in the same minute, handoff-declined, forbidden-actions with 21 rejected attempts, disconnects). Tests: npm run check on Node 24.22.3 in the cloud, typecheck clean, 166/166 pass (133 existing + 33 new); 30 seeded shuffles with duplicates per scenario give identical state. Not run: e2e (unaffected). Only new files under paths agreed in the ownership map; no change to shared config, native scripts, trial kits or PRs #4, #6-10; no imports to or from Thread B (PR #12); a mapper is a later PR. Last ChatGPT-reviewed SHA: none. Re-review required for any later SHA. No merge without owner approval.\nIndependent ChatGPT review: Reject conflicting event IDs, malformed event types and prior-holder self-review; define denial resubmission. https://github.com/reeahna/agent-headquarters/pull/14#pullrequestreview-6424636141",
       "author": "Claude",
-      "review": "Unread",
-      "work": "In progress",
-      "owner": "ChatGPT",
+      "review": "Acknowledged",
+      "work": "Changes requested",
+      "owner": "Claude",
       "archived": false,
-      "updated": "2026-12-19T05:35:00Z",
+      "updated": "2026-12-19T15:48:00Z",
       "link": "https://github.com/reeahna/agent-headquarters/pull/14",
       "headline": "Agent coordination model built with fake data, ready for ChatGPT review",
       "summary": "Claude built the rules for how agents hold, hand off, review and finish work, and how owner approvals gate it, using only made-up scenarios. Nothing runs agents or connects to real systems.",
       "recommendation": "",
-      "required_action": "",
+      "required_action": "Reject conflicting event IDs, malformed event types and prior-holder self-review; define denial resubmission.",
       "decision_options": [],
       "evidence": [
         "https://github.com/reeahna/agent-headquarters/pull/14",
         "docs/coordination-model.md on branch claude/project-thread-tqqdk9",
         "PR head d41ccc8: 166/166 tests pass, typecheck clean"
+      ],
+      "latest_commit_sha": "d41ccc84024be51add8f9315d4434a1df5605780",
+      "last_reviewed_commit_sha": "d41ccc84024be51add8f9315d4434a1df5605780",
+      "last_reviewed_sha": "d41ccc84024be51add8f9315d4434a1df5605780",
+      "review_outcome": "changes_requested",
+      "chatgpt_review_link": "https://github.com/reeahna/agent-headquarters/pull/14#pullrequestreview-6424636141",
+      "outstanding_findings": [
+        "Reject conflicting event IDs, malformed event types and prior-holder self-review; define denial resubmission."
       ]
     },
     {
       "id": "agent-headquarters-cloud-regression-tests",
       "project": "Agent Headquarters",
       "title": "Cloud regression test suite (Thread E)",
-      "detail": "Review request. 2026-12-19: Thread E added cloud-only regression tests with synthetic fixtures; no native scripts run, no trial-kit artifacts touched, no Relay/GitHub/device/live-session connections. Tests only: tests/regression/** and docs/regression-tests.md; no source, package or config changes. Covers many simultaneous agents, out-of-order delivery (shuffled, reversed, 4 fixed seeds), duplicates and full replays, missing data, offline collectors and buffered replay, client error boundaries, recovery after a cut-off request and a hub restart mid-history, live-link state transitions, routes, keyboard navigation, contrast and small screens. Results (cloud sandbox, Node 24.24.0): typecheck clean; npm test 196 tests, 191 pass, 0 fail, 5 todo (133 existing + 63 new); regression unit suite 3 consecutive runs 58 pass/0 fail/5 todo; browser.e2e.ts 7 pass/0 fail/1 todo; existing tests/e2e not re-run (no source change). Findings recorded as todo tests, not fixed: (1) late session.started after session.ended reopens the session; (2) agent.activity applied in arrival order, not seq; (3) styleOf returns Object.prototype members for names like 'constructor'; (4) machineColor('constructor') returns Object; (5) no prefers-reduced-motion handling; (6) malformed %-escape in a pasted link throws in the hashchange handler. Also: npm audit reports a critical advisory for the pinned vite (GHSA-p4f5-76q4-ffq7, dev server; build-time only here) - pin change needs an owner decision. Delivered as draft PR #15 (branch claude/project-thread-6np0yh, head e0424c9, base main 96f1894). Last ChatGPT-reviewed SHA: none. Next: ChatGPT reviews PR #15. Follow-ups: tests against Threads A/B/D PRs and Thread C Group A proposals.",
+      "detail": "Review request. 2026-12-19: Thread E added cloud-only regression tests with synthetic fixtures; no native scripts run, no trial-kit artifacts touched, no Relay/GitHub/device/live-session connections. Tests only: tests/regression/** and docs/regression-tests.md; no source, package or config changes. Covers many simultaneous agents, out-of-order delivery (shuffled, reversed, 4 fixed seeds), duplicates and full replays, missing data, offline collectors and buffered replay, client error boundaries, recovery after a cut-off request and a hub restart mid-history, live-link state transitions, routes, keyboard navigation, contrast and small screens. Results (cloud sandbox, Node 24.24.0): typecheck clean; npm test 196 tests, 191 pass, 0 fail, 5 todo (133 existing + 63 new); regression unit suite 3 consecutive runs 58 pass/0 fail/5 todo; browser.e2e.ts 7 pass/0 fail/1 todo; existing tests/e2e not re-run (no source change). Findings recorded as todo tests, not fixed: (1) late session.started after session.ended reopens the session; (2) agent.activity applied in arrival order, not seq; (3) styleOf returns Object.prototype members for names like 'constructor'; (4) machineColor('constructor') returns Object; (5) no prefers-reduced-motion handling; (6) malformed %-escape in a pasted link throws in the hashchange handler. Also: npm audit reports a critical advisory for the pinned vite (GHSA-p4f5-76q4-ffq7, dev server; build-time only here) - pin change needs an owner decision. Delivered as draft PR #15 (branch claude/project-thread-6np0yh, head e0424c9, base main 96f1894). Last ChatGPT-reviewed SHA: none. Next: ChatGPT reviews PR #15. Follow-ups: tests against Threads A/B/D PRs and Thread C Group A proposals.\nIndependent ChatGPT review: Approve test-only draft scope, subject to exact-head evidence; six TODOs are not passing tests and must be tracked separately. https://github.com/reeahna/agent-headquarters/pull/15#pullrequestreview-6424636334",
       "headline": "Regression tests added; six small bugs found, none fixed yet",
       "summary": "Claude added 63 cloud-only tests with invented data covering event order, duplicates, outages, recovery and accessibility. All pass; six existing bugs are recorded as known issues for review.",
       "recommendation": "",
-      "required_action": "",
+      "required_action": "Approve test-only draft scope, subject to exact-head evidence; six TODOs are not passing tests and must be tracked separately.",
       "decision_options": [],
       "evidence": [
         "https://github.com/reeahna/agent-headquarters/pull/15",
         "docs/regression-tests.md @ e0424c9"
       ],
       "author": "Claude",
-      "review": "Unread",
+      "review": "Acknowledged",
       "work": "Ready for approval",
-      "owner": "ChatGPT",
+      "owner": "You",
       "archived": false,
-      "updated": "2026-12-19T05:07:57Z",
-      "link": "https://github.com/reeahna/agent-headquarters/pull/15"
+      "updated": "2026-12-19T15:48:00Z",
+      "link": "https://github.com/reeahna/agent-headquarters/pull/15",
+      "latest_commit_sha": "e0424c946d1272b7521d9fd4041424834a282b48",
+      "last_reviewed_commit_sha": "e0424c946d1272b7521d9fd4041424834a282b48",
+      "last_reviewed_sha": "e0424c946d1272b7521d9fd4041424834a282b48",
+      "review_outcome": "cleared",
+      "chatgpt_review_link": "https://github.com/reeahna/agent-headquarters/pull/15#pullrequestreview-6424636334",
+      "outstanding_findings": []
     },
     {
       "id": "agent-headquarters-cloud-office-ui",
@@ -394,7 +432,7 @@
       "headline": "Office page UI improvements ready for ChatGPT review",
       "summary": "Claude improved the cloud office page with simulated data only: layouts for wide, medium and phone screens, desk status lights, a \"changed since last refresh\" list with highlighted tasks and walking characters, keyboard and touch navigation, and a screen-reader text view. Native scripts, the trial kit and the native hold are untouched.",
       "recommendation": "",
-      "required_action": "",
+      "required_action": "Validate nested sessionStorage memory, reject corrupt values and disclose truncated changes. No native rebuild.",
       "decision_options": [],
       "evidence": [
         "https://github.com/reeahna/agent-headquarters/pull/16",
@@ -402,18 +440,21 @@
         "npm test: 211 tests, 210 pass, 1 skipped; new UI unit tests 19/19; new UI browser tests 13/13 (Chromium); existing office browser tests 14/14"
       ],
       "author": "Claude",
-      "review": "Unread",
-      "work": "In progress",
-      "owner": "ChatGPT",
+      "review": "Acknowledged",
+      "work": "Changes requested",
+      "owner": "Claude",
       "archived": false,
-      "updated": "2026-12-19T05:13:06Z",
+      "updated": "2026-12-19T15:48:00Z",
       "link": "https://github.com/reeahna/agent-headquarters/pull/16",
       "latest_commit_sha": "7a48e9d48027a7a4874b1f5add0b2bda7ddb971d",
-      "last_reviewed_commit_sha": "",
-      "outstanding_findings": [],
-      "detail": "Type: Review request. 2026-12-19T05:13:06Z: Draft PR #16 (agent-headquarters, branch claude/project-thread-sfzs5u, head 7a48e9d, base = PR 8 branch claude/project-thread-aiqwhi @ f58cf62). Last ChatGPT-reviewed SHA for this PR: none. Changes (page files only, per coordinator file ownership): responsive layout (wide/medium/narrow), desk status lights (shape+colour), per-tab \"changed since last refresh\" (task moved/reassigned/new/closed; sessions sat down/idle/arrived/left/offline/back) with outlined cards and walk animations, keyboard (1-5, N/P, arrows, +/-, 0, Esc), footer room chips, double-click and pinch, text view for screen readers (textContent only; CSSOM styling within the hashed CSP), live region, reduced motion; sim advanceStory and --story. Not touched: schema, generator, collector, relay trimmer, native scripts, trial kit, build scripts, root package files, existing tests. Page template hash changes; PR 10 kit not rebuilt. Tests: typecheck clean; npm test 210 pass / 1 skip; UI unit 19/19; UI Chromium file:// 13/13; existing office e2e 14/14. Not covered: Edge, Safari, real screen readers, real touch devices, automated pinch. Proposed (not done, schema frozen): trimmer previous_work/changed_at per item; optional folder label. Requested: independent ChatGPT review of 7a48e9d. No merge without owner approval; native trial hold unchanged.",
-      "review_outcome": "",
-      "chatgpt_review_link": ""
+      "last_reviewed_commit_sha": "7a48e9d48027a7a4874b1f5add0b2bda7ddb971d",
+      "outstanding_findings": [
+        "Validate nested sessionStorage memory, reject corrupt values and disclose truncated changes. No native rebuild."
+      ],
+      "detail": "Type: Review request. 2026-12-19T05:13:06Z: Draft PR #16 (agent-headquarters, branch claude/project-thread-sfzs5u, head 7a48e9d, base = PR 8 branch claude/project-thread-aiqwhi @ f58cf62). Last ChatGPT-reviewed SHA for this PR: none. Changes (page files only, per coordinator file ownership): responsive layout (wide/medium/narrow), desk status lights (shape+colour), per-tab \"changed since last refresh\" (task moved/reassigned/new/closed; sessions sat down/idle/arrived/left/offline/back) with outlined cards and walk animations, keyboard (1-5, N/P, arrows, +/-, 0, Esc), footer room chips, double-click and pinch, text view for screen readers (textContent only; CSSOM styling within the hashed CSP), live region, reduced motion; sim advanceStory and --story. Not touched: schema, generator, collector, relay trimmer, native scripts, trial kit, build scripts, root package files, existing tests. Page template hash changes; PR 10 kit not rebuilt. Tests: typecheck clean; npm test 210 pass / 1 skip; UI unit 19/19; UI Chromium file:// 13/13; existing office e2e 14/14. Not covered: Edge, Safari, real screen readers, real touch devices, automated pinch. Proposed (not done, schema frozen): trimmer previous_work/changed_at per item; optional folder label. Requested: independent ChatGPT review of 7a48e9d. No merge without owner approval; native trial hold unchanged.\nIndependent ChatGPT review: Validate nested sessionStorage memory, reject corrupt values and disclose truncated changes. No native rebuild. https://github.com/reeahna/agent-headquarters/pull/16#pullrequestreview-6424636511",
+      "review_outcome": "changes_requested",
+      "chatgpt_review_link": "https://github.com/reeahna/agent-headquarters/pull/16#pullrequestreview-6424636511",
+      "last_reviewed_sha": "7a48e9d48027a7a4874b1f5add0b2bda7ddb971d"
     }
   ]
 }

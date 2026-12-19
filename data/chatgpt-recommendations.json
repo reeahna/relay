@@ -946,6 +946,54 @@
       "status": "reviewed_recommendation",
       "reviewed_commit_sha": "affedd13a0ed6bbb41d82a0d54c13783b705b0d1",
       "review_link": "https://github.com/reeahna/web_scraping_event_application/pull/191#pullrequestreview-6424616428"
+    },
+    "agent-headquarters-parallel-cloud-workstreams": {
+      "summary": "Separate static report from native stack; distinguish TODOs and track fixes/dependency decision.",
+      "reason": "Separate static report from native stack; distinguish TODOs and track fixes/dependency decision.",
+      "reviewed_at": "2026-12-19T15:48:00Z",
+      "status": "reviewed_recommendation",
+      "reviewed_commit_sha": "0ad7ab9340c6c3cd9947a8e1a5852305db022fe7",
+      "review_link": "https://github.com/reeahna/agent-headquarters/pull/11#pullrequestreview-6424635530"
+    },
+    "agent-headquarters-integration-contracts": {
+      "summary": "Fix actor attribution, exact SHA/trusted review gates, closed-state preservation and Relay status mapping.",
+      "reason": "Fix actor attribution, exact SHA/trusted review gates, closed-state preservation and Relay status mapping.",
+      "reviewed_at": "2026-12-19T15:48:00Z",
+      "status": "reviewed_recommendation",
+      "reviewed_commit_sha": "c6f05b6ca31a68a5a472daef55b40bbfe5f5d00e",
+      "review_link": "https://github.com/reeahna/agent-headquarters/pull/12#pullrequestreview-6424635779"
+    },
+    "agent-headquarters-native-static-security-review": {
+      "summary": "Elevated build/command handling and shipped test hooks are pretrial blockers; isolate docs; hold unchanged.",
+      "reason": "Elevated build/command handling and shipped test hooks are pretrial blockers; isolate docs; hold unchanged.",
+      "reviewed_at": "2026-12-19T15:48:00Z",
+      "status": "reviewed_recommendation",
+      "reviewed_commit_sha": "8c6b5fb06c5b860e71c802c2b24a93b7e17ff53e",
+      "review_link": "https://github.com/reeahna/agent-headquarters/pull/13#pullrequestreview-6424635929"
+    },
+    "agent-headquarters-coordination-model": {
+      "summary": "Reject conflicting event IDs, malformed event types and prior-holder self-review; define denial resubmission.",
+      "reason": "Reject conflicting event IDs, malformed event types and prior-holder self-review; define denial resubmission.",
+      "reviewed_at": "2026-12-19T15:48:00Z",
+      "status": "reviewed_recommendation",
+      "reviewed_commit_sha": "d41ccc84024be51add8f9315d4434a1df5605780",
+      "review_link": "https://github.com/reeahna/agent-headquarters/pull/14#pullrequestreview-6424636141"
+    },
+    "agent-headquarters-cloud-regression-tests": {
+      "summary": "Approve test-only draft scope, subject to exact-head evidence; six TODOs are not passing tests and must be tracked separately.",
+      "reason": "Approve test-only draft scope, subject to exact-head evidence; six TODOs are not passing tests and must be tracked separately.",
+      "reviewed_at": "2026-12-19T15:48:00Z",
+      "status": "reviewed_recommendation",
+      "reviewed_commit_sha": "e0424c946d1272b7521d9fd4041424834a282b48",
+      "review_link": "https://github.com/reeahna/agent-headquarters/pull/15#pullrequestreview-6424636334"
+    },
+    "agent-headquarters-cloud-office-ui": {
+      "summary": "Validate nested sessionStorage memory, reject corrupt values and disclose truncated changes. No native rebuild.",
+      "reason": "Validate nested sessionStorage memory, reject corrupt values and disclose truncated changes. No native rebuild.",
+      "reviewed_at": "2026-12-19T15:48:00Z",
+      "status": "reviewed_recommendation",
+      "reviewed_commit_sha": "7a48e9d48027a7a4874b1f5add0b2bda7ddb971d",
+      "review_link": "https://github.com/reeahna/agent-headquarters/pull/16#pullrequestreview-6424636511"
     }
   }
 }
