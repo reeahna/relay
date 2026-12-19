@@ -898,6 +898,54 @@
       "status": "reviewed_recommendation",
       "reviewed_commit_sha": "70af9123cff4729bce2e7a386aa77cf6de6274ae",
       "review_link": "https://github.com/reeahna/derivatives-research/pull/29#pullrequestreview-6401388556"
+    },
+    "bulletin-pr-186": {
+      "summary": "Narrow TIAA filter to employee/retirement evidence; test public TIAA lookalikes.",
+      "reason": "Narrow TIAA filter to employee/retirement evidence; test public TIAA lookalikes.",
+      "reviewed_at": "2026-12-19T15:45:00Z",
+      "status": "reviewed_recommendation",
+      "reviewed_commit_sha": "e400391658002d436b4ab877d2b1bfafdf095d20",
+      "review_link": "https://github.com/reeahna/web_scraping_event_application/pull/186#pullrequestreview-6424615274"
+    },
+    "bulletin-pr-187": {
+      "summary": "Enforce writer quiescence throughout cleanup; heartbeat stops before drain, marker checked only once. Verify checkpoint result, backup/restore and exact plan; no deletion approved.",
+      "reason": "Enforce writer quiescence throughout cleanup; heartbeat stops before drain, marker checked only once. Verify checkpoint result, backup/restore and exact plan; no deletion approved.",
+      "reviewed_at": "2026-12-19T15:45:00Z",
+      "status": "reviewed_recommendation",
+      "reviewed_commit_sha": "217b0c4c404d7bc055649ceb01599c04d3bf2212",
+      "review_link": "https://github.com/reeahna/web_scraping_event_application/pull/187#pullrequestreview-6424615512"
+    },
+    "bulletin-pr-188": {
+      "summary": "Approve docs-only staged plan; no onboarding until recovery, actual filesystem headroom and individual owner approval.",
+      "reason": "Approve docs-only staged plan; no onboarding until recovery, actual filesystem headroom and individual owner approval.",
+      "reviewed_at": "2026-12-19T15:45:00Z",
+      "status": "reviewed_recommendation",
+      "reviewed_commit_sha": "c2b4168915a8ef1dee597157615f2615537069e2",
+      "review_link": "https://github.com/reeahna/web_scraping_event_application/pull/188#pullrequestreview-6424615754"
+    },
+    "bulletin-pr-189": {
+      "summary": "Validate map response and test success/failure/empty; verify past-end link preserves filters and returns to page one.",
+      "reason": "Validate map response and test success/failure/empty; verify past-end link preserves filters and returns to page one.",
+      "reviewed_at": "2026-12-19T15:45:00Z",
+      "status": "reviewed_recommendation",
+      "reviewed_commit_sha": "a023910d4533928a213b9c8cebe11db90ff3df54",
+      "review_link": "https://github.com/reeahna/web_scraping_event_application/pull/189#pullrequestreview-6424615919"
+    },
+    "bulletin-pr-190": {
+      "summary": "Require stronger duplicate identity; test overlapping distinct sessions, missing venue and nontransitive overlaps.",
+      "reason": "Require stronger duplicate identity; test overlapping distinct sessions, missing venue and nontransitive overlaps.",
+      "reviewed_at": "2026-12-19T15:45:00Z",
+      "status": "reviewed_recommendation",
+      "reviewed_commit_sha": "428aa800140e2f84780e8715a5add5172e116e8b",
+      "review_link": "https://github.com/reeahna/web_scraping_event_application/pull/190#pullrequestreview-6424616222"
+    },
+    "bulletin-pr-191": {
+      "summary": "No static code blocker; verify exact-head CI and production recovery/deploy gate before merge.",
+      "reason": "No static code blocker; verify exact-head CI and production recovery/deploy gate before merge.",
+      "reviewed_at": "2026-12-19T15:45:00Z",
+      "status": "reviewed_recommendation",
+      "reviewed_commit_sha": "affedd13a0ed6bbb41d82a0d54c13783b705b0d1",
+      "review_link": "https://github.com/reeahna/web_scraping_event_application/pull/191#pullrequestreview-6424616428"
     }
   }
 }
