@@ -908,12 +908,12 @@
       "review_link": "https://github.com/reeahna/web_scraping_event_application/pull/186#pullrequestreview-6424615274"
     },
     "bulletin-pr-187": {
-      "summary": "Enforce writer quiescence throughout cleanup; heartbeat stops before drain, marker checked only once. Verify checkpoint result, backup/restore and exact plan; no deletion approved.",
-      "reason": "Enforce writer quiescence throughout cleanup; heartbeat stops before drain, marker checked only once. Verify checkpoint result, backup/restore and exact plan; no deletion approved.",
-      "reviewed_at": "2026-12-19T15:45:00Z",
+      "summary": "Fail closed on unreadable /proc; enforce writer exclusion throughout batch, not only precheck. No deletion.",
+      "reason": "Fail closed on unreadable /proc; enforce writer exclusion throughout batch, not only precheck. No deletion.",
+      "reviewed_at": "2026-12-19T16:08:00Z",
       "status": "reviewed_recommendation",
-      "reviewed_commit_sha": "217b0c4c404d7bc055649ceb01599c04d3bf2212",
-      "review_link": "https://github.com/reeahna/web_scraping_event_application/pull/187#pullrequestreview-6424615512"
+      "reviewed_commit_sha": "58c411153ee9281c1950dfc7543550e2f523e4fa",
+      "review_link": "https://github.com/reeahna/web_scraping_event_application/pull/187#pullrequestreview-6424686962"
     },
     "bulletin-pr-188": {
       "summary": "Accept docs-only expansion plan; no onboarding or cleanup approval.",
@@ -948,12 +948,12 @@
       "review_link": "https://github.com/reeahna/web_scraping_event_application/pull/191#pullrequestreview-6424616428"
     },
     "agent-headquarters-parallel-cloud-workstreams": {
-      "summary": "Accept planning doc only; refresh head table before live readiness use.",
-      "reason": "Accept planning doc only; refresh head table before live readiness use.",
-      "reviewed_at": "2026-12-19T15:57:00Z",
+      "summary": "Accept planning document only; scoped readiness table updated.",
+      "reason": "Accept planning document only; scoped readiness table updated.",
+      "reviewed_at": "2026-12-19T16:08:00Z",
       "status": "reviewed_recommendation",
-      "reviewed_commit_sha": "fc7d549d7437b28cced15e38abe9b458598c2e2c",
-      "review_link": "https://github.com/reeahna/agent-headquarters/pull/11#pullrequestreview-6424672509"
+      "reviewed_commit_sha": "56ab7f0cfa2d874f5de2916a450b09ad448e8d4a",
+      "review_link": "https://github.com/reeahna/agent-headquarters/pull/11#pullrequestreview-6424686716"
     },
     "agent-headquarters-integration-contracts": {
       "summary": "Actual review dismissal webhook ignored; bind dismissal to review ID and recompute state.",
@@ -996,12 +996,12 @@
       "review_link": "https://github.com/reeahna/agent-headquarters/pull/16#pullrequestreview-6424673115"
     },
     "trading-monitor-plans-unreadable-2026-12-18": {
-      "summary": "Reject future/conflicting plan timestamps; crash-safe recovery queue and expiry visibility.",
-      "reason": "Reject future/conflicting plan timestamps; crash-safe recovery queue and expiry visibility.",
-      "reviewed_at": "2026-12-19T15:50:00Z",
+      "summary": "Prevent same-as-of rollback via monotonic commit ancestry or urgent-only additive check.",
+      "reason": "Prevent same-as-of rollback via monotonic commit ancestry or urgent-only additive check.",
+      "reviewed_at": "2026-12-19T16:08:00Z",
       "status": "reviewed_recommendation",
-      "reviewed_commit_sha": "054b42c4ac3c9b970f531e6adbd9445631dedd08",
-      "review_link": "https://github.com/reeahna/ai-trading-team/pull/121#pullrequestreview-6424643817"
+      "reviewed_commit_sha": "c6c21c46f6b54b968b4668e4232c5e87c1b359c1",
+      "review_link": "https://github.com/reeahna/ai-trading-team/pull/121#pullrequestreview-6424687164"
     },
     "trading-pr-122": {
       "summary": "Rotate pause ID for new emergency pause; fail closed on interrupted marker/history write.",
@@ -1044,44 +1044,44 @@
       "review_link": "https://github.com/reeahna/derivatives-research/pull/30#pullrequestreview-6424653303"
     },
     "trading-derivatives-stock-intraday-screen": {
-      "summary": "Missing intratrade bars, late exits, feasibility numerator and gap stress gate need correction.",
-      "reason": "Missing intratrade bars, late exits, feasibility numerator and gap stress gate need correction.",
-      "reviewed_at": "2026-12-19T15:53:00Z",
+      "summary": "Negative development screen record only; exact closes and complete VWAP needed for future validation.",
+      "reason": "Negative development screen record only; exact closes and complete VWAP needed for future validation.",
+      "reviewed_at": "2026-12-19T16:08:00Z",
       "status": "reviewed_recommendation",
-      "reviewed_commit_sha": "e3ef32c043b40fbdd5c7276f3e12b57086af1fff",
-      "review_link": "https://github.com/reeahna/derivatives-research/pull/34#pullrequestreview-6424653530"
+      "reviewed_commit_sha": "1761be8a48072f1212c9d6949c30c926c102556f",
+      "review_link": "https://github.com/reeahna/derivatives-research/pull/34#pullrequestreview-6424687404"
     },
     "trading-derivatives-intraday-options-strategy-search": {
-      "summary": "Reject impossible premiums/negative max loss; separate feasible sample and missing data; resolve conflict.",
-      "reason": "Reject impossible premiums/negative max loss; separate feasible sample and missing data; resolve conflict.",
-      "reviewed_at": "2026-12-19T15:53:00Z",
+      "summary": "Separate cash feasibility, exact trailing closes, empty filled-only sample, scenario price bounds and conflicts.",
+      "reason": "Separate cash feasibility, exact trailing closes, empty filled-only sample, scenario price bounds and conflicts.",
+      "reviewed_at": "2026-12-19T16:08:00Z",
       "status": "reviewed_recommendation",
-      "reviewed_commit_sha": "922df9eae0ea3b2f4a00965ffe833d436fd82130",
-      "review_link": "https://github.com/reeahna/derivatives-research/pull/35#pullrequestreview-6424653738"
+      "reviewed_commit_sha": "2bb47cdd2bc7239d9f4675475871fcefe3231ae8",
+      "review_link": "https://github.com/reeahna/derivatives-research/pull/35#pullrequestreview-6424687585"
     },
     "trading-derivatives-paper-readiness": {
-      "summary": "Unknown order stays reserved until authoritative terminal status; fence watchdog, reconcile late fills, verify identity.",
-      "reason": "Unknown order stays reserved until authoritative terminal status; fence watchdog, reconcile late fills, verify identity.",
-      "reviewed_at": "2026-12-19T15:53:00Z",
+      "summary": "Close confirmed positions only; serialize broker sender and reconcile in-flight requests.",
+      "reason": "Close confirmed positions only; serialize broker sender and reconcile in-flight requests.",
+      "reviewed_at": "2026-12-19T16:08:00Z",
       "status": "reviewed_recommendation",
-      "reviewed_commit_sha": "2340e8d89b537759998b3a74173d3483b063f81d",
-      "review_link": "https://github.com/reeahna/derivatives-research/pull/36#pullrequestreview-6424653984"
+      "reviewed_commit_sha": "b32a0c9af32f9bf93ac5e546b3bbcd5944f7d952",
+      "review_link": "https://github.com/reeahna/derivatives-research/pull/36#pullrequestreview-6424687824"
     },
     "trading-derivatives-validation-risk-framework": {
-      "summary": "Use same validated fill snapshot for risk and execution; prevalidate session/exit plan; test stateful market and missing bars.",
-      "reason": "Use same validated fill snapshot for risk and execution; prevalidate session/exit plan; test stateful market and missing bars.",
-      "reviewed_at": "2026-12-19T15:53:00Z",
+      "summary": "Validate calendar-derived session close and stock deadline before account mutation.",
+      "reason": "Validate calendar-derived session close and stock deadline before account mutation.",
+      "reviewed_at": "2026-12-19T16:08:00Z",
       "status": "reviewed_recommendation",
-      "reviewed_commit_sha": "c6bf5dd4faf179e5c86769eb00bae4c9865c2361",
-      "review_link": "https://github.com/reeahna/derivatives-research/pull/37#pullrequestreview-6424654268"
+      "reviewed_commit_sha": "5bac9c383272650d813d42910bf977e6f85eda25",
+      "review_link": "https://github.com/reeahna/derivatives-research/pull/37#pullrequestreview-6424688012"
     },
     "trading-derivatives-options-data-minimum": {
-      "summary": "Trade range not spread bound; ex-post band only cost scenario, use ex-ante selection and exact quotes.",
-      "reason": "Trade range not spread bound; ex-post band only cost scenario, use ex-ante selection and exact quotes.",
-      "reviewed_at": "2026-12-19T15:53:00Z",
+      "summary": "Planning estimates only, no quote or purchase; register actual price availability and coverage.",
+      "reason": "Planning estimates only, no quote or purchase; register actual price availability and coverage.",
+      "reviewed_at": "2026-12-19T16:08:00Z",
       "status": "reviewed_recommendation",
-      "reviewed_commit_sha": "1ca5aed449c625167bff2323639aaf77dbce1410",
-      "review_link": "https://github.com/reeahna/derivatives-research/pull/38#pullrequestreview-6424654396"
+      "reviewed_commit_sha": "f83163e532e4cb1b5aebd489c02506a02715b69c",
+      "review_link": "https://github.com/reeahna/derivatives-research/pull/38#pullrequestreview-6424688254"
     },
     "relay-pr-6-sync": {
       "summary": "Require consistent manifest snapshot, bounded loading, evidence authentication and durable retry; no migration.",
