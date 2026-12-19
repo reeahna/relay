@@ -737,7 +737,10 @@
       "reviewed_at": "2026-12-19T16:55:00Z",
       "status": "reviewed_recommendation",
       "reviewed_commit_sha": "f7bbb7526626dbe083d1d193746d05d81d67a768",
-      "review_link": "https://github.com/reeahna/agent-headquarters/pull/7#pullrequestreview-6424984468"
+      "review_link": "https://github.com/reeahna/agent-headquarters/pull/7#pullrequestreview-6424984468",
+      "merge_verified": true,
+      "merge_commit_sha": "d51b7c1e1dacfc566a3bcdb658602ae151d19c39",
+      "merge_verified_at": "2026-12-19T16:57:00Z"
     },
     "trading-e2-task-formal-sizing": {
       "summary": "Verified merged at reviewed head; activation gate remains separate.",
@@ -1014,7 +1017,10 @@
       "reviewed_at": "2026-12-19T16:55:00Z",
       "status": "reviewed_recommendation",
       "reviewed_commit_sha": "055f17bae37714973c2f8804b0bc3e4f9aec16f2",
-      "review_link": "https://github.com/reeahna/agent-headquarters/pull/16#pullrequestreview-6424984670"
+      "review_link": "https://github.com/reeahna/agent-headquarters/pull/16#pullrequestreview-6424984670",
+      "merge_verified": true,
+      "merge_commit_sha": "936d492ff642b22acd1f1000edb27eea079fadfb",
+      "merge_verified_at": "2026-12-19T16:57:00Z"
     },
     "trading-monitor-plans-unreadable-2026-12-18": {
       "summary": "Same-as-of plan rollback blocked; urgent-only updates accepted. Code scope only; no deploy; urgent history monotonic source revision before use as E2 witness.",
@@ -1166,7 +1172,10 @@
       "reviewed_at": "2026-12-19T16:55:00Z",
       "status": "reviewed_recommendation",
       "reviewed_commit_sha": "cce61de808d36477ff6b57deac411267139be0e0",
-      "review_link": "https://github.com/reeahna/agent-headquarters/pull/19#pullrequestreview-6424984888"
+      "review_link": "https://github.com/reeahna/agent-headquarters/pull/19#pullrequestreview-6424984888",
+      "merge_verified": true,
+      "merge_commit_sha": "6f9a61679a5fb6059be7ae912ac9cd9dce2c8869",
+      "merge_verified_at": "2026-12-19T16:57:00Z"
     },
     "bulletin-incident-disk-full-2026-12-18": {
       "summary": "Owner explicitly does not want increased hosting cost. Reject paid expansion as default. Reported 575 MiB removable and /tmp 59 GB free support testing a consistent backup, cleanup and compaction on separate copy, with verified off-server backup/restore, protected-row and integrity checks, actual size and tested rollback on full-disk replica. No production deletion, replacement, resize, deployment or import resume without separate approval.",
