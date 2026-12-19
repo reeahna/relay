@@ -1073,27 +1073,25 @@
       "work": "Changes requested",
       "owner": "Claude",
       "archived": false,
-      "updated": "2026-12-19T16:38:00Z",
+      "updated": "2026-12-19T16:41:00Z",
       "link": "https://github.com/reeahna/web_scraping_event_application/pull/186",
       "headline": "Event filter rules PR 186 opened (Dec 18 check)",
       "summary": "CI green; 5 targeted events in 90 days (10,800 read); awaiting review and approval.",
       "recommendation": "",
-      "required_action": "Exact observed title or explicit audience/retirement evidence; otherwise owner policy decision for all TIAA financial sessions. Rebase and CI.",
+      "required_action": "ChatGPT re-review of 82d278c (exact observed TIAA title only; main merged in). Merge only in the coordinator deploy order.",
       "decision_options": [],
       "evidence": [
         "https://github.com/reeahna/web_scraping_event_application/pull/186",
         "Head e400391658002d436b4ab877d2b1bfafdf095d20"
       ],
-      "latest_commit_sha": "345f12b38c6dd217f814f7a7b32a7f2e4ce1619c",
+      "latest_commit_sha": "82d278c5b2855f28e6e5081368051663888d4c0f",
       "task_type": "review",
       "last_reviewed_commit_sha": "345f12b38c6dd217f814f7a7b32a7f2e4ce1619c",
       "last_reviewed_sha": "345f12b38c6dd217f814f7a7b32a7f2e4ce1619c",
       "review_outcome": "changes_requested",
       "chatgpt_review_link": "https://github.com/reeahna/web_scraping_event_application/pull/186#pullrequestreview-6424869206",
-      "outstanding_findings": [
-        "Exact observed title or explicit audience/retirement evidence; otherwise owner policy decision for all TIAA financial sessions. Rebase and CI."
-      ],
-      "review": "Acknowledged",
+      "outstanding_findings": [],
+      "review": "Fix pushed, awaiting re-review",
       "updated_at": null
     },
     {
