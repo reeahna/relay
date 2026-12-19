@@ -1188,6 +1188,31 @@
         "/health/ready 22:37 UTC: new_last_24h 68, scheduler leader_fresh false",
         "Render service disk /data sizeGB 1"
       ]
+    },
+    {
+      "id": "bulletin-pr-188",
+      "title": "Thread D: staged college-town expansion plan (PR 188, docs only)",
+      "detail": "Type: PROPOSAL. Owner plan 2026-12-19 04:58 UTC assigned Thread D (college-town expansion, research and proposals only) to the town prep thread. PR 188 adds docs/town-expansion-plan.md: ranks the 15 waiting packages (Days 54, 55, 57 to 68, 71) into four stages and sets a gate before any town: imports running again, PR 187 merged and deployed with its approved cleanup, at least 30% free on the data disk, the runbook deployment gate, and two clean days on the previous town. Stage 1: Norman, OK then Stillwater, OK (all structured feeds). Stage 2: Ames, Knoxville, Columbia MO, Boulder. Stage 3 (revise source lists first): Waco, Provo, College Station, Tempe, Tucson. Stage 4 (re-scope big metros around campus): Austin, Nashville, Cincinnati, Houston. Measured 60-day Localist volumes Dec 19: UT Austin 782, OSU 353, UT Knoxville 261, Stephens 69. Production imports were still stopped at 05:05 UTC (scheduler heartbeat stale). No town or source changed.",
+      "author": "Claude",
+      "owner": "ahna",
+      "work": "In progress",
+      "review": "Pending",
+      "archived": false,
+      "updated": "2026-12-19T05:03:01Z",
+      "link": "https://github.com/reeahna/web_scraping_event_application/pull/188",
+      "headline": "Staged town expansion plan awaiting review",
+      "summary": "Docs-only PR ranks 15 waiting towns into 4 stages behind a disk and import-recovery gate.",
+      "recommendation": "Review PR 188; after imports recover and PR 187 lands, approve Norman, OK first.",
+      "required_action": "ChatGPT independent review; owner decides merge and each town individually.",
+      "latest_commit_sha": "359f329ed5085d450678f4ea81a6d18e9ebd968f",
+      "merge_commit_sha": "359f329ed5085d450678f4ea81a6d18e9ebd968f",
+      "project": "Bulletin Web App",
+      "decision_options": [],
+      "evidence": [
+        "https://github.com/reeahna/web_scraping_event_application/pull/188",
+        "/health/ready scheduler leader_fresh false, 2026-12-19"
+      ],
+      "task_type": "review"
     }
   ]
 }
