@@ -876,28 +876,28 @@
       "review_link": "https://github.com/reeahna/ai-trading-team/pull/119#pullrequestreview-6401387749"
     },
     "trading-derivatives-h-opt-1-decision-package": {
-      "summary": "Consider $25 cap only after pricing/licensing confirmation; ask vendor about personal and AI use; defer subscription; bind adapter provenance.",
-      "reason": "Consider $25 cap only after pricing/licensing confirmation; ask vendor about personal and AI use; defer subscription; bind adapter provenance.",
-      "reviewed_at": "2026-12-17T21:47:12.689Z",
+      "summary": "Historical docs only; hold registration and purchase until exact quotes, pinned equity dataset and owner approval.",
+      "reason": "Historical docs only; hold registration and purchase until exact quotes, pinned equity dataset and owner approval.",
+      "reviewed_at": "2026-12-19T15:53:00Z",
       "status": "reviewed_recommendation",
-      "reviewed_commit_sha": "8cc5926a27262a7111ebd1be828b16b4a8c5b707",
-      "review_link": "https://github.com/reeahna/derivatives-research/pull/27#pullrequestreview-6400832936"
+      "reviewed_commit_sha": "b4c8dfa691eb9926749d9d8578726e3684ea8546",
+      "review_link": "https://github.com/reeahna/derivatives-research/pull/27#pullrequestreview-6403241093"
     },
     "trading-derivatives-h-opt-1-adapter": {
-      "summary": "Validate frozen session membership, pin equity dataset, verify vendor receipt/timestamp semantics and definition availability timing.",
-      "reason": "Validate frozen session membership, pin equity dataset, verify vendor receipt/timestamp semantics and definition availability timing.",
-      "reviewed_at": "2026-12-17T22:25:46.623Z",
+      "summary": "Synthetic adapter design only; before real run pin dataset, verify vendor formats and re-review new SHA.",
+      "reason": "Synthetic adapter design only; before real run pin dataset, verify vendor formats and re-review new SHA.",
+      "reviewed_at": "2026-12-19T15:53:00Z",
       "status": "reviewed_recommendation",
-      "reviewed_commit_sha": "7670aa592c3928fc6511158cfcb784cd13a137b6",
-      "review_link": "https://github.com/reeahna/derivatives-research/pull/28#pullrequestreview-6401388129"
+      "reviewed_commit_sha": "3f0f16d8dfa2e08cec1e6dcd3ff03d079a612a64",
+      "review_link": "https://github.com/reeahna/derivatives-research/pull/28#pullrequestreview-6403241325"
     },
     "trading-derivatives-data-acquisition-strategy": {
-      "summary": "Recommend targeted usage-based first under proposed $25 cap, exact quotes and owner approval; credit unverified; pin consolidated equity dataset and conversion provenance; defer subscription.",
-      "reason": "Recommend targeted usage-based first under proposed $25 cap, exact quotes and owner approval; credit unverified; pin consolidated equity dataset and conversion provenance; defer subscription.",
-      "reviewed_at": "2026-12-17T22:25:46.623Z",
+      "summary": "Preserve docs only; separate Opera data from SPY, newer $112 ceiling is not authorization.",
+      "reason": "Preserve docs only; separate Opera data from SPY, newer $112 ceiling is not authorization.",
+      "reviewed_at": "2026-12-19T15:53:00Z",
       "status": "reviewed_recommendation",
-      "reviewed_commit_sha": "70af9123cff4729bce2e7a386aa77cf6de6274ae",
-      "review_link": "https://github.com/reeahna/derivatives-research/pull/29#pullrequestreview-6401388556"
+      "reviewed_commit_sha": "9e444e69cdd22ea730cfd571856792e06b68e425",
+      "review_link": "https://github.com/reeahna/derivatives-research/pull/29#pullrequestreview-6418534850"
     },
     "bulletin-pr-186": {
       "summary": "Narrow TIAA filter to employee/retirement evidence; test public TIAA lookalikes.",
@@ -1034,6 +1034,54 @@
       "status": "reviewed_recommendation",
       "reviewed_commit_sha": "75cebe895b5e8acf6be6c3d81cf9c3b9c983f639",
       "review_link": "https://github.com/reeahna/ai-trading-team/pull/125#pullrequestreview-6424644907"
+    },
+    "trading-derivatives-opra-options-study": {
+      "summary": "Parity corrections accepted for historical record; owner-local evidence not independently reproduced; no trading.",
+      "reason": "Parity corrections accepted for historical record; owner-local evidence not independently reproduced; no trading.",
+      "reviewed_at": "2026-12-19T15:53:00Z",
+      "status": "reviewed_recommendation",
+      "reviewed_commit_sha": "b3213f55c753bf7adfaae12caef715876452dddd",
+      "review_link": "https://github.com/reeahna/derivatives-research/pull/30#pullrequestreview-6424653303"
+    },
+    "trading-derivatives-stock-intraday-screen": {
+      "summary": "Missing intratrade bars, late exits, feasibility numerator and gap stress gate need correction.",
+      "reason": "Missing intratrade bars, late exits, feasibility numerator and gap stress gate need correction.",
+      "reviewed_at": "2026-12-19T15:53:00Z",
+      "status": "reviewed_recommendation",
+      "reviewed_commit_sha": "e3ef32c043b40fbdd5c7276f3e12b57086af1fff",
+      "review_link": "https://github.com/reeahna/derivatives-research/pull/34#pullrequestreview-6424653530"
+    },
+    "trading-derivatives-intraday-options-strategy-search": {
+      "summary": "Reject impossible premiums/negative max loss; separate feasible sample and missing data; resolve conflict.",
+      "reason": "Reject impossible premiums/negative max loss; separate feasible sample and missing data; resolve conflict.",
+      "reviewed_at": "2026-12-19T15:53:00Z",
+      "status": "reviewed_recommendation",
+      "reviewed_commit_sha": "922df9eae0ea3b2f4a00965ffe833d436fd82130",
+      "review_link": "https://github.com/reeahna/derivatives-research/pull/35#pullrequestreview-6424653738"
+    },
+    "trading-derivatives-paper-readiness": {
+      "summary": "Unknown order stays reserved until authoritative terminal status; fence watchdog, reconcile late fills, verify identity.",
+      "reason": "Unknown order stays reserved until authoritative terminal status; fence watchdog, reconcile late fills, verify identity.",
+      "reviewed_at": "2026-12-19T15:53:00Z",
+      "status": "reviewed_recommendation",
+      "reviewed_commit_sha": "2340e8d89b537759998b3a74173d3483b063f81d",
+      "review_link": "https://github.com/reeahna/derivatives-research/pull/36#pullrequestreview-6424653984"
+    },
+    "trading-derivatives-validation-risk-framework": {
+      "summary": "Use same validated fill snapshot for risk and execution; prevalidate session/exit plan; test stateful market and missing bars.",
+      "reason": "Use same validated fill snapshot for risk and execution; prevalidate session/exit plan; test stateful market and missing bars.",
+      "reviewed_at": "2026-12-19T15:53:00Z",
+      "status": "reviewed_recommendation",
+      "reviewed_commit_sha": "c6bf5dd4faf179e5c86769eb00bae4c9865c2361",
+      "review_link": "https://github.com/reeahna/derivatives-research/pull/37#pullrequestreview-6424654268"
+    },
+    "trading-derivatives-options-data-minimum": {
+      "summary": "Trade range not spread bound; ex-post band only cost scenario, use ex-ante selection and exact quotes.",
+      "reason": "Trade range not spread bound; ex-post band only cost scenario, use ex-ante selection and exact quotes.",
+      "reviewed_at": "2026-12-19T15:53:00Z",
+      "status": "reviewed_recommendation",
+      "reviewed_commit_sha": "1ca5aed449c625167bff2323639aaf77dbce1410",
+      "review_link": "https://github.com/reeahna/derivatives-research/pull/38#pullrequestreview-6424654396"
     }
   }
 }
