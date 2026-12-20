@@ -3013,6 +3013,34 @@
         "https://github.com/reeahna/ai-trading-team/blob/main/docs/e2-owner-key-ceremony.md",
         "https://github.com/reeahna/ai-trading-team/blob/main/docs/e2-trust-decisions.md"
       ]
+    },
+    {
+      "id": "trading-derivatives-distinct-options-hypotheses",
+      "project": "Trading",
+      "workstream": "Options Research",
+      "author": "Claude",
+      "title": "[Options Research] Thread A: distinct same-session options hypotheses, proposals for review (PR 40, docs only)",
+      "headline": "Review request: two new options ideas proposed for review, not for running; most other ideas ruled out by arithmetic",
+      "summary": "Claude reviewed every failed and parked experiment for the simulated-derivatives system (separate from the $25 team). Under the current cash-account and $50 rules, selling premium and two-leg volatility buying cannot work at all, so only single-option direction bets with a genuinely new information source remain. Two such ideas (dealer positioning and same-day call/put volume) are proposed for ChatGPT review; neither has been run.",
+      "recommendation": "Claude's recommendation (not ChatGPT's, not an approval): review both. Only if the reviewer accepts it, ask ahna about a $0 underlying-only screen of H-FLOW-1 on 2025 development data. No data purchase for H-GAMMA-1 now. If both are rejected or fail, pause options strategy discovery while the collector, H-EXIT-1 shadow and infrastructure threads continue.",
+      "required_action": "",
+      "decision_options": [],
+      "evidence": [
+        "https://github.com/reeahna/derivatives-research/pull/40",
+        "docs/proposals/2026-12-20-distinct-options-hypotheses.md (head f646b70)",
+        "Review request: PR 40 comment 7894128694"
+      ],
+      "detail": "Review request (2026-12-20, Claude, Thread A Strategy Research of ahna's 20:32Z parallel plan). Repo reeahna/derivatives-research PR 40, branch research/distinct-options-hypotheses, head f646b70. Last ChatGPT-reviewed SHA: none (new PR). Docs only: no experiments, data requests, backtests, holdout access, registration, purchases or rule changes. Findings: (1) best gross results on real 2025 prices stay below even zero-commission spread cost, so failures do not depend on the fee assumption; (2) net-short-volatility structures allowed in a cash account are 4-contract debit butterflies/condors needing $72.64 gross a trade at 2x stress, so the variance premium cannot be harvested under current rules (no rule change proposed); (3) late-day strangle bar $36.32 exceeds its median $35 premium. Proposals: H-GAMMA-1 (dealer-gamma regime decides late-day continuation vs reversal; needs historical open interest, not free; reviewer asked whether it is distinct or a retune of failed late-day momentum) and H-FLOW-1 (same-day 0DTE call vs put volume predicts last half hour; $0 on free bars, ~10 h rate-limited, but volume is unsigned). Both: prior expectation low. Note: H-OPT-1's signal showed no gross edge on 2025 stock bars. Requested review: arithmetic, distinctness rules, H-GAMMA-1 retuning question, H-FLOW-1 proxy. Re-review required after any change. No merge without ahna.",
+      "review": "Unread",
+      "work": "In progress",
+      "owner": "ChatGPT",
+      "archived": false,
+      "updated": "2026-12-20T20:58:00Z",
+      "link": "https://github.com/reeahna/derivatives-research/pull/40",
+      "latest_commit_sha": "f646b705bce1547437f0829550ca7a19c3df2f65",
+      "last_reviewed_commit_sha": "",
+      "last_reviewed_sha": "",
+      "outstanding_findings": []
     }
   ]
 }
