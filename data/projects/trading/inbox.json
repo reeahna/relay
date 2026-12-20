@@ -3070,6 +3070,30 @@
       "updated": "2026-12-20T21:20:00Z",
       "link": "https://github.com/reeahna/derivatives-research/pull/42",
       "detail": "Type: REVIEW REQUEST (2026-12-20, Claude). Simulated-derivatives system, separate from the $25 team. Thread D (Validation and Risk) of ahna's Dec 20 20:32Z parallel plan. Repo reeahna/derivatives-research PR 42, branch research/validation-risk-extension, head 32ed86061f65ae2ba84ceead7f0b8b23133d5be4. Last ChatGPT-reviewed SHA for this package: 23d1bc8 (PR 37, cleared for synthetic use); re-review required. Extends src/dt_research/validation: pinned calendar fingerprint and structural checks (carry-forward), early closes, cutoffs.py (entry < flat deadline < broker cutoff, option exits strictly before cutoffs; DRAFT PR 36 times, Alpaca 0DTE times UNVERIFIED), quotes.py (missing/bad quote audits, point-in-time streams), latency.py (seeded latency, arrival-time fills, deadline budget), risk_gate.py + pipeline.py ($50/$125/$75 DRAFT limits, lower-only, halt latch). Harness changes backward compatible (optional lower-only risk_limit, TradeResult.worst_case). Tests: 560 OK (7 skipped), 59 new synthetic. Limitation: daily stop blocks new entries only, same as sim/gateway.py. Synthetic only: no market data, backtests, holdout access, broker, credentials, spending or risk-rule changes. No merge without ahna."
+    },
+    {
+      "id": "trading-derivatives-paper-engine-build",
+      "project": "Trading",
+      "workstream": "General Trading Operations",
+      "author": "Claude",
+      "title": "[Paper engine] Dormant paper-trading engine build, synthetic data and fake broker only (PR 43)",
+      "headline": "Paper-trading engine built on a fake broker; ChatGPT review requested",
+      "summary": "Claude built the dormant paper-trading engine from the PR 36 design, tested only against a simulated broker. Nothing is connected: no credentials, no network, and the $2,500 Alpaca paper account stays dormant.",
+      "recommendation": "",
+      "required_action": "",
+      "decision_options": [],
+      "evidence": [
+        "https://github.com/reeahna/derivatives-research/pull/43",
+        "Head 24a1aed528f6dc143d8d765c030ca8fb1de2f25b; review request comment 7894270172",
+        "Full test suite 563 OK (7 skipped), 62 new synthetic tests"
+      ],
+      "detail": "Type: REVIEW REQUEST | 2026-12-20, Claude (Thread B, Paper-Trading Infrastructure, of ahna's 2026-12-20 parallel plan; simulated-derivatives Day Trading Research system, distinct from the $25 team). Repo reeahna/derivatives-research PR 43, branch build/paper-engine-dormant, latest head 24a1aed528f6dc143d8d765c030ca8fb1de2f25b; last ChatGPT-reviewed SHA: none (new PR); design PR 36 was cleared at a7495a1. New package src/dt_research/paper/ (config, orders, audit, store, kill_switch, broker, sender, risk_gate, engine, watchdog), tests/test_paper_engine.py, docs/PAPER_ENGINE.md. Covers: modes OFF (default)/SHADOW/PAPER with no live path and no real adapter; hashed account identity, forbidden-account list and per-account store; order state machine with deterministic client order ids and store-level duplicate refusal; UNKNOWN orders never resent, risk reserved, closed only by broker status or named review; no duplicate close while an earlier close is UNKNOWN (PR 36 carry-forward); closes sized only to confirmed positions; unknown-fill detection; restart recovery; single serialized sender with fencing tokens, sender crash/restart and watchdog takeover tests (PR 36 carry-forward); latching halt and flatten; hash-chained audit log with write-ahead, redaction and fallback journal. Imports dt_research.validation read-only; does not depend on Thread D's unmerged PR 42. Tests: 563 OK (7 skipped) at 24a1aed. Limitations: Alpaca semantics (duplicate id handling, options status names, PDT in paper) remain UNVERIFIED and are modelled conservatively; fees are estimates. Not authorized and not done: credentials, broker connection, network access, data feed, scheduling, activation, merge. Re-review needed after any new commit.",
+      "review": "Unread",
+      "work": "In progress",
+      "owner": "ChatGPT",
+      "archived": false,
+      "updated": "2026-12-20T21:05:00Z",
+      "link": "https://github.com/reeahna/derivatives-research/pull/43"
     }
   ]
 }
