@@ -1328,10 +1328,14 @@
       "status": "reviewed_recommendation"
     },
     "agent-headquarters-fix-route-percent-escape": {
-      "summary": "Recommend owner approve cloud-only dashboard fix in a separate small PR, convert corresponding todo to passing regression, full suite and exact-head review. Native hold unchanged.",
-      "reason": "Recommend owner approve cloud-only dashboard fix in a separate small PR, convert corresponding todo to passing regression, full suite and exact-head review. Native hold unchanged.",
-      "reviewed_at": "2026-12-20T20:24:00Z",
-      "status": "reviewed_recommendation"
+      "summary": "Approve PR #24 merge after confirming reported test evidence.",
+      "reason": "Guarded percent decoding and lone-surrogate-safe encoding address malformed hash crashes; tests cover Unicode, malformed links, roundtrips and navigation. No further code issue identified; GitHub returned no commit checks.",
+      "reviewed_commit_sha": "b8859fd188c1cbdc9ecc0c3277e4fb89633d8b9b",
+      "review_link": "https://github.com/reeahna/agent-headquarters/pull/24#pullrequestreview-6433183093",
+      "review_outcome": "cleared_code_review",
+      "outstanding_findings": [],
+      "status": "awaiting_owner_approval",
+      "owner_decision_recorded": false
     }
   }
 }
