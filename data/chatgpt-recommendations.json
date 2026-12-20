@@ -1017,12 +1017,15 @@
       "merge_verified_at": "2026-12-19T16:36:00Z"
     },
     "agent-headquarters-cloud-regression-tests": {
-      "summary": "Approve test-only draft scope, subject to exact-head evidence; six TODOs are not passing tests and must be tracked separately.",
-      "reason": "Approve test-only draft scope, subject to exact-head evidence; six TODOs are not passing tests and must be tracked separately.",
+      "summary": "PR15 merge verified on main at 44d3a58a0c6730a3b78c488e77ba605ae720893f, exact previously reviewed head. Test-only merge; existing dashboard bugs and collector epoch followup remain separate. No native execution.",
+      "reason": "PR15 merge verified on main at 44d3a58a0c6730a3b78c488e77ba605ae720893f, exact previously reviewed head. Test-only merge; existing dashboard bugs and collector epoch followup remain separate. No native execution.",
       "reviewed_at": "2026-12-19T15:48:00Z",
       "status": "reviewed_recommendation",
       "reviewed_commit_sha": "e0424c946d1272b7521d9fd4041424834a282b48",
-      "review_link": "https://github.com/reeahna/agent-headquarters/pull/15#pullrequestreview-6424636334"
+      "review_link": "https://github.com/reeahna/agent-headquarters/pull/15#pullrequestreview-6424636334",
+      "merge_verified": true,
+      "merge_commit_sha": "44d3a58a0c6730a3b78c488e77ba605ae720893f",
+      "merge_verified_at": "2026-12-20T19:24:00Z"
     },
     "agent-headquarters-cloud-office-ui": {
       "summary": "GitHub merge verified at reviewed head a8ffd9f42d0e69e1dd783780370f1e87d6f39691; merge 76227415241a7e0b93c25496beb619d1296d114d is on main. Cloud UI only; native hold unchanged.",
@@ -1145,20 +1148,20 @@
       "merge_verified_at": "2026-12-19T16:36:00Z"
     },
     "relay-pr-6-sync": {
-      "summary": "Require consistent manifest snapshot, bounded loading, evidence authentication and durable retry; no migration.",
-      "reason": "Require consistent manifest snapshot, bounded loading, evidence authentication and durable retry; no migration.",
-      "reviewed_at": "2026-12-19T15:55:00Z",
+      "summary": "Proposal correctly retains fail-closed release gates; implementation and browser proof remain.",
+      "reason": "Proposal correctly retains fail-closed release gates; implementation and browser proof remain. Consistent snapshot, bounded loader, authenticated evidence, durable retry, reconcile main. Self-review, not independent third-party clearance.",
+      "reviewed_at": "2026-12-20T19:24:00Z",
       "status": "reviewed_recommendation",
-      "reviewed_commit_sha": "a4918ad8b16d644f50b2e003c4015f27bdfbdce7",
-      "review_link": "https://github.com/reeahna/relay/pull/6#pullrequestreview-6424662890"
+      "reviewed_commit_sha": "fe8d4764d0b28e5eb8a57fb1de62c281faa9564d",
+      "review_link": "https://github.com/reeahna/relay/pull/6#pullrequestreview-6432026921"
     },
     "relay-pr-7-event-pilot": {
-      "summary": "Quarantine conflicting IDs, project-scoped fold, stale review invalidation, evidence authentication and Jekyll preview.",
-      "reason": "Quarantine conflicting IDs, project-scoped fold, stale review invalidation, evidence authentication and Jekyll preview.",
-      "reviewed_at": "2026-12-19T15:55:00Z",
+      "summary": "Duplicate quarantine fixed; other event-fold and discovery blockers remain.",
+      "reason": "Duplicate quarantine fixed; other event-fold and discovery blockers remain. Project-scoped fold, stale request prevention, path/project binding, authenticated evidence, bounded loader, snapshot and Jekyll browser proof. Self-review, not independent third-party clearance.",
+      "reviewed_at": "2026-12-20T19:24:00Z",
       "status": "reviewed_recommendation",
-      "reviewed_commit_sha": "00eb3e0b2412093906f9d3f26ed7dfbe750fce3d",
-      "review_link": "https://github.com/reeahna/relay/pull/7#pullrequestreview-6424663146"
+      "reviewed_commit_sha": "ae8224c8efe69aa2505cb92e194b2f0009950364",
+      "review_link": "https://github.com/reeahna/relay/pull/7#pullrequestreview-6432027010"
     },
     "agent-headquarters-vite-pin-decision": {
       "summary": "Official advisory confirms patched 7.3.8; exact dev-only pin and lock diff. Approve narrow cloud-only merge subject to reported tests; no native rebuild or deployment.",

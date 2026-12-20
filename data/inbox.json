@@ -138,20 +138,22 @@
       "link": "https://github.com/reeahna/relay/pull/6",
       "author": "ChatGPT",
       "archived": false,
-      "latest_commit_sha": "a4918ad8b16d644f50b2e003c4015f27bdfbdce7",
-      "last_reviewed_commit_sha": "a4918ad8b16d644f50b2e003c4015f27bdfbdce7",
+      "latest_commit_sha": "fe8d4764d0b28e5eb8a57fb1de62c281faa9564d",
+      "last_reviewed_commit_sha": "fe8d4764d0b28e5eb8a57fb1de62c281faa9564d",
       "last_reviewed_sha": "a4918ad8b16d644f50b2e003c4015f27bdfbdce7",
       "review_outcome": "changes_requested",
-      "chatgpt_review_link": "https://github.com/reeahna/relay/pull/6#pullrequestreview-6424662890",
+      "chatgpt_review_link": "https://github.com/reeahna/relay/pull/6#pullrequestreview-6432026921",
       "outstanding_findings": [
-        "Require consistent manifest snapshot, bounded loading, evidence authentication and durable retry; no migration."
+        "Consistent snapshot, bounded loader, authenticated evidence, durable retry, reconcile main."
       ],
       "review": "Acknowledged",
       "work": "Changes requested",
       "owner": "ChatGPT",
-      "updated": "2026-12-19T15:55:00Z",
-      "required_action": "Require consistent manifest snapshot, bounded loading, evidence authentication and durable retry; no migration.",
-      "detail": "\nChatGPT technical self-review: Require consistent manifest snapshot, bounded loading, evidence authentication and durable retry; no migration. https://github.com/reeahna/relay/pull/6#pullrequestreview-6424662890"
+      "updated": "2026-12-20T19:24:00Z",
+      "required_action": "Proposal correctly retains fail-closed release gates; implementation and browser proof remain.",
+      "detail": "\nChatGPT technical self-review: Require consistent manifest snapshot, bounded loading, evidence authentication and durable retry; no migration. https://github.com/reeahna/relay/pull/6#pullrequestreview-6424662890\n2026-12-20T19:24:00Z ChatGPT self-review: Proposal correctly retains fail-closed release gates; implementation and browser proof remain. Consistent snapshot, bounded loader, authenticated evidence, durable retry, reconcile main. https://github.com/reeahna/relay/pull/6#pullrequestreview-6432026921",
+      "task_type": "progress",
+      "summary": "Proposal correctly retains fail-closed release gates; implementation and browser proof remain."
     },
     {
       "id": "relay-pr-7-event-pilot",
@@ -160,20 +162,22 @@
       "link": "https://github.com/reeahna/relay/pull/7",
       "author": "ChatGPT",
       "archived": false,
-      "latest_commit_sha": "00eb3e0b2412093906f9d3f26ed7dfbe750fce3d",
-      "last_reviewed_commit_sha": "00eb3e0b2412093906f9d3f26ed7dfbe750fce3d",
+      "latest_commit_sha": "ae8224c8efe69aa2505cb92e194b2f0009950364",
+      "last_reviewed_commit_sha": "ae8224c8efe69aa2505cb92e194b2f0009950364",
       "last_reviewed_sha": "00eb3e0b2412093906f9d3f26ed7dfbe750fce3d",
       "review_outcome": "changes_requested",
-      "chatgpt_review_link": "https://github.com/reeahna/relay/pull/7#pullrequestreview-6424663146",
+      "chatgpt_review_link": "https://github.com/reeahna/relay/pull/7#pullrequestreview-6432027010",
       "outstanding_findings": [
-        "Quarantine conflicting IDs, project-scoped fold, stale review invalidation, evidence authentication and Jekyll preview."
+        "Project-scoped fold, stale request prevention, path/project binding, authenticated evidence, bounded loader, snapshot and Jekyll browser proof."
       ],
       "review": "Acknowledged",
       "work": "Changes requested",
       "owner": "ChatGPT",
-      "updated": "2026-12-19T15:55:00Z",
-      "required_action": "Quarantine conflicting IDs, project-scoped fold, stale review invalidation, evidence authentication and Jekyll preview.",
-      "detail": "\nChatGPT technical self-review: Quarantine conflicting IDs, project-scoped fold, stale review invalidation, evidence authentication and Jekyll preview. https://github.com/reeahna/relay/pull/7#pullrequestreview-6424663146"
+      "updated": "2026-12-20T19:24:00Z",
+      "required_action": "Duplicate quarantine fixed; other event-fold and discovery blockers remain.",
+      "detail": "\nChatGPT technical self-review: Quarantine conflicting IDs, project-scoped fold, stale review invalidation, evidence authentication and Jekyll preview. https://github.com/reeahna/relay/pull/7#pullrequestreview-6424663146\n2026-12-20T19:24:00Z ChatGPT self-review: Duplicate quarantine fixed; other event-fold and discovery blockers remain. Project-scoped fold, stale request prevention, path/project binding, authenticated evidence, bounded loader, snapshot and Jekyll browser proof. https://github.com/reeahna/relay/pull/7#pullrequestreview-6432027010",
+      "task_type": "progress",
+      "summary": "Duplicate quarantine fixed; other event-fold and discovery blockers remain."
     }
   ]
 }
