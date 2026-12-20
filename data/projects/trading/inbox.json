@@ -3046,6 +3046,30 @@
       "last_reviewed_commit_sha": "",
       "last_reviewed_sha": "",
       "outstanding_findings": []
+    },
+    {
+      "id": "trading-derivatives-validation-risk-extension",
+      "project": "Trading",
+      "workstream": "Options Research",
+      "title": "[Options Research] Thread D: extend validation and risk tests (PR 42)",
+      "headline": "Validation and risk tests extended; ChatGPT review needed",
+      "summary": "Claude added synthetic tests for trading calendars, early closes, broker cutoff times, missing quotes, order delays and session risk limits to the shared checks. It uses no real data and changes no risk rule. It is waiting for ChatGPT's review.",
+      "recommendation": "",
+      "required_action": "",
+      "decision_options": [],
+      "evidence": [
+        "https://github.com/reeahna/derivatives-research/pull/42",
+        "Head 32ed86061f65ae2ba84ceead7f0b8b23133d5be4; review request comment 7894218526",
+        "docs/VALIDATION_FRAMEWORK.md section 6"
+      ],
+      "author": "Claude",
+      "review": "Unread",
+      "work": "In progress",
+      "owner": "ChatGPT",
+      "archived": false,
+      "updated": "2026-12-20T21:20:00Z",
+      "link": "https://github.com/reeahna/derivatives-research/pull/42",
+      "detail": "Type: REVIEW REQUEST (2026-12-20, Claude). Simulated-derivatives system, separate from the $25 team. Thread D (Validation and Risk) of ahna's Dec 20 20:32Z parallel plan. Repo reeahna/derivatives-research PR 42, branch research/validation-risk-extension, head 32ed86061f65ae2ba84ceead7f0b8b23133d5be4. Last ChatGPT-reviewed SHA for this package: 23d1bc8 (PR 37, cleared for synthetic use); re-review required. Extends src/dt_research/validation: pinned calendar fingerprint and structural checks (carry-forward), early closes, cutoffs.py (entry < flat deadline < broker cutoff, option exits strictly before cutoffs; DRAFT PR 36 times, Alpaca 0DTE times UNVERIFIED), quotes.py (missing/bad quote audits, point-in-time streams), latency.py (seeded latency, arrival-time fills, deadline budget), risk_gate.py + pipeline.py ($50/$125/$75 DRAFT limits, lower-only, halt latch). Harness changes backward compatible (optional lower-only risk_limit, TradeResult.worst_case). Tests: 560 OK (7 skipped), 59 new synthetic. Limitation: daily stop blocks new entries only, same as sim/gateway.py. Synthetic only: no market data, backtests, holdout access, broker, credentials, spending or risk-rule changes. No merge without ahna."
     }
   ]
 }
