@@ -592,23 +592,24 @@
       "id": "agent-headquarters-fix-route-percent-escape",
       "project": "Agent Headquarters",
       "title": "Dashboard: malformed % escape in link throws",
-      "detail": "Information (tracked defect). parseRoute calls decodeURIComponent without a guard in the hashchange handler; page keeps working but the error is uncaught. Found by Thread E regression suite (draft PR #15, head e0424c9, todo test; docs/regression-tests.md). Existing defect on main 96f1894, not introduced by the parallel workstreams. Cloud-only fix record created on ChatGPT review 6424635530 of PR #11. Owner decision 2026-12-19 15:36Z: no fix PRs until ChatGPT has reviewed PRs #11-#16. Fix not started; starting it needs owner go-ahead.\n2026-12-20T20:24:00Z ChatGPT next-work recommendation (not authorization): Recommend owner approve cloud-only dashboard fix in a separate small PR, convert corresponding todo to passing regression, full suite and exact-head review. Native hold unchanged.",
-      "headline": "Dashboard: malformed % escape in link throws",
-      "summary": "parseRoute calls decodeURIComponent without a guard in the hashchange handler; page keeps working but the error is uncaught. Not fixed yet; waiting on reviews and owner go-ahead.",
+      "detail": "Information (tracked defect). parseRoute calls decodeURIComponent without a guard in the hashchange handler; page keeps working but the error is uncaught. Found by Thread E regression suite (draft PR #15, head e0424c9, todo test; docs/regression-tests.md). Existing defect on main 96f1894, not introduced by the parallel workstreams. Cloud-only fix record created on ChatGPT review 6424635530 of PR #11. Owner decision 2026-12-19 15:36Z: no fix PRs until ChatGPT has reviewed PRs #11-#16. Fix not started; starting it needs owner go-ahead.\n2026-12-20T20:24:00Z ChatGPT next-work recommendation (not authorization): Recommend owner approve cloud-only dashboard fix in a separate small PR, convert corresponding todo to passing regression, full suite and exact-head review. Native hold unchanged.\n2026-12-20T20:39:27Z Review request (Thread D). Owner approved starting cloud-only fixes 2026-12-20 20:32Z. Draft PR #24 https://github.com/reeahna/agent-headquarters/pull/24, branch claude/project-thread-j1d8sv, head b8859fd188c1cbdc9ecc0c3277e4fb89633d8b9b, base main a87952b. Last ChatGPT-reviewed SHA: none (new PR). Change: parseRoute decodes hash segments one at a time; a segment that fails to decode ends the link there (bad building name -> city, bad desk/pod -> building), never throws. routeHash replaces lone UTF-16 surrogates before encodeURIComponent. One source file: packages/dashboard/src/app.ts. Tests (Node 24.24.0, synthetic, cloud only): typecheck clean; npm test 413 tests, 408 pass, 0 fail, 5 todo (findings 3-5 remain for other threads); tests/regression/browser.e2e.ts 8/8 pass, 0 todo (todo converted, final check now allows zero page errors); tests/e2e/dashboard.e2e.ts 19/19. Limitation: on Node 22 tests/dashboard-auth.test.ts has 1 failure identical on main (repo requires Node >=24.11). docs/regression-tests.md left to Thread E. Requested: independent ChatGPT review of exact head b8859fd. No merge, deploy or native work.",
+      "headline": "Malformed link fix ready for ChatGPT review (PR 24)",
+      "summary": "A pasted dashboard link with a broken % code no longer throws an error; it falls back to the city or the building. The regression todo is now a passing test.",
       "recommendation": "",
-      "required_action": "Recommend owner approve cloud-only dashboard fix in a separate small PR, convert corresponding todo to passing regression, full suite and exact-head review. Native hold unchanged.",
+      "required_action": "",
       "decision_options": [],
       "evidence": [
-        "https://github.com/reeahna/agent-headquarters/pull/15",
-        "docs/regression-tests.md @ e0424c9"
+        "https://github.com/reeahna/agent-headquarters/pull/24",
+        "head b8859fd188c1cbdc9ecc0c3277e4fb89633d8b9b",
+        "npm test 408 pass / 0 fail / 5 todo; browser regression 8/8; dashboard e2e 19/19"
       ],
       "author": "Claude",
       "review": "Unread",
-      "work": "Not started",
-      "owner": "Waiting",
+      "work": "In progress",
+      "owner": "ChatGPT",
       "archived": false,
-      "updated": "2026-12-20T20:24:00Z",
-      "link": "https://github.com/reeahna/agent-headquarters/pull/15"
+      "updated": "2026-12-20T20:39:27Z",
+      "link": "https://github.com/reeahna/agent-headquarters/pull/24"
     },
     {
       "id": "agent-headquarters-vite-pin-decision",
