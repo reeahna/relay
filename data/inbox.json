@@ -119,17 +119,18 @@
       "owner": "ChatGPT",
       "archived": false,
       "task_type": "progress",
-      "latest_commit_sha": "3511810c9997caeb11b00221078b08f468be4c63",
-      "last_reviewed_commit_sha": "3511810c9997caeb11b00221078b08f468be4c63",
+      "latest_commit_sha": "4d572e1e99cc4b9988892aead31f989e7a851ceb",
+      "last_reviewed_commit_sha": "4d572e1e99cc4b9988892aead31f989e7a851ceb",
       "review_outcome": "changes_requested",
       "outstanding_findings": [
-        "Set reviewable classification on stale active reviews; preserve terminal and followup records; prefer newer verified review evidence; actual collect/filter/stats tests across all projects."
+        "Reconcile all four projects, preserve terminal/non-review work and recommendation UI; actual collect/filter/stats tests."
       ],
-      "chatgpt_review_link": "https://github.com/reeahna/relay/pull/3#pullrequestreview-6432022738",
-      "summary": "Needs review filter still excludes information records; blanket PR routing reopens merged and non-review records. Reconcile current main and preserve current dashboard features.",
-      "required_action": "Needs review filter still excludes information records; blanket PR routing reopens merged and non-review records. Reconcile current main and preserve current dashboard features.",
-      "updated": "2026-12-20T19:22:00Z",
-      "last_reviewed_sha": "be31232582136abb490e642c565de657faefdff5"
+      "chatgpt_review_link": "https://github.com/reeahna/relay/pull/3#pullrequestreview-6433289487",
+      "summary": "Registry test now includes three projects but main has four; routing/filter bugs remain. Self-review.",
+      "required_action": "Registry test now includes three projects but main has four; routing/filter bugs remain. Self-review.",
+      "updated": "2026-12-20T23:58:00Z",
+      "last_reviewed_sha": "be31232582136abb490e642c565de657faefdff5",
+      "review_link": "https://github.com/reeahna/relay/pull/3#pullrequestreview-6433289487"
     },
     {
       "id": "relay-pr-6-sync",

@@ -5,22 +5,24 @@
       "id": "relay-pr-3",
       "project": "Relay Development",
       "title": "PR #3: Relay v2: task history and review state",
-      "detail": "Exact head 4d572e1e99cc4b9988892aead31f989e7a851ceb; ChatGPT review https://github.com/reeahna/relay/pull/3#pullrequestreview-6432022738. Outstanding: Needs review filtering still depends on task_type after legacy routing; PR-linked postmerge and nonreview work can be reopened incorrectly; Migration fixtures and browser validation incomplete. No merge or deployment authorized.",
+      "detail": "Exact head 4d572e1e99cc4b9988892aead31f989e7a851ceb; ChatGPT review https://github.com/reeahna/relay/pull/3#pullrequestreview-6432022738. Outstanding: Needs review filtering still depends on task_type after legacy routing; PR-linked postmerge and nonreview work can be reopened incorrectly; Migration fixtures and browser validation incomplete. No merge or deployment authorized.\n2026-12-20T23:58:00Z Registry test now includes three projects but main has four; routing/filter bugs remain. Self-review. Reconcile all four projects, preserve terminal/non-review work and recommendation UI; actual collect/filter/stats tests. https://github.com/reeahna/relay/pull/3#pullrequestreview-6433289487",
       "review": "Acknowledged",
       "work": "Changes requested",
       "owner": "ChatGPT",
-      "updated": "2026-12-20T23:33:00Z",
+      "updated": "2026-12-20T23:58:00Z",
       "archived": false,
       "link": "https://github.com/reeahna/relay/pull/3",
       "latest_commit_sha": "4d572e1e99cc4b9988892aead31f989e7a851ceb",
       "last_reviewed_commit_sha": "4d572e1e99cc4b9988892aead31f989e7a851ceb",
       "review_outcome": "changes_requested",
       "outstanding_findings": [
-        "Needs review filtering still depends on task_type after legacy routing",
-        "PR-linked postmerge and nonreview work can be reopened incorrectly",
-        "Migration fixtures and browser validation incomplete"
+        "Reconcile all four projects, preserve terminal/non-review work and recommendation UI; actual collect/filter/stats tests."
       ],
-      "review_link": "https://github.com/reeahna/relay/pull/3#pullrequestreview-6432022738"
+      "review_link": "https://github.com/reeahna/relay/pull/3#pullrequestreview-6433289487",
+      "chatgpt_review_link": "https://github.com/reeahna/relay/pull/3#pullrequestreview-6433289487",
+      "required_action": "Registry test now includes three projects but main has four; routing/filter bugs remain. Self-review.",
+      "summary": "Registry test now includes three projects but main has four; routing/filter bugs remain. Self-review.",
+      "task_type": "progress"
     },
     {
       "id": "relay-pr-6",

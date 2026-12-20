@@ -662,12 +662,12 @@
       "owner_decision_recorded": false
     },
     "relay-pr-3-v2": {
-      "summary": "Needs review filter still excludes information records; blanket PR routing reopens merged and non-review records. Reconcile current main and preserve current dashboard features.",
-      "reason": "Needs review filter still excludes information records; blanket PR routing reopens merged and non-review records. Reconcile current main and preserve current dashboard features. Set reviewable classification on stale active reviews; preserve terminal and followup records; prefer newer verified review evidence; actual collect/filter/stats tests across all projects.",
-      "reviewed_at": "2026-12-20T19:22:00Z",
+      "summary": "Registry test now includes three projects but main has four; routing/filter bugs remain. Self-review.",
+      "reason": "Registry test now includes three projects but main has four; routing/filter bugs remain. Self-review. Reconcile all four projects, preserve terminal/non-review work and recommendation UI; actual collect/filter/stats tests.",
+      "reviewed_at": "2026-12-20T23:58:00Z",
       "status": "reviewed_recommendation",
-      "reviewed_commit_sha": "3511810c9997caeb11b00221078b08f468be4c63",
-      "review_link": "https://github.com/reeahna/relay/pull/3#pullrequestreview-6432022738"
+      "reviewed_commit_sha": "4d572e1e99cc4b9988892aead31f989e7a851ceb",
+      "review_link": "https://github.com/reeahna/relay/pull/3#pullrequestreview-6433289487"
     },
     "trading-derivatives-options-phase2": {
       "summary": "Design cleared for public terms check and preregistration only; no purchase. Owner already approved investigation; PR23 handles resulting plan.",
@@ -865,10 +865,10 @@
       "review_link": "https://github.com/reeahna/web_scraping_event_application/pull/156#pullrequestreview-6400305719"
     },
     "trading-derivatives-h-opt-1-next-registration-decision": {
-      "summary": "Verified PR26 merged at reviewed head 92b3d36; documentation only. Next: owner approval of exact committed hashes and separate provider/account/cap decision before registration. Recommend pricing and licensing plan without requests or spend.",
-      "reason": "Verified PR26 merged at reviewed head 92b3d36; documentation only. Next: owner approval of exact committed hashes and separate provider/account/cap decision before registration. Recommend pricing and licensing plan without requests or spend.",
+      "summary": "Recommend hold registration and spending: negative underlying momentum evidence in PR35/40; docs readiness PR41 may merge separately. Revisit only with new credible evidence.",
+      "reason": "Recommend hold registration and spending: negative underlying momentum evidence in PR35/40; docs readiness PR41 may merge separately. Revisit only with new credible evidence.",
       "status": "reviewed_recommendation",
-      "reviewed_at": "2026-12-17T21:22:29.133Z"
+      "reviewed_at": "2026-12-20T23:58:00Z"
     },
     "agent-headquarters-trial-b-cleanup-followup": {
       "summary": "Resolve macOS cleanup boundary before Trial B; not a Windows Trial A blocker.",
@@ -924,12 +924,12 @@
       "review_link": "https://github.com/reeahna/web_scraping_event_application/pull/186#pullrequestreview-6424985283"
     },
     "bulletin-pr-187": {
-      "summary": "Continue $0 recovery only; six CI checks green, synthetic restart/rollback improved. No production swap until remaining safety checks fixed.",
-      "reason": "Continue $0 recovery only; six CI checks green, synthetic restart/rollback improved. No production swap until remaining safety checks fixed. Lock finish with swap/rollback and verify approved SHA/digest before marker removal; seal source/report snapshot including sidecars; test marker sync failure and delayed connection; verify Render restore upload and /proc.",
-      "reviewed_at": "2026-12-20T20:24:00Z",
+      "summary": "Six CI checks pass; final SHA and marker durability improved. Remaining connection race blocks destructive swap; continue $0 route.",
+      "reason": "Six CI checks pass; final SHA and marker durability improved. Remaining connection race blocks destructive swap; continue $0 route. Stop DB-capable workers or implement cross-process connection barrier; suspended opener test; verify actual Render off-server restore and /proc.",
+      "reviewed_at": "2026-12-20T23:58:00Z",
       "status": "reviewed_recommendation",
-      "reviewed_commit_sha": "332d7c9f9823de60ae8ca8f82bcf9edabebc7981",
-      "review_link": "https://github.com/reeahna/web_scraping_event_application/pull/187#pullrequestreview-6432301861"
+      "reviewed_commit_sha": "9446be1f3fb8efefb26b7faec8c14e54422ef1dc",
+      "review_link": "https://github.com/reeahna/web_scraping_event_application/pull/187#pullrequestreview-6433289381"
     },
     "bulletin-pr-188": {
       "summary": "Accept docs-only expansion plan; no onboarding or cleanup approval.",
@@ -1064,21 +1064,23 @@
       "merge_verified_at": "2026-12-20T20:24:00Z"
     },
     "trading-pr-123": {
-      "summary": "Approve dormant merge only. Emergency pause and observed ledger reporting fixed; #122 integrated and merged, GitHub mergeable=true, 3433 reported local passes/67 skips. Real rehearsal and activation separate.",
-      "reason": "Approve dormant merge only. Emergency pause and observed ledger reporting fixed; #122 integrated and merged, GitHub mergeable=true, 3433 reported local passes/67 skips. Real rehearsal and activation separate. ",
-      "reviewed_at": "2026-12-20T20:24:00Z",
+      "summary": "Merge verified on main at 44497624d4d11725e81bd817e1317a86e2c61cfd; exact reviewed head 690d89adb50f3e7ed34cc9c467014b151c9c1db1. Separate operational followups remain.",
+      "reason": "Merge verified on main at 44497624d4d11725e81bd817e1317a86e2c61cfd; exact reviewed head 690d89adb50f3e7ed34cc9c467014b151c9c1db1. Separate operational followups remain.",
+      "reviewed_at": "2026-12-20T23:58:00Z",
       "status": "reviewed_recommendation",
-      "reviewed_commit_sha": "e441e00179d8762a99e11c55248d8373ffd4955d",
-      "review_link": "https://github.com/reeahna/ai-trading-team/pull/123#pullrequestreview-6432301429"
+      "reviewed_commit_sha": "690d89adb50f3e7ed34cc9c467014b151c9c1db1",
+      "review_link": "https://github.com/reeahna/ai-trading-team/pull/123#pullrequestreview-6433288606",
+      "merge_verified": true,
+      "merge_commit_sha": "44497624d4d11725e81bd817e1317a86e2c61cfd",
+      "merge_verified_at": "2026-12-20T23:58:00Z"
     },
     "trading-pr-124": {
-      "summary": "Reported combined 3488 pass/67 skip with #122 dc29e85 and older #123 c928c40; owner_pause mutation passed. GitHub now mergeable=true, but reconcile merged #122 and latest #123 e441e00, rerun full integrated suite before clearance. No pin/deploy.",
-      "reason": "Reported combined 3488 pass/67 skip with #122 dc29e85 and older #123 c928c40; owner_pause mutation passed. GitHub now mergeable=true, but reconcile merged #122 and latest #123 e441e00, rerun full integrated suite before clearance. No pin/deploy.",
-      "reviewed_at": "2026-12-20T20:24:00Z",
+      "summary": "Approve dormant merge; integrated 3492 local passes/67 skips, monitor contract and mutation tests. Mac install, pin, deploy separate.",
+      "reason": "Approve dormant merge; integrated 3492 local passes/67 skips, monitor contract and mutation tests. Mac install, pin, deploy separate. ",
+      "reviewed_at": "2026-12-20T23:58:00Z",
       "status": "reviewed_recommendation",
-      "reviewed_commit_sha": "2be9ff0759d1bd805a77944dd39d96fff8a8f8fd",
-      "review_link": "https://github.com/reeahna/ai-trading-team/pull/124#pullrequestreview-6432022485",
-      "integration_update_link": "https://github.com/reeahna/ai-trading-team/pull/124#pullrequestreview-6432302203"
+      "reviewed_commit_sha": "487bf616d9dd5b96588d0c7f6db5b3e7b7876d60",
+      "review_link": "https://github.com/reeahna/ai-trading-team/pull/124#pullrequestreview-6433288396"
     },
     "trading-pr-125": {
       "summary": "Merged exact reviewed head; separate integrated verification of #122/#123/#124 remains. No activation.",
@@ -1204,18 +1206,18 @@
       "merge_verified_at": "2026-12-19T16:57:00Z"
     },
     "bulletin-incident-disk-full-2026-12-18": {
-      "summary": "Continue $0 recovery preparation; PR187 latest review requires serialized SHA-bound finish, sealed copy, and final connection/restart safeguards. Six CI checks passed; production unchanged. No deployment, swap, purchase or import resume.",
-      "reason": "Continue $0 recovery preparation; PR187 latest review requires serialized SHA-bound finish, sealed copy, and final connection/restart safeguards. Six CI checks passed; production unchanged. No deployment, swap, purchase or import resume.",
-      "reviewed_at": "2026-12-20T20:24:00Z",
+      "summary": "Continue $0 recovery; PR187 CI green, final connection barrier remains before destructive swap. No deploy, purchase or import resume.",
+      "reason": "Continue $0 recovery; PR187 CI green, final connection barrier remains before destructive swap. No deploy, purchase or import resume.",
+      "reviewed_at": "2026-12-20T23:58:00Z",
       "status": "reviewed_recommendation",
-      "review_link": "https://github.com/reeahna/web_scraping_event_application/pull/187#pullrequestreview-6432301861"
+      "review_link": "https://github.com/reeahna/web_scraping_event_application/pull/187#pullrequestreview-6433289381"
     },
     "bulletin-retention-disk-recovery-plan": {
-      "summary": "Continue $0 recovery preparation; PR187 latest review requires serialized SHA-bound finish, sealed copy, and final connection/restart safeguards. Six CI checks passed; production unchanged. No deployment, swap, purchase or import resume.",
-      "reason": "Continue $0 recovery preparation; PR187 latest review requires serialized SHA-bound finish, sealed copy, and final connection/restart safeguards. Six CI checks passed; production unchanged. No deployment, swap, purchase or import resume.",
-      "reviewed_at": "2026-12-20T20:24:00Z",
+      "summary": "Continue $0 recovery; PR187 CI green, final connection barrier remains before destructive swap. No deploy, purchase or import resume.",
+      "reason": "Continue $0 recovery; PR187 CI green, final connection barrier remains before destructive swap. No deploy, purchase or import resume.",
+      "reviewed_at": "2026-12-20T23:58:00Z",
       "status": "reviewed_recommendation",
-      "review_link": "https://github.com/reeahna/web_scraping_event_application/pull/187#pullrequestreview-6432301861"
+      "review_link": "https://github.com/reeahna/web_scraping_event_application/pull/187#pullrequestreview-6433289381"
     },
     "bulletin-pr-185-postmerge-followup": {
       "summary": "Verify three scheduled imports after recovery; no new onboarding.",
@@ -1257,12 +1259,12 @@
       "status": "reviewed_recommendation"
     },
     "agent-headquarters-hub-collector-epoch-ordering": {
-      "summary": "Quarantine and numeric bounds improve design, but normal restart can false-positive and token rotation can collide with retained event identity.",
-      "reason": "Quarantine and numeric bounds improve design, but normal restart can false-positive and token rotation can collide with retained event identity. Require interleaved fresh heartbeat evidence and retry dedupe; generation-aware identity or monotonic floor; lost-ACK test.",
-      "reviewed_at": "2026-12-20T20:24:00Z",
+      "summary": "Approve design-only merge; durable run state and token generation address prior blockers. Conservative rapid restart quarantine and delayed heartbeat tests carry forward. No native or implementation approval.",
+      "reason": "Approve design-only merge; durable run state and token generation address prior blockers. Conservative rapid restart quarantine and delayed heartbeat tests carry forward. No native or implementation approval. ",
+      "reviewed_at": "2026-12-20T23:58:00Z",
       "status": "reviewed_recommendation",
-      "reviewed_commit_sha": "1293b666eb47098de7b94e80269f9b08127a8a0c",
-      "review_link": "https://github.com/reeahna/agent-headquarters/pull/20#pullrequestreview-6432301763"
+      "reviewed_commit_sha": "6a3da96a782404c17b0f2afa9704aadc4c55c071",
+      "review_link": "https://github.com/reeahna/agent-headquarters/pull/20#pullrequestreview-6433289277"
     },
     "bulletin-prod-disk-full": {
       "summary": "Owner explicitly does not want increased hosting cost. Reject paid expansion as default. Reported 575 MiB removable and /tmp 59 GB free support testing a consistent backup, cleanup and compaction on separate copy, with verified off-server backup/restore, protected-row and integrity checks, actual size and tested rollback on full-disk replica. No production deletion, replacement, resize, deployment or import resume without separate approval.",
@@ -1283,20 +1285,26 @@
       "status": "reviewed_recommendation"
     },
     "trading-pr-126": {
-      "summary": "Approve dependency-only merge; existing CI pin unchanged. Verify fresh environment install and synthetic Ed25519 smoke before deployment. No real keys, deployment or activation.",
-      "reason": "Approve dependency-only merge; existing CI pin unchanged. Verify fresh environment install and synthetic Ed25519 smoke before deployment. No real keys, deployment or activation. ",
+      "summary": "Merge verified on main at 8f7e60976a274d74be6d6128ee2ac7c75ba289b4; exact reviewed head ed4de944557e52aeb46d771160e25d70ecc24f0e. Separate operational followups remain.",
+      "reason": "Merge verified on main at 8f7e60976a274d74be6d6128ee2ac7c75ba289b4; exact reviewed head ed4de944557e52aeb46d771160e25d70ecc24f0e. Separate operational followups remain.",
       "reviewed_at": "2026-12-20T20:24:00Z",
       "status": "reviewed_recommendation",
       "reviewed_commit_sha": "ed4de944557e52aeb46d771160e25d70ecc24f0e",
-      "review_link": "https://github.com/reeahna/ai-trading-team/pull/126#pullrequestreview-6432301528"
+      "review_link": "https://github.com/reeahna/ai-trading-team/pull/126#pullrequestreview-6432301528",
+      "merge_verified": true,
+      "merge_commit_sha": "8f7e60976a274d74be6d6128ee2ac7c75ba289b4",
+      "merge_verified_at": "2026-12-20T23:58:00Z"
     },
     "agent-headquarters-pr-22-regression-followup": {
-      "summary": "Approve test-only draft merge; two fixed todos become ordinary passing tests. Remaining dashboard and epoch issues tracked separately; no native execution.",
-      "reason": "Approve test-only draft merge; two fixed todos become ordinary passing tests. Remaining dashboard and epoch issues tracked separately; no native execution. ",
+      "summary": "Merge verified on main at a87952b3e31b1e2c2eee9ec882cdc1899ff99889; exact reviewed head bc841e877fb5f537332f8afa2f3147f8d5eb11e9. Separate operational followups remain.",
+      "reason": "Merge verified on main at a87952b3e31b1e2c2eee9ec882cdc1899ff99889; exact reviewed head bc841e877fb5f537332f8afa2f3147f8d5eb11e9. Separate operational followups remain.",
       "reviewed_at": "2026-12-20T20:24:00Z",
       "status": "reviewed_recommendation",
       "reviewed_commit_sha": "bc841e877fb5f537332f8afa2f3147f8d5eb11e9",
-      "review_link": "https://github.com/reeahna/agent-headquarters/pull/22#pullrequestreview-6432301651"
+      "review_link": "https://github.com/reeahna/agent-headquarters/pull/22#pullrequestreview-6432301651",
+      "merge_verified": true,
+      "merge_commit_sha": "a87952b3e31b1e2c2eee9ec882cdc1899ff99889",
+      "merge_verified_at": "2026-12-20T23:58:00Z"
     },
     "trading-derivatives-futures-research": {
       "summary": "Keep experiments paused per owner. Optional owner-approved literature/design-only evidence review for a genuinely distinct futures hypothesis; no reruns/tuning, data calls, backtests, spending or activation.",
@@ -1345,18 +1353,12 @@
       "owner_decision_recorded": false
     },
     "relay-pr-3": {
-      "summary": "Keep PR #3 draft; correct reviewability classification and preserve all-project records before merging.",
-      "reason": "Needs review filtering still depends on task_type after legacy routing; PR-linked postmerge and nonreview work can be reopened incorrectly; Migration fixtures and browser validation incomplete",
+      "summary": "Registry test now includes three projects but main has four; routing/filter bugs remain. Self-review.",
+      "reason": "Registry test now includes three projects but main has four; routing/filter bugs remain. Self-review. Reconcile all four projects, preserve terminal/non-review work and recommendation UI; actual collect/filter/stats tests.",
+      "reviewed_at": "2026-12-20T23:58:00Z",
+      "status": "reviewed_recommendation",
       "reviewed_commit_sha": "4d572e1e99cc4b9988892aead31f989e7a851ceb",
-      "review_outcome": "changes_requested",
-      "review_link": "https://github.com/reeahna/relay/pull/3#pullrequestreview-6432022738",
-      "outstanding_findings": [
-        "Needs review filtering still depends on task_type after legacy routing",
-        "PR-linked postmerge and nonreview work can be reopened incorrectly",
-        "Migration fixtures and browser validation incomplete"
-      ],
-      "status": "development_in_progress",
-      "owner_decision_recorded": false
+      "review_link": "https://github.com/reeahna/relay/pull/3#pullrequestreview-6433289487"
     },
     "relay-pr-6": {
       "summary": "Keep PR #6 draft until the #7 discovery mechanism is proven and the writeback/retry design is tested.",
@@ -1385,6 +1387,60 @@
       ],
       "status": "development_in_progress",
       "owner_decision_recorded": false
+    },
+    "trading-pr-127": {
+      "summary": "Fix real-books opt-in bypass and busy-run gate reporting. Accidental Dec20 rehearsal does not count.",
+      "reason": "Fix real-books opt-in bypass and busy-run gate reporting. Accidental Dec20 rehearsal does not count. Reject real directory aliases under --source; disallow --allow-busy on real books; validate options and gate evidence.",
+      "reviewed_at": "2026-12-20T23:58:00Z",
+      "status": "reviewed_recommendation",
+      "reviewed_commit_sha": "4b3283604f13c05a1da4eb596241eefc6031a4b6",
+      "review_link": "https://github.com/reeahna/ai-trading-team/pull/127#pullrequestreview-6433288499"
+    },
+    "trading-derivatives-fut-paused-review": {
+      "summary": "Agree keep futures paused. Docs-only record; assumptions illustrative and literature not independently source-verified. No experiments.",
+      "reason": "Agree keep futures paused. Docs-only record; assumptions illustrative and literature not independently source-verified. No experiments. ",
+      "reviewed_at": "2026-12-20T23:58:00Z",
+      "status": "reviewed_recommendation",
+      "reviewed_commit_sha": "a3c79e6e26a316b33187cc28e3a00ee4692c434d",
+      "review_link": "https://github.com/reeahna/derivatives-research/pull/39#pullrequestreview-6433288728"
+    },
+    "trading-derivatives-distinct-options-hypotheses": {
+      "summary": "Correct categorical structure claims; park gamma; refine unsigned-volume development-only proposal. No H-OPT-1 spend.",
+      "reason": "Correct categorical structure claims; park gamma; refine unsigned-volume development-only proposal. No H-OPT-1 spend. Fixed point-in-time universe, missing vs zero bars, warmup, request cap, no holdout; owner approval before any run.",
+      "reviewed_at": "2026-12-20T23:58:00Z",
+      "status": "reviewed_recommendation",
+      "reviewed_commit_sha": "f646b705bce1547437f0829550ca7a19c3df2f65",
+      "review_link": "https://github.com/reeahna/derivatives-research/pull/40#pullrequestreview-6433288838"
+    },
+    "trading-derivatives-data-readiness-packages": {
+      "summary": "Accept docs-only manifest; defer H-OPT-1 purchase and registration given negative underlying evidence. Dataset/licensing/quotes remain unverified.",
+      "reason": "Accept docs-only manifest; defer H-OPT-1 purchase and registration given negative underlying evidence. Dataset/licensing/quotes remain unverified. ",
+      "reviewed_at": "2026-12-20T23:58:00Z",
+      "status": "reviewed_recommendation",
+      "reviewed_commit_sha": "2ddff18b3c3010441833a1a3bb0bf40b90bc63c9",
+      "review_link": "https://github.com/reeahna/derivatives-research/pull/41#pullrequestreview-6433288936"
+    },
+    "trading-derivatives-validation-risk-extension": {
+      "summary": "Fix nonfinite monetary inputs and atomic account/gate booking; synthetic only.",
+      "reason": "Fix nonfinite monetary inputs and atomic account/gate booking; synthetic only. Reject NaN/negative cash and nonfinite P&L before mutation; transactional booking/rollback; align daily stop with #43.",
+      "reviewed_at": "2026-12-20T23:58:00Z",
+      "status": "reviewed_recommendation",
+      "reviewed_commit_sha": "32ed86061f65ae2ba84ceead7f0b8b23133d5be4",
+      "review_link": "https://github.com/reeahna/derivatives-research/pull/42#pullrequestreview-6433289051"
+    },
+    "trading-derivatives-paper-engine-build": {
+      "summary": "Fix multi-instance sender fencing and atomic idempotent fill accounting; fake broker only.",
+      "reason": "Fix multi-instance sender fencing and atomic idempotent fill accounting; fake broker only. Exclusive sender at execution boundary; test independent instances/takeover; atomic cash/P&L/order update and crash replay; align daily stop.",
+      "reviewed_at": "2026-12-20T23:58:00Z",
+      "status": "reviewed_recommendation",
+      "reviewed_commit_sha": "24a1aed528f6dc143d8d765c030ca8fb1de2f25b",
+      "review_link": "https://github.com/reeahna/derivatives-research/pull/43#pullrequestreview-6433289154"
+    },
+    "trading-e2-owner-key-path": {
+      "summary": "Owner-only critical path: generate private key locally, never share it; public-key PR review, pin verifier after final code merge, decide T1-T3, then signed record. Confirm exact hosts (Mac only if it runs verifier). No credentials or activation by agent.",
+      "reason": "Owner-only critical path: generate private key locally, never share it; public-key PR review, pin verifier after final code merge, decide T1-T3, then signed record. Confirm exact hosts (Mac only if it runs verifier). No credentials or activation by agent.",
+      "reviewed_at": "2026-12-20T23:58:00Z",
+      "status": "reviewed_recommendation"
     }
   }
 }
