@@ -38,13 +38,13 @@
   }));
   const events=[],errors=[];
   results.forEach((r,i)=>{if(r.status==='fulfilled')events.push(r.value.event);else errors.push({path:paths[i],error:String(r.reason)})});
-  const seen=new Map();
+  const seen=new Map(),conflicts=new Set();
   for(const e of events){
    const prev=seen.get(e.event_id);
-   if(prev&&JSON.stringify(prev)!==JSON.stringify(e))errors.push({path:e.event_id,error:'Conflicting duplicate event ID'});
+   if(prev&&JSON.stringify(prev)!==JSON.stringify(e)){errors.push({path:e.event_id,error:'Conflicting duplicate event ID'});conflicts.add(e.event_id)}
    else seen.set(e.event_id,e);
   }
-  return {events:[...seen.values()],errors,discovered:paths.length,healthy:errors.length===0};
+  return {events:[...seen.values()].filter(e=>!conflicts.has(e.event_id)),errors,discovered:paths.length,healthy:errors.length===0};
  }
  function fold(initial,events){
   const tasks=new Map((initial||[]).map(t=>[t.id,{...t}]));
