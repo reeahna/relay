@@ -23,6 +23,7 @@
   const paths=m.paths.filter(p=>typeof p==='string'&&PATH.test(p));
   if(paths.length!==m.paths.length)throw Error('Manifest contains unsafe paths');
   if(new Set(paths).size!==paths.length)throw Error('Duplicate paths');
+  if(paths.length>1000)throw Error('Manifest exceeds safe event limit');
   return paths.sort();
  }
  async function discover(base,fetcher){
@@ -31,13 +32,17 @@
   const response=await get(root+'events-manifest.json',{cache:'no-store'});
   if(!response.ok)throw Error('Manifest HTTP '+response.status);
   const paths=normalizeManifest(await response.json());
-  const results=await Promise.allSettled(paths.map(async p=>{
+  const events=[],errors=[];
+  // Bounded concurrency prevents large manifests from flooding the browser.
+  for(let offset=0;offset<paths.length;offset+=8){
+   const batch=paths.slice(offset,offset+8);
+   const results=await Promise.allSettled(batch.map(async p=>{
    const r=await get(root+p,{cache:'no-store'});
    if(!r.ok)throw Error(p+' HTTP '+r.status);
    return {path:p,event:validate(await r.json())};
   }));
-  const events=[],errors=[];
-  results.forEach((r,i)=>{if(r.status==='fulfilled')events.push(r.value.event);else errors.push({path:paths[i],error:String(r.reason)})});
+   results.forEach((r,i)=>{if(r.status==='fulfilled')events.push(r.value.event);else errors.push({path:batch[i],error:String(r.reason)})});
+  }
   const seen=new Map(),conflicts=new Set();
   for(const e of events){
    const prev=seen.get(e.event_id);
