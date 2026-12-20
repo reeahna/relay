@@ -911,12 +911,12 @@
       "review_link": "https://github.com/reeahna/web_scraping_event_application/pull/186#pullrequestreview-6424985283"
     },
     "bulletin-pr-187": {
-      "summary": "Final GitHub recheck: mergeable=true at same reviewed head; earlier mergeability warning superseded. Revise runbook for $0 backup/copy cleanup/compaction and tested restoration; no production mutation.",
-      "reason": "Final GitHub recheck: mergeable=true at same reviewed head; earlier mergeability warning superseded. Revise runbook for $0 backup/copy cleanup/compaction and tested restoration; no production mutation.",
-      "reviewed_at": "2026-12-19T16:58:00Z",
+      "summary": "Do not deploy or swap. $0 copy/compact strategy promising, six CI checks green, synthetic rehearsal successful; destructive replacement still risks data loss.",
+      "reason": "Do not deploy or swap. $0 copy/compact strategy promising, six CI checks green, synthetic rehearsal successful; destructive replacement still risks data loss. Bind quiesced final backup to live full logical digest, not count/max rowid; compare full retained content/schema and allowed changes; real quiescence barrier and swap lock; durable restart-safe recovery, off-server restore drill and injected failure tests.",
+      "reviewed_at": "2026-12-20T19:15:00Z",
       "status": "reviewed_recommendation",
-      "reviewed_commit_sha": "3a83734c67ec884f6b4ca72d9685d4b43164ea56",
-      "review_link": "https://github.com/reeahna/web_scraping_event_application/pull/187#pullrequestreview-6424985556"
+      "reviewed_commit_sha": "1c7919d97cddce18ad2fbe0743eb798793ede686",
+      "review_link": "https://github.com/reeahna/web_scraping_event_application/pull/187#pullrequestreview-6431950514"
     },
     "bulletin-pr-188": {
       "summary": "Accept docs-only expansion plan; no onboarding or cleanup approval.",
@@ -1012,15 +1012,12 @@
       "review_link": "https://github.com/reeahna/agent-headquarters/pull/15#pullrequestreview-6424636334"
     },
     "agent-headquarters-cloud-office-ui": {
-      "summary": "UI-only restack cleared; owner-approved sequence, retarget after #7 and verify integrated head.",
-      "reason": "UI-only restack cleared; owner-approved sequence, retarget after #7 and verify integrated head.",
-      "reviewed_at": "2026-12-19T16:55:00Z",
+      "summary": "Approve cloud-only draft merge after current-main integration check. Floor-first hit test and camera wait fix bug; 344 local passes/2 todo, 10 consecutive browser runs. No native execution.",
+      "reason": "Approve cloud-only draft merge after current-main integration check. Floor-first hit test and camera wait fix bug; 344 local passes/2 todo, 10 consecutive browser runs. No native execution. ",
+      "reviewed_at": "2026-12-20T19:15:00Z",
       "status": "reviewed_recommendation",
-      "reviewed_commit_sha": "055f17bae37714973c2f8804b0bc3e4f9aec16f2",
-      "review_link": "https://github.com/reeahna/agent-headquarters/pull/16#pullrequestreview-6424984670",
-      "merge_verified": true,
-      "merge_commit_sha": "936d492ff642b22acd1f1000edb27eea079fadfb",
-      "merge_verified_at": "2026-12-19T16:57:00Z"
+      "reviewed_commit_sha": "a8ffd9f42d0e69e1dd783780370f1e87d6f39691",
+      "review_link": "https://github.com/reeahna/agent-headquarters/pull/21#pullrequestreview-6431953057"
     },
     "trading-monitor-plans-unreadable-2026-12-18": {
       "summary": "Same-as-of plan rollback blocked; urgent-only updates accepted. Code scope only; no deploy; urgent history monotonic source revision before use as E2 witness.",
@@ -1034,20 +1031,20 @@
       "merge_verified_at": "2026-12-19T16:55:00Z"
     },
     "trading-pr-122": {
-      "summary": "Final GitHub recheck: mergeable=true at same reviewed head; earlier mergeability warning superseded. Flock failure must fail closed; verify integrated owner_pause pin and tests.",
-      "reason": "Final GitHub recheck: mergeable=true at same reviewed head; earlier mergeability warning superseded. Flock failure must fail closed; verify integrated owner_pause pin and tests.",
-      "reviewed_at": "2026-12-19T16:58:00Z",
+      "summary": "Approve dormant merge before #123; flock failure handled, main reconciled, 3313 local passes/67 skips. Emergency write failure requires manual shift stop. No activation.",
+      "reason": "Approve dormant merge before #123; flock failure handled, main reconciled, 3313 local passes/67 skips. Emergency write failure requires manual shift stop. No activation. ",
+      "reviewed_at": "2026-12-20T19:15:00Z",
       "status": "reviewed_recommendation",
-      "reviewed_commit_sha": "52e6c3f2712bd0444bd6d349185e75d6b735e88b",
-      "review_link": "https://github.com/reeahna/ai-trading-team/pull/122#pullrequestreview-6424983725"
+      "reviewed_commit_sha": "d7a7b56a9600791325194985baa055632c1ed8ad",
+      "review_link": "https://github.com/reeahna/ai-trading-team/pull/122#pullrequestreview-6431952595"
     },
     "trading-pr-123": {
-      "summary": "Final GitHub recheck: mergeable=true at same reviewed head; earlier mergeability warning superseded. Integrate corrected #122/#125, signed resume test and truthful partial-effect reporting.",
-      "reason": "Final GitHub recheck: mergeable=true at same reviewed head; earlier mergeability warning superseded. Integrate corrected #122/#125, signed resume test and truthful partial-effect reporting.",
-      "reviewed_at": "2026-12-19T16:58:00Z",
+      "summary": "Fix misleading post-resume buy test and partial-effect reporting before merge; combined local suite reported 3428 pass/67 skip.",
+      "reason": "Fix misleading post-resume buy test and partial-effect reporting before merge; combined local suite reported 3428 pass/67 skip. Assert gate-specific refusal before re-pause; test partial pause fallback and LockBusy after migration.",
+      "reviewed_at": "2026-12-20T19:15:00Z",
       "status": "reviewed_recommendation",
-      "reviewed_commit_sha": "c2ecfb07a90316d67557d910beaeb5d38a57199a",
-      "review_link": "https://github.com/reeahna/ai-trading-team/pull/123#pullrequestreview-6424983889"
+      "reviewed_commit_sha": "b282bb16d15c959d5cf8a872efab4eb7cf2c6695",
+      "review_link": "https://github.com/reeahna/ai-trading-team/pull/123#pullrequestreview-6431952727"
     },
     "trading-pr-124": {
       "summary": "Final GitHub recheck: mergeable=true at same reviewed head; earlier mergeability warning superseded. Verify integrated #122 owner_pause mutation and full suite; no pin/deploy.",
@@ -1058,12 +1055,12 @@
       "review_link": "https://github.com/reeahna/ai-trading-team/pull/124#pullrequestreview-6424984055"
     },
     "trading-pr-125": {
-      "summary": "Final GitHub recheck: mergeable=true at same reviewed head; earlier mergeability warning superseded. Malformed symbol and shadow SQLite errors remain; fix clear() missing pause_id and test signed resume in full integration.",
-      "reason": "Final GitHub recheck: mergeable=true at same reviewed head; earlier mergeability warning superseded. Malformed symbol and shadow SQLite errors remain; fix clear() missing pause_id and test signed resume in full integration.",
-      "reviewed_at": "2026-12-19T16:58:00Z",
+      "summary": "Approve dormant merge conditional on final integration after #122/#123; malformed evidence fails closed and signed resume tested. No gate signature or activation.",
+      "reason": "Approve dormant merge conditional on final integration after #122/#123; malformed evidence fails closed and signed resume tested. No gate signature or activation. ",
+      "reviewed_at": "2026-12-20T19:15:00Z",
       "status": "reviewed_recommendation",
-      "reviewed_commit_sha": "2d9d73169c80fdfda873da0ccd8ec0cb30e02b78",
-      "review_link": "https://github.com/reeahna/ai-trading-team/pull/125#pullrequestreview-6424984244"
+      "reviewed_commit_sha": "34fc63846a714dcf24f2c6c863f08894fff24191",
+      "review_link": "https://github.com/reeahna/ai-trading-team/pull/125#pullrequestreview-6431952844"
     },
     "trading-derivatives-opra-options-study": {
       "summary": "Parity corrections accepted for historical record; owner-local evidence not independently reproduced; no trading.",
@@ -1178,16 +1175,18 @@
       "merge_verified_at": "2026-12-19T16:57:00Z"
     },
     "bulletin-incident-disk-full-2026-12-18": {
-      "summary": "Owner explicitly does not want increased hosting cost. Reject paid expansion as default. Reported 575 MiB removable and /tmp 59 GB free support testing a consistent backup, cleanup and compaction on separate copy, with verified off-server backup/restore, protected-row and integrity checks, actual size and tested rollback on full-disk replica. No production deletion, replacement, resize, deployment or import resume without separate approval.",
-      "reason": "Owner explicitly does not want increased hosting cost. Reject paid expansion as default. Reported 575 MiB removable and /tmp 59 GB free support testing a consistent backup, cleanup and compaction on separate copy, with verified off-server backup/restore, protected-row and integrity checks, actual size and tested rollback on full-disk replica. No production deletion, replacement, resize, deployment or import resume without separate approval.",
-      "reviewed_at": "2026-12-19T16:55:00Z",
-      "status": "reviewed_recommendation"
+      "summary": "Continue $0 recovery preparation only. PR 187 review identified data-loss/restart blockers; synthetic rehearsal reclaimed 215 MB, production savings unverified. Do not deploy, delete, swap, resume imports or buy storage. Claude to fix and re-review.",
+      "reason": "Continue $0 recovery preparation only. PR 187 review identified data-loss/restart blockers; synthetic rehearsal reclaimed 215 MB, production savings unverified. Do not deploy, delete, swap, resume imports or buy storage. Claude to fix and re-review.",
+      "status": "reviewed_recommendation",
+      "reviewed_at": "2026-12-20T19:15:00Z",
+      "review_link": "https://github.com/reeahna/web_scraping_event_application/pull/187#pullrequestreview-6431950514"
     },
     "bulletin-retention-disk-recovery-plan": {
-      "summary": "Owner explicitly does not want increased hosting cost. Reject paid expansion as default. Reported 575 MiB removable and /tmp 59 GB free support testing a consistent backup, cleanup and compaction on separate copy, with verified off-server backup/restore, protected-row and integrity checks, actual size and tested rollback on full-disk replica. No production deletion, replacement, resize, deployment or import resume without separate approval.",
-      "reason": "Owner explicitly does not want increased hosting cost. Reject paid expansion as default. Reported 575 MiB removable and /tmp 59 GB free support testing a consistent backup, cleanup and compaction on separate copy, with verified off-server backup/restore, protected-row and integrity checks, actual size and tested rollback on full-disk replica. No production deletion, replacement, resize, deployment or import resume without separate approval.",
-      "reviewed_at": "2026-12-19T16:55:00Z",
-      "status": "reviewed_recommendation"
+      "summary": "Continue $0 recovery preparation only. PR 187 review identified data-loss/restart blockers; synthetic rehearsal reclaimed 215 MB, production savings unverified. Do not deploy, delete, swap, resume imports or buy storage. Claude to fix and re-review.",
+      "reason": "Continue $0 recovery preparation only. PR 187 review identified data-loss/restart blockers; synthetic rehearsal reclaimed 215 MB, production savings unverified. Do not deploy, delete, swap, resume imports or buy storage. Claude to fix and re-review.",
+      "status": "reviewed_recommendation",
+      "reviewed_at": "2026-12-20T19:15:00Z",
+      "review_link": "https://github.com/reeahna/web_scraping_event_application/pull/187#pullrequestreview-6431950514"
     },
     "bulletin-pr-185-postmerge-followup": {
       "summary": "Verify three scheduled imports after recovery; no new onboarding.",
@@ -1226,12 +1225,12 @@
       "status": "reviewed_recommendation"
     },
     "agent-headquarters-hub-collector-epoch-ordering": {
-      "summary": "Normal equal-epoch reply must not trigger restart; explicit recovery for lost-state equality, stable separate lock file across atomic rename, full canonical envelope conflict check. Docs only.",
-      "reason": "Normal equal-epoch reply must not trigger restart; explicit recovery for lost-state equality, stable separate lock file across atomic rename, full canonical envelope conflict check. Docs only.",
-      "reviewed_at": "2026-12-19T16:59:00Z",
+      "summary": "Require authenticated run registration/fencing before live mutation; equal-epoch collision detection is incomplete when old sequences are absent or pruned.",
+      "reason": "Require authenticated run registration/fencing before live mutation; equal-epoch collision detection is incomplete when old sequences are absent or pruned. Distinct run identity, durable high-water state, per-event conflict binding, gap/pruning/mixed spool/copied-token tests.",
+      "reviewed_at": "2026-12-20T19:15:00Z",
       "status": "reviewed_recommendation",
-      "reviewed_commit_sha": "c1ddb12c0a1979b2f9a4f5f01d0974e37bbcc6cb",
-      "review_link": "https://github.com/reeahna/agent-headquarters/pull/20#pullrequestreview-6424999161"
+      "reviewed_commit_sha": "02cc609fd302fadb9029a651c9fa427dc9b46ac6",
+      "review_link": "https://github.com/reeahna/agent-headquarters/pull/20#pullrequestreview-6431952944"
     },
     "bulletin-prod-disk-full": {
       "summary": "Owner explicitly does not want increased hosting cost. Reject paid expansion as default. Reported 575 MiB removable and /tmp 59 GB free support testing a consistent backup, cleanup and compaction on separate copy, with verified off-server backup/restore, protected-row and integrity checks, actual size and tested rollback on full-disk replica. No production deletion, replacement, resize, deployment or import resume without separate approval.",
