@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "relay-pr-3",
+      "project": "Relay Development",
+      "title": "PR #3: Relay v2: task history and review state",
+      "detail": "Exact head 4d572e1e99cc4b9988892aead31f989e7a851ceb; ChatGPT review https://github.com/reeahna/relay/pull/3#pullrequestreview-6432022738. Outstanding: Needs review filtering still depends on task_type after legacy routing; PR-linked postmerge and nonreview work can be reopened incorrectly; Migration fixtures and browser validation incomplete. No merge or deployment authorized.",
+      "review": "Acknowledged",
+      "work": "Changes requested",
+      "owner": "ChatGPT",
+      "updated": "2026-12-20T23:33:00Z",
+      "archived": false,
+      "link": "https://github.com/reeahna/relay/pull/3",
+      "latest_commit_sha": "4d572e1e99cc4b9988892aead31f989e7a851ceb",
+      "last_reviewed_commit_sha": "4d572e1e99cc4b9988892aead31f989e7a851ceb",
+      "review_outcome": "changes_requested",
+      "outstanding_findings": [
+        "Needs review filtering still depends on task_type after legacy routing",
+        "PR-linked postmerge and nonreview work can be reopened incorrectly",
+        "Migration fixtures and browser validation incomplete"
+      ],
+      "review_link": "https://github.com/reeahna/relay/pull/3#pullrequestreview-6432022738"
+    },
+    {
+      "id": "relay-pr-6",
+      "project": "Relay Development",
+      "title": "PR #6: Reliable Relay synchronization design",
+      "detail": "Exact head fe8d4764d0b28e5eb8a57fb1de62c281faa9564d; ChatGPT review https://github.com/reeahna/relay/pull/6#pullrequestreview-6432026921. Outstanding: No verified consistent event snapshot; No durable retry/reconciliation protocol verified; Browser canary and authenticated evidence outstanding. No merge or deployment authorized.",
+      "review": "Acknowledged",
+      "work": "Changes requested",
+      "owner": "ChatGPT",
+      "updated": "2026-12-20T23:33:00Z",
+      "archived": false,
+      "link": "https://github.com/reeahna/relay/pull/6",
+      "latest_commit_sha": "fe8d4764d0b28e5eb8a57fb1de62c281faa9564d",
+      "last_reviewed_commit_sha": "fe8d4764d0b28e5eb8a57fb1de62c281faa9564d",
+      "review_outcome": "changes_requested",
+      "outstanding_findings": [
+        "No verified consistent event snapshot",
+        "No durable retry/reconciliation protocol verified",
+        "Browser canary and authenticated evidence outstanding"
+      ],
+      "review_link": "https://github.com/reeahna/relay/pull/6#pullrequestreview-6432026921"
+    },
+    {
+      "id": "relay-pr-7",
+      "project": "Relay Development",
+      "title": "PR #7: Zero-Actions event discovery pilot",
+      "detail": "Exact head 3c67cbc89ec1e30e77f0d244aa44390938c7d134; ChatGPT review https://github.com/reeahna/relay/pull/7#pullrequestreview-6432306694. Outstanding: Cross-project fold isolation not enforced; Stale event ordering and untrusted source issues; Manifest bytes/timeouts and Pages/Jekyll preview unverified. No merge or deployment authorized.",
+      "review": "Acknowledged",
+      "work": "Changes requested",
+      "owner": "ChatGPT",
+      "updated": "2026-12-20T23:33:00Z",
+      "archived": false,
+      "link": "https://github.com/reeahna/relay/pull/7",
+      "latest_commit_sha": "3c67cbc89ec1e30e77f0d244aa44390938c7d134",
+      "last_reviewed_commit_sha": "3c67cbc89ec1e30e77f0d244aa44390938c7d134",
+      "review_outcome": "changes_requested",
+      "outstanding_findings": [
+        "Cross-project fold isolation not enforced",
+        "Stale event ordering and untrusted source issues",
+        "Manifest bytes/timeouts and Pages/Jekyll preview unverified"
+      ],
+      "review_link": "https://github.com/reeahna/relay/pull/7#pullrequestreview-6432306694"
+    }
+  ]
+}

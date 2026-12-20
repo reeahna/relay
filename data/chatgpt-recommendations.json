@@ -1336,6 +1336,48 @@
       "outstanding_findings": [],
       "status": "awaiting_owner_approval",
       "owner_decision_recorded": false
+    },
+    "relay-pr-3": {
+      "summary": "Keep PR #3 draft; correct reviewability classification and preserve all-project records before merging.",
+      "reason": "Needs review filtering still depends on task_type after legacy routing; PR-linked postmerge and nonreview work can be reopened incorrectly; Migration fixtures and browser validation incomplete",
+      "reviewed_commit_sha": "4d572e1e99cc4b9988892aead31f989e7a851ceb",
+      "review_outcome": "changes_requested",
+      "review_link": "https://github.com/reeahna/relay/pull/3#pullrequestreview-6432022738",
+      "outstanding_findings": [
+        "Needs review filtering still depends on task_type after legacy routing",
+        "PR-linked postmerge and nonreview work can be reopened incorrectly",
+        "Migration fixtures and browser validation incomplete"
+      ],
+      "status": "development_in_progress",
+      "owner_decision_recorded": false
+    },
+    "relay-pr-6": {
+      "summary": "Keep PR #6 draft until the #7 discovery mechanism is proven and the writeback/retry design is tested.",
+      "reason": "No verified consistent event snapshot; No durable retry/reconciliation protocol verified; Browser canary and authenticated evidence outstanding",
+      "reviewed_commit_sha": "fe8d4764d0b28e5eb8a57fb1de62c281faa9564d",
+      "review_outcome": "changes_requested",
+      "review_link": "https://github.com/reeahna/relay/pull/6#pullrequestreview-6432026921",
+      "outstanding_findings": [
+        "No verified consistent event snapshot",
+        "No durable retry/reconciliation protocol verified",
+        "Browser canary and authenticated evidence outstanding"
+      ],
+      "status": "development_in_progress",
+      "owner_decision_recorded": false
+    },
+    "relay-pr-7": {
+      "summary": "Keep PR #7 draft; address event isolation and untrusted event handling, then run an isolated Pages/browser canary.",
+      "reason": "Cross-project fold isolation not enforced; Stale event ordering and untrusted source issues; Manifest bytes/timeouts and Pages/Jekyll preview unverified",
+      "reviewed_commit_sha": "3c67cbc89ec1e30e77f0d244aa44390938c7d134",
+      "review_outcome": "changes_requested",
+      "review_link": "https://github.com/reeahna/relay/pull/7#pullrequestreview-6432306694",
+      "outstanding_findings": [
+        "Cross-project fold isolation not enforced",
+        "Stale event ordering and untrusted source issues",
+        "Manifest bytes/timeouts and Pages/Jekyll preview unverified"
+      ],
+      "status": "development_in_progress",
+      "owner_decision_recorded": false
     }
   }
 }

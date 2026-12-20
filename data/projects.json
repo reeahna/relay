@@ -18,6 +18,12 @@
       "name": "Bulletin Web App",
       "inbox": "data/projects/bulletin/inbox.json",
       "archive": "data/projects/bulletin/archive.json"
+    },
+    {
+      "id": "relay",
+      "name": "Relay Development",
+      "inbox": "data/projects/relay/inbox.json",
+      "archive": "data/projects/relay/archive.json"
     }
   ]
 }
