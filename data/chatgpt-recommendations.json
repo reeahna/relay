@@ -1322,10 +1322,14 @@
       "owner_decision_recorded": false
     },
     "agent-headquarters-fix-reduced-motion": {
-      "summary": "Recommend owner approve cloud-only dashboard fix in a separate small PR, convert corresponding todo to passing regression, full suite and exact-head review. Native hold unchanged.",
-      "reason": "Recommend owner approve cloud-only dashboard fix in a separate small PR, convert corresponding todo to passing regression, full suite and exact-head review. Native hold unchanged.",
-      "reviewed_at": "2026-12-20T20:24:00Z",
-      "status": "reviewed_recommendation"
+      "summary": "Approve PR #25 merge after independently confirming reported browser tests; verify cross-browser behavior before deployment.",
+      "reason": "Reviewed motion helper, scene/camera wiring, and regression tests. No concrete code blocker; live setting changes and static rendering are covered by proposed tests, but browser execution was not independently verified.",
+      "reviewed_commit_sha": "5506861274819fa6d827508926f3261cfaad3a4c",
+      "review_link": "https://github.com/reeahna/agent-headquarters/pull/25#pullrequestreview-6433186180",
+      "review_outcome": "cleared_code_review",
+      "outstanding_findings": [],
+      "status": "awaiting_owner_approval",
+      "owner_decision_recorded": false
     },
     "agent-headquarters-fix-route-percent-escape": {
       "summary": "Approve PR #24 merge after confirming reported test evidence.",
