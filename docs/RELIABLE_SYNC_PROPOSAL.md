@@ -87,3 +87,9 @@ Show last successful load, manifest/tree discovery method, number of events load
 ## Budget and authority
 
 No GitHub Actions workflow, paid service, third-party host, merge, deployment, trading change, or activation is authorized. Any discovery mechanism that relies on public GitHub API requests must be proven resilient to rate limits before adoption.
+
+## Pilot integration finding (2026-12-20)
+
+PR #7 now quarantines all conflicting versions of the same event ID rather than applying the first version. This must remain fail-closed in production. A partial manifest load or conflict cannot count as successful review writeback.
+
+Before writer cutover, verify the actual Pages/Jekyll manifest, snapshot consistency, bounded loading, authenticated review evidence, and committed Relay status/recommendation writeback. Unit tests alone are not a production release gate.
