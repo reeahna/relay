@@ -1437,10 +1437,11 @@
       "review_link": "https://github.com/reeahna/derivatives-research/pull/43#pullrequestreview-6433289154"
     },
     "trading-e2-owner-key-path": {
-      "summary": "Owner-only critical path: generate private key locally, never share it; public-key PR review, pin verifier after final code merge, decide T1-T3, then signed record. Confirm exact hosts (Mac only if it runs verifier). No credentials or activation by agent.",
-      "reason": "Owner-only critical path: generate private key locally, never share it; public-key PR review, pin verifier after final code merge, decide T1-T3, then signed record. Confirm exact hosts (Mac only if it runs verifier). No credentials or activation by agent.",
+      "summary": "Recommend T1-A only after actual credential isolation and Mac verifier enforcement verified; accept documented residual limits for paper-only E2, not real trading. T2-A isolate key to scheduled shifts; verify Mac read-only scope or document residual access before approval. T3-A fail closed on missing/false verifier. Generate private key on owner device, never share; review public-key PR and final verifier pin; clarify Mac pin only if it executes verifier. No activation or credential changes authorized.",
+      "reason": "Recommend T1-A only after actual credential isolation and Mac verifier enforcement verified; accept documented residual limits for paper-only E2, not real trading. T2-A isolate key to scheduled shifts; verify Mac read-only scope or document residual access before approval. T3-A fail closed on missing/false verifier. Generate private key on owner device, never share; review public-key PR and final verifier pin; clarify Mac pin only if it executes verifier. No activation or credential changes authorized.",
       "reviewed_at": "2026-12-20T23:58:00Z",
-      "status": "reviewed_recommendation"
+      "status": "reviewed_recommendation",
+      "evidence": "https://github.com/reeahna/ai-trading-team/blob/main/docs/e2-trust-decisions.md"
     }
   }
 }
