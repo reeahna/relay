@@ -1160,12 +1160,12 @@
       "review_link": "https://github.com/reeahna/relay/pull/6#pullrequestreview-6432026921"
     },
     "relay-pr-7-event-pilot": {
-      "summary": "Duplicate quarantine fixed; other event-fold and discovery blockers remain.",
-      "reason": "Duplicate quarantine fixed; other event-fold and discovery blockers remain. Project-scoped fold, stale request prevention, path/project binding, authenticated evidence, bounded loader, snapshot and Jekyll browser proof. Self-review, not independent third-party clearance.",
-      "reviewed_at": "2026-12-20T19:24:00Z",
+      "summary": "Bounded request concurrency and count fixed; still require byte/time bounds, project-scoped fold, authenticated evidence, pinned snapshot and Pages preview. ChatGPT development self-review, no release.",
+      "reason": "Bounded request concurrency and count fixed; still require byte/time bounds, project-scoped fold, authenticated evidence, pinned snapshot and Pages preview. ChatGPT development self-review, no release. Bound response bytes and timeouts; project-scoped fold/path binding; stale review prevention; authenticated evidence; pinned snapshot and Jekyll preview.",
+      "reviewed_at": "2026-12-20T20:25:00Z",
       "status": "reviewed_recommendation",
-      "reviewed_commit_sha": "ae8224c8efe69aa2505cb92e194b2f0009950364",
-      "review_link": "https://github.com/reeahna/relay/pull/7#pullrequestreview-6432027010"
+      "reviewed_commit_sha": "3c67cbc89ec1e30e77f0d244aa44390938c7d134",
+      "review_link": "https://github.com/reeahna/relay/pull/7#pullrequestreview-6432306694"
     },
     "agent-headquarters-vite-pin-decision": {
       "summary": "Official advisory confirms patched 7.3.8; exact dev-only pin and lock diff. Approve narrow cloud-only merge subject to reported tests; no native rebuild or deployment.",

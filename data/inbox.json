@@ -162,22 +162,22 @@
       "link": "https://github.com/reeahna/relay/pull/7",
       "author": "ChatGPT",
       "archived": false,
-      "latest_commit_sha": "ae8224c8efe69aa2505cb92e194b2f0009950364",
-      "last_reviewed_commit_sha": "ae8224c8efe69aa2505cb92e194b2f0009950364",
+      "latest_commit_sha": "3c67cbc89ec1e30e77f0d244aa44390938c7d134",
+      "last_reviewed_commit_sha": "3c67cbc89ec1e30e77f0d244aa44390938c7d134",
       "last_reviewed_sha": "00eb3e0b2412093906f9d3f26ed7dfbe750fce3d",
       "review_outcome": "changes_requested",
-      "chatgpt_review_link": "https://github.com/reeahna/relay/pull/7#pullrequestreview-6432027010",
+      "chatgpt_review_link": "https://github.com/reeahna/relay/pull/7#pullrequestreview-6432306694",
       "outstanding_findings": [
-        "Project-scoped fold, stale request prevention, path/project binding, authenticated evidence, bounded loader, snapshot and Jekyll browser proof."
+        "Bound response bytes and timeouts; project-scoped fold/path binding; stale review prevention; authenticated evidence; pinned snapshot and Jekyll preview."
       ],
       "review": "Acknowledged",
       "work": "Changes requested",
       "owner": "ChatGPT",
-      "updated": "2026-12-20T19:24:00Z",
-      "required_action": "Duplicate quarantine fixed; other event-fold and discovery blockers remain.",
-      "detail": "\nChatGPT technical self-review: Quarantine conflicting IDs, project-scoped fold, stale review invalidation, evidence authentication and Jekyll preview. https://github.com/reeahna/relay/pull/7#pullrequestreview-6424663146\n2026-12-20T19:24:00Z ChatGPT self-review: Duplicate quarantine fixed; other event-fold and discovery blockers remain. Project-scoped fold, stale request prevention, path/project binding, authenticated evidence, bounded loader, snapshot and Jekyll browser proof. https://github.com/reeahna/relay/pull/7#pullrequestreview-6432027010",
+      "updated": "2026-12-20T20:25:00Z",
+      "required_action": "Bounded request concurrency and count fixed; still require byte/time bounds, project-scoped fold, authenticated evidence, pinned snapshot and Pages preview. ChatGPT development self-review, no release.",
+      "detail": "\nChatGPT technical self-review: Quarantine conflicting IDs, project-scoped fold, stale review invalidation, evidence authentication and Jekyll preview. https://github.com/reeahna/relay/pull/7#pullrequestreview-6424663146\n2026-12-20T19:24:00Z ChatGPT self-review: Duplicate quarantine fixed; other event-fold and discovery blockers remain. Project-scoped fold, stale request prevention, path/project binding, authenticated evidence, bounded loader, snapshot and Jekyll browser proof. https://github.com/reeahna/relay/pull/7#pullrequestreview-6432027010\n2026-12-20T20:25:00Z Bounded request concurrency and count fixed; still require byte/time bounds, project-scoped fold, authenticated evidence, pinned snapshot and Pages preview. ChatGPT development self-review, no release. https://github.com/reeahna/relay/pull/7#pullrequestreview-6432306694",
       "task_type": "progress",
-      "summary": "Duplicate quarantine fixed; other event-fold and discovery blockers remain."
+      "summary": "Bounded request concurrency and count fixed; still require byte/time bounds, project-scoped fold, authenticated evidence, pinned snapshot and Pages preview. ChatGPT development self-review, no release."
     }
   ]
 }
