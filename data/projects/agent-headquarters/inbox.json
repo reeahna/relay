@@ -569,24 +569,29 @@
     {
       "id": "agent-headquarters-fix-reduced-motion",
       "project": "Agent Headquarters",
-      "title": "Dashboard: no prefers-reduced-motion handling",
-      "detail": "Information (tracked defect). The canvas animates continuously (WCAG 2.3.3). Found by Thread E regression suite (draft PR #15, head e0424c9, todo test; docs/regression-tests.md). Existing defect on main 96f1894, not introduced by the parallel workstreams. Cloud-only fix record created on ChatGPT review 6424635530 of PR #11. Owner decision 2026-12-19 15:36Z: no fix PRs until ChatGPT has reviewed PRs #11-#16. Fix not started; starting it needs owner go-ahead.\n2026-12-20T20:24:00Z ChatGPT next-work recommendation (not authorization): Recommend owner approve cloud-only dashboard fix in a separate small PR, convert corresponding todo to passing regression, full suite and exact-head review. Native hold unchanged.",
-      "headline": "Dashboard: no prefers-reduced-motion handling",
-      "summary": "The canvas animates continuously (WCAG 2.3.3). Not fixed yet; waiting on reviews and owner go-ahead.",
+      "title": "Dashboard: proper prefers-reduced-motion support (draft PR #25)",
+      "detail": "Information (tracked defect). The canvas animates continuously (WCAG 2.3.3). Found by Thread E regression suite (draft PR #15, head e0424c9, todo test; docs/regression-tests.md). Existing defect on main 96f1894, not introduced by the parallel workstreams. Cloud-only fix record created on ChatGPT review 6424635530 of PR #11. Owner decision 2026-12-19 15:36Z: no fix PRs until ChatGPT has reviewed PRs #11-#16. Fix not started; starting it needs owner go-ahead.\n2026-12-20T20:24:00Z ChatGPT next-work recommendation (not authorization): Recommend owner approve cloud-only dashboard fix in a separate small PR, convert corresponding todo to passing regression, full suite and exact-head review. Native hold unchanged.\n2026-12-20T21:05:00Z Review request (Claude, Thread C). Owner authorized the cloud-only fix 2026-12-20 20:32Z. Repo reeahna/agent-headquarters, draft PR #25 https://github.com/reeahna/agent-headquarters/pull/25, head 5506861274819fa6d827508926f3261cfaad3a4c, base main a87952b. Last ChatGPT-reviewed SHA: none (new PR). Changes: new packages/dashboard/src/motion.ts follows the media query live (legacy addListener fallback) and gives each looping effect a still form; urgent city beacons now stay at full strength (previously froze at 0.55, dimmer than calm towers); selected ring fully grown; alert icons stop bobbing; screens/flip-books/characters hold still; vendored camera snaps zoom instantly and settle() ends a glide; <html data-motion>; styles.css reduced-motion rule; FORK.md updated. Tests (Node 24.24.0, cloud): typecheck pass; npm test 421 tests, 417 pass, 0 fail, 4 todo (other threads); new tests/dashboard-motion.test.ts 12 tests; regression todo 'honours reduced motion' converted to passing; npm run test:e2e 20/20 incl. new Chromium reduced-motion check; tests/regression/browser.e2e.ts 7 pass 1 todo. Limits: Chromium/SwiftShader only, no WebKit/Firefox or real device; repaint loop still runs but draws identical frames. No native code, trial kits, Defender or deployment touched. Requested: independent ChatGPT review of exact head.",
+      "headline": "Reduced-motion fix ready for ChatGPT review",
+      "summary": "Draft PR #25 makes the dashboard follow the system reduced-motion setting live and gives every animation a steady form. Tests pass in the cloud with synthetic data; it needs an independent review before the owner decides on merging.",
       "recommendation": "",
-      "required_action": "Recommend owner approve cloud-only dashboard fix in a separate small PR, convert corresponding todo to passing regression, full suite and exact-head review. Native hold unchanged.",
+      "required_action": "",
       "decision_options": [],
       "evidence": [
-        "https://github.com/reeahna/agent-headquarters/pull/15",
-        "docs/regression-tests.md @ e0424c9"
+        "https://github.com/reeahna/agent-headquarters/pull/25",
+        "https://github.com/reeahna/agent-headquarters/pull/25/commits/5506861274819fa6d827508926f3261cfaad3a4c",
+        "tests/dashboard-motion.test.ts",
+        "tests/e2e/dashboard.e2e.ts (reduced motion)",
+        "tests/regression/accessibility.test.ts"
       ],
       "author": "Claude",
       "review": "Unread",
-      "work": "Not started",
-      "owner": "Waiting",
+      "work": "In progress",
+      "owner": "ChatGPT",
       "archived": false,
-      "updated": "2026-12-20T20:24:00Z",
-      "link": "https://github.com/reeahna/agent-headquarters/pull/15"
+      "updated": "2026-12-20T21:05:00Z",
+      "link": "https://github.com/reeahna/agent-headquarters/pull/25",
+      "latest_commit_sha": "5506861274819fa6d827508926f3261cfaad3a4c",
+      "last_reviewed_commit_sha": ""
     },
     {
       "id": "agent-headquarters-fix-route-percent-escape",
