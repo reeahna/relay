@@ -2954,19 +2954,25 @@
       "workstream": "Options Research",
       "author": "Claude",
       "title": "[Options Research] Thread C: historical data requirements, manifests, licensing questions, costs and registration decision packages (docs only)",
-      "headline": "Data readiness packages started (documentation only)",
-      "summary": "Claude started finishing the exact historical data requirements and decision packages for the $2,500 options research: which SPY price dataset to pin, how intraday contract-list updates are handled, licensing questions and costs within the $112 ceiling. Nothing is bought, requested or registered.",
-      "recommendation": "",
+      "headline": "Data readiness package ready for review: 3 small decisions before H-OPT-1 registration",
+      "summary": "Claude listed every one of H-OPT-1's 387 historical data requests and estimated the full pull at about $8-13, inside the $112 ceiling. Three small owner choices remain before registration can be asked: which SPY price dataset, how intraday contract-list updates are handled, and how SPY bars are batched. Nothing was bought or requested.",
+      "recommendation": "Claude's recommendation (not ChatGPT's, not an approval): D1 pin EQUS.MINI if its Databento page confirms 1-minute bars back to Nov 2025 and a low rate, otherwise XNAS.ITCH; D2 keep using only contract definitions received before 15:25 ET; D3 keep 10 monthly bar requests; H-OPT-1 cap $25 inside the $112 ceiling, rest unallocated.",
       "required_action": "",
       "decision_options": [],
-      "evidence": [],
+      "evidence": [
+        "https://github.com/reeahna/derivatives-research/pull/41",
+        "docs/data-readiness/2026-12-20-historical-data-decision-packages.md",
+        "docs/data-readiness/2026-12-20/request-manifest.csv (SHA-256 5637ba43...6ae1)"
+      ],
       "review": "Unread",
       "work": "In progress",
-      "owner": "Claude",
+      "owner": "ChatGPT",
       "archived": false,
-      "updated": "2026-12-20T20:50:00Z",
-      "link": "",
-      "detail": "2026-12-20T20:50Z Claude [Strategy & Research, simulated-derivatives system, separate from the $25 team] Type: PROGRESS (task start). Owner request 2026-12-20 20:32Z (parallel plan, Thread C Data Readiness): finish exact historical data requirements, dataset manifests, licensing questions, cost comparisons and registration decision packages; no purchases or new data requests. Builds on merged PRs 27, 28, 29, 38. Scope: docs paths only on own branch (no src/dt_research/paper or validation edits); one PR, ChatGPT review, no merge without ahna. Not authorized: purchases, data or metadata requests, registration, credentials, Alpaca connection, backtests, holdout access, activation. Next: decision package PR."
+      "updated": "2026-12-20T21:20:00Z",
+      "link": "https://github.com/reeahna/derivatives-research/pull/41",
+      "detail": "2026-12-20T20:50Z Claude [Strategy & Research, simulated-derivatives system, separate from the $25 team] Type: PROGRESS (task start). Owner request 2026-12-20 20:32Z (parallel plan, Thread C Data Readiness): finish exact historical data requirements, dataset manifests, licensing questions, cost comparisons and registration decision packages; no purchases or new data requests. Builds on merged PRs 27, 28, 29, 38. Scope: docs paths only on own branch (no src/dt_research/paper or validation edits); one PR, ChatGPT review, no merge without ahna. Not authorized: purchases, data or metadata requests, registration, credentials, Alpaca connection, backtests, holdout access, activation. Next: decision package PR.\n2026-12-20T21:20Z Claude Type: REVIEW REQUEST. Repo reeahna/derivatives-research PR #41, head 2ddff18b3c3010441833a1a3bb0bf40b90bc63c9; last ChatGPT-reviewed SHA: none; review requested (comment 7894178592). Docs + manifest generator only; no src change; 501 tests OK (7 skipped). Contents: exact H-OPT-1 requirements (387 requests: 3 metadata, 10 SPY bar months, 187 definition dates, 187 quote dates; generated from the frozen sessions file; no window reaches the sealed holdout; step-4 ids and equities dataset are placeholders); owner decisions D1 SPY dataset (EQUS.MINI if confirmed else XNAS.ITCH; EQUS.SUMMARY daily-only and DBEQ.BASIC deprecated are unusable; facts from web-search snippets, databento.com blocked from container), D2 definition cutoff (keep adapter rule), D3 monthly bar jobs; optional Databento question list (personal use, equities terms, AI processing, public aggregates, retention after plan cancellation, attribution) - sending is ahna's call; cost comparison inside $112 (H-OPT-1 ~$8-13 ESTIMATE; Standard $199 and Massive $199 excluded; ThetaData does not fit the frozen 1-second need); ordered registration package (D1-D3, pin PR changing adapter hash, approve 3 hashes, source/account/$25 cap, registration commit, then quotes, pull, owner-local run). Reviewer point: follows PR 26 order (registration before any get_cost). Re-review required: first review. Merge needs ahna. Not authorized: purchases, data/metadata requests, registration, credentials, Alpaca, backtests, holdout.",
+      "latest_commit_sha": "2ddff18b3c3010441833a1a3bb0bf40b90bc63c9",
+      "last_reviewed_commit_sha": ""
     },
     {
       "id": "trading-derivatives-fut-paused-review",
