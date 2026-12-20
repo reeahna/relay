@@ -1794,10 +1794,15 @@
       "review_outcome": "cleared",
       "outstanding_findings": [],
       "chatgpt_review_link": "https://github.com/reeahna/derivatives-research/pull/17#pullrequestreview-6378673829",
-      "owner": "You",
-      "work": "Waiting on owner",
+      "owner": "Nobody",
+      "work": "Done",
       "summary": "Exact-head review cleared for limited merge; no deployment or execution.",
-      "required_action": "Owner merge decision."
+      "required_action": "GitHub merge verified; no execution or deployment inferred.",
+      "review": "Acknowledged",
+      "updated": "2026-12-20T19:20:00Z",
+      "merge_commit_sha": "bf9b07f4e64264e18cc13997ef4304db716b2b6e",
+      "link": "https://github.com/reeahna/derivatives-research/pull/17",
+      "detail": "\n2026-12-20T19:20:00Z Verified merged at exact recorded head; merge bf9b07f4e64264e18cc13997ef4304db716b2b6e"
     },
     {
       "id": "trading-derivatives-nanos-data-status",
@@ -2104,18 +2109,18 @@
       "id": "trading-e2-task-shadow-200",
       "project": "Trading",
       "title": "[Strategy & Research] E2 gate 4: $200 shadow portfolio and E2-size signal outcomes (G5)",
-      "detail": "[Strategy & Research] Type: PROGRESS (not started) | 2026-12-16T20:23Z. Implementation task from the readiness audit; moved out of PR5. Dormant $200 shadow portfolio under E2 rules (10% cash, $2/$6 sizing with gap, $180 floor, no Phase 2) and signal-log outcomes at E2 position size, kept HYPOTHETICAL and separate from account numbers. Next in the owner thread's sequence. Builder: the 'Plan transition to $200 paper experiment' thread (owns E2 implementation; this record avoids duplicate PRs). Each PR: dormant, full suite, ChatGPT review on GitHub, merge only with owner approval. | 12/16 20:33Z Type: PROGRESS | Owner said go 12/16 20:19Z. Built and opened as PR 116 (head e764708), in ChatGPT review: record trading-pr-116. | 12/16 21:13Z Type: PROGRESS | PR 116 now at head b7588d7 after ChatGPT round 2, back for re-review (trading-pr-116). | 12/17 20:04Z Type: PROGRESS | PR 116 merged dormant (main 6389799) with the owner's approval. Gate 4 NOT verified: starting the shadow and the signed verify-gate record each need separate owner approval.\nIndependent ChatGPT recommendation: Recommend approving existing dormant $200 research-only shadow start and separate journal update, with 10 consecutive completed NYSE sessions, newest retry authoritative, missing/failed session resets after bounded journal grace. Evidence collection only, not gate signature or trading activation.",
+      "detail": "[Strategy & Research] Type: PROGRESS (not started) | 2026-12-16T20:23Z. Implementation task from the readiness audit; moved out of PR5. Dormant $200 shadow portfolio under E2 rules (10% cash, $2/$6 sizing with gap, $180 floor, no Phase 2) and signal-log outcomes at E2 position size, kept HYPOTHETICAL and separate from account numbers. Next in the owner thread's sequence. Builder: the 'Plan transition to $200 paper experiment' thread (owns E2 implementation; this record avoids duplicate PRs). Each PR: dormant, full suite, ChatGPT review on GitHub, merge only with owner approval. | 12/16 20:33Z Type: PROGRESS | Owner said go 12/16 20:19Z. Built and opened as PR 116 (head e764708), in ChatGPT review: record trading-pr-116. | 12/16 21:13Z Type: PROGRESS | PR 116 now at head b7588d7 after ChatGPT round 2, back for re-review (trading-pr-116). | 12/17 20:04Z Type: PROGRESS | PR 116 merged dormant (main 6389799) with the owner's approval. Gate 4 NOT verified: starting the shadow and the signed verify-gate record each need separate owner approval.\nIndependent ChatGPT recommendation: Recommend approving existing dormant $200 research-only shadow start and separate journal update, with 10 consecutive completed NYSE sessions, newest retry authoritative, missing/failed session resets after bounded journal grace. Evidence collection only, not gate signature or trading activation.\n2026-12-20T19:20:00Z PR125 discussion reports owner approval 12/19 16:26/16:28 UTC and shadow started on real state folder, tracking after Dec18. PR125 merged; no independent state-folder verification.",
       "author": "Claude",
       "archived": false,
-      "updated": "2026-12-19T16:27:00Z",
+      "updated": "2026-12-20T19:20:00Z",
       "link": "",
       "review": "Acknowledged",
-      "work": "Ready for approval",
-      "owner": "You",
+      "work": "In progress",
+      "owner": "Claude",
       "headline": "E2 gate 4: $200 shadow portfolio",
       "summary": "A hypothetical $200 portfolio under E2's rules, so signals are measured at the right size. Research only.",
       "recommendation": "",
-      "required_action": "Owner decide shadow-only start, journal update and proposed 10-session rule; PR125 must fix grace before gate signing.",
+      "required_action": "Collect research-only forward evidence, verify journal updates and 10 consecutive completed NYSE sessions; separate signed gate approval later.",
       "decision_options": [],
       "evidence": [
         "https://claude.ai/artifact/Jr4kinfkBMcnNeyH1k4Bar ($200 paper experiment (E2): readiness checklist)"
@@ -2813,18 +2818,20 @@
       "archived": false,
       "link": "https://github.com/reeahna/ai-trading-team/pull/122",
       "workstream": "Risk & Safety",
-      "detail": "Dormant E2 technical review; no activation authorized.\nIndependent ChatGPT review: Rotate pause ID for new emergency pause; fail closed on interrupted marker/history write. https://github.com/reeahna/ai-trading-team/pull/122#pullrequestreview-6424644055\nIndependent ChatGPT review: Bind clear to signed pause ID and serialize pause/resume; race can lift newer pause. https://github.com/reeahna/ai-trading-team/pull/122#pullrequestreview-6424784920\nIndependent ChatGPT review: PAUSE unlink outside lock can erase failed-to-record emergency pause; durable fail-closed fallback and serialized removal, interleaving test. https://github.com/reeahna/ai-trading-team/pull/122#pullrequestreview-6424868478\nIndependent ChatGPT review: Pause race addressed; map flock failure to fail-closed marker, resolve main conflict and verify integrated pin/tests. https://github.com/reeahna/ai-trading-team/pull/122#pullrequestreview-6424983725\nFinal GitHub recheck: mergeable=true at same reviewed head; earlier mergeability warning superseded. Flock failure must fail closed; verify integrated owner_pause pin and tests.\n2026-12-20T19:15:00Z ChatGPT exact-head review d7a7b56a9600791325194985baa055632c1ed8ad: Approve dormant merge before #123; flock failure handled, main reconciled, 3313 local passes/67 skips. Emergency write failure requires manual shift stop. No activation.  https://github.com/reeahna/ai-trading-team/pull/122#pullrequestreview-6431952595",
+      "detail": "Dormant E2 technical review; no activation authorized.\nIndependent ChatGPT review: Rotate pause ID for new emergency pause; fail closed on interrupted marker/history write. https://github.com/reeahna/ai-trading-team/pull/122#pullrequestreview-6424644055\nIndependent ChatGPT review: Bind clear to signed pause ID and serialize pause/resume; race can lift newer pause. https://github.com/reeahna/ai-trading-team/pull/122#pullrequestreview-6424784920\nIndependent ChatGPT review: PAUSE unlink outside lock can erase failed-to-record emergency pause; durable fail-closed fallback and serialized removal, interleaving test. https://github.com/reeahna/ai-trading-team/pull/122#pullrequestreview-6424868478\nIndependent ChatGPT review: Pause race addressed; map flock failure to fail-closed marker, resolve main conflict and verify integrated pin/tests. https://github.com/reeahna/ai-trading-team/pull/122#pullrequestreview-6424983725\nFinal GitHub recheck: mergeable=true at same reviewed head; earlier mergeability warning superseded. Flock failure must fail closed; verify integrated owner_pause pin and tests.\n2026-12-20T19:15:00Z ChatGPT exact-head review d7a7b56a9600791325194985baa055632c1ed8ad: Approve dormant merge before #123; flock failure handled, main reconciled, 3313 local passes/67 skips. Emergency write failure requires manual shift stop. No activation.  https://github.com/reeahna/ai-trading-team/pull/122#pullrequestreview-6431952595\n2026-12-20T19:20:00Z PR125 merged to main cc02a2bd779399d7450d4dc40077829867f40fe2; GitHub now mergeable=false. Claude reconcile main and rerun integrated synthetic tests; request exact-head re-review. Prior code clearance at d7a7b56 stands; merge approval deferred. https://github.com/reeahna/ai-trading-team/pull/122#pullrequestreview-6431958685",
       "latest_commit_sha": "d7a7b56a9600791325194985baa055632c1ed8ad",
       "last_reviewed_commit_sha": "d7a7b56a9600791325194985baa055632c1ed8ad",
       "last_reviewed_sha": "52e6c3f2712bd0444bd6d349185e75d6b735e88b",
       "review_outcome": "cleared",
       "chatgpt_review_link": "https://github.com/reeahna/ai-trading-team/pull/122#pullrequestreview-6431952595",
-      "outstanding_findings": [],
+      "outstanding_findings": [
+        "Reconcile current main after PR125 merge and rerun integrated tests."
+      ],
       "review": "Acknowledged",
-      "work": "Ready for approval",
-      "owner": "You",
-      "updated": "2026-12-20T19:15:00Z",
-      "required_action": "Approve dormant merge before #123; flock failure handled, main reconciled, 3313 local passes/67 skips. Emergency write failure requires manual shift stop. No activation.",
+      "work": "Changes requested",
+      "owner": "Claude",
+      "updated": "2026-12-20T19:20:00Z",
+      "required_action": "PR125 merged to main cc02a2bd779399d7450d4dc40077829867f40fe2; GitHub now mergeable=false. Claude reconcile main and rerun integrated synthetic tests; request exact-head re-review. Prior code clearance at d7a7b56 stands; merge approval deferred.",
       "task_type": "review_request"
     },
     {
@@ -2835,20 +2842,21 @@
       "archived": false,
       "link": "https://github.com/reeahna/ai-trading-team/pull/123",
       "workstream": "Risk & Safety",
-      "detail": "Dormant E2 technical review; no activation authorized.\nIndependent ChatGPT review: Recheck account/ledger under cutover lock; compare exact opening row; integrate signed pause and resolve conflicts. https://github.com/reeahna/ai-trading-team/pull/123#pullrequestreview-6424644348\nIndependent ChatGPT review: Dormant cutover code scope cleared; #122 race fix and integrated tests required before merge. No rehearsal or activation. https://github.com/reeahna/ai-trading-team/pull/123#pullrequestreview-6424785047\nIndependent ChatGPT review: Resolve main conflict, integrate corrected #122/#125, signed resume test and truthful partial-effect reporting. https://github.com/reeahna/ai-trading-team/pull/123#pullrequestreview-6424983889\nFinal GitHub recheck: mergeable=true at same reviewed head; earlier mergeability warning superseded. Integrate corrected #122/#125, signed resume test and truthful partial-effect reporting.\n2026-12-20T19:15:00Z ChatGPT exact-head review b282bb16d15c959d5cf8a872efab4eb7cf2c6695: Fix misleading post-resume buy test and partial-effect reporting before merge; combined local suite reported 3428 pass/67 skip. Assert gate-specific refusal before re-pause; test partial pause fallback and LockBusy after migration. https://github.com/reeahna/ai-trading-team/pull/123#pullrequestreview-6431952727",
+      "detail": "Dormant E2 technical review; no activation authorized.\nIndependent ChatGPT review: Recheck account/ledger under cutover lock; compare exact opening row; integrate signed pause and resolve conflicts. https://github.com/reeahna/ai-trading-team/pull/123#pullrequestreview-6424644348\nIndependent ChatGPT review: Dormant cutover code scope cleared; #122 race fix and integrated tests required before merge. No rehearsal or activation. https://github.com/reeahna/ai-trading-team/pull/123#pullrequestreview-6424785047\nIndependent ChatGPT review: Resolve main conflict, integrate corrected #122/#125, signed resume test and truthful partial-effect reporting. https://github.com/reeahna/ai-trading-team/pull/123#pullrequestreview-6424983889\nFinal GitHub recheck: mergeable=true at same reviewed head; earlier mergeability warning superseded. Integrate corrected #122/#125, signed resume test and truthful partial-effect reporting.\n2026-12-20T19:15:00Z ChatGPT exact-head review b282bb16d15c959d5cf8a872efab4eb7cf2c6695: Fix misleading post-resume buy test and partial-effect reporting before merge; combined local suite reported 3428 pass/67 skip. Assert gate-specific refusal before re-pause; test partial pause fallback and LockBusy after migration. https://github.com/reeahna/ai-trading-team/pull/123#pullrequestreview-6431952727\n2026-12-20T19:20:00Z PR125 merged to main cc02a2bd779399d7450d4dc40077829867f40fe2; GitHub now mergeable=false. Claude reconcile main and rerun integrated synthetic tests; request exact-head re-review. Prior findings remain. https://github.com/reeahna/ai-trading-team/pull/123#pullrequestreview-6431958869",
       "latest_commit_sha": "b282bb16d15c959d5cf8a872efab4eb7cf2c6695",
       "last_reviewed_commit_sha": "b282bb16d15c959d5cf8a872efab4eb7cf2c6695",
       "last_reviewed_sha": "c2ecfb07a90316d67557d910beaeb5d38a57199a",
       "review_outcome": "changes_requested",
       "chatgpt_review_link": "https://github.com/reeahna/ai-trading-team/pull/123#pullrequestreview-6431952727",
       "outstanding_findings": [
-        "Assert gate-specific refusal before re-pause; test partial pause fallback and LockBusy after migration."
+        "Assert gate-specific refusal before re-pause; test partial pause fallback and LockBusy after migration.",
+        "Reconcile current main after PR125 merge and rerun integrated tests."
       ],
       "review": "Acknowledged",
       "work": "Changes requested",
       "owner": "Claude",
-      "updated": "2026-12-20T19:15:00Z",
-      "required_action": "Fix misleading post-resume buy test and partial-effect reporting before merge; combined local suite reported 3428 pass/67 skip.",
+      "updated": "2026-12-20T19:20:00Z",
+      "required_action": "PR125 merged to main cc02a2bd779399d7450d4dc40077829867f40fe2; GitHub now mergeable=false. Claude reconcile main and rerun integrated synthetic tests; request exact-head re-review. Prior findings remain.",
       "task_type": "review_request"
     },
     {
@@ -2859,20 +2867,21 @@
       "archived": false,
       "link": "https://github.com/reeahna/ai-trading-team/pull/124",
       "workstream": "Mac Mini & Infrastructure",
-      "detail": "Dormant E2 technical review; no activation authorized.\nIndependent ChatGPT review: Latest failed code check must invalidate verifier; fresh witness, trusted pin file, resolve conflicts. https://github.com/reeahna/ai-trading-team/pull/124#pullrequestreview-6424644636\nIndependent ChatGPT review: Include owner_pause and security-critical dependencies in pin; validate witness count and hash. https://github.com/reeahna/ai-trading-team/pull/124#pullrequestreview-6424785216\nIndependent ChatGPT review: Expanded pin and witness validation cleared dormant code; integrate #122 owner_pause.py mutation test and #121 before merge/deploy. https://github.com/reeahna/ai-trading-team/pull/124#pullrequestreview-6424868623\nIndependent ChatGPT review: Resolve main conflict; integrate #122 and verify owner_pause mutation/full tests; no pin/deploy. https://github.com/reeahna/ai-trading-team/pull/124#pullrequestreview-6424984055\nFinal GitHub recheck: mergeable=true at same reviewed head; earlier mergeability warning superseded. Verify integrated #122 owner_pause mutation and full suite; no pin/deploy.",
+      "detail": "Dormant E2 technical review; no activation authorized.\nIndependent ChatGPT review: Latest failed code check must invalidate verifier; fresh witness, trusted pin file, resolve conflicts. https://github.com/reeahna/ai-trading-team/pull/124#pullrequestreview-6424644636\nIndependent ChatGPT review: Include owner_pause and security-critical dependencies in pin; validate witness count and hash. https://github.com/reeahna/ai-trading-team/pull/124#pullrequestreview-6424785216\nIndependent ChatGPT review: Expanded pin and witness validation cleared dormant code; integrate #122 owner_pause.py mutation test and #121 before merge/deploy. https://github.com/reeahna/ai-trading-team/pull/124#pullrequestreview-6424868623\nIndependent ChatGPT review: Resolve main conflict; integrate #122 and verify owner_pause mutation/full tests; no pin/deploy. https://github.com/reeahna/ai-trading-team/pull/124#pullrequestreview-6424984055\nFinal GitHub recheck: mergeable=true at same reviewed head; earlier mergeability warning superseded. Verify integrated #122 owner_pause mutation and full suite; no pin/deploy.\n2026-12-20T19:20:00Z PR125 merged to main cc02a2bd779399d7450d4dc40077829867f40fe2; GitHub now mergeable=false. Claude reconcile main and rerun integrated synthetic tests; request exact-head re-review. Prior findings remain. https://github.com/reeahna/ai-trading-team/pull/124#pullrequestreview-6431959025",
       "latest_commit_sha": "1165619e8067c59adb1a5319bb1082eeb1927eb0",
       "last_reviewed_commit_sha": "1165619e8067c59adb1a5319bb1082eeb1927eb0",
       "last_reviewed_sha": "1165619e8067c59adb1a5319bb1082eeb1927eb0",
       "review_outcome": "changes_requested",
       "chatgpt_review_link": "https://github.com/reeahna/ai-trading-team/pull/124#pullrequestreview-6424984055",
       "outstanding_findings": [
-        "Verify integrated #122 owner_pause mutation and full suite; no pin/deploy."
+        "Verify integrated #122 owner_pause mutation and full suite; no pin/deploy.",
+        "Reconcile current main after PR125 merge and rerun integrated tests."
       ],
       "review": "Acknowledged",
       "work": "Changes requested",
       "owner": "Claude",
-      "updated": "2026-12-19T16:58:00Z",
-      "required_action": "Final GitHub recheck: mergeable=true at same reviewed head; earlier mergeability warning superseded. Verify integrated #122 owner_pause mutation and full suite; no pin/deploy.",
+      "updated": "2026-12-20T19:20:00Z",
+      "required_action": "PR125 merged to main cc02a2bd779399d7450d4dc40077829867f40fe2; GitHub now mergeable=false. Claude reconcile main and rerun integrated synthetic tests; request exact-head re-review. Prior findings remain.",
       "task_type": "review_request"
     },
     {
@@ -2883,7 +2892,7 @@
       "archived": false,
       "link": "https://github.com/reeahna/ai-trading-team/pull/125",
       "workstream": "Risk & Safety",
-      "detail": "Dormant E2 technical review; no activation authorized.\nIndependent ChatGPT review: Strict stage and overlap evidence; actual consecutive market sessions and retry policy for shadow evidence. https://github.com/reeahna/ai-trading-team/pull/125#pullrequestreview-6424644907\nIndependent ChatGPT review: Bound missing-session grace, validate timestamp and require owner approval of proposed 10-session gate before ready_to_sign. https://github.com/reeahna/ai-trading-team/pull/125#pullrequestreview-6424785400\nIndependent ChatGPT review: Dormant evidence tooling cleared; gates remain unverified, shadow start, journal update and forward bar need separate owner approval. https://github.com/reeahna/ai-trading-team/pull/125#pullrequestreview-6424868759\nResolve new merge conflict; malformed symbol and shadow SQLite read/schema errors must produce explicit NOT READY diagnostics. Rerun integrated tests and request new-head review. No gate signing or activation. https://github.com/reeahna/ai-trading-team/pull/125#pullrequestreview-6424952055\nIndependent ChatGPT review: Malformed symbol and shadow SQLite error findings remain; fixture calls clear without required pause_id. Test signed resume and full integration. https://github.com/reeahna/ai-trading-team/pull/125#pullrequestreview-6424984244\nFinal GitHub recheck: mergeable=true at same reviewed head; earlier mergeability warning superseded. Malformed symbol and shadow SQLite errors remain; fix clear() missing pause_id and test signed resume in full integration.\n2026-12-20T19:15:00Z ChatGPT exact-head review 34fc63846a714dcf24f2c6c863f08894fff24191: Approve dormant merge conditional on final integration after #122/#123; malformed evidence fails closed and signed resume tested. No gate signature or activation.  https://github.com/reeahna/ai-trading-team/pull/125#pullrequestreview-6431952844",
+      "detail": "Dormant E2 technical review; no activation authorized.\nIndependent ChatGPT review: Strict stage and overlap evidence; actual consecutive market sessions and retry policy for shadow evidence. https://github.com/reeahna/ai-trading-team/pull/125#pullrequestreview-6424644907\nIndependent ChatGPT review: Bound missing-session grace, validate timestamp and require owner approval of proposed 10-session gate before ready_to_sign. https://github.com/reeahna/ai-trading-team/pull/125#pullrequestreview-6424785400\nIndependent ChatGPT review: Dormant evidence tooling cleared; gates remain unverified, shadow start, journal update and forward bar need separate owner approval. https://github.com/reeahna/ai-trading-team/pull/125#pullrequestreview-6424868759\nResolve new merge conflict; malformed symbol and shadow SQLite read/schema errors must produce explicit NOT READY diagnostics. Rerun integrated tests and request new-head review. No gate signing or activation. https://github.com/reeahna/ai-trading-team/pull/125#pullrequestreview-6424952055\nIndependent ChatGPT review: Malformed symbol and shadow SQLite error findings remain; fixture calls clear without required pause_id. Test signed resume and full integration. https://github.com/reeahna/ai-trading-team/pull/125#pullrequestreview-6424984244\nFinal GitHub recheck: mergeable=true at same reviewed head; earlier mergeability warning superseded. Malformed symbol and shadow SQLite errors remain; fix clear() missing pause_id and test signed resume in full integration.\n2026-12-20T19:15:00Z ChatGPT exact-head review 34fc63846a714dcf24f2c6c863f08894fff24191: Approve dormant merge conditional on final integration after #122/#123; malformed evidence fails closed and signed resume tested. No gate signature or activation.  https://github.com/reeahna/ai-trading-team/pull/125#pullrequestreview-6431952844\n2026-12-20T19:20:00Z GitHub merge verified; main identical to cc02a2bd. Review independently performed on exact head, not inferred from merge.",
       "latest_commit_sha": "34fc63846a714dcf24f2c6c863f08894fff24191",
       "last_reviewed_commit_sha": "34fc63846a714dcf24f2c6c863f08894fff24191",
       "last_reviewed_sha": "2d9d73169c80fdfda873da0ccd8ec0cb30e02b78",
@@ -2891,11 +2900,12 @@
       "chatgpt_review_link": "https://github.com/reeahna/ai-trading-team/pull/125#pullrequestreview-6431952844",
       "outstanding_findings": [],
       "review": "Acknowledged",
-      "work": "Ready for approval",
-      "owner": "You",
-      "updated": "2026-12-20T19:15:00Z",
-      "required_action": "Approve dormant merge conditional on final integration after #122/#123; malformed evidence fails closed and signed resume tested. No gate signature or activation.",
-      "task_type": "review_request"
+      "work": "Done",
+      "owner": "Nobody",
+      "updated": "2026-12-20T19:20:00Z",
+      "required_action": "Merged exact reviewed head; separate integrated verification of #122/#123/#124 remains. No activation.",
+      "task_type": "review_request",
+      "merge_commit_sha": "cc02a2bd779399d7450d4dc40077829867f40fe2"
     },
     {
       "id": "trading-pr-121-postmerge-followup",

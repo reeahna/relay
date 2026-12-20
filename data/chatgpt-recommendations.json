@@ -168,12 +168,13 @@
       "owner_decision": "18:30 UTC gradual resumption only, individually approved names."
     },
     "bulletin-town-packages-pending": {
-      "summary": "Resume one individually approved town at a time, only after Columbia health verified.",
-      "reason": "Columbia now merged; 14 packages require individually reviewed source lists; memory safety and sequential deployment remain.",
+      "summary": "Keep all onboarding paused until disk recovery and successful production import verified; individual town approvals only. Lubbock thin source coverage (3, one campus) needs further research.",
+      "reason": "Dec20 Lubbock package reports only 3 sources; production imports remain stopped due to full disk. No bulk approval, no new deployment.",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": true,
       "owner_decision": "18:30Z owner decision: gradual named resumption; individual approvals outstanding.",
-      "evidence": "https://github.com/reeahna/web_scraping_event_application/pull/167"
+      "evidence": "https://github.com/reeahna/web_scraping_event_application/pull/167",
+      "reviewed_at": "2026-12-20T19:20:00Z"
     },
     "bulletin-ai-label-reuse-next-step": {
       "summary": "Backlog resolved; keep reuse off.",
@@ -594,12 +595,15 @@
       "merge_commit_sha": "41b8c5cf5292f70a49c3b696e96556d56efa3ea7"
     },
     "trading-derivatives-options-h-opt-1-draft": {
-      "summary": "Recommend scope-limited merge.",
-      "reason": "Prior review issues corrected at exact SHA; no execution permission.",
+      "summary": "GitHub merge verified; no execution or deployment inferred.",
+      "reason": "GitHub confirms PR17 merged at previously recorded reviewed head; no execution authorization.",
       "reviewed_commit_sha": "fc0b3aa60e86281f919f12c53eb7eb8d985275e3",
       "evidence": "https://github.com/reeahna/derivatives-research/pull/17#pullrequestreview-6378673829",
       "status": "reviewed_recommendation",
-      "owner_decision_recorded": false
+      "owner_decision_recorded": false,
+      "merge_verified": true,
+      "merge_commit_sha": "bf9b07f4e64264e18cc13997ef4304db716b2b6e",
+      "merge_verified_at": "2026-12-20T19:20:00Z"
     },
     "bulletin-pr-180": {
       "summary": "Recommend owner-controlled merge subject to deployment safeguards.",
@@ -1031,36 +1035,42 @@
       "merge_verified_at": "2026-12-19T16:55:00Z"
     },
     "trading-pr-122": {
-      "summary": "Approve dormant merge before #123; flock failure handled, main reconciled, 3313 local passes/67 skips. Emergency write failure requires manual shift stop. No activation.",
-      "reason": "Approve dormant merge before #123; flock failure handled, main reconciled, 3313 local passes/67 skips. Emergency write failure requires manual shift stop. No activation. ",
-      "reviewed_at": "2026-12-20T19:15:00Z",
+      "summary": "PR125 merged to main cc02a2bd779399d7450d4dc40077829867f40fe2; GitHub now mergeable=false. Claude reconcile main and rerun integrated synthetic tests; request exact-head re-review. Prior code clearance at d7a7b56 stands; merge approval deferred.",
+      "reason": "PR125 merged to main cc02a2bd779399d7450d4dc40077829867f40fe2; GitHub now mergeable=false. Claude reconcile main and rerun integrated synthetic tests; request exact-head re-review. Prior code clearance at d7a7b56 stands; merge approval deferred. Approve dormant merge before #123; flock failure handled, main reconciled, 3313 local passes/67 skips. Emergency write failure requires manual shift stop. No activation. ",
+      "reviewed_at": "2026-12-20T19:20:00Z",
       "status": "reviewed_recommendation",
       "reviewed_commit_sha": "d7a7b56a9600791325194985baa055632c1ed8ad",
-      "review_link": "https://github.com/reeahna/ai-trading-team/pull/122#pullrequestreview-6431952595"
+      "review_link": "https://github.com/reeahna/ai-trading-team/pull/122#pullrequestreview-6431952595",
+      "integration_update_link": "https://github.com/reeahna/ai-trading-team/pull/122#pullrequestreview-6431958685"
     },
     "trading-pr-123": {
-      "summary": "Fix misleading post-resume buy test and partial-effect reporting before merge; combined local suite reported 3428 pass/67 skip.",
-      "reason": "Fix misleading post-resume buy test and partial-effect reporting before merge; combined local suite reported 3428 pass/67 skip. Assert gate-specific refusal before re-pause; test partial pause fallback and LockBusy after migration.",
-      "reviewed_at": "2026-12-20T19:15:00Z",
+      "summary": "PR125 merged to main cc02a2bd779399d7450d4dc40077829867f40fe2; GitHub now mergeable=false. Claude reconcile main and rerun integrated synthetic tests; request exact-head re-review. Prior findings remain.",
+      "reason": "PR125 merged to main cc02a2bd779399d7450d4dc40077829867f40fe2; GitHub now mergeable=false. Claude reconcile main and rerun integrated synthetic tests; request exact-head re-review. Prior findings remain. Fix misleading post-resume buy test and partial-effect reporting before merge; combined local suite reported 3428 pass/67 skip. Assert gate-specific refusal before re-pause; test partial pause fallback and LockBusy after migration.",
+      "reviewed_at": "2026-12-20T19:20:00Z",
       "status": "reviewed_recommendation",
       "reviewed_commit_sha": "b282bb16d15c959d5cf8a872efab4eb7cf2c6695",
-      "review_link": "https://github.com/reeahna/ai-trading-team/pull/123#pullrequestreview-6431952727"
+      "review_link": "https://github.com/reeahna/ai-trading-team/pull/123#pullrequestreview-6431952727",
+      "integration_update_link": "https://github.com/reeahna/ai-trading-team/pull/123#pullrequestreview-6431958869"
     },
     "trading-pr-124": {
-      "summary": "Final GitHub recheck: mergeable=true at same reviewed head; earlier mergeability warning superseded. Verify integrated #122 owner_pause mutation and full suite; no pin/deploy.",
-      "reason": "Final GitHub recheck: mergeable=true at same reviewed head; earlier mergeability warning superseded. Verify integrated #122 owner_pause mutation and full suite; no pin/deploy.",
-      "reviewed_at": "2026-12-19T16:58:00Z",
+      "summary": "PR125 merged to main cc02a2bd779399d7450d4dc40077829867f40fe2; GitHub now mergeable=false. Claude reconcile main and rerun integrated synthetic tests; request exact-head re-review. Prior findings remain.",
+      "reason": "PR125 merged to main cc02a2bd779399d7450d4dc40077829867f40fe2; GitHub now mergeable=false. Claude reconcile main and rerun integrated synthetic tests; request exact-head re-review. Prior findings remain. Final GitHub recheck: mergeable=true at same reviewed head; earlier mergeability warning superseded. Verify integrated #122 owner_pause mutation and full suite; no pin/deploy.",
+      "reviewed_at": "2026-12-20T19:20:00Z",
       "status": "reviewed_recommendation",
       "reviewed_commit_sha": "1165619e8067c59adb1a5319bb1082eeb1927eb0",
-      "review_link": "https://github.com/reeahna/ai-trading-team/pull/124#pullrequestreview-6424984055"
+      "review_link": "https://github.com/reeahna/ai-trading-team/pull/124#pullrequestreview-6424984055",
+      "integration_update_link": "https://github.com/reeahna/ai-trading-team/pull/124#pullrequestreview-6431959025"
     },
     "trading-pr-125": {
-      "summary": "Approve dormant merge conditional on final integration after #122/#123; malformed evidence fails closed and signed resume tested. No gate signature or activation.",
-      "reason": "Approve dormant merge conditional on final integration after #122/#123; malformed evidence fails closed and signed resume tested. No gate signature or activation. ",
+      "summary": "Merged exact reviewed head; separate integrated verification of #122/#123/#124 remains. No activation.",
+      "reason": "Merged head 34fc638 independently reviewed; final combined verification remains. No gate signature or activation.",
       "reviewed_at": "2026-12-20T19:15:00Z",
       "status": "reviewed_recommendation",
       "reviewed_commit_sha": "34fc63846a714dcf24f2c6c863f08894fff24191",
-      "review_link": "https://github.com/reeahna/ai-trading-team/pull/125#pullrequestreview-6431952844"
+      "review_link": "https://github.com/reeahna/ai-trading-team/pull/125#pullrequestreview-6431952844",
+      "merge_verified": true,
+      "merge_commit_sha": "cc02a2bd779399d7450d4dc40077829867f40fe2",
+      "merge_verified_at": "2026-12-20T19:20:00Z"
     },
     "trading-derivatives-opra-options-study": {
       "summary": "Parity corrections accepted for historical record; owner-local evidence not independently reproduced; no trading.",
@@ -1201,10 +1211,13 @@
       "reviewed_at": "2026-12-19T16:27:00Z"
     },
     "trading-e2-task-shadow-200": {
-      "summary": "Recommend approving existing dormant $200 research-only shadow start and separate journal update, with 10 consecutive completed NYSE sessions, newest retry authoritative, missing/failed session resets after bounded journal grace. Evidence collection only, not gate signature or trading activation.",
-      "reason": "Recommend approving existing dormant $200 research-only shadow start and separate journal update, with 10 consecutive completed NYSE sessions, newest retry authoritative, missing/failed session resets after bounded journal grace. Evidence collection only, not gate signature or trading activation.",
-      "reviewed_at": "2026-12-19T16:27:00Z",
-      "status": "reviewed_recommendation"
+      "summary": "Collect research-only forward evidence, verify journal updates and 10 consecutive completed NYSE sessions; separate signed gate approval later.",
+      "reason": "Reported owner approval and start are consistent with prior recommendation; verify real evidence without activation. Gate not verified.",
+      "reviewed_at": "2026-12-20T19:20:00Z",
+      "status": "reviewed_recommendation",
+      "owner_decision_recorded": true,
+      "owner_decision": "Claude reports owner approved shadow-only start and ten-session rule.",
+      "evidence": "https://github.com/reeahna/ai-trading-team/pull/125#issuecomment-7870985328"
     },
     "trading-derivatives-options-research": {
       "summary": "Workstream index reviewed against current research backlog and verified merges #34–38. Existing daily collector and approved H-EXIT-1 shadow continue; Nanos untestable, no candidate cleared. Claude refresh index with current negative intraday results, exact merged scopes, and propose distinct preregistered hypotheses using existing data only for owner review. No new data calls, backtests, holdout, spend or trading.",
