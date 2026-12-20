@@ -608,11 +608,11 @@
       "work": "Ready for approval",
       "owner": "You",
       "archived": false,
-      "updated": "2026-12-20T23:36:00Z",
+      "updated": "2026-12-20T23:39:00Z",
       "link": "https://github.com/reeahna/agent-headquarters/pull/25",
       "latest_commit_sha": "5506861274819fa6d827508926f3261cfaad3a4c",
       "last_reviewed_commit_sha": "5506861274819fa6d827508926f3261cfaad3a4c",
-      "review_outcome": "cleared",
+      "review_outcome": "cleared_code_review",
       "outstanding_findings": [],
       "review_link": "https://github.com/reeahna/agent-headquarters/pull/25#pullrequestreview-6433186180",
       "chatgpt_review_link": "https://github.com/reeahna/agent-headquarters/pull/25#pullrequestreview-6433186180"
