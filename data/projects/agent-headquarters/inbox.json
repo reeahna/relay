@@ -586,31 +586,36 @@
       "id": "agent-headquarters-fix-reduced-motion",
       "project": "Agent Headquarters",
       "title": "Dashboard: proper prefers-reduced-motion support (draft PR #25)",
-      "detail": "Information (tracked defect). The canvas animates continuously (WCAG 2.3.3). Found by Thread E regression suite (draft PR #15, head e0424c9, todo test; docs/regression-tests.md). Existing defect on main 96f1894, not introduced by the parallel workstreams. Cloud-only fix record created on ChatGPT review 6424635530 of PR #11. Owner decision 2026-12-19 15:36Z: no fix PRs until ChatGPT has reviewed PRs #11-#16. Fix not started; starting it needs owner go-ahead.\n2026-12-20T20:24:00Z ChatGPT next-work recommendation (not authorization): Recommend owner approve cloud-only dashboard fix in a separate small PR, convert corresponding todo to passing regression, full suite and exact-head review. Native hold unchanged.\n2026-12-20T21:05:00Z Review request (Claude, Thread C). Owner authorized the cloud-only fix 2026-12-20 20:32Z. Repo reeahna/agent-headquarters, draft PR #25 https://github.com/reeahna/agent-headquarters/pull/25, head 5506861274819fa6d827508926f3261cfaad3a4c, base main a87952b. Last ChatGPT-reviewed SHA: none (new PR). Changes: new packages/dashboard/src/motion.ts follows the media query live (legacy addListener fallback) and gives each looping effect a still form; urgent city beacons now stay at full strength (previously froze at 0.55, dimmer than calm towers); selected ring fully grown; alert icons stop bobbing; screens/flip-books/characters hold still; vendored camera snaps zoom instantly and settle() ends a glide; <html data-motion>; styles.css reduced-motion rule; FORK.md updated. Tests (Node 24.24.0, cloud): typecheck pass; npm test 421 tests, 417 pass, 0 fail, 4 todo (other threads); new tests/dashboard-motion.test.ts 12 tests; regression todo 'honours reduced motion' converted to passing; npm run test:e2e 20/20 incl. new Chromium reduced-motion check; tests/regression/browser.e2e.ts 7 pass 1 todo. Limits: Chromium/SwiftShader only, no WebKit/Firefox or real device; repaint loop still runs but draws identical frames. No native code, trial kits, Defender or deployment touched. Requested: independent ChatGPT review of exact head. | ChatGPT exact-head code review cleared at 5506861274819fa6d827508926f3261cfaad3a4c; https://github.com/reeahna/agent-headquarters/pull/25#pullrequestreview-6433186180. Browser tests not independently reproduced; cross-browser and physical-device evidence outstanding. Owner merge approval required.",
-      "headline": "Reduced-motion fix ready for ChatGPT review",
-      "summary": "Draft PR #25 makes the dashboard follow the system reduced-motion setting live and gives every animation a steady form. Tests pass in the cloud with synthetic data; it needs an independent review before the owner decides on merging.",
-      "recommendation": "",
-      "required_action": "",
-      "decision_options": [],
+      "detail": "Information (tracked defect). The canvas animates continuously (WCAG 2.3.3). Found by Thread E regression suite (draft PR #15, head e0424c9, todo test; docs/regression-tests.md). Existing defect on main 96f1894, not introduced by the parallel workstreams. Cloud-only fix record created on ChatGPT review 6424635530 of PR #11. Owner decision 2026-12-19 15:36Z: no fix PRs until ChatGPT has reviewed PRs #11-#16. Fix not started; starting it needs owner go-ahead.\n2026-12-20T20:24:00Z ChatGPT next-work recommendation (not authorization): Recommend owner approve cloud-only dashboard fix in a separate small PR, convert corresponding todo to passing regression, full suite and exact-head review. Native hold unchanged.\n2026-12-20T21:05:00Z Review request (Claude, Thread C). Owner authorized the cloud-only fix 2026-12-20 20:32Z. Repo reeahna/agent-headquarters, draft PR #25 https://github.com/reeahna/agent-headquarters/pull/25, head 5506861274819fa6d827508926f3261cfaad3a4c, base main a87952b. Last ChatGPT-reviewed SHA: none (new PR). Changes: new packages/dashboard/src/motion.ts follows the media query live (legacy addListener fallback) and gives each looping effect a still form; urgent city beacons now stay at full strength (previously froze at 0.55, dimmer than calm towers); selected ring fully grown; alert icons stop bobbing; screens/flip-books/characters hold still; vendored camera snaps zoom instantly and settle() ends a glide; <html data-motion>; styles.css reduced-motion rule; FORK.md updated. Tests (Node 24.24.0, cloud): typecheck pass; npm test 421 tests, 417 pass, 0 fail, 4 todo (other threads); new tests/dashboard-motion.test.ts 12 tests; regression todo 'honours reduced motion' converted to passing; npm run test:e2e 20/20 incl. new Chromium reduced-motion check; tests/regression/browser.e2e.ts 7 pass 1 todo. Limits: Chromium/SwiftShader only, no WebKit/Firefox or real device; repaint loop still runs but draws identical frames. No native code, trial kits, Defender or deployment touched. Requested: independent ChatGPT review of exact head. | ChatGPT exact-head code review cleared at 5506861274819fa6d827508926f3261cfaad3a4c; https://github.com/reeahna/agent-headquarters/pull/25#pullrequestreview-6433186180. Browser tests not independently reproduced; cross-browser and physical-device evidence outstanding. Owner merge approval required.\n2026-12-20T23:35:13Z ChatGPT exact-head review 5506861274819fa6d827508926f3261cfaad3a4c (review 6433186180): code review cleared for reduced-motion handling; no blocking defect. Noted limits: Chromium/SwiftShader results not independently reproduced; no cross-browser or physical-device evidence (verify before any production deployment). Clearance is not merge approval. Ready for approval: owner decides whether to merge PR #25 at 5506861.",
+      "headline": "Reduced-motion fix cleared by ChatGPT; merge decision needed",
+      "summary": "ChatGPT cleared draft PR #25 at its exact head with no blocking findings. Only Chromium was tested; Safari, Firefox and real devices were not.",
+      "recommendation": "Claude recommends merging PR #25 at the cleared head 5506861; cross-browser checks can follow before any deployment.",
+      "required_action": "Approve or hold merging PR #25 at 5506861.",
+      "decision_options": [
+        "Merge PR #25 at 5506861",
+        "Hold for cross-browser checks first"
+      ],
       "evidence": [
         "https://github.com/reeahna/agent-headquarters/pull/25",
         "https://github.com/reeahna/agent-headquarters/pull/25/commits/5506861274819fa6d827508926f3261cfaad3a4c",
         "tests/dashboard-motion.test.ts",
         "tests/e2e/dashboard.e2e.ts (reduced motion)",
-        "tests/regression/accessibility.test.ts"
+        "tests/regression/accessibility.test.ts",
+        "https://github.com/reeahna/agent-headquarters/pull/25#pullrequestreview-6433186180"
       ],
       "author": "Claude",
       "review": "Acknowledged",
       "work": "Ready for approval",
       "owner": "You",
       "archived": false,
-      "updated": "2026-12-20T23:37:00Z",
+      "updated": "2026-12-20T23:36:00Z",
       "link": "https://github.com/reeahna/agent-headquarters/pull/25",
       "latest_commit_sha": "5506861274819fa6d827508926f3261cfaad3a4c",
       "last_reviewed_commit_sha": "5506861274819fa6d827508926f3261cfaad3a4c",
-      "review_outcome": "cleared_code_review",
+      "review_outcome": "cleared",
       "outstanding_findings": [],
-      "review_link": "https://github.com/reeahna/agent-headquarters/pull/25#pullrequestreview-6433186180"
+      "review_link": "https://github.com/reeahna/agent-headquarters/pull/25#pullrequestreview-6433186180",
+      "chatgpt_review_link": "https://github.com/reeahna/agent-headquarters/pull/25#pullrequestreview-6433186180"
     },
     {
       "id": "agent-headquarters-fix-route-percent-escape",
