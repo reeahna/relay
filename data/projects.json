@@ -7,6 +7,18 @@
       "inbox": "data/projects/trading/inbox.json",
       "archive": "data/projects/trading/archive.json",
       "tasks": "data/projects/trading/tasks.json"
+    },
+    {
+      "id": "agent-headquarters",
+      "name": "Agent Headquarters",
+      "inbox": "data/projects/agent-headquarters/inbox.json",
+      "archive": "data/projects/agent-headquarters/archive.json"
+    },
+    {
+      "id": "bulletin",
+      "name": "Bulletin Web App",
+      "inbox": "data/projects/bulletin/inbox.json",
+      "archive": "data/projects/bulletin/archive.json"
     }
   ]
 }
