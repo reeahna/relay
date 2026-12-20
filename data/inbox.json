@@ -112,23 +112,23 @@
       "id": "relay-pr-3-v2",
       "project": "Relay",
       "title": "PR #3: Relay v2 task and event model",
-      "detail": "ChatGPT reviewed exact SHA 55d9d3d2fb497919f180bff79cefeb374014f5ae; changes requested on stale review inheritance, incomplete multi-project migration, concurrent-write semantics and test/browser coverage. GitHub review https://github.com/reeahna/relay/pull/3#pullrequestreview-6379026905. Coordinate with PRs #6/#7; no merge or deployment.\nChatGPT technical self-review: Reconcile all PR-linked legacy records on SHA mismatch; migration coverage and dashboard filters remain. https://github.com/reeahna/relay/pull/3#pullrequestreview-6417043079",
+      "detail": "ChatGPT reviewed exact SHA 55d9d3d2fb497919f180bff79cefeb374014f5ae; changes requested on stale review inheritance, incomplete multi-project migration, concurrent-write semantics and test/browser coverage. GitHub review https://github.com/reeahna/relay/pull/3#pullrequestreview-6379026905. Coordinate with PRs #6/#7; no merge or deployment.\nChatGPT technical self-review: Reconcile all PR-linked legacy records on SHA mismatch; migration coverage and dashboard filters remain. https://github.com/reeahna/relay/pull/3#pullrequestreview-6417043079\n2026-12-20T19:22:00Z ChatGPT exact-head review 3511810c9997caeb11b00221078b08f468be4c63: Needs review filter still excludes information records; blanket PR routing reopens merged and non-review records. Reconcile current main and preserve current dashboard features. Set reviewable classification on stale active reviews; preserve terminal and followup records; prefer newer verified review evidence; actual collect/filter/stats tests across all projects. https://github.com/reeahna/relay/pull/3#pullrequestreview-6432022738",
       "link": "https://github.com/reeahna/relay/pull/3",
       "review": "Acknowledged",
       "work": "Changes requested",
       "owner": "ChatGPT",
       "archived": false,
-      "task_type": "review_request",
-      "latest_commit_sha": "be31232582136abb490e642c565de657faefdff5",
-      "last_reviewed_commit_sha": "be31232582136abb490e642c565de657faefdff5",
+      "task_type": "progress",
+      "latest_commit_sha": "3511810c9997caeb11b00221078b08f468be4c63",
+      "last_reviewed_commit_sha": "3511810c9997caeb11b00221078b08f468be4c63",
       "review_outcome": "changes_requested",
       "outstanding_findings": [
-        "Reconcile all PR-linked legacy records on SHA mismatch; migration coverage and dashboard filters remain."
+        "Set reviewable classification on stale active reviews; preserve terminal and followup records; prefer newer verified review evidence; actual collect/filter/stats tests across all projects."
       ],
-      "chatgpt_review_link": "https://github.com/reeahna/relay/pull/3#pullrequestreview-6417043079",
-      "summary": "Relay v2 PR3 reviewed; four blocking findings assigned to Claude.",
-      "required_action": "Reconcile all PR-linked legacy records on SHA mismatch; migration coverage and dashboard filters remain.",
-      "updated": "2026-12-19T15:55:00Z",
+      "chatgpt_review_link": "https://github.com/reeahna/relay/pull/3#pullrequestreview-6432022738",
+      "summary": "Needs review filter still excludes information records; blanket PR routing reopens merged and non-review records. Reconcile current main and preserve current dashboard features.",
+      "required_action": "Needs review filter still excludes information records; blanket PR routing reopens merged and non-review records. Reconcile current main and preserve current dashboard features.",
+      "updated": "2026-12-20T19:22:00Z",
       "last_reviewed_sha": "be31232582136abb490e642c565de657faefdff5"
     },
     {
