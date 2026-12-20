@@ -1,0 +1,20 @@
+// Run with: node tests/review-routing.test.cjs
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const vm=require('node:vm');
+const source=fs.readFileSync(require('node:path').join(__dirname,'../app.js'),'utf8');
+const extract=source.slice(source.indexOf('const fullSha='),source.indexOf('function collect('));
+const context=vm.createContext({});
+vm.runInContext(extract+';this.reconcileReview=reconcileReview;',context);
+const shaA='a'.repeat(40),shaB='b'.repeat(40);
+const task=(overrides={})=>({id:'legacy',task_type:'information',link:'https://github.com/reeahna/relay/pull/3',latest_commit_sha:shaB,last_reviewed_commit_sha:shaA,review_outcome:'cleared',owner:'You',work:'Ready for approval',review:'Acknowledged',archived:false,...overrides});
+const routed=context.reconcileReview(task());
+assert.equal(routed.owner,'ChatGPT');
+assert.equal(routed.review_outcome,'not_reviewed');
+assert.equal(routed.review,'Unread');
+assert.equal(context.reconcileReview(task({latest_commit_sha:shaA})).owner,'You');
+assert.equal(context.reconcileReview(task({latest_commit_sha:'abc'})).owner,'ChatGPT');
+assert.equal(context.reconcileReview(task({last_reviewed_commit_sha:null})).owner,'ChatGPT');
+assert.equal(context.reconcileReview(task({archived:true})).owner,'You');
+assert.equal(context.reconcileReview(task({link:'https://github.com/reeahna/relay/issues/3'})).owner,'You');
+console.log('review-routing: 7 assertions passed');

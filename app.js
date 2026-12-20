@@ -17,7 +17,7 @@ function normalize(x,project,archived){
 // Only exact GitHub commit identities may establish that a PR head was reviewed.
 const fullSha=s=>typeof s==='string'&&/^[0-9a-f]{40}$/i.test(s);
 function reconcileReview(x){
- if(x.archived||x.task_type!=='review_request'||!x.link||!/\/pull\/\d+(?:$|[?#])/.test(x.link))return x;
+ if(x.archived||!x.link||!/\/pull\/\d+(?:$|[?#])/.test(x.link))return x;
  const latest=fullSha(x.latest_commit_sha)?x.latest_commit_sha.toLowerCase():null;
  const reviewed=fullSha(x.last_reviewed_commit_sha)?x.last_reviewed_commit_sha.toLowerCase():null;
  // Missing/abbreviated SHA is unknown, never evidence of a completed review.
