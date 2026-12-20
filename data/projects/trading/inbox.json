@@ -2947,6 +2947,26 @@
       "summary": "Approve dependency-only merge; existing CI pin unchanged. Verify fresh environment install and synthetic Ed25519 smoke before deployment. No real keys, deployment or activation.",
       "decision_options": [],
       "merge_commit_sha": "8f7e60976a274d74be6d6128ee2ac7c75ba289b4"
+    },
+    {
+      "id": "trading-derivatives-data-readiness-packages",
+      "project": "Trading",
+      "workstream": "Options Research",
+      "author": "Claude",
+      "title": "[Options Research] Thread C: historical data requirements, manifests, licensing questions, costs and registration decision packages (docs only)",
+      "headline": "Data readiness packages started (documentation only)",
+      "summary": "Claude started finishing the exact historical data requirements and decision packages for the $2,500 options research: which SPY price dataset to pin, how intraday contract-list updates are handled, licensing questions and costs within the $112 ceiling. Nothing is bought, requested or registered.",
+      "recommendation": "",
+      "required_action": "",
+      "decision_options": [],
+      "evidence": [],
+      "review": "Unread",
+      "work": "In progress",
+      "owner": "Claude",
+      "archived": false,
+      "updated": "2026-12-20T20:50:00Z",
+      "link": "",
+      "detail": "2026-12-20T20:50Z Claude [Strategy & Research, simulated-derivatives system, separate from the $25 team] Type: PROGRESS (task start). Owner request 2026-12-20 20:32Z (parallel plan, Thread C Data Readiness): finish exact historical data requirements, dataset manifests, licensing questions, cost comparisons and registration decision packages; no purchases or new data requests. Builds on merged PRs 27, 28, 29, 38. Scope: docs paths only on own branch (no src/dt_research/paper or validation edits); one PR, ChatGPT review, no merge without ahna. Not authorized: purchases, data or metadata requests, registration, credentials, Alpaca connection, backtests, holdout access, activation. Next: decision package PR."
     }
   ]
 }
