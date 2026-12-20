@@ -685,10 +685,13 @@
       "owner_decision_recorded": false
     },
     "trading-e2-strategy-h-a-review": {
-      "summary": "H-A stock-specific market-adjusted reversal is potentially distinct but needs explicit contrast with F1/F4/F7/F8, point-in-time earnings and universe selection without validation leakage, frozen parameter grid and budget, gap/fee sizing and overlap gates before any run. Sparse expected trades mean 60-day results cannot validate edge. Draft spec only; no lab run or holdout approval.",
-      "reason": "H-A stock-specific market-adjusted reversal is potentially distinct but needs explicit contrast with F1/F4/F7/F8, point-in-time earnings and universe selection without validation leakage, frozen parameter grid and budget, gap/fee sizing and overlap gates before any run. Sparse expected trades mean 60-day results cannot validate edge. Draft spec only; no lab run or holdout approval.",
-      "reviewed_at": "2026-12-16T20:26:16.512Z",
-      "status": "reviewed_recommendation",
+      "summary": "Approve research-only PR #128 merge after verifying reported tests; do not authorize any experiment, holdout or trading activation.",
+      "reason": "Adds allowed H-A family with test coverage for validation constraints and family budget. No runtime activation or risk change in the inspected diff; CI status not returned.",
+      "reviewed_commit_sha": "f1dc767f3447bee799234d04a0a79d0e347df62a",
+      "review_link": "https://github.com/reeahna/ai-trading-team/pull/128#pullrequestreview-6433187777",
+      "review_outcome": "cleared_code_review",
+      "outstanding_findings": [],
+      "status": "awaiting_owner_approval",
       "owner_decision_recorded": false
     },
     "trading-e2-decision-resume-authority": {
