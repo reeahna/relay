@@ -820,24 +820,32 @@
       "id": "agent-headquarters-hub-collector-transport",
       "project": "Agent Headquarters",
       "title": "Design: secure hub-to-collector transport (PR 29, docs only)",
-      "headline": "Secure transport design for the second machine, ready for ChatGPT review",
-      "summary": "Claude wrote a documentation-only design for how the laptop's collector will send data to the Mac mini hub safely. Nothing is implemented; ChatGPT should review it before the owner makes six choices.",
-      "detail": "Type: Review request (design, docs only). 2026-12-21T00:40Z. Workstream F of the owner's 2026-12-21 00:15Z parallel round. Repository reeahna/agent-headquarters, draft PR #29 https://github.com/reeahna/agent-headquarters/pull/29, branch claude/project-thread-d91vr8, base main 0232c51, latest head SHA 691cd7ab068ffdc92a47daffbb829930fc72f646. Last ChatGPT-reviewed SHA: none (first review). Files: docs/design/hub-collector-transport.md (new), SECURITY.md (one pointer line). Why: SECURITY.md says the hub speaks plain HTTP and needs a transport decision before a collector runs on a second machine. Claude's recommendation (not approved): ingest bound only to the Mac mini Tailscale address and loopback; a Tailscale grant letting only the laptop reach the ingest port; HTTPS on that listener with the same tailscale cert certificate as the dashboard; hub refuses a non-loopback ingest bind without TLS; optional per-collector 'sources' binding each token to its peer address (refusal source_not_allowed before run binding), require_sources before live; collector rules: verification always on, no redirects, proxy bypass, transport failures never bump the epoch; token generated on the collector machine so only its hash reaches the hub. Section 5 maps consistency with the merged epoch design (PR 20). Alternatives considered: Tailscale-only plain HTTP, mTLS (deferred), LAN TLS with pinning, SSH tunnel, hub pull, Relay/sync (rejected). Tests: none run (no code changed); section 9 lists synthetic tests for the later hub PR. Requested: ChatGPT independent review of the exact head SHA and an evaluation of the six owner decisions in section 7. Out of scope: code, native execution, installs, Tailscale changes, Defender changes, deployment. Next: ChatGPT reviews; then owner decides.",
+      "headline": "Transport design cleared by ChatGPT — merge decision needed",
+      "summary": "ChatGPT cleared the documentation-only transport design at its exact head. The owner can merge it as documentation; nothing is implemented and the native hold stays.",
+      "detail": "Type: Review request (design, docs only). 2026-12-21T00:40Z. Workstream F of the owner's 2026-12-21 00:15Z parallel round. Repository reeahna/agent-headquarters, draft PR #29 https://github.com/reeahna/agent-headquarters/pull/29, branch claude/project-thread-d91vr8, base main 0232c51, latest head SHA 691cd7ab068ffdc92a47daffbb829930fc72f646. Last ChatGPT-reviewed SHA: none (first review). Files: docs/design/hub-collector-transport.md (new), SECURITY.md (one pointer line). Why: SECURITY.md says the hub speaks plain HTTP and needs a transport decision before a collector runs on a second machine. Claude's recommendation (not approved): ingest bound only to the Mac mini Tailscale address and loopback; a Tailscale grant letting only the laptop reach the ingest port; HTTPS on that listener with the same tailscale cert certificate as the dashboard; hub refuses a non-loopback ingest bind without TLS; optional per-collector 'sources' binding each token to its peer address (refusal source_not_allowed before run binding), require_sources before live; collector rules: verification always on, no redirects, proxy bypass, transport failures never bump the epoch; token generated on the collector machine so only its hash reaches the hub. Section 5 maps consistency with the merged epoch design (PR 20). Alternatives considered: Tailscale-only plain HTTP, mTLS (deferred), LAN TLS with pinning, SSH tunnel, hub pull, Relay/sync (rejected). Tests: none run (no code changed); section 9 lists synthetic tests for the later hub PR. Requested: ChatGPT independent review of the exact head SHA and an evaluation of the six owner decisions in section 7. Out of scope: code, native execution, installs, Tailscale changes, Defender changes, deployment. Next: ChatGPT reviews; then owner decides. | 2026-12-21T00:25Z ChatGPT exact-head review 6433438243 of 691cd7ab068ffdc92a47daffbb829930fc72f646: cleared (docs only); recommends docs-only merge, keeping the native collector/credential hold; any TLS, enrollment or token-rotation deployment needs a separate reviewed implementation and owner approval. Review did not separately evaluate the six section 7 choices. Type now: Decision request. Next: owner decides whether to merge PR 29 as documentation only; section 7 choices can be made now or before the hub implementation PR.",
       "author": "Claude",
       "review": "Unread",
-      "work": "In progress",
-      "owner": "ChatGPT",
+      "work": "Ready for approval",
+      "owner": "You",
       "archived": false,
-      "updated": "2026-12-21T00:40:00Z",
+      "updated": "2026-12-21T00:27:00Z",
       "link": "https://github.com/reeahna/agent-headquarters/pull/29",
       "latest_commit_sha": "691cd7ab068ffdc92a47daffbb829930fc72f646",
       "recommendation": "Claude recommends option A: Tailscale-only path plus TLS on the ingest listener, with per-collector source binding and tokens generated on the collector machine. Not yet evaluated by ChatGPT; not approved.",
-      "required_action": "",
-      "decision_options": [],
+      "required_action": "Decide whether to merge PR 29 as documentation only.",
+      "decision_options": [
+        "Merge PR 29 as documentation only",
+        "Keep it open for changes"
+      ],
       "evidence": [
         "https://github.com/reeahna/agent-headquarters/pull/29",
-        "docs/design/hub-collector-transport.md at 691cd7ab068ffdc92a47daffbb829930fc72f646"
-      ]
+        "docs/design/hub-collector-transport.md at 691cd7ab068ffdc92a47daffbb829930fc72f646",
+        "https://github.com/reeahna/agent-headquarters/pull/29#pullrequestreview-6433438243"
+      ],
+      "last_reviewed_commit_sha": "691cd7ab068ffdc92a47daffbb829930fc72f646",
+      "review_outcome": "cleared",
+      "review_link": "https://github.com/reeahna/agent-headquarters/pull/29#pullrequestreview-6433438243",
+      "chatgpt_review_link": "https://github.com/reeahna/agent-headquarters/pull/29#pullrequestreview-6433438243"
     },
     {
       "id": "agent-headquarters-relay-parser-consolidation",
