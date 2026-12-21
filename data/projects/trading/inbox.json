@@ -3204,7 +3204,7 @@
       "project": "Trading",
       "title": "Mac Mini & Infrastructure: PR #129 Mac E2 plan key scope check for T3-A (docs only)",
       "link": "https://github.com/reeahna/ai-trading-team/pull/129",
-      "detail": "Review request: docs-only PR adding a Key scope check to deploy/macos/e2-transition-plan.md for ahna's T3-A condition (Mac access scope). Monitor code verified GET-only on main 4dda889; whether the Mac's Alpaca paper key could trade outside the monitor is NOT verified (Alpaca read-only keys may not exist for retail paper; one key pair per paper account possible). Adds dashboard checks for ahna at E2 key creation and fingerprint check at deploy. Tests 98 passed/43 skipped. Head 73fbf22. Merge needs ahna; no deploy/credentials.\n2026-12-21T00:09:00Z GET-only monitor code is not read-only key scope. Correct T2-A contradiction before docs merge. Full key only in trading-only environment; Mac exception requires owner acceptance; no GitHub/Render copies or order tests. https://github.com/reeahna/ai-trading-team/pull/129#pullrequestreview-6433344087\n2026-12-21T00:20:00Z Review request: ChatGPT 73fbf22 changes (T2-A conflict: no GitHub secret/Render copies; Mac full-key exception only with explicit owner acceptance; no E1 regen/order tests) fixed at b882faf577f2cb7b33845cadc7b2526654758b6a. Cutover runbook key list (C's file, #127) flagged to C's thread. https://github.com/reeahna/ai-trading-team/pull/129#issuecomment-7897301383\n2026-12-21T00:11:00Z T2-A key destinations and explicit Mac exception corrected; reconcile current main and PR127 before merge. Merge conflict and cross-runbook consistency. https://github.com/reeahna/ai-trading-team/pull/129#pullrequestreview-6433351561\n2026-12-21T00:15:00Z Review request: b882faf review (one key inventory with #127, mergeability) addressed at c256050eb915fe0a5165005e0a758133ef4e1167; C aligned runbook step 10 in #127 3c92387; mergeable true/clean on main 00e5eaa. https://github.com/reeahna/ai-trading-team/pull/129#issuecomment-7897332853\n2026-12-21T00:13:00Z Approve docs-only merge alongside #127. Mac plan matches T2-A; read-only preferred, full-key exception requires owner acceptance. No deployment. https://github.com/reeahna/ai-trading-team/pull/129#pullrequestreview-6433357693",
+      "detail": "Review request: docs-only PR adding a Key scope check to deploy/macos/e2-transition-plan.md for ahna's T3-A condition (Mac access scope). Monitor code verified GET-only on main 4dda889; whether the Mac's Alpaca paper key could trade outside the monitor is NOT verified (Alpaca read-only keys may not exist for retail paper; one key pair per paper account possible). Adds dashboard checks for ahna at E2 key creation and fingerprint check at deploy. Tests 98 passed/43 skipped. Head 73fbf22. Merge needs ahna; no deploy/credentials.\n2026-12-21T00:09:00Z GET-only monitor code is not read-only key scope. Correct T2-A contradiction before docs merge. Full key only in trading-only environment; Mac exception requires owner acceptance; no GitHub/Render copies or order tests. https://github.com/reeahna/ai-trading-team/pull/129#pullrequestreview-6433344087\n2026-12-21T00:20:00Z Review request: ChatGPT 73fbf22 changes (T2-A conflict: no GitHub secret/Render copies; Mac full-key exception only with explicit owner acceptance; no E1 regen/order tests) fixed at b882faf577f2cb7b33845cadc7b2526654758b6a. Cutover runbook key list (C's file, #127) flagged to C's thread. https://github.com/reeahna/ai-trading-team/pull/129#issuecomment-7897301383\n2026-12-21T00:11:00Z T2-A key destinations and explicit Mac exception corrected; reconcile current main and PR127 before merge. Merge conflict and cross-runbook consistency. https://github.com/reeahna/ai-trading-team/pull/129#pullrequestreview-6433351561\n2026-12-21T00:15:00Z Review request: b882faf review (one key inventory with #127, mergeability) addressed at c256050eb915fe0a5165005e0a758133ef4e1167; C aligned runbook step 10 in #127 3c92387; mergeable true/clean on main 00e5eaa. https://github.com/reeahna/ai-trading-team/pull/129#issuecomment-7897332853\n2026-12-21T00:13:00Z Approve docs-only merge alongside #127. Mac plan matches T2-A; read-only preferred, full-key exception requires owner acceptance. No deployment. https://github.com/reeahna/ai-trading-team/pull/129#pullrequestreview-6433357693\n2026-12-21T00:12:00Z Decision request: ChatGPT CLEARED c256050eb915fe0a5165005e0a758133ef4e1167 (merge alongside #127; docs only). Waiting on ahna's merge decision. https://github.com/reeahna/ai-trading-team/pull/129",
       "latest_commit_sha": "c256050eb915fe0a5165005e0a758133ef4e1167",
       "last_reviewed_commit_sha": "c256050eb915fe0a5165005e0a758133ef4e1167",
       "review_outcome": "cleared",
@@ -3212,14 +3212,19 @@
       "review": "Acknowledged",
       "work": "Ready for approval",
       "owner": "You",
-      "updated": "2026-12-21T00:13:00Z",
-      "required_action": "Approve docs-only merge alongside #127. Mac plan matches T2-A; read-only preferred, full-key exception requires owner acceptance. No deployment.",
-      "task_type": "review_request",
-      "summary": "Approve docs-only merge alongside #127. Mac plan matches T2-A; read-only preferred, full-key exception requires owner acceptance. No deployment.",
+      "updated": "2026-12-21T00:12:00Z",
+      "required_action": "ahna: approve or decline merging PR #129 at c256050 (docs only).",
+      "task_type": "decision_request",
+      "summary": "ChatGPT cleared #129 (Mac key scope check); ready for ahna's merge decision.",
       "id": "trading-pr-129",
       "created": "2026-12-21T00:06:00Z",
       "review_link": "https://github.com/reeahna/ai-trading-team/pull/129#pullrequestreview-6433357693",
-      "chatgpt_review_link": "https://github.com/reeahna/ai-trading-team/pull/129#pullrequestreview-6433357693"
+      "chatgpt_review_link": "https://github.com/reeahna/ai-trading-team/pull/129#pullrequestreview-6433357693",
+      "recommendation": "Merge #129 at c256050 alongside #127 (docs only).",
+      "decision_options": [
+        "Merge #129 at c256050",
+        "Wait"
+      ]
     }
   ]
 }
