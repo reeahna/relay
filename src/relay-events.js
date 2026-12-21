@@ -26,20 +26,40 @@
   if(paths.length>1000)throw Error('Manifest exceeds safe event limit');
   return paths.sort();
  }
+ // Enforce limits even when a server advertises an incorrect Content-Length.
+ async function readBounded(response,limit){
+  const declared=Number(response.headers?.get?.('content-length')||0);
+  if(declared>limit)throw Error('JSON response too large');
+  if(typeof response.text==='function'){
+   const raw=await response.text();
+   if(new TextEncoder().encode(raw).length>limit)throw Error('JSON response too large');
+   return JSON.parse(raw);
+  }
+  // Test fetchers without text() retain JSON compatibility.
+  return response.json();
+ }
+ async function timedGet(get,url){
+  const controller=typeof AbortController==='function'?new AbortController():null;
+  let timer;
+  try{
+   const deadline=new Promise((_,reject)=>{timer=setTimeout(()=>{controller?.abort();reject(Error('Fetch timeout'))},10000)});
+   return await Promise.race([get(url,{cache:'no-store',...(controller?{signal:controller.signal}:{})}),deadline]);
+  }finally{clearTimeout(timer)}
+ }
  async function discover(base,fetcher){
   const root=String(base||'./').replace(/\/?$/,'/');
   const get=fetcher||fetch;
-  const response=await get(root+'events-manifest.json',{cache:'no-store'});
+  const response=await timedGet(get,root+'events-manifest.json');
   if(!response.ok)throw Error('Manifest HTTP '+response.status);
-  const paths=normalizeManifest(await response.json());
+  const paths=normalizeManifest(await readBounded(response,128*1024));
   const events=[],errors=[];
   // Bounded concurrency prevents large manifests from flooding the browser.
   for(let offset=0;offset<paths.length;offset+=8){
    const batch=paths.slice(offset,offset+8);
    const results=await Promise.allSettled(batch.map(async p=>{
-   const r=await get(root+p,{cache:'no-store'});
+   const r=await timedGet(get,root+p);
    if(!r.ok)throw Error(p+' HTTP '+r.status);
-   const event=validate(await r.json());
+   const event=validate(await readBounded(r,64*1024));
    if(event.project_id!==p.split('/')[2])throw Error('Event project does not match manifest path');
    return {path:p,event};
   }));
