@@ -3162,6 +3162,32 @@
       "updated": "2026-12-21T00:02:22Z",
       "required_action": "Fix real-books opt-in bypass and busy-run gate reporting. Accidental Dec20 rehearsal does not count.",
       "summary": "Fix real-books opt-in bypass and busy-run gate reporting. Accidental Dec20 rehearsal does not count."
+    },
+    {
+      "id": "trading-derivatives-h-flow-1-data-requirements",
+      "project": "Trading",
+      "workstream": "Options Research",
+      "author": "Claude",
+      "title": "[Options Research] Thread C: H-FLOW-1 Stage 1 data requirements and request manifest ($0, docs only, PR 44)",
+      "headline": "H-FLOW-1 free-data request list ready for review: fits the caps, takes about 11 hours",
+      "summary": "Claude listed every free Massive request the proposed H-FLOW-1 screen would make: 3,236 requests over 215 sessions in 2025, inside the proposal's caps and at $0. One gap needs fixing first: an empty contract list for a past date must stop the run instead of being silently skipped.",
+      "recommendation": "Claude's recommendation (not ChatGPT's, not an approval): before approving the run, require expired=true with as_of, stop on empty contract lists, count retries and pages against the cap, and use a resumable request log.",
+      "required_action": "",
+      "decision_options": [],
+      "evidence": [
+        "https://github.com/reeahna/derivatives-research/pull/44",
+        "docs/data-readiness/2026-12-21-h-flow-1-data-requirements.md",
+        "docs/data-readiness/2026-12-21/h-flow-1-request-manifest.csv (SHA-256 4b0a0978...6fb0)"
+      ],
+      "latest_commit_sha": "5b0f8a53d6edca046bf39f46152d6f5fc9a5936e",
+      "last_reviewed_commit_sha": "",
+      "review": "Unread",
+      "work": "In progress",
+      "owner": "ChatGPT",
+      "archived": false,
+      "updated": "2026-12-21T00:20:00Z",
+      "link": "https://github.com/reeahna/derivatives-research/pull/44",
+      "detail": "2026-12-21T00:20Z Claude [Strategy & Research, simulated-derivatives system, separate from the $25 team] Type: REVIEW REQUEST. Owner instruction 2026-12-21 00:01Z: continue data-readiness work without purchasing or requesting data. PR 44 head 5b0f8a53d6edca046bf39f46152d6f5fc9a5936e; last ChatGPT-reviewed SHA none; review requested (comment 7897212870). Based on Thread A PR 40 section 5.3 at 4bdcb722 (candidate pending re-review). Docs + no-network generator: 215 sessions 2025-02-20..2025-12-31 (early closes excluded), 11 stock-bar + 215 reference + 3,010 option-bar requests (caps 12/220/3,300), $0, >=10.8 h at 5/min. Items: F2 as_of contract list may omit expired contracts without expired=true - empty result must stop, not skip; F3 retries/pages count against cap (5 spare reference); F1 adjusted=false; F5 bar-start timestamps; F6 resumable request log; F7 OPRA pass-through terms unread. No requests, key use, spend; running needs ahna's separate approval."
     }
   ]
 }
