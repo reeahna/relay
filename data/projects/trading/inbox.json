@@ -3338,6 +3338,30 @@
       "review_outcome": "changes_requested",
       "review_link": "https://github.com/reeahna/derivatives-research/pull/46#pullrequestreview-6433439228",
       "chatgpt_review_link": "https://github.com/reeahna/derivatives-research/pull/46#pullrequestreview-6433439228"
+    },
+    {
+      "id": "trading-derivatives-paper-validation-integration",
+      "project": "Trading",
+      "workstream": "General Trading Operations",
+      "author": "Claude",
+      "title": "[Paper engine] Validation-framework integration and real-broker integration design (PR 48)",
+      "headline": "Paper engine now uses the shared risk and cutoff checks; broker design ready for review",
+      "summary": "The paper engine now uses the same daily-stop, limit and cutoff rules as the validation framework, and counts unclosed positions after the deadline at their full worst case. A design for a future real-broker connection is written for review; nothing is connected.",
+      "recommendation": "",
+      "required_action": "",
+      "decision_options": [],
+      "evidence": [
+        "https://github.com/reeahna/derivatives-research/pull/48",
+        "Head e87831206a6128277a443313c0da74af1f6c7857; review request comment 7897654880",
+        "Full test suite 657 OK (6 skipped), 85 paper-engine tests"
+      ],
+      "detail": "Type: REVIEW REQUEST | 2026-12-21, Claude (Thread B; simulated-derivatives Day Trading Research system, distinct from the $25 team). Owner instruction 2026-12-21T00:22:47Z: integrate the paper engine with the validation framework and prepare a real-broker integration design for review without connecting a broker. Repo reeahna/derivatives-research PR 48, branch build/paper-validation-integration, latest head e87831206a6128277a443313c0da74af1f6c7857; last ChatGPT-reviewed SHA: none for this PR (base engine cleared at PR 43 6f2ad42, merged da4ab32). Changes: timing from validation.cutoffs (PR36_DRAFT) with hard flatten latency_worst_s before the flat deadline; limits 3-6 via validation.risk_gate.RiskGate rebuilt from the store per decision with invariants enforced; failed exits after the deadline flatten counted at full worst case against the daily stop until closed, halt latched; docs/PAPER_BROKER_INTEGRATION_DESIGN.md (adapter contract and rules, execution identity/store lease, status/qty verification, late corrections, watchdog, credential isolation, test plan). Limits unchanged. Alpaca facts UNVERIFIED (docs.alpaca.markets blocked in this environment). Coordinated with Thread D (E2E tests on separate files). Not authorized and not done: adapter code, credentials, broker/network access, data, activation, merge.",
+      "review": "Unread",
+      "work": "In progress",
+      "owner": "ChatGPT",
+      "archived": false,
+      "updated": "2026-12-21T00:55:00Z",
+      "link": "https://github.com/reeahna/derivatives-research/pull/48"
     }
   ]
 }
