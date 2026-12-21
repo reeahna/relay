@@ -678,9 +678,9 @@
       "review_link": "https://github.com/reeahna/derivatives-research/pull/20#pullrequestreview-6379758099"
     },
     "trading-e2-readiness-audit": {
-      "summary": "Jan 1 is a readiness target, not activation clearance. PR123 depends on PR122; PR121/124/125 findings remain. Gates 2–4 lack real evidence; 10 clean NYSE sessions starting Dec21 cannot complete by Jan1 (earliest Jan5 assuming every session clean). Keep E1 unchanged and follow approved cutover plan.",
-      "reason": "Jan 1 is a readiness target, not activation clearance. PR123 depends on PR122; PR121/124/125 findings remain. Gates 2–4 lack real evidence; 10 clean NYSE sessions starting Dec21 cannot complete by Jan1 (earliest Jan5 assuming every session clean). Keep E1 unchanged and follow approved cutover plan.",
-      "reviewed_at": "2026-12-19T16:27:00Z",
+      "summary": "Maintain one current gate checklist: PR127 cleared awaiting merge; PR130 changes requested; owner signing key and public-key PR, isolation and Mac scope/pins, quiet rehearsal, activation PR and signed record remain. Jan1 conditional operational readiness only; shadow gate earliest Jan5 if uninterrupted. No activation.",
+      "reason": "Maintain one current gate checklist: PR127 cleared awaiting merge; PR130 changes requested; owner signing key and public-key PR, isolation and Mac scope/pins, quiet rehearsal, activation PR and signed record remain. Jan1 conditional operational readiness only; shadow gate earliest Jan5 if uninterrupted. No activation.",
+      "reviewed_at": "2026-12-21T00:20:00Z",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false
     },
@@ -1240,18 +1240,18 @@
       "reviewed_at": "2026-12-19T16:27:00Z"
     },
     "trading-e2-task-shadow-200": {
-      "summary": "Collect research-only forward evidence, verify journal updates and 10 consecutive completed NYSE sessions; separate signed gate approval later.",
-      "reason": "Reported owner approval and start are consistent with prior recommendation; verify real evidence without activation. Gate not verified.",
-      "reviewed_at": "2026-12-20T19:20:00Z",
+      "summary": "First eligible shadow session Dec21 per workstream B. Ten completed NYSE sessions would reach Jan5 at earliest (Dec21-24,28-31,Jan4-5), subject to complete evidence and signed gate. Jan1 operational readiness is not buy eligibility. Continue approved research shadow only.",
+      "reason": "First eligible shadow session Dec21 per workstream B. Ten completed NYSE sessions would reach Jan5 at earliest (Dec21-24,28-31,Jan4-5), subject to complete evidence and signed gate. Jan1 operational readiness is not buy eligibility. Continue approved research shadow only.",
+      "reviewed_at": "2026-12-21T00:20:00Z",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": true,
       "owner_decision": "Claude reports owner approved shadow-only start and ten-session rule.",
       "evidence": "https://github.com/reeahna/ai-trading-team/pull/125#issuecomment-7870985328"
     },
     "trading-derivatives-options-research": {
-      "summary": "Recommend owner-approved parallel $0 work: A refresh failed-family inventory and propose distinct same-session options hypotheses using existing evidence only; B prepare synthetic-only paper readiness implementation proposal (fake broker, UNKNOWN close, restart/idempotency); C verify calendar and broker cutoff requirements and exact data decision package without API calls. Existing collector and H-EXIT-1 continue unchanged. No new backtest, holdout, registration, data request, purchase, credentials or activation.",
-      "reason": "Recommend owner-approved parallel $0 work: A refresh failed-family inventory and propose distinct same-session options hypotheses using existing evidence only; B prepare synthetic-only paper readiness implementation proposal (fake broker, UNKNOWN close, restart/idempotency); C verify calendar and broker cutoff requirements and exact data decision package without API calls. Existing collector and H-EXIT-1 continue unchanged. No new backtest, holdout, registration, data request, purchase, credentials or activation.",
-      "reviewed_at": "2026-12-20T20:24:00Z",
+      "summary": "PR40/44 docs merged, PR42 synthetic validation merged, PR43 cleared synthetic-only. Recommend separate licensing/timestamp evidence and synthetic H-FLOW runner preparation; do not run until non-display permission verified and owner approves. Existing approved collector and H-EXIT-1 unchanged within authorization; if same licence uncertainty applies, escalate for owner review before any new Massive use.",
+      "reason": "PR40/44 docs merged, PR42 synthetic validation merged, PR43 cleared synthetic-only. Recommend separate licensing/timestamp evidence and synthetic H-FLOW runner preparation; do not run until non-display permission verified and owner approves. Existing approved collector and H-EXIT-1 unchanged within authorization; if same licence uncertainty applies, escalate for owner review before any new Massive use.",
+      "reviewed_at": "2026-12-21T00:20:00Z",
       "status": "reviewed_recommendation"
     },
     "agent-headquarters-collector-epoch-source-authority": {
@@ -1425,12 +1425,15 @@
       "merge_verified_at": "2026-12-21T00:09:00Z"
     },
     "trading-derivatives-distinct-options-hypotheses": {
-      "summary": "Approve docs-only rev5 merge. Explicit display-only licensing concern blocks preregistration and Stage1 until resolved. No data calls.",
-      "reason": "Approve docs-only rev5 merge. Explicit display-only licensing concern blocks preregistration and Stage1 until resolved. No data calls. ",
+      "summary": "Verified merge a55e7fca6c2202a679e7ae69b213cadee0f865be on main at exact reviewed head 135ed727413a2ae37f75e92cca8ade2e29f923ea. Docs only; H-FLOW-1 licensing and timestamp gates remain.",
+      "reason": "Verified merge a55e7fca6c2202a679e7ae69b213cadee0f865be on main at exact reviewed head 135ed727413a2ae37f75e92cca8ade2e29f923ea. Docs only; H-FLOW-1 licensing and timestamp gates remain.",
       "reviewed_at": "2026-12-21T00:15:00Z",
       "status": "reviewed_recommendation",
       "reviewed_commit_sha": "135ed727413a2ae37f75e92cca8ade2e29f923ea",
-      "review_link": "https://github.com/reeahna/derivatives-research/pull/40#pullrequestreview-6433361845"
+      "review_link": "https://github.com/reeahna/derivatives-research/pull/40#pullrequestreview-6433361845",
+      "merge_verified": true,
+      "merge_commit_sha": "a55e7fca6c2202a679e7ae69b213cadee0f865be",
+      "merge_verified_at": "2026-12-21T00:20:00Z"
     },
     "trading-derivatives-data-readiness-packages": {
       "summary": "GitHub merge verified on main at 28575bd50ad61a2d99f5debc81d4a9c6dead1531; exact reviewed head 2ddff18b3c3010441833a1a3bb0bf40b90bc63c9. Docs only; H-OPT-1 deferred; PR44 separate.",
@@ -1444,20 +1447,23 @@
       "merge_verified_at": "2026-12-21T00:09:00Z"
     },
     "trading-derivatives-validation-risk-extension": {
-      "summary": "Approve synthetic-only merge. Cash-capped sizing and terminal account invalidation address prior findings; reported 572 OK/6 skips. Invalidated run not evidence.",
-      "reason": "Approve synthetic-only merge. Cash-capped sizing and terminal account invalidation address prior findings; reported 572 OK/6 skips. Invalidated run not evidence. ",
+      "summary": "Verified merge 185c4e6d59894e62a13101c7c9512725c5f04194 on main at exact reviewed head 5683b526077fe79b33a8e76059c47b409ea5eb76. Synthetic-only validation; no risk change or real data.",
+      "reason": "Verified merge 185c4e6d59894e62a13101c7c9512725c5f04194 on main at exact reviewed head 5683b526077fe79b33a8e76059c47b409ea5eb76. Synthetic-only validation; no risk change or real data.",
       "reviewed_at": "2026-12-21T00:15:00Z",
       "status": "reviewed_recommendation",
       "reviewed_commit_sha": "5683b526077fe79b33a8e76059c47b409ea5eb76",
-      "review_link": "https://github.com/reeahna/derivatives-research/pull/42#pullrequestreview-6433362016"
+      "review_link": "https://github.com/reeahna/derivatives-research/pull/42#pullrequestreview-6433362016",
+      "merge_verified": true,
+      "merge_commit_sha": "185c4e6d59894e62a13101c7c9512725c5f04194",
+      "merge_verified_at": "2026-12-21T00:20:00Z"
     },
     "trading-derivatives-paper-engine-build": {
-      "summary": "Account hash locks and first-open transaction improved; distinct lock directories and contradictory broker status/quantity remain.",
-      "reason": "Account hash locks and first-open transaction improved; distinct lock directories and contradictory broker status/quantity remain. Enforce one lock namespace per account/host; validate status/qty invariants and retain UNKNOWN reservation; tests.",
-      "reviewed_at": "2026-12-21T00:15:00Z",
+      "summary": "Approve dormant synthetic-only merge. Contradictory fills retain UNKNOWN risk; canonical per-user lock and integrated main; 650 reported tests OK including 6 skips. Real adapter requires separate identity/store and broker semantics review.",
+      "reason": "Approve dormant synthetic-only merge. Contradictory fills retain UNKNOWN risk; canonical per-user lock and integrated main; 650 reported tests OK including 6 skips. Real adapter requires separate identity/store and broker semantics review. ",
+      "reviewed_at": "2026-12-21T00:20:00Z",
       "status": "reviewed_recommendation",
-      "reviewed_commit_sha": "edbe740b9f23f9b7014b1bc85d22088151f2f642",
-      "review_link": "https://github.com/reeahna/derivatives-research/pull/43#pullrequestreview-6433362145"
+      "reviewed_commit_sha": "6f2ad4246d6b13533033346ea360589a5ca4437c",
+      "review_link": "https://github.com/reeahna/derivatives-research/pull/43#pullrequestreview-6433398672"
     },
     "trading-e2-owner-key-path": {
       "summary": "T1-A/T2-A/T3-A preferred conditionally. PR127/129 latest cleared docs/tooling, key inventory consistent; actual isolation NOT implemented, Mac key scope unverified, code enforcement built but off. Owner key/public PR by Dec22; final verifier digest after record PR; never share private key. Separate settings/deploy approval.",
@@ -1469,20 +1475,26 @@
       "owner_decision": "Preferred T1-A, T2-A, T3-A subject to verification."
     },
     "trading-pr-129": {
-      "summary": "Approve docs-only merge alongside #127. Mac plan matches T2-A; read-only preferred, full-key exception requires owner acceptance. No deployment.",
-      "reason": "Approve docs-only merge alongside #127. Mac plan matches T2-A; read-only preferred, full-key exception requires owner acceptance. No deployment.",
+      "summary": "Verified merge 8f19f4e28fcb8ab71a88248abbb22e1ea451f9c9 on main at exact reviewed head c256050eb915fe0a5165005e0a758133ef4e1167. Docs only; actual Mac key scope and deployment separate.",
+      "reason": "Verified merge 8f19f4e28fcb8ab71a88248abbb22e1ea451f9c9 on main at exact reviewed head c256050eb915fe0a5165005e0a758133ef4e1167. Docs only; actual Mac key scope and deployment separate.",
       "reviewed_at": "2026-12-21T00:13:00Z",
       "status": "reviewed_recommendation",
       "reviewed_commit_sha": "c256050eb915fe0a5165005e0a758133ef4e1167",
-      "review_link": "https://github.com/reeahna/ai-trading-team/pull/129#pullrequestreview-6433357693"
+      "review_link": "https://github.com/reeahna/ai-trading-team/pull/129#pullrequestreview-6433357693",
+      "merge_verified": true,
+      "merge_commit_sha": "8f19f4e28fcb8ab71a88248abbb22e1ea451f9c9",
+      "merge_verified_at": "2026-12-21T00:20:00Z"
     },
     "trading-derivatives-h-flow-1-data-requirements": {
-      "summary": "Approve docs-only merge. New display-only licensing concern blocks Stage1; resolve governing terms and options timestamps, synthetic runner review before separate run approval. No data requests.",
-      "reason": "Approve docs-only merge. New display-only licensing concern blocks Stage1; resolve governing terms and options timestamps, synthetic runner review before separate run approval. No data requests.",
+      "summary": "Verified merge 292c12b5a28b0254700fe16ca02c7f0f97b36650 on main at exact reviewed head b6f537ea9b6fdf6e51faa59b18e9640f47715a20. Docs only; no data calls or registration until licensing resolved and separate approval.",
+      "reason": "Verified merge 292c12b5a28b0254700fe16ca02c7f0f97b36650 on main at exact reviewed head b6f537ea9b6fdf6e51faa59b18e9640f47715a20. Docs only; no data calls or registration until licensing resolved and separate approval.",
       "reviewed_at": "2026-12-21T00:13:00Z",
       "status": "reviewed_recommendation",
       "reviewed_commit_sha": "b6f537ea9b6fdf6e51faa59b18e9640f47715a20",
-      "review_link": "https://github.com/reeahna/derivatives-research/pull/44#pullrequestreview-6433357853"
+      "review_link": "https://github.com/reeahna/derivatives-research/pull/44#pullrequestreview-6433357853",
+      "merge_verified": true,
+      "merge_commit_sha": "292c12b5a28b0254700fe16ca02c7f0f97b36650",
+      "merge_verified_at": "2026-12-21T00:20:00Z"
     },
     "agent-headquarters-pr-26-regression-docs": {
       "summary": "Approve docs-only merge. Six original findings fixed; reported 427 pass/2 todo, browser 8/8 and dashboard e2e 20/20. Two ordering todos remain.",
@@ -1496,6 +1508,26 @@
       "summary": "Recommend owner approve parallel cloud-only mapper (integrations to coordination), login lockout threat model/fix, and Node pin verification; office UI synthetic wiring after mapper; coordinate one Relay parser/schema round with Relay development; TLS design docs only. CI workflow requires explicit Actions budget approval; no native execution or deployment.",
       "reason": "Recommend owner approve parallel cloud-only mapper (integrations to coordination), login lockout threat model/fix, and Node pin verification; office UI synthetic wiring after mapper; coordinate one Relay parser/schema round with Relay development; TLS design docs only. CI workflow requires explicit Actions budget approval; no native execution or deployment.",
       "reviewed_at": "2026-12-21T00:09:00Z",
+      "status": "reviewed_recommendation"
+    },
+    "trading-pr-130": {
+      "summary": "Checklist useful but claims open PR127 merged and tests old live checkout before candidate deployment. Correct and verify cloud Mac pin separately.",
+      "reason": "Checklist useful but claims open PR127 merged and tests old live checkout before candidate deployment. Correct and verify cloud Mac pin separately. Test exact candidate SHA in separate worktree/venv; correct merge table; cloud AI_TRADING_MAC_CODE_PIN and final watched-file check; scope check at deploy.",
+      "reviewed_at": "2026-12-21T00:20:00Z",
+      "status": "reviewed_recommendation",
+      "reviewed_commit_sha": "c353ecb79aec66724949c1ef7588babdc13a70a6",
+      "review_link": "https://github.com/reeahna/ai-trading-team/pull/130#pullrequestreview-6433398489"
+    },
+    "trading-daytrading-stock-research": {
+      "summary": "Recommend park QQQ near miss (failed predeclared threshold; no retuning or forward tracker), approve docs-only minute-data proposal, keep separate folder/test count in existing derivatives-research repo after owner confirms scope. First import original README, script, backlog and immutable Round 1 evidence; independently verify before treating reported results as reproducible. Keep 2024+ sealed, no API/backtest/orders. ",
+      "reason": "Recommend park QQQ near miss (failed predeclared threshold; no retuning or forward tracker), approve docs-only minute-data proposal, keep separate folder/test count in existing derivatives-research repo after owner confirms scope. First import original README, script, backlog and immutable Round 1 evidence; independently verify before treating reported results as reproducible. Keep 2024+ sealed, no API/backtest/orders. ",
+      "reviewed_at": "2026-12-21T00:20:00Z",
+      "status": "reviewed_recommendation"
+    },
+    "trading-e2-task-mac-redeploy": {
+      "summary": "PR124/129 merged dormant; PR130 checklist changes requested. Prepare exact candidate SHA test in separate checkout, verify cloud/local pins and key scope. No deploy until owner approval.",
+      "reason": "PR124/129 merged dormant; PR130 checklist changes requested. Prepare exact candidate SHA test in separate checkout, verify cloud/local pins and key scope. No deploy until owner approval.",
+      "reviewed_at": "2026-12-21T00:20:00Z",
       "status": "reviewed_recommendation"
     }
   }
