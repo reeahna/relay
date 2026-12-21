@@ -1,0 +1,13 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const source=fs.readFileSync(require('node:path').join(__dirname,'../app.js'),'utf8');
+const extract=source.slice(source.indexOf('const fullSha='),source.indexOf('function collect('));
+const ctx=vm.createContext({});vm.runInContext(extract+';this.reconcileReview=reconcileReview;',ctx);
+const a='a'.repeat(40),b='b'.repeat(40);
+const task=(o={})=>({task_type:'information',link:'https://github.com/reeahna/relay/pull/3',owner:'ChatGPT',review:'Unread',work:'In progress',review_outcome:'not_reviewed',latest_commit_sha:b,last_reviewed_commit_sha:a,archived:false,...o});
+assert.equal(ctx.reconcileReview(task()).task_type,'review_request');
+assert.equal(ctx.reconcileReview(task({task_type:'review_request',owner:'You',review_outcome:'cleared'})).owner,'ChatGPT');
+assert.equal(ctx.reconcileReview(task({task_type:'review_request',owner:'You',review_outcome:'cleared',latest_commit_sha:a})).owner,'You');
+assert.equal(ctx.reconcileReview(task({owner:'Claude',review:'Acknowledged',work:'In progress'})).owner,'Claude');
+assert.equal(ctx.reconcileReview(task({work:'Done'})).owner,'ChatGPT');
+assert.equal(ctx.reconcileReview(task({archived:true})).task_type,'information');
+console.log('review classification tests passed');

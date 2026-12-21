@@ -18,11 +18,15 @@ function normalize(x,project,archived){
 const fullSha=s=>typeof s==='string'&&/^[0-9a-f]{40}$/i.test(s);
 function reconcileReview(x){
  if(x.archived||!x.link||!/\/pull\/\d+(?:$|[?#])/.test(x.link))return x;
+ // Do not reopen completed, merged, deferred or unrelated PR-linked followups.
+ const reviewable=x.task_type==='review_request'||
+   (['ChatGPT','Codex'].includes(x.owner)&&['Unread','Reviewing'].includes(x.review))||
+   ['cleared','approved','changes_requested','cleared_code_review','cleared_document_review'].includes(x.review_outcome);
+ if(!reviewable||['Done','Completed','Deferred'].includes(x.work))return x;
  const latest=fullSha(x.latest_commit_sha)?x.latest_commit_sha.toLowerCase():null;
  const reviewed=fullSha(x.last_reviewed_commit_sha)?x.last_reviewed_commit_sha.toLowerCase():null;
- // Missing/abbreviated SHA is unknown, never evidence of a completed review.
  if(!latest||!reviewed||latest!==reviewed){
-  return {...x,owner:'ChatGPT',review:'Unread',work:'In progress',review_outcome:'not_reviewed'};
+  return {...x,task_type:'review_request',owner:'ChatGPT',review:'Unread',work:'In progress',review_outcome:'not_reviewed'};
  }
  return x;
 }
