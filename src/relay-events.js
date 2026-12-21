@@ -39,7 +39,9 @@
    const results=await Promise.allSettled(batch.map(async p=>{
    const r=await get(root+p,{cache:'no-store'});
    if(!r.ok)throw Error(p+' HTTP '+r.status);
-   return {path:p,event:validate(await r.json())};
+   const event=validate(await r.json());
+   if(event.project_id!==p.split('/')[2])throw Error('Event project does not match manifest path');
+   return {path:p,event};
   }));
    results.forEach((r,i)=>{if(r.status==='fulfilled')events.push(r.value.event);else errors.push({path:batch[i],error:String(r.reason)})});
   }
@@ -52,24 +54,29 @@
   return {events:[...seen.values()].filter(e=>!conflicts.has(e.event_id)),errors,discovered:paths.length,healthy:errors.length===0};
  }
  function fold(initial,events){
-  const tasks=new Map((initial||[]).map(t=>[t.id,{...t}]));
+  const tasks=new Map((initial||[]).map(t=>[(t.project_id||t.project||'')+'::'+t.id,{...t}]));
   const warnings=[];
   const sorted=[...events].sort((a,b)=>a.created_at.localeCompare(b.created_at)||a.event_id.localeCompare(b.event_id));
   for(const e of sorted){
-   const task=tasks.get(e.record_id);
+   const key=e.project_id+'::'+e.record_id;
+   const task=tasks.get(key);
    if(!task){warnings.push('Unknown task '+e.record_id);continue}
    const next={...task};
    if(e.event_type==='progress'&&typeof e.payload.summary==='string')next.latest_update=e.payload.summary;
-   if(e.event_type==='review_request'&&SHA.test(e.commit_sha||'')){next.latest_commit_sha=e.commit_sha;next.owner='ChatGPT';next.review='Unread'}
+   if(e.event_type==='review_request'&&SHA.test(e.commit_sha||'')){
+    // An event is not GitHub authority: never replace a verified newer head.
+    if(next.latest_commit_sha&&next.latest_commit_sha!==e.commit_sha){warnings.push('Unverified head change for '+e.record_id);next.head_verification_pending=true;}
+    else {next.latest_commit_sha=e.commit_sha;next.owner='ChatGPT';next.review='Unread';next.review_outcome='not_reviewed';}
+   }
    if(e.event_type==='review_result'){
     if(next.latest_commit_sha!==e.commit_sha){warnings.push('Stale review for '+e.record_id);continue}
     // An event alone is not independent proof that a GitHub review was posted.
     next.review_evidence_pending=true;next.review_result_link=e.payload.review_link;
    }
-   if(e.event_type==='decision_recommendation'&&e.source==='ChatGPT')next.chatgpt_recommendation=e.payload.summary||'';
+   if(e.event_type==='decision_recommendation'){next.recommendation_pending_verification=true;warnings.push('Recommendation requires authenticated evidence: '+e.record_id)}
    if(e.event_type==='owner_decision'){next.owner_decision_pending_verification=true;warnings.push('Owner decision requires authenticated evidence: '+e.record_id)}
    if(e.event_type==='merge_verified'){next.merge_pending_verification=true;warnings.push('Merge requires GitHub verification: '+e.record_id)}
-   tasks.set(e.record_id,next);
+   tasks.set(key,next);
   }
   return {tasks:[...tasks.values()],warnings};
  }
