@@ -1425,12 +1425,12 @@
       "merge_verified_at": "2026-12-21T00:09:00Z"
     },
     "trading-derivatives-distinct-options-hypotheses": {
-      "summary": "Approve docs-only merge; rev4 fixes prior proposal findings. Stage1 needs vendor timestamp and licensing verification, matching PR44 and synthetic runner review, separate owner approval.",
-      "reason": "Approve docs-only merge; rev4 fixes prior proposal findings. Stage1 needs vendor timestamp and licensing verification, matching PR44 and synthetic runner review, separate owner approval. ",
-      "reviewed_at": "2026-12-21T00:11:00Z",
+      "summary": "Approve docs-only rev5 merge. Explicit display-only licensing concern blocks preregistration and Stage1 until resolved. No data calls.",
+      "reason": "Approve docs-only rev5 merge. Explicit display-only licensing concern blocks preregistration and Stage1 until resolved. No data calls. ",
+      "reviewed_at": "2026-12-21T00:15:00Z",
       "status": "reviewed_recommendation",
-      "reviewed_commit_sha": "9847b34b8a70d707c7f26c4cd10b88bc33437147",
-      "review_link": "https://github.com/reeahna/derivatives-research/pull/40#pullrequestreview-6433351689"
+      "reviewed_commit_sha": "135ed727413a2ae37f75e92cca8ade2e29f923ea",
+      "review_link": "https://github.com/reeahna/derivatives-research/pull/40#pullrequestreview-6433361845"
     },
     "trading-derivatives-data-readiness-packages": {
       "summary": "GitHub merge verified on main at 28575bd50ad61a2d99f5debc81d4a9c6dead1531; exact reviewed head 2ddff18b3c3010441833a1a3bb0bf40b90bc63c9. Docs only; H-OPT-1 deferred; PR44 separate.",
@@ -1444,20 +1444,20 @@
       "merge_verified_at": "2026-12-21T00:09:00Z"
     },
     "trading-derivatives-validation-risk-extension": {
-      "summary": "Finite inputs and reserve-before-run improved; cash sizing and account/gate atomicity still incomplete.",
-      "reason": "Finite inputs and reserve-before-run improved; cash sizing and account/gate atomicity still incomplete. Cap budget by validated buying power; snapshot/restore or invalidate both ledgers on failure; test mutation before log and after close; reconcile main.",
-      "reviewed_at": "2026-12-21T00:09:00Z",
+      "summary": "Approve synthetic-only merge. Cash-capped sizing and terminal account invalidation address prior findings; reported 572 OK/6 skips. Invalidated run not evidence.",
+      "reason": "Approve synthetic-only merge. Cash-capped sizing and terminal account invalidation address prior findings; reported 572 OK/6 skips. Invalidated run not evidence. ",
+      "reviewed_at": "2026-12-21T00:15:00Z",
       "status": "reviewed_recommendation",
-      "reviewed_commit_sha": "56b1e9f62ade880564143062be3288deb15368e4",
-      "review_link": "https://github.com/reeahna/derivatives-research/pull/42#pullrequestreview-6433344317"
+      "reviewed_commit_sha": "5683b526077fe79b33a8e76059c47b409ea5eb76",
+      "review_link": "https://github.com/reeahna/derivatives-research/pull/42#pullrequestreview-6433362016"
     },
     "trading-derivatives-paper-engine-build": {
-      "summary": "Atomic fill booking and persisted fencing improved; alias/account identity and malformed broker fills remain.",
-      "reason": "Atomic fill booking and persisted fencing improved; alias/account identity and malformed broker fills remain. Canonical account/store lock, concurrent first-open binding recheck, reject malformed qty/price and latch; reconcile main.",
-      "reviewed_at": "2026-12-21T00:09:00Z",
+      "summary": "Account hash locks and first-open transaction improved; distinct lock directories and contradictory broker status/quantity remain.",
+      "reason": "Account hash locks and first-open transaction improved; distinct lock directories and contradictory broker status/quantity remain. Enforce one lock namespace per account/host; validate status/qty invariants and retain UNKNOWN reservation; tests.",
+      "reviewed_at": "2026-12-21T00:15:00Z",
       "status": "reviewed_recommendation",
-      "reviewed_commit_sha": "218a01b8ae77a1231b2101f2005306a70e7e1ebe",
-      "review_link": "https://github.com/reeahna/derivatives-research/pull/43#pullrequestreview-6433344477"
+      "reviewed_commit_sha": "edbe740b9f23f9b7014b1bc85d22088151f2f642",
+      "review_link": "https://github.com/reeahna/derivatives-research/pull/43#pullrequestreview-6433362145"
     },
     "trading-e2-owner-key-path": {
       "summary": "T1-A/T2-A/T3-A preferred conditionally. PR127/129 latest cleared docs/tooling, key inventory consistent; actual isolation NOT implemented, Mac key scope unverified, code enforcement built but off. Owner key/public PR by Dec22; final verifier digest after record PR; never share private key. Separate settings/deploy approval.",
