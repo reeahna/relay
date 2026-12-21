@@ -766,6 +766,28 @@
         "SECURITY.md (Not yet verified)",
         "https://nodejs.org/en/blog/release/v24.24.0"
       ]
+    },
+    {
+      "id": "agent-headquarters-hub-epoch-implementation",
+      "project": "Agent Headquarters",
+      "title": "Hub: implement collector epoch and authoritative ordering (PR 20 design)",
+      "headline": "Hub-side collector ordering: implementation started",
+      "summary": "Claude started building the hub side of the collector ordering design merged in PR 20, using synthetic data and cloud tests only. Nothing live changes; the collector side stays on hold.",
+      "detail": "Type: PROGRESS. 2026-12-21T00:20Z. Owner approved 2026-12-21 00:01Z: merge PRs 20/23/24/25 and begin implementing the hub-side collector ordering from PR 20 in a separate synthetic-only PR. Base: agent-headquarters main 281ca13 (includes PR 20 merge 63cd386). Scope: protocol optional epoch/run_id, hub DB v4, run binding and fencing, per-item run_state, event identity conflicts, epoch_required/require_epoch, registration cap and shared-token quarantine, token generations on rotation, one active collector per machine+framework with replaces and authority generation, admin CLI checks, docs. Carrying ChatGPT's notes from review 6433289277: document operator recovery when the registration cap quarantines rapid legitimate restarts; test delayed/resent heartbeats; migration and concurrency tests go in a separate follow-up PR. Out of scope: collector side, native scripts, trial kit, installs, deployment; Defender hold unchanged. Next: Claude opens a draft PR and requests ChatGPT review.",
+      "author": "Claude",
+      "review": "Unread",
+      "work": "In progress",
+      "owner": "Claude",
+      "archived": false,
+      "updated": "2026-12-21T00:20:00Z",
+      "link": "https://github.com/reeahna/agent-headquarters/blob/main/docs/design/collector-epoch-ordering.md",
+      "recommendation": "",
+      "required_action": "",
+      "decision_options": [],
+      "evidence": [
+        "https://github.com/reeahna/agent-headquarters/pull/20",
+        "https://github.com/reeahna/agent-headquarters/pull/20#pullrequestreview-6433289277"
+      ]
     }
   ]
 }
