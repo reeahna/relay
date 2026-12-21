@@ -662,12 +662,12 @@
       "owner_decision_recorded": false
     },
     "relay-pr-3-v2": {
-      "summary": "Registry test now includes three projects but main has four; routing/filter bugs remain. Self-review.",
-      "reason": "Registry test now includes three projects but main has four; routing/filter bugs remain. Self-review. Reconcile all four projects, preserve terminal/non-review work and recommendation UI; actual collect/filter/stats tests.",
-      "reviewed_at": "2026-12-20T23:58:00Z",
+      "summary": "Classification improves routing; real dashboard integration and four-project migration remain.",
+      "reason": "Classification improves routing; real dashboard integration and four-project migration remain. Actual collect/filter/stats tests, newer v1 evidence precedence, completed/nonreview fixtures, current main.",
+      "reviewed_at": "2026-12-21T00:11:00Z",
       "status": "reviewed_recommendation",
-      "reviewed_commit_sha": "4d572e1e99cc4b9988892aead31f989e7a851ceb",
-      "review_link": "https://github.com/reeahna/relay/pull/3#pullrequestreview-6433289487"
+      "reviewed_commit_sha": "19058798461f6174ea7dc19e65fdc871e933b887",
+      "review_link": "https://github.com/reeahna/relay/pull/3#pullrequestreview-6433352005"
     },
     "trading-derivatives-options-phase2": {
       "summary": "Design cleared for public terms check and preregistration only; no purchase. Owner already approved investigation; PR23 handles resulting plan.",
@@ -1173,12 +1173,12 @@
       "review_link": "https://github.com/reeahna/relay/pull/6#pullrequestreview-6432026921"
     },
     "relay-pr-7-event-pilot": {
-      "summary": "Composite project keys and path binding improved; existing tests contradict new fold, same-head untrusted requests still reset cleared status. Self-review.",
-      "reason": "Composite project keys and path binding improved; existing tests contradict new fold, same-head untrusted requests still reset cleared status. Self-review. Update and execute tests; authenticate state changes; byte/time bounds, pinned snapshot, Jekyll preview, reconcile main.",
-      "reviewed_at": "2026-12-21T00:09:00Z",
+      "summary": "Size/timeout checks incomplete: body buffered before size check, timeout ends at headers.",
+      "reason": "Size/timeout checks incomplete: body buffered before size check, timeout ends at headers. Streaming byte cap and body timeout/abort, fix stale test and untrusted same-head reset, authenticated evidence/snapshot/Pages.",
+      "reviewed_at": "2026-12-21T00:11:00Z",
       "status": "reviewed_recommendation",
-      "reviewed_commit_sha": "d5297c37b0555ac46b9f98a54c6bd6b98e3e51ba",
-      "review_link": "https://github.com/reeahna/relay/pull/7#pullrequestreview-6433345006"
+      "reviewed_commit_sha": "e415f4d646cfae2a92c1d5a977074a2406e2a36b",
+      "review_link": "https://github.com/reeahna/relay/pull/7#pullrequestreview-6433352165"
     },
     "agent-headquarters-vite-pin-decision": {
       "summary": "Official advisory confirms patched 7.3.8; exact dev-only pin and lock diff. Approve narrow cloud-only merge subject to reported tests; no native rebuild or deployment.",
@@ -1376,18 +1376,12 @@
       "merge_verified_at": "2026-12-21T00:09:00Z"
     },
     "relay-pr-3": {
-      "summary": "Keep PR #3 draft until remaining release gates pass.",
-      "reason": "Stale Trading v2 snapshot relative to main; Missing full migration and browser validation; Write protocol not integrated",
+      "summary": "Classification improves routing; real dashboard integration and four-project migration remain.",
+      "reason": "Classification improves routing; real dashboard integration and four-project migration remain. Actual collect/filter/stats tests, newer v1 evidence precedence, completed/nonreview fixtures, current main.",
+      "reviewed_at": "2026-12-21T00:11:00Z",
+      "status": "reviewed_recommendation",
       "reviewed_commit_sha": "19058798461f6174ea7dc19e65fdc871e933b887",
-      "review_link": "https://github.com/reeahna/relay/pull/3#pullrequestreview-6433342874",
-      "review_outcome": "changes_requested",
-      "outstanding_findings": [
-        "Stale Trading v2 snapshot relative to main",
-        "Missing full migration and browser validation",
-        "Write protocol not integrated"
-      ],
-      "status": "development_in_progress",
-      "owner_decision_recorded": false
+      "review_link": "https://github.com/reeahna/relay/pull/3#pullrequestreview-6433352005"
     },
     "relay-pr-6": {
       "summary": "Keep PR #6 draft until the #7 discovery mechanism is proven and the writeback/retry design is tested.",
@@ -1404,12 +1398,12 @@
       "owner_decision_recorded": false
     },
     "relay-pr-7": {
-      "summary": "Composite project keys and path binding improved; existing tests contradict new fold, same-head untrusted requests still reset cleared status. Self-review.",
-      "reason": "Composite project keys and path binding improved; existing tests contradict new fold, same-head untrusted requests still reset cleared status. Self-review. Update and execute tests; authenticate state changes; byte/time bounds, pinned snapshot, Jekyll preview, reconcile main.",
-      "reviewed_at": "2026-12-21T00:09:00Z",
+      "summary": "Size/timeout checks incomplete: body buffered before size check, timeout ends at headers.",
+      "reason": "Size/timeout checks incomplete: body buffered before size check, timeout ends at headers. Streaming byte cap and body timeout/abort, fix stale test and untrusted same-head reset, authenticated evidence/snapshot/Pages.",
+      "reviewed_at": "2026-12-21T00:11:00Z",
       "status": "reviewed_recommendation",
-      "reviewed_commit_sha": "d5297c37b0555ac46b9f98a54c6bd6b98e3e51ba",
-      "review_link": "https://github.com/reeahna/relay/pull/7#pullrequestreview-6433345006"
+      "reviewed_commit_sha": "e415f4d646cfae2a92c1d5a977074a2406e2a36b",
+      "review_link": "https://github.com/reeahna/relay/pull/7#pullrequestreview-6433352165"
     },
     "trading-pr-127": {
       "summary": "CLI safeguards improved; runbook still contradicts T2-A credential isolation. No gate credit for accidental rehearsal.",
@@ -1431,12 +1425,12 @@
       "merge_verified_at": "2026-12-21T00:09:00Z"
     },
     "trading-derivatives-distinct-options-hypotheses": {
-      "summary": "Rev3 caps and expired-contract handling improved; reconcile main and finalize proposal with PR44 before owner decision.",
-      "reason": "Rev3 caps and expired-contract handling improved; reconcile main and finalize proposal with PR44 before owner decision. Pin adjusted=false, pagination, bar availability, licensing, common strikes; pre-send durable request log and cached hash checks.",
-      "reviewed_at": "2026-12-21T00:09:00Z",
+      "summary": "Approve docs-only merge; rev4 fixes prior proposal findings. Stage1 needs vendor timestamp and licensing verification, matching PR44 and synthetic runner review, separate owner approval.",
+      "reason": "Approve docs-only merge; rev4 fixes prior proposal findings. Stage1 needs vendor timestamp and licensing verification, matching PR44 and synthetic runner review, separate owner approval. ",
+      "reviewed_at": "2026-12-21T00:11:00Z",
       "status": "reviewed_recommendation",
-      "reviewed_commit_sha": "96d7b3a3c3b3d57f8edb7a7c9498c47f08cca8dc",
-      "review_link": "https://github.com/reeahna/derivatives-research/pull/40#pullrequestreview-6433344200"
+      "reviewed_commit_sha": "9847b34b8a70d707c7f26c4cd10b88bc33437147",
+      "review_link": "https://github.com/reeahna/derivatives-research/pull/40#pullrequestreview-6433351689"
     },
     "trading-derivatives-data-readiness-packages": {
       "summary": "GitHub merge verified on main at 28575bd50ad61a2d99f5debc81d4a9c6dead1531; exact reviewed head 2ddff18b3c3010441833a1a3bb0bf40b90bc63c9. Docs only; H-OPT-1 deferred; PR44 separate.",
@@ -1475,20 +1469,20 @@
       "owner_decision": "Preferred T1-A, T2-A, T3-A subject to verification."
     },
     "trading-pr-129": {
-      "summary": "GET-only monitor code is not read-only key scope. Correct T2-A contradiction before docs merge.",
-      "reason": "GET-only monitor code is not read-only key scope. Correct T2-A contradiction before docs merge. Full key only in trading-only environment; Mac exception requires owner acceptance; no GitHub/Render copies or order tests.",
-      "reviewed_at": "2026-12-21T00:09:00Z",
+      "summary": "T2-A key destinations and explicit Mac exception corrected; reconcile current main and PR127 before merge.",
+      "reason": "T2-A key destinations and explicit Mac exception corrected; reconcile current main and PR127 before merge. Merge conflict and cross-runbook consistency.",
+      "reviewed_at": "2026-12-21T00:11:00Z",
       "status": "reviewed_recommendation",
-      "reviewed_commit_sha": "73fbf22d68864a190725d4f2bfc9add0da26143b",
-      "review_link": "https://github.com/reeahna/ai-trading-team/pull/129#pullrequestreview-6433344087"
+      "reviewed_commit_sha": "b882faf577f2cb7b33845cadc7b2526654758b6a",
+      "review_link": "https://github.com/reeahna/ai-trading-team/pull/129#pullrequestreview-6433351561"
     },
     "trading-derivatives-h-flow-1-data-requirements": {
-      "summary": "3236 planned requests fit 3700 cap; finalize assumptions and fail-closed manifest before run.",
-      "reason": "3236 planned requests fit 3700 cap; finalize assumptions and fail-closed manifest before run. Align F1/F4/F5/F7 with PR40, paired strikes, assert caps/count/IDs, durable pre-send log and hash verification.",
-      "reviewed_at": "2026-12-21T00:09:00Z",
+      "summary": "Generator fail-closed checks improved; docs and summary still stale vs rev4 and new CSV hash.",
+      "reason": "Generator fail-closed checks improved; docs and summary still stale vs rev4 and new CSV hash. Update memo/summary and manifest hash, align licensing/timestamps with #40, reconcile main.",
+      "reviewed_at": "2026-12-21T00:11:00Z",
       "status": "reviewed_recommendation",
-      "reviewed_commit_sha": "a7f63a5d4a209189fe575a0db260d83aa4e7e012",
-      "review_link": "https://github.com/reeahna/derivatives-research/pull/44#pullrequestreview-6433344631"
+      "reviewed_commit_sha": "d3b82eb7f5a5fc4c9cd19933d4f5a785556d4e26",
+      "review_link": "https://github.com/reeahna/derivatives-research/pull/44#pullrequestreview-6433351841"
     },
     "agent-headquarters-pr-26-regression-docs": {
       "summary": "Approve docs-only merge. Six original findings fixed; reported 427 pass/2 todo, browser 8/8 and dashboard e2e 20/20. Two ordering todos remain.",

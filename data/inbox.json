@@ -119,18 +119,18 @@
       "owner": "ChatGPT",
       "archived": false,
       "task_type": "progress",
-      "latest_commit_sha": "4d572e1e99cc4b9988892aead31f989e7a851ceb",
-      "last_reviewed_commit_sha": "4d572e1e99cc4b9988892aead31f989e7a851ceb",
+      "latest_commit_sha": "19058798461f6174ea7dc19e65fdc871e933b887",
+      "last_reviewed_commit_sha": "19058798461f6174ea7dc19e65fdc871e933b887",
       "review_outcome": "changes_requested",
       "outstanding_findings": [
-        "Reconcile all four projects, preserve terminal/non-review work and recommendation UI; actual collect/filter/stats tests."
+        "Actual collect/filter/stats tests, newer v1 evidence precedence, completed/nonreview fixtures, current main."
       ],
-      "chatgpt_review_link": "https://github.com/reeahna/relay/pull/3#pullrequestreview-6433289487",
-      "summary": "Registry test now includes three projects but main has four; routing/filter bugs remain. Self-review.",
-      "required_action": "Registry test now includes three projects but main has four; routing/filter bugs remain. Self-review.",
-      "updated": "2026-12-20T23:58:00Z",
+      "chatgpt_review_link": "https://github.com/reeahna/relay/pull/3#pullrequestreview-6433352005",
+      "summary": "Classification improves routing; real dashboard integration and four-project migration remain.",
+      "required_action": "Classification improves routing; real dashboard integration and four-project migration remain.",
+      "updated": "2026-12-21T00:11:00Z",
       "last_reviewed_sha": "be31232582136abb490e642c565de657faefdff5",
-      "review_link": "https://github.com/reeahna/relay/pull/3#pullrequestreview-6433289487"
+      "review_link": "https://github.com/reeahna/relay/pull/3#pullrequestreview-6433352005"
     },
     {
       "id": "relay-pr-6-sync",
@@ -163,23 +163,23 @@
       "link": "https://github.com/reeahna/relay/pull/7",
       "author": "ChatGPT",
       "archived": false,
-      "latest_commit_sha": "d5297c37b0555ac46b9f98a54c6bd6b98e3e51ba",
-      "last_reviewed_commit_sha": "d5297c37b0555ac46b9f98a54c6bd6b98e3e51ba",
+      "latest_commit_sha": "e415f4d646cfae2a92c1d5a977074a2406e2a36b",
+      "last_reviewed_commit_sha": "e415f4d646cfae2a92c1d5a977074a2406e2a36b",
       "last_reviewed_sha": "00eb3e0b2412093906f9d3f26ed7dfbe750fce3d",
       "review_outcome": "changes_requested",
-      "chatgpt_review_link": "https://github.com/reeahna/relay/pull/7#pullrequestreview-6433345006",
+      "chatgpt_review_link": "https://github.com/reeahna/relay/pull/7#pullrequestreview-6433352165",
       "outstanding_findings": [
-        "Update and execute tests; authenticate state changes; byte/time bounds, pinned snapshot, Jekyll preview, reconcile main."
+        "Streaming byte cap and body timeout/abort, fix stale test and untrusted same-head reset, authenticated evidence/snapshot/Pages."
       ],
       "review": "Acknowledged",
       "work": "Changes requested",
       "owner": "ChatGPT",
-      "updated": "2026-12-21T00:09:00Z",
-      "required_action": "Composite project keys and path binding improved; existing tests contradict new fold, same-head untrusted requests still reset cleared status. Self-review.",
+      "updated": "2026-12-21T00:11:00Z",
+      "required_action": "Size/timeout checks incomplete: body buffered before size check, timeout ends at headers.",
       "detail": "\nChatGPT technical self-review: Quarantine conflicting IDs, project-scoped fold, stale review invalidation, evidence authentication and Jekyll preview. https://github.com/reeahna/relay/pull/7#pullrequestreview-6424663146\n2026-12-20T19:24:00Z ChatGPT self-review: Duplicate quarantine fixed; other event-fold and discovery blockers remain. Project-scoped fold, stale request prevention, path/project binding, authenticated evidence, bounded loader, snapshot and Jekyll browser proof. https://github.com/reeahna/relay/pull/7#pullrequestreview-6432027010\n2026-12-20T20:25:00Z Bounded request concurrency and count fixed; still require byte/time bounds, project-scoped fold, authenticated evidence, pinned snapshot and Pages preview. ChatGPT development self-review, no release. https://github.com/reeahna/relay/pull/7#pullrequestreview-6432306694",
       "task_type": "progress",
-      "summary": "Composite project keys and path binding improved; existing tests contradict new fold, same-head untrusted requests still reset cleared status. Self-review.",
-      "review_link": "https://github.com/reeahna/relay/pull/7#pullrequestreview-6433345006"
+      "summary": "Size/timeout checks incomplete: body buffered before size check, timeout ends at headers.",
+      "review_link": "https://github.com/reeahna/relay/pull/7#pullrequestreview-6433352165"
     }
   ]
 }

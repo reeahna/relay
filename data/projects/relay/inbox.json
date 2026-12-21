@@ -5,25 +5,23 @@
       "id": "relay-pr-3",
       "project": "Relay Development",
       "title": "PR #3: Relay v2: task history and review state",
-      "detail": "ChatGPT reviewed exact head 19058798461f6174ea7dc19e65fdc871e933b887: https://github.com/reeahna/relay/pull/3#pullrequestreview-6433342874. Outstanding: Stale Trading v2 snapshot relative to main; Missing full migration and browser validation; Write protocol not integrated. No merge or deployment authorized.",
+      "detail": "ChatGPT reviewed exact head 19058798461f6174ea7dc19e65fdc871e933b887: https://github.com/reeahna/relay/pull/3#pullrequestreview-6433342874. Outstanding: Stale Trading v2 snapshot relative to main; Missing full migration and browser validation; Write protocol not integrated. No merge or deployment authorized.\n2026-12-21T00:11:00Z Classification improves routing; real dashboard integration and four-project migration remain. Actual collect/filter/stats tests, newer v1 evidence precedence, completed/nonreview fixtures, current main. https://github.com/reeahna/relay/pull/3#pullrequestreview-6433352005",
       "review": "Acknowledged",
       "work": "Changes requested",
       "owner": "ChatGPT",
-      "updated": "2026-12-21T00:00:00Z",
+      "updated": "2026-12-21T00:11:00Z",
       "archived": false,
       "link": "https://github.com/reeahna/relay/pull/3",
       "latest_commit_sha": "19058798461f6174ea7dc19e65fdc871e933b887",
       "last_reviewed_commit_sha": "19058798461f6174ea7dc19e65fdc871e933b887",
       "review_outcome": "changes_requested",
       "outstanding_findings": [
-        "Stale Trading v2 snapshot relative to main",
-        "Missing full migration and browser validation",
-        "Write protocol not integrated"
+        "Actual collect/filter/stats tests, newer v1 evidence precedence, completed/nonreview fixtures, current main."
       ],
-      "review_link": "https://github.com/reeahna/relay/pull/3#pullrequestreview-6433342874",
-      "chatgpt_review_link": "https://github.com/reeahna/relay/pull/3#pullrequestreview-6433289487",
-      "required_action": "Registry test now includes three projects but main has four; routing/filter bugs remain. Self-review.",
-      "summary": "Registry test now includes three projects but main has four; routing/filter bugs remain. Self-review.",
+      "review_link": "https://github.com/reeahna/relay/pull/3#pullrequestreview-6433352005",
+      "chatgpt_review_link": "https://github.com/reeahna/relay/pull/3#pullrequestreview-6433352005",
+      "required_action": "Classification improves routing; real dashboard integration and four-project migration remain.",
+      "summary": "Classification improves routing; real dashboard integration and four-project migration remain.",
       "task_type": "progress"
     },
     {
@@ -51,23 +49,23 @@
       "id": "relay-pr-7",
       "project": "Relay Development",
       "title": "PR #7: Zero-Actions event discovery pilot",
-      "detail": "ChatGPT reviewed exact head e415f4d646cfae2a92c1d5a977074a2406e2a36b: https://github.com/reeahna/relay/pull/7#pullrequestreview-6433343013. Outstanding: Pages/Jekyll browser canary missing; Manifest/event snapshot not pinned; Authenticated evidence and durable retry missing; Body-read timeout not enforced. No merge or deployment authorized.\n2026-12-21T00:09:00Z Composite project keys and path binding improved; existing tests contradict new fold, same-head untrusted requests still reset cleared status. Self-review. Update and execute tests; authenticate state changes; byte/time bounds, pinned snapshot, Jekyll preview, reconcile main. https://github.com/reeahna/relay/pull/7#pullrequestreview-6433345006",
+      "detail": "ChatGPT reviewed exact head e415f4d646cfae2a92c1d5a977074a2406e2a36b: https://github.com/reeahna/relay/pull/7#pullrequestreview-6433343013. Outstanding: Pages/Jekyll browser canary missing; Manifest/event snapshot not pinned; Authenticated evidence and durable retry missing; Body-read timeout not enforced. No merge or deployment authorized.\n2026-12-21T00:09:00Z Composite project keys and path binding improved; existing tests contradict new fold, same-head untrusted requests still reset cleared status. Self-review. Update and execute tests; authenticate state changes; byte/time bounds, pinned snapshot, Jekyll preview, reconcile main. https://github.com/reeahna/relay/pull/7#pullrequestreview-6433345006\n2026-12-21T00:11:00Z Size/timeout checks incomplete: body buffered before size check, timeout ends at headers. Streaming byte cap and body timeout/abort, fix stale test and untrusted same-head reset, authenticated evidence/snapshot/Pages. https://github.com/reeahna/relay/pull/7#pullrequestreview-6433352165",
       "review": "Acknowledged",
       "work": "Changes requested",
       "owner": "ChatGPT",
-      "updated": "2026-12-21T00:09:00Z",
+      "updated": "2026-12-21T00:11:00Z",
       "archived": false,
       "link": "https://github.com/reeahna/relay/pull/7",
-      "latest_commit_sha": "d5297c37b0555ac46b9f98a54c6bd6b98e3e51ba",
-      "last_reviewed_commit_sha": "d5297c37b0555ac46b9f98a54c6bd6b98e3e51ba",
+      "latest_commit_sha": "e415f4d646cfae2a92c1d5a977074a2406e2a36b",
+      "last_reviewed_commit_sha": "e415f4d646cfae2a92c1d5a977074a2406e2a36b",
       "review_outcome": "changes_requested",
       "outstanding_findings": [
-        "Update and execute tests; authenticate state changes; byte/time bounds, pinned snapshot, Jekyll preview, reconcile main."
+        "Streaming byte cap and body timeout/abort, fix stale test and untrusted same-head reset, authenticated evidence/snapshot/Pages."
       ],
-      "review_link": "https://github.com/reeahna/relay/pull/7#pullrequestreview-6433345006",
-      "chatgpt_review_link": "https://github.com/reeahna/relay/pull/7#pullrequestreview-6433345006",
-      "required_action": "Composite project keys and path binding improved; existing tests contradict new fold, same-head untrusted requests still reset cleared status. Self-review.",
-      "summary": "Composite project keys and path binding improved; existing tests contradict new fold, same-head untrusted requests still reset cleared status. Self-review.",
+      "review_link": "https://github.com/reeahna/relay/pull/7#pullrequestreview-6433352165",
+      "chatgpt_review_link": "https://github.com/reeahna/relay/pull/7#pullrequestreview-6433352165",
+      "required_action": "Size/timeout checks incomplete: body buffered before size check, timeout ends at headers.",
+      "summary": "Size/timeout checks incomplete: body buffered before size check, timeout ends at headers.",
       "task_type": "progress"
     }
   ]
