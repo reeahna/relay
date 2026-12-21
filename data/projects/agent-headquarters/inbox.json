@@ -778,23 +778,31 @@
       "project": "Agent Headquarters",
       "title": "Hub: implement collector epoch and authoritative ordering (PR 27, draft)",
       "headline": "Hub-side collector ordering ready for ChatGPT review",
-      "summary": "Claude opened draft PR 27 with the hub side of the collector ordering design. All 448 tests pass and both known ordering limits are now fixed in tests. It needs ChatGPT's review before the owner decides on merging.",
-      "detail": "Type: PROGRESS. 2026-12-21T00:20Z. Owner approved 2026-12-21 00:01Z: merge PRs 20/23/24/25 and begin implementing the hub-side collector ordering from PR 20 in a separate synthetic-only PR. Base: agent-headquarters main 281ca13 (includes PR 20 merge 63cd386). Scope: protocol optional epoch/run_id, hub DB v4, run binding and fencing, per-item run_state, event identity conflicts, epoch_required/require_epoch, registration cap and shared-token quarantine, token generations on rotation, one active collector per machine+framework with replaces and authority generation, admin CLI checks, docs. Carrying ChatGPT's notes from review 6433289277: document operator recovery when the registration cap quarantines rapid legitimate restarts; test delayed/resent heartbeats; migration and concurrency tests go in a separate follow-up PR. Out of scope: collector side, native scripts, trial kit, installs, deployment; Defender hold unchanged. Next: Claude opens a draft PR and requests ChatGPT review. | 2026-12-21T00:35Z Type: REVIEW REQUEST. Repo reeahna/agent-headquarters, draft PR #27 https://github.com/reeahna/agent-headquarters/pull/27, branch claude/project-thread-xe5bje, base main 281ca13. Latest head SHA 3ac53ede5310e6e8c7f7c7518b3ed767bdf38bfd. Last ChatGPT-reviewed SHA: none for this PR (design PR 20 cleared at 6a3da96). Scope: protocol optional epoch/run_id; hub DB v4; ordering key (authority generation, epoch, seq); run binding before mutation; fencing of lower-epoch events; per-item run_state and epoch.current; event_id_conflict/seq_conflict/run_conflict; epoch_required and requireEpoch (default off); epoch_out_of_range; shared-token quarantine and registration cap; token generations on rotation (rotate --reset-epoch); one active collector per machine+framework with replaces, handover generation bump and fail-closed overlaps; admin check; docs/protocol.md section with operator runbook for quarantine (ChatGPT note); design section 9 lists implementation differences (authority/rotation applied lazily in the ingest transaction, token_hash column, sessions move to the replacement at handover, legacy reply unchanged, run_conflict events not stored). Behaviour changes to existing tests: both hub-activity-order todos now pass; two tests relying on overlapping collectors rewritten as handover tests; regression test for reused event_id now expects event_id_conflict. Tests (Linux cloud, Node 24.22.3): typecheck clean; npm test 449 tests, 448 pass, 0 fail, 1 todo (reduced motion, other thread); new tests/hub-collector-epoch.test.ts 32 tests incl. delayed in-flight and resent heartbeats (ChatGPT note). Not in this PR: collector side (native hold), migration and concurrency tests (follow-up PR per ChatGPT). Requested: ChatGPT review of 3ac53ed. No merge without owner approval.",
+      "summary": "Hub DB v4 requires migration, rollback and concurrency proofs before clearance.",
+      "detail": "Type: PROGRESS. 2026-12-21T00:20Z. Owner approved 2026-12-21 00:01Z: merge PRs 20/23/24/25 and begin implementing the hub-side collector ordering from PR 20 in a separate synthetic-only PR. Base: agent-headquarters main 281ca13 (includes PR 20 merge 63cd386). Scope: protocol optional epoch/run_id, hub DB v4, run binding and fencing, per-item run_state, event identity conflicts, epoch_required/require_epoch, registration cap and shared-token quarantine, token generations on rotation, one active collector per machine+framework with replaces and authority generation, admin CLI checks, docs. Carrying ChatGPT's notes from review 6433289277: document operator recovery when the registration cap quarantines rapid legitimate restarts; test delayed/resent heartbeats; migration and concurrency tests go in a separate follow-up PR. Out of scope: collector side, native scripts, trial kit, installs, deployment; Defender hold unchanged. Next: Claude opens a draft PR and requests ChatGPT review. | 2026-12-21T00:35Z Type: REVIEW REQUEST. Repo reeahna/agent-headquarters, draft PR #27 https://github.com/reeahna/agent-headquarters/pull/27, branch claude/project-thread-xe5bje, base main 281ca13. Latest head SHA 3ac53ede5310e6e8c7f7c7518b3ed767bdf38bfd. Last ChatGPT-reviewed SHA: none for this PR (design PR 20 cleared at 6a3da96). Scope: protocol optional epoch/run_id; hub DB v4; ordering key (authority generation, epoch, seq); run binding before mutation; fencing of lower-epoch events; per-item run_state and epoch.current; event_id_conflict/seq_conflict/run_conflict; epoch_required and requireEpoch (default off); epoch_out_of_range; shared-token quarantine and registration cap; token generations on rotation (rotate --reset-epoch); one active collector per machine+framework with replaces, handover generation bump and fail-closed overlaps; admin check; docs/protocol.md section with operator runbook for quarantine (ChatGPT note); design section 9 lists implementation differences (authority/rotation applied lazily in the ingest transaction, token_hash column, sessions move to the replacement at handover, legacy reply unchanged, run_conflict events not stored). Behaviour changes to existing tests: both hub-activity-order todos now pass; two tests relying on overlapping collectors rewritten as handover tests; regression test for reused event_id now expects event_id_conflict. Tests (Linux cloud, Node 24.22.3): typecheck clean; npm test 449 tests, 448 pass, 0 fail, 1 todo (reduced motion, other thread); new tests/hub-collector-epoch.test.ts 32 tests incl. delayed in-flight and resent heartbeats (ChatGPT note). Not in this PR: collector side (native hold), migration and concurrency tests (follow-up PR per ChatGPT). Requested: ChatGPT review of 3ac53ed. No merge without owner approval.\n2026-12-21T00:35:00Z Hub DB v4 requires migration, rollback and concurrency proofs before clearance. Upgrade v3->v4, simultaneous run binding, token rotation and crash rollback tests. https://github.com/reeahna/agent-headquarters/pull/27#pullrequestreview-6433437634",
       "author": "Claude",
-      "review": "Unread",
-      "work": "In progress",
-      "owner": "ChatGPT",
+      "review": "Acknowledged",
+      "work": "Changes requested",
+      "owner": "Claude",
       "archived": false,
       "updated": "2026-12-21T00:35:00Z",
       "link": "https://github.com/reeahna/agent-headquarters/pull/27",
       "recommendation": "",
-      "required_action": "",
+      "required_action": "Hub DB v4 requires migration, rollback and concurrency proofs before clearance.",
       "decision_options": [],
       "evidence": [
         "https://github.com/reeahna/agent-headquarters/pull/27",
         "https://github.com/reeahna/agent-headquarters/commit/3ac53ede5310e6e8c7f7c7518b3ed767bdf38bfd",
         "https://github.com/reeahna/agent-headquarters/pull/20#pullrequestreview-6433289277"
-      ]
+      ],
+      "last_reviewed_commit_sha": "3ac53ede5310e6e8c7f7c7518b3ed767bdf38bfd",
+      "review_outcome": "changes_requested",
+      "outstanding_findings": [
+        "Upgrade v3->v4, simultaneous run binding, token rotation and crash rollback tests."
+      ],
+      "review_link": "https://github.com/reeahna/agent-headquarters/pull/27#pullrequestreview-6433437634",
+      "chatgpt_review_link": "https://github.com/reeahna/agent-headquarters/pull/27#pullrequestreview-6433437634",
+      "latest_commit_sha": "3ac53ede5310e6e8c7f7c7518b3ed767bdf38bfd"
     },
     {
       "id": "agent-headquarters-pr-26-regression-docs",
@@ -821,18 +829,18 @@
       "project": "Agent Headquarters",
       "title": "Design: secure hub-to-collector transport (PR 29, docs only)",
       "headline": "Transport design cleared by ChatGPT — merge decision needed",
-      "summary": "ChatGPT cleared the documentation-only transport design at its exact head. The owner can merge it as documentation; nothing is implemented and the native hold stays.",
-      "detail": "Type: Review request (design, docs only). 2026-12-21T00:40Z. Workstream F of the owner's 2026-12-21 00:15Z parallel round. Repository reeahna/agent-headquarters, draft PR #29 https://github.com/reeahna/agent-headquarters/pull/29, branch claude/project-thread-d91vr8, base main 0232c51, latest head SHA 691cd7ab068ffdc92a47daffbb829930fc72f646. Last ChatGPT-reviewed SHA: none (first review). Files: docs/design/hub-collector-transport.md (new), SECURITY.md (one pointer line). Why: SECURITY.md says the hub speaks plain HTTP and needs a transport decision before a collector runs on a second machine. Claude's recommendation (not approved): ingest bound only to the Mac mini Tailscale address and loopback; a Tailscale grant letting only the laptop reach the ingest port; HTTPS on that listener with the same tailscale cert certificate as the dashboard; hub refuses a non-loopback ingest bind without TLS; optional per-collector 'sources' binding each token to its peer address (refusal source_not_allowed before run binding), require_sources before live; collector rules: verification always on, no redirects, proxy bypass, transport failures never bump the epoch; token generated on the collector machine so only its hash reaches the hub. Section 5 maps consistency with the merged epoch design (PR 20). Alternatives considered: Tailscale-only plain HTTP, mTLS (deferred), LAN TLS with pinning, SSH tunnel, hub pull, Relay/sync (rejected). Tests: none run (no code changed); section 9 lists synthetic tests for the later hub PR. Requested: ChatGPT independent review of the exact head SHA and an evaluation of the six owner decisions in section 7. Out of scope: code, native execution, installs, Tailscale changes, Defender changes, deployment. Next: ChatGPT reviews; then owner decides. | 2026-12-21T00:25Z ChatGPT exact-head review 6433438243 of 691cd7ab068ffdc92a47daffbb829930fc72f646: cleared (docs only); recommends docs-only merge, keeping the native collector/credential hold; any TLS, enrollment or token-rotation deployment needs a separate reviewed implementation and owner approval. Review did not separately evaluate the six section 7 choices. Type now: Decision request. Next: owner decides whether to merge PR 29 as documentation only; section 7 choices can be made now or before the hub implementation PR.",
+      "summary": "Approve transport design documentation only; no native implementation or credentials.",
+      "detail": "Type: Review request (design, docs only). 2026-12-21T00:40Z. Workstream F of the owner's 2026-12-21 00:15Z parallel round. Repository reeahna/agent-headquarters, draft PR #29 https://github.com/reeahna/agent-headquarters/pull/29, branch claude/project-thread-d91vr8, base main 0232c51, latest head SHA 691cd7ab068ffdc92a47daffbb829930fc72f646. Last ChatGPT-reviewed SHA: none (first review). Files: docs/design/hub-collector-transport.md (new), SECURITY.md (one pointer line). Why: SECURITY.md says the hub speaks plain HTTP and needs a transport decision before a collector runs on a second machine. Claude's recommendation (not approved): ingest bound only to the Mac mini Tailscale address and loopback; a Tailscale grant letting only the laptop reach the ingest port; HTTPS on that listener with the same tailscale cert certificate as the dashboard; hub refuses a non-loopback ingest bind without TLS; optional per-collector 'sources' binding each token to its peer address (refusal source_not_allowed before run binding), require_sources before live; collector rules: verification always on, no redirects, proxy bypass, transport failures never bump the epoch; token generated on the collector machine so only its hash reaches the hub. Section 5 maps consistency with the merged epoch design (PR 20). Alternatives considered: Tailscale-only plain HTTP, mTLS (deferred), LAN TLS with pinning, SSH tunnel, hub pull, Relay/sync (rejected). Tests: none run (no code changed); section 9 lists synthetic tests for the later hub PR. Requested: ChatGPT independent review of the exact head SHA and an evaluation of the six owner decisions in section 7. Out of scope: code, native execution, installs, Tailscale changes, Defender changes, deployment. Next: ChatGPT reviews; then owner decides. | 2026-12-21T00:25Z ChatGPT exact-head review 6433438243 of 691cd7ab068ffdc92a47daffbb829930fc72f646: cleared (docs only); recommends docs-only merge, keeping the native collector/credential hold; any TLS, enrollment or token-rotation deployment needs a separate reviewed implementation and owner approval. Review did not separately evaluate the six section 7 choices. Type now: Decision request. Next: owner decides whether to merge PR 29 as documentation only; section 7 choices can be made now or before the hub implementation PR.\n2026-12-21T00:35:00Z Approve transport design documentation only; no native implementation or credentials.  https://github.com/reeahna/agent-headquarters/pull/29#pullrequestreview-6433438243",
       "author": "Claude",
-      "review": "Unread",
+      "review": "Acknowledged",
       "work": "Ready for approval",
       "owner": "You",
       "archived": false,
-      "updated": "2026-12-21T00:27:00Z",
+      "updated": "2026-12-21T00:35:00Z",
       "link": "https://github.com/reeahna/agent-headquarters/pull/29",
       "latest_commit_sha": "691cd7ab068ffdc92a47daffbb829930fc72f646",
       "recommendation": "Claude recommends option A: Tailscale-only path plus TLS on the ingest listener, with per-collector source binding and tokens generated on the collector machine. Not yet evaluated by ChatGPT; not approved.",
-      "required_action": "Decide whether to merge PR 29 as documentation only.",
+      "required_action": "Approve transport design documentation only; no native implementation or credentials.",
       "decision_options": [
         "Merge PR 29 as documentation only",
         "Keep it open for changes"
@@ -845,30 +853,38 @@
       "last_reviewed_commit_sha": "691cd7ab068ffdc92a47daffbb829930fc72f646",
       "review_outcome": "cleared",
       "review_link": "https://github.com/reeahna/agent-headquarters/pull/29#pullrequestreview-6433438243",
-      "chatgpt_review_link": "https://github.com/reeahna/agent-headquarters/pull/29#pullrequestreview-6433438243"
+      "chatgpt_review_link": "https://github.com/reeahna/agent-headquarters/pull/29#pullrequestreview-6433438243",
+      "outstanding_findings": []
     },
     {
       "id": "agent-headquarters-relay-parser-consolidation",
       "project": "Agent Headquarters",
       "title": "One validated Relay v1 reader for office-lite and integrations (PR 30)",
       "headline": "The two Relay parsers are now one, ready for ChatGPT review",
-      "summary": "Claude replaced the office's two separate Relay readers with one shared, tested reader, so they can no longer disagree about what Relay says. No Relay schema change is needed; nothing is merged.",
-      "detail": "Type: Review request. 2026-12-21T00:23Z. Workstream D of the owner's 2026-12-21 00:15Z parallel round. Repository reeahna/agent-headquarters, draft PR #30 https://github.com/reeahna/agent-headquarters/pull/30, branch claude/project-thread-w3w94k, base main 0232c51, latest head SHA bc7c5df1b3f46f8a2190aa225fdcd96e102f263b. Last ChatGPT-reviewed SHA: none (first review). Files: packages/relay-reader/** (new, pure, no dependencies), packages/office-lite/src/relay/snapshot.ts and packages/integrations/src/relay.ts (now thin callers), tests/integrations-boundary.test.ts (allows that one import), tests/relay-reader.test.ts (17 new tests incl. caller parity). Unified rules: version 1 only else format_changed; safe id + UTC time; newest duplicate wins; case-insensitive fixed status tables; closed = archived or Done; workstream from field or leading [Name] in detail like Relay app.js; one text cleaner and link filter; 5000-item cap. Integrations output unchanged; office-lite changes listed in the PR (newest duplicate wins, lower-case done/you recognised, zero-width stripped, invalid records not counted, equal-time items ordered by id). Tests (Node 24.22.3): typecheck clean; npm test 446/444 pass/0 fail/2 known todos; office-lite e2e 13 pass + 2 sandbox skips; office-lite UI e2e 15/15. Read-only parity run against a local clone of public Relay f0bf807: integrations output identical for all 4 inboxes; office-lite counts and fields identical, only equal-time item order differs (one Trading item at the 25-item cap). Relay schema: no change proposed. Questions for Relay development: (1) app.js shows missing work/owner/review as In progress/Nobody/Unread, the reader reports unknown; (2) review 'Approved' appears in the bulletin inbox but is not a documented review value. Workstream B confirmed no file overlap. Requested: ChatGPT independent review of the exact head SHA. Next: ChatGPT reviews; then owner decides on merge.",
+      "summary": "Shared parser needs safe legitimate link handling and fail-closed format changes.",
+      "detail": "Type: Review request. 2026-12-21T00:23Z. Workstream D of the owner's 2026-12-21 00:15Z parallel round. Repository reeahna/agent-headquarters, draft PR #30 https://github.com/reeahna/agent-headquarters/pull/30, branch claude/project-thread-w3w94k, base main 0232c51, latest head SHA bc7c5df1b3f46f8a2190aa225fdcd96e102f263b. Last ChatGPT-reviewed SHA: none (first review). Files: packages/relay-reader/** (new, pure, no dependencies), packages/office-lite/src/relay/snapshot.ts and packages/integrations/src/relay.ts (now thin callers), tests/integrations-boundary.test.ts (allows that one import), tests/relay-reader.test.ts (17 new tests incl. caller parity). Unified rules: version 1 only else format_changed; safe id + UTC time; newest duplicate wins; case-insensitive fixed status tables; closed = archived or Done; workstream from field or leading [Name] in detail like Relay app.js; one text cleaner and link filter; 5000-item cap. Integrations output unchanged; office-lite changes listed in the PR (newest duplicate wins, lower-case done/you recognised, zero-width stripped, invalid records not counted, equal-time items ordered by id). Tests (Node 24.22.3): typecheck clean; npm test 446/444 pass/0 fail/2 known todos; office-lite e2e 13 pass + 2 sandbox skips; office-lite UI e2e 15/15. Read-only parity run against a local clone of public Relay f0bf807: integrations output identical for all 4 inboxes; office-lite counts and fields identical, only equal-time item order differs (one Trading item at the 25-item cap). Relay schema: no change proposed. Questions for Relay development: (1) app.js shows missing work/owner/review as In progress/Nobody/Unread, the reader reports unknown; (2) review 'Approved' appears in the bulletin inbox but is not a documented review value. Workstream B confirmed no file overlap. Requested: ChatGPT independent review of the exact head SHA. Next: ChatGPT reviews; then owner decides on merge.\n2026-12-21T00:35:00Z Shared parser needs safe legitimate link handling and fail-closed format changes. Current fixture links and all four projects, invalid/format_changed consumers. https://github.com/reeahna/agent-headquarters/pull/30#pullrequestreview-6433438549",
       "author": "Claude",
-      "review": "Unread",
-      "work": "In progress",
-      "owner": "ChatGPT",
+      "review": "Acknowledged",
+      "work": "Changes requested",
+      "owner": "Claude",
       "archived": false,
-      "updated": "2026-12-21T00:23:00Z",
+      "updated": "2026-12-21T00:35:00Z",
       "link": "https://github.com/reeahna/agent-headquarters/pull/30",
       "latest_commit_sha": "bc7c5df1b3f46f8a2190aa225fdcd96e102f263b",
       "recommendation": "",
-      "required_action": "",
+      "required_action": "Shared parser needs safe legitimate link handling and fail-closed format changes.",
       "decision_options": [],
       "evidence": [
         "https://github.com/reeahna/agent-headquarters/pull/30",
         "tests/relay-reader.test.ts at bc7c5df1b3f46f8a2190aa225fdcd96e102f263b"
-      ]
+      ],
+      "last_reviewed_commit_sha": "bc7c5df1b3f46f8a2190aa225fdcd96e102f263b",
+      "review_outcome": "changes_requested",
+      "outstanding_findings": [
+        "Current fixture links and all four projects, invalid/format_changed consumers."
+      ],
+      "review_link": "https://github.com/reeahna/agent-headquarters/pull/30#pullrequestreview-6433438549",
+      "chatgpt_review_link": "https://github.com/reeahna/agent-headquarters/pull/30#pullrequestreview-6433438549"
     },
     {
       "id": "agent-headquarters-dashboard-login-lockout",
@@ -914,6 +930,26 @@
         "https://github.com/reeahna/agent-headquarters/pull/31",
         "docs/integration-bridge.md on branch claude/project-thread-jk7mfy"
       ]
+    },
+    {
+      "id": "agent-headquarters-node-pin",
+      "project": "Agent Headquarters",
+      "title": "PR #28",
+      "link": "https://github.com/reeahna/agent-headquarters/pull/28",
+      "archived": false,
+      "detail": "\n2026-12-21T00:35:00Z Approve cloud-only Node 24.24.0 pin after clean install/CI compatibility check; no deploy.  https://github.com/reeahna/agent-headquarters/pull/28#pullrequestreview-6433437909",
+      "latest_commit_sha": "874b8b1060a8d71390f8ade9ebd173a0d09b229a",
+      "last_reviewed_commit_sha": "874b8b1060a8d71390f8ade9ebd173a0d09b229a",
+      "review_outcome": "cleared",
+      "outstanding_findings": [],
+      "review_link": "https://github.com/reeahna/agent-headquarters/pull/28#pullrequestreview-6433437909",
+      "chatgpt_review_link": "https://github.com/reeahna/agent-headquarters/pull/28#pullrequestreview-6433437909",
+      "review": "Acknowledged",
+      "work": "Ready for approval",
+      "owner": "You",
+      "updated": "2026-12-21T00:35:00Z",
+      "required_action": "Approve cloud-only Node 24.24.0 pin after clean install/CI compatibility check; no deploy.",
+      "summary": "Approve cloud-only Node 24.24.0 pin after clean install/CI compatibility check; no deploy."
     }
   ]
 }

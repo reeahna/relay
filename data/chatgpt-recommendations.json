@@ -929,12 +929,12 @@
       "review_link": "https://github.com/reeahna/web_scraping_event_application/pull/186#pullrequestreview-6424985283"
     },
     "bulletin-pr-187": {
-      "summary": "App engine barrier improved; migration engine bypass remains. No destructive swap or deployment; $0 route.",
-      "reason": "App engine barrier improved; migration engine bypass remains. No destructive swap or deployment; $0 route. Guard independent Alembic engine and startup with same barrier; audit other DB openers; delayed migration/restart tests; verify close semantics, CI and Render restore preflight.",
-      "reviewed_at": "2026-12-21T00:09:00Z",
+      "summary": "Migration barrier fixed; prove all direct database openers and suspended connection cannot bypass swap, plus Render restore drill.",
+      "reason": "Migration barrier fixed; prove all direct database openers and suspended connection cannot bypass swap, plus Render restore drill. Adversarial suspended opener and process restart, direct sqlite audit, off-server restore and /proc verification.",
+      "reviewed_at": "2026-12-21T00:35:00Z",
       "status": "reviewed_recommendation",
-      "reviewed_commit_sha": "475b86165799da9fc34f0b57b304bab833a24621",
-      "review_link": "https://github.com/reeahna/web_scraping_event_application/pull/187#pullrequestreview-6433344872"
+      "reviewed_commit_sha": "1246dee96ffe5ffc519c15d7c37fb5d561884c79",
+      "review_link": "https://github.com/reeahna/web_scraping_event_application/pull/187#pullrequestreview-6433439364"
     },
     "bulletin-pr-188": {
       "summary": "Accept docs-only expansion plan; no onboarding or cleanup approval.",
@@ -1214,16 +1214,16 @@
       "merge_verified_at": "2026-12-19T16:57:00Z"
     },
     "bulletin-incident-disk-full-2026-12-18": {
-      "summary": "Continue $0 recovery. App engine barrier added; independent migration engine must join barrier before destructive swap. Latest CI pending; Render restore preflight separate. No deployment or purchase.",
-      "reason": "Continue $0 recovery. App engine barrier added; independent migration engine must join barrier before destructive swap. Latest CI pending; Render restore preflight separate. No deployment or purchase.",
-      "reviewed_at": "2026-12-21T00:09:00Z",
+      "summary": "Continue $0 recovery; PR187 latest review requires final connection-barrier verification and off-server restore. No production swap/deploy.",
+      "reason": "Continue $0 recovery; PR187 latest review requires final connection-barrier verification and off-server restore. No production swap/deploy.",
+      "reviewed_at": "2026-12-21T00:35:00Z",
       "status": "reviewed_recommendation",
       "review_link": "https://github.com/reeahna/web_scraping_event_application/pull/187#pullrequestreview-6433344872"
     },
     "bulletin-retention-disk-recovery-plan": {
-      "summary": "Continue $0 recovery. App engine barrier added; independent migration engine must join barrier before destructive swap. Latest CI pending; Render restore preflight separate. No deployment or purchase.",
-      "reason": "Continue $0 recovery. App engine barrier added; independent migration engine must join barrier before destructive swap. Latest CI pending; Render restore preflight separate. No deployment or purchase.",
-      "reviewed_at": "2026-12-21T00:09:00Z",
+      "summary": "Continue $0 recovery; PR187 latest review requires final connection-barrier verification and off-server restore. No production swap/deploy.",
+      "reason": "Continue $0 recovery; PR187 latest review requires final connection-barrier verification and off-server restore. No production swap/deploy.",
+      "reviewed_at": "2026-12-21T00:35:00Z",
       "status": "reviewed_recommendation",
       "review_link": "https://github.com/reeahna/web_scraping_event_application/pull/187#pullrequestreview-6433344872"
     },
@@ -1458,12 +1458,15 @@
       "merge_verified_at": "2026-12-21T00:20:00Z"
     },
     "trading-derivatives-paper-engine-build": {
-      "summary": "Approve dormant synthetic-only merge. Contradictory fills retain UNKNOWN risk; canonical per-user lock and integrated main; 650 reported tests OK including 6 skips. Real adapter requires separate identity/store and broker semantics review.",
-      "reason": "Approve dormant synthetic-only merge. Contradictory fills retain UNKNOWN risk; canonical per-user lock and integrated main; 650 reported tests OK including 6 skips. Real adapter requires separate identity/store and broker semantics review. ",
+      "summary": "Verified PR43 merged at exact reviewed head 6f2ad424; synthetic only, real adapter separately gated.",
+      "reason": "Verified PR43 merged at exact reviewed head 6f2ad424; synthetic only, real adapter separately gated.",
       "reviewed_at": "2026-12-21T00:20:00Z",
       "status": "reviewed_recommendation",
       "reviewed_commit_sha": "6f2ad4246d6b13533033346ea360589a5ca4437c",
-      "review_link": "https://github.com/reeahna/derivatives-research/pull/43#pullrequestreview-6433398672"
+      "review_link": "https://github.com/reeahna/derivatives-research/pull/43#pullrequestreview-6433398672",
+      "merge_verified": true,
+      "merge_commit_sha": "da4ab32f9ef0283ed48157e89987934c9857a5b6",
+      "merge_verified_at": "2026-12-21T00:35:00Z"
     },
     "trading-e2-owner-key-path": {
       "summary": "T1-A/T2-A/T3-A preferred conditionally. PR127/129 latest cleared docs/tooling, key inventory consistent; actual isolation NOT implemented, Mac key scope unverified, code enforcement built but off. Owner key/public PR by Dec22; final verifier digest after record PR; never share private key. Separate settings/deploy approval.",
@@ -1529,6 +1532,54 @@
       "reason": "PR124/129 merged dormant; PR130 checklist changes requested. Prepare exact candidate SHA test in separate checkout, verify cloud/local pins and key scope. No deploy until owner approval.",
       "reviewed_at": "2026-12-21T00:20:00Z",
       "status": "reviewed_recommendation"
+    },
+    "trading-derivatives-massive-licensing-terms": {
+      "summary": "Terms evidence valuable but OPRA and personal eligibility conclusions overstate proof. No Stage1 authorization.",
+      "reason": "Terms evidence valuable but OPRA and personal eligibility conclusions overstate proof. No Stage1 authorization. Clarify historical options OPRA restrictions, personal classification and incorporation of exchange rules.",
+      "reviewed_at": "2026-12-21T00:35:00Z",
+      "status": "reviewed_recommendation",
+      "reviewed_commit_sha": "c1b8988df9d32e8b22f02c5db2747b7905a60d7c",
+      "review_link": "https://github.com/reeahna/derivatives-research/pull/45#pullrequestreview-6433438971"
+    },
+    "trading-derivatives-h-flow-1-runner": {
+      "summary": "Fix paginated request restart integrity and enforce complete frozen manifest before synthetic runner clearance.",
+      "reason": "Fix paginated request restart integrity and enforce complete frozen manifest before synthetic runner clearance. Persist each page, validate next_url, fail closed on hash mismatch, require 215 sessions and manifest hash.",
+      "reviewed_at": "2026-12-21T00:35:00Z",
+      "status": "reviewed_recommendation",
+      "reviewed_commit_sha": "f3884e59ddee40f452e869362dbe56d8d81215eb",
+      "review_link": "https://github.com/reeahna/derivatives-research/pull/46#pullrequestreview-6433439228"
+    },
+    "agent-headquarters-hub-epoch-implementation": {
+      "summary": "Hub DB v4 requires migration, rollback and concurrency proofs before clearance.",
+      "reason": "Hub DB v4 requires migration, rollback and concurrency proofs before clearance. Upgrade v3->v4, simultaneous run binding, token rotation and crash rollback tests.",
+      "reviewed_at": "2026-12-21T00:35:00Z",
+      "status": "reviewed_recommendation",
+      "reviewed_commit_sha": "3ac53ede5310e6e8c7f7c7518b3ed767bdf38bfd",
+      "review_link": "https://github.com/reeahna/agent-headquarters/pull/27#pullrequestreview-6433437634"
+    },
+    "agent-headquarters-node-pin": {
+      "summary": "Approve cloud-only Node 24.24.0 pin after clean install/CI compatibility check; no deploy.",
+      "reason": "Approve cloud-only Node 24.24.0 pin after clean install/CI compatibility check; no deploy. ",
+      "reviewed_at": "2026-12-21T00:35:00Z",
+      "status": "reviewed_recommendation",
+      "reviewed_commit_sha": "874b8b1060a8d71390f8ade9ebd173a0d09b229a",
+      "review_link": "https://github.com/reeahna/agent-headquarters/pull/28#pullrequestreview-6433437909"
+    },
+    "agent-headquarters-hub-collector-transport": {
+      "summary": "Approve transport design documentation only; no native implementation or credentials.",
+      "reason": "Approve transport design documentation only; no native implementation or credentials. ",
+      "reviewed_at": "2026-12-21T00:35:00Z",
+      "status": "reviewed_recommendation",
+      "reviewed_commit_sha": "691cd7ab068ffdc92a47daffbb829930fc72f646",
+      "review_link": "https://github.com/reeahna/agent-headquarters/pull/29#pullrequestreview-6433438243"
+    },
+    "agent-headquarters-relay-parser-consolidation": {
+      "summary": "Shared parser needs safe legitimate link handling and fail-closed format changes.",
+      "reason": "Shared parser needs safe legitimate link handling and fail-closed format changes. Current fixture links and all four projects, invalid/format_changed consumers.",
+      "reviewed_at": "2026-12-21T00:35:00Z",
+      "status": "reviewed_recommendation",
+      "reviewed_commit_sha": "bc7c5df1b3f46f8a2190aa225fdcd96e102f263b",
+      "review_link": "https://github.com/reeahna/agent-headquarters/pull/30#pullrequestreview-6433438549"
     }
   }
 }
