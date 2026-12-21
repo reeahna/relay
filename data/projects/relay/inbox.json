@@ -5,20 +5,22 @@
       "id": "relay-pr-3",
       "project": "Relay Development",
       "title": "PR #3: Relay v2: task history and review state",
-      "detail": "Exact head 4d572e1e99cc4b9988892aead31f989e7a851ceb; ChatGPT review https://github.com/reeahna/relay/pull/3#pullrequestreview-6432022738. Outstanding: Needs review filtering still depends on task_type after legacy routing; PR-linked postmerge and nonreview work can be reopened incorrectly; Migration fixtures and browser validation incomplete. No merge or deployment authorized.\n2026-12-20T23:58:00Z Registry test now includes three projects but main has four; routing/filter bugs remain. Self-review. Reconcile all four projects, preserve terminal/non-review work and recommendation UI; actual collect/filter/stats tests. https://github.com/reeahna/relay/pull/3#pullrequestreview-6433289487",
+      "detail": "ChatGPT reviewed exact head 19058798461f6174ea7dc19e65fdc871e933b887: https://github.com/reeahna/relay/pull/3#pullrequestreview-6433342874. Outstanding: Stale Trading v2 snapshot relative to main; Missing full migration and browser validation; Write protocol not integrated. No merge or deployment authorized.",
       "review": "Acknowledged",
       "work": "Changes requested",
       "owner": "ChatGPT",
-      "updated": "2026-12-20T23:58:00Z",
+      "updated": "2026-12-21T00:00:00Z",
       "archived": false,
       "link": "https://github.com/reeahna/relay/pull/3",
-      "latest_commit_sha": "4d572e1e99cc4b9988892aead31f989e7a851ceb",
-      "last_reviewed_commit_sha": "4d572e1e99cc4b9988892aead31f989e7a851ceb",
+      "latest_commit_sha": "19058798461f6174ea7dc19e65fdc871e933b887",
+      "last_reviewed_commit_sha": "19058798461f6174ea7dc19e65fdc871e933b887",
       "review_outcome": "changes_requested",
       "outstanding_findings": [
-        "Reconcile all four projects, preserve terminal/non-review work and recommendation UI; actual collect/filter/stats tests."
+        "Stale Trading v2 snapshot relative to main",
+        "Missing full migration and browser validation",
+        "Write protocol not integrated"
       ],
-      "review_link": "https://github.com/reeahna/relay/pull/3#pullrequestreview-6433289487",
+      "review_link": "https://github.com/reeahna/relay/pull/3#pullrequestreview-6433342874",
       "chatgpt_review_link": "https://github.com/reeahna/relay/pull/3#pullrequestreview-6433289487",
       "required_action": "Registry test now includes three projects but main has four; routing/filter bugs remain. Self-review.",
       "summary": "Registry test now includes three projects but main has four; routing/filter bugs remain. Self-review.",
@@ -49,22 +51,23 @@
       "id": "relay-pr-7",
       "project": "Relay Development",
       "title": "PR #7: Zero-Actions event discovery pilot",
-      "detail": "Exact head 3c67cbc89ec1e30e77f0d244aa44390938c7d134; ChatGPT review https://github.com/reeahna/relay/pull/7#pullrequestreview-6432306694. Outstanding: Cross-project fold isolation not enforced; Stale event ordering and untrusted source issues; Manifest bytes/timeouts and Pages/Jekyll preview unverified. No merge or deployment authorized.",
+      "detail": "ChatGPT reviewed exact head e415f4d646cfae2a92c1d5a977074a2406e2a36b: https://github.com/reeahna/relay/pull/7#pullrequestreview-6433343013. Outstanding: Pages/Jekyll browser canary missing; Manifest/event snapshot not pinned; Authenticated evidence and durable retry missing; Body-read timeout not enforced. No merge or deployment authorized.",
       "review": "Acknowledged",
       "work": "Changes requested",
       "owner": "ChatGPT",
-      "updated": "2026-12-20T23:33:00Z",
+      "updated": "2026-12-21T00:00:00Z",
       "archived": false,
       "link": "https://github.com/reeahna/relay/pull/7",
-      "latest_commit_sha": "3c67cbc89ec1e30e77f0d244aa44390938c7d134",
-      "last_reviewed_commit_sha": "3c67cbc89ec1e30e77f0d244aa44390938c7d134",
+      "latest_commit_sha": "e415f4d646cfae2a92c1d5a977074a2406e2a36b",
+      "last_reviewed_commit_sha": "e415f4d646cfae2a92c1d5a977074a2406e2a36b",
       "review_outcome": "changes_requested",
       "outstanding_findings": [
-        "Cross-project fold isolation not enforced",
-        "Stale event ordering and untrusted source issues",
-        "Manifest bytes/timeouts and Pages/Jekyll preview unverified"
+        "Pages/Jekyll browser canary missing",
+        "Manifest/event snapshot not pinned",
+        "Authenticated evidence and durable retry missing",
+        "Body-read timeout not enforced"
       ],
-      "review_link": "https://github.com/reeahna/relay/pull/7#pullrequestreview-6432306694"
+      "review_link": "https://github.com/reeahna/relay/pull/7#pullrequestreview-6433343013"
     }
   ]
 }
