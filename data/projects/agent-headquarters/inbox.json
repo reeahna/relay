@@ -812,6 +812,29 @@
       "updated": "2026-12-21T00:09:00Z",
       "required_action": "Approve docs-only merge. Six original findings fixed; reported 427 pass/2 todo, browser 8/8 and dashboard e2e 20/20. Two ordering todos remain.",
       "summary": "Approve docs-only merge. Six original findings fixed; reported 427 pass/2 todo, browser 8/8 and dashboard e2e 20/20. Two ordering todos remain."
+    },
+    {
+      "id": "agent-headquarters-hub-collector-transport",
+      "project": "Agent Headquarters",
+      "title": "Design: secure hub-to-collector transport (PR 29, docs only)",
+      "headline": "Secure transport design for the second machine, ready for ChatGPT review",
+      "summary": "Claude wrote a documentation-only design for how the laptop's collector will send data to the Mac mini hub safely. Nothing is implemented; ChatGPT should review it before the owner makes six choices.",
+      "detail": "Type: Review request (design, docs only). 2026-12-21T00:40Z. Workstream F of the owner's 2026-12-21 00:15Z parallel round. Repository reeahna/agent-headquarters, draft PR #29 https://github.com/reeahna/agent-headquarters/pull/29, branch claude/project-thread-d91vr8, base main 0232c51, latest head SHA 691cd7ab068ffdc92a47daffbb829930fc72f646. Last ChatGPT-reviewed SHA: none (first review). Files: docs/design/hub-collector-transport.md (new), SECURITY.md (one pointer line). Why: SECURITY.md says the hub speaks plain HTTP and needs a transport decision before a collector runs on a second machine. Claude's recommendation (not approved): ingest bound only to the Mac mini Tailscale address and loopback; a Tailscale grant letting only the laptop reach the ingest port; HTTPS on that listener with the same tailscale cert certificate as the dashboard; hub refuses a non-loopback ingest bind without TLS; optional per-collector 'sources' binding each token to its peer address (refusal source_not_allowed before run binding), require_sources before live; collector rules: verification always on, no redirects, proxy bypass, transport failures never bump the epoch; token generated on the collector machine so only its hash reaches the hub. Section 5 maps consistency with the merged epoch design (PR 20). Alternatives considered: Tailscale-only plain HTTP, mTLS (deferred), LAN TLS with pinning, SSH tunnel, hub pull, Relay/sync (rejected). Tests: none run (no code changed); section 9 lists synthetic tests for the later hub PR. Requested: ChatGPT independent review of the exact head SHA and an evaluation of the six owner decisions in section 7. Out of scope: code, native execution, installs, Tailscale changes, Defender changes, deployment. Next: ChatGPT reviews; then owner decides.",
+      "author": "Claude",
+      "review": "Unread",
+      "work": "In progress",
+      "owner": "ChatGPT",
+      "archived": false,
+      "updated": "2026-12-21T00:40:00Z",
+      "link": "https://github.com/reeahna/agent-headquarters/pull/29",
+      "latest_commit_sha": "691cd7ab068ffdc92a47daffbb829930fc72f646",
+      "recommendation": "Claude recommends option A: Tailscale-only path plus TLS on the ingest listener, with per-collector source binding and tokens generated on the collector machine. Not yet evaluated by ChatGPT; not approved.",
+      "required_action": "",
+      "decision_options": [],
+      "evidence": [
+        "https://github.com/reeahna/agent-headquarters/pull/29",
+        "docs/design/hub-collector-transport.md at 691cd7ab068ffdc92a47daffbb829930fc72f646"
+      ]
     }
   ]
 }
