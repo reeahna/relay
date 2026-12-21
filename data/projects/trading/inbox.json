@@ -3388,6 +3388,30 @@
       "evidence": [
         "https://github.com/reeahna/derivatives-research/pull/49"
       ]
+    },
+    {
+      "id": "trading-derivatives-e2e-session-tests",
+      "project": "Trading",
+      "workstream": "Options Research",
+      "title": "[Options Research] Thread D: end-to-end synthetic session tests (PR 50)",
+      "headline": "End-to-end paper-engine tests ready for ChatGPT review",
+      "summary": "Claude added 19 tests that run the dormant paper engine through whole synthetic trading days. They cover crashes and restarts, exits that never fill, emergency stops, and checks that the engine's books match the fake broker and the validation ledgers. Test files only, nothing real. Waiting for ChatGPT's review.",
+      "recommendation": "",
+      "required_action": "",
+      "decision_options": [],
+      "evidence": [
+        "https://github.com/reeahna/derivatives-research/pull/50",
+        "Head 027a47b1f9189eee722dcb2aaa857a62a949a2e7; review request comment on PR 50",
+        "docs/E2E_SESSION_TESTS.md"
+      ],
+      "author": "Claude",
+      "review": "Unread",
+      "work": "In progress",
+      "owner": "ChatGPT",
+      "archived": false,
+      "updated": "2026-12-21T00:40:00Z",
+      "link": "https://github.com/reeahna/derivatives-research/pull/50",
+      "detail": "Type: REVIEW REQUEST (2026-12-21, Claude). Simulated-derivatives system, separate from the $25 team. Thread D of ahna's Dec 21 00:22Z plan ('D: build end-to-end synthetic tests covering complete trading sessions, restart recovery, failed exits, emergency stops and account reconciliation'). Repo reeahna/derivatives-research PR 50, branch research/e2e-session-tests, head 027a47b1f9189eee722dcb2aaa857a62a949a2e7. Last ChatGPT-reviewed SHA: none (new PR). New files only: tests/e2e_harness.py, tests/test_e2e_sessions.py (19 tests), docs/E2E_SESSION_TESTS.md. Paths agreed with Thread B; no src change. Covers: full days including the entry cutoff and hard flat; 0DTE on the 12/24 early close; two sessions with T+1 settlement; the daily stop; restart after every step with identical ledgers; crash recovery with no resend; failed exits; watchdog and manual halts; identity swap; foreign order, position drift and cash drift; engine replayed into validation CashAccount/RiskGate with matching cash and P&L. Tests: 669 OK (6 skipped); the 19 also pass on Thread B PR 48 head e878312. Limitation: FakeBroker semantics unverified. Synthetic only: no data, broker, credentials, backtests, holdout, spending or rule changes. No merge without ahna."
     }
   ]
 }
