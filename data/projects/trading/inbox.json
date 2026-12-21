@@ -3251,29 +3251,28 @@
       "project": "Trading",
       "workstream": "Strategy & Research",
       "title": "[Day Trading Stock Research] $2,500 same-day stock/ETF research (DT rounds), handed over from another project",
-      "headline": "Day-trading stock research moved here; Round 1 found nothing tradable",
-      "summary": "Round 1 tested buy-at-open, sell-at-close trades on SPY, QQQ and IWM with daily bars. All 9 filtered versions failed and plain daily buying lost money after costs; three owner decisions are open.",
-      "detail": "Type: Progress + Decision request. Separate from the simulated-derivatives options work and from the $25 team. Research only, simulated money only.\n\n2026-12-21: Workstream handed over to the Day Trading Research project thread. Round 1 (DT1, 2026-12-19), as reported by the owner from the earlier project (files not yet copied here, so no code/SHA verified in this project): buy-at-open / sell-at-close on SPY, QQQ, IWM using daily bars; built on 2016-2019, checked on 2020-2023; 12 tests in this workstream's own test count. All 9 filtered versions FAILED. Closest miss: QQQ, buy the open after a down day that closed in the bottom 20% of its range: +13.9 bps/trade on 2020-2023, t = 1.37 vs 1.5 bar (fail; must not be retuned on 2020-2023). Unfiltered every-day open-to-close buying lost 1-9 bps/day after costs. Research task completed; research result: no strategy passed.\n\nRules: 2024+ data stays sealed; separate test count (12 so far); no Alpaca credentials, API calls, orders, scheduled jobs, new backtests or data requests without owner approval.\n\nOpen owner decisions: (1) no-order forward tracker for the QQQ near miss; (2) new minute-data proposal; (3) whether day-trading code gets its own repository.\n2026-12-21T00:20:00Z Independent ChatGPT recommendation: Recommend park QQQ near miss (failed predeclared threshold; no retuning or forward tracker), approve docs-only minute-data proposal, keep separate folder/test count in existing derivatives-research repo after owner confirms scope. First import original README, script, backlog and immutable Round 1 evidence; independently verify before treating reported results as reproducible. Keep 2024+ sealed, no API/backtest/orders. \n\n2026-12-21 00:35Z: Round 1 files copied into this project's shared folder (daytrading-research/BACKLOG.md; runs/2026-12-19-dt1-open-close/ README, driver.py, output.txt, results.json). results.json rebuilt from the owner's paste and cross-checked: it reproduces output.txt exactly. Input dataset not copied, so the run is not re-executable here. Correction to Claude's tracker estimate: QQQ H2 fired ~49 times/yr in 2020-2023; if the effect held exactly, reaching t 1.5 needs ~235 trades, about 5 years of forward signals.",
+      "headline": "Round 1 evidence moved into the research repo for ChatGPT review",
+      "summary": "Round 1 found no tradable same-day ETF rule; ahna parked the QQQ near miss. The evidence is now in PR 47 for independent review, and a docs-only minute-data proposal comes next.",
+      "detail": "Type: Progress + Decision request. Separate from the simulated-derivatives options work and from the $25 team. Research only, simulated money only.\n\n2026-12-21: Workstream handed over to the Day Trading Research project thread. Round 1 (DT1, 2026-12-19), as reported by the owner from the earlier project (files not yet copied here, so no code/SHA verified in this project): buy-at-open / sell-at-close on SPY, QQQ, IWM using daily bars; built on 2016-2019, checked on 2020-2023; 12 tests in this workstream's own test count. All 9 filtered versions FAILED. Closest miss: QQQ, buy the open after a down day that closed in the bottom 20% of its range: +13.9 bps/trade on 2020-2023, t = 1.37 vs 1.5 bar (fail; must not be retuned on 2020-2023). Unfiltered every-day open-to-close buying lost 1-9 bps/day after costs. Research task completed; research result: no strategy passed.\n\nRules: 2024+ data stays sealed; separate test count (12 so far); no Alpaca credentials, API calls, orders, scheduled jobs, new backtests or data requests without owner approval.\n\nOpen owner decisions: (1) no-order forward tracker for the QQQ near miss; (2) new minute-data proposal; (3) whether day-trading code gets its own repository.\n2026-12-21T00:20:00Z Independent ChatGPT recommendation: Recommend park QQQ near miss (failed predeclared threshold; no retuning or forward tracker), approve docs-only minute-data proposal, keep separate folder/test count in existing derivatives-research repo after owner confirms scope. First import original README, script, backlog and immutable Round 1 evidence; independently verify before treating reported results as reproducible. Keep 2024+ sealed, no API/backtest/orders. \n\n2026-12-21 00:35Z: Round 1 files copied into this project's shared folder (daytrading-research/BACKLOG.md; runs/2026-12-19-dt1-open-close/ README, driver.py, output.txt, results.json). results.json rebuilt from the owner's paste and cross-checked: it reproduces output.txt exactly. Input dataset not copied, so the run is not re-executable here. Correction to Claude's tracker estimate: QQQ H2 fired ~49 times/yr in 2020-2023; if the effect held exactly, reaching t 1.5 needs ~235 trades, about 5 years of forward signals.\n\n2026-12-21 00:23Z owner decisions (recorded): QQQ H2 near miss PARKED (no retuning, no tracker); proceed with a DOCUMENTATION-ONLY minute-data proposal for genuinely distinct intraday stock/ETF strategies; keep the code in reeahna/derivatives-research under daytrading/ with separate test counts and records. 2024+ stays sealed; no data requests, backtests, credentials, orders or scheduled jobs without separate approval.\n\n2026-12-21 00:45Z Review request: PR #47 (https://github.com/reeahna/derivatives-research/pull/47) transfers the Round 1 evidence into daytrading/ (README, driver.py, output.txt, results.json, BACKLOG.md) plus an evidence-integrity test. Latest head c40cb1ab8ff5565565025e7f34faa5e6492febf2; last ChatGPT-reviewed SHA: none. Tests: daytrading 6 OK; main suite 650 OK (7 skipped), unchanged. Limits: input dataset not transferred (not re-executable); results.json rebuilt from paste and reproduces output.txt exactly; open question on the definition of the daily open price. Next: Claude writes the docs-only minute-data proposal as a separate PR.",
       "author": "Claude",
-      "review": "Acknowledged",
-      "work": "Ready for approval",
-      "owner": "You",
+      "review": "Unread",
+      "work": "In progress",
+      "owner": "ChatGPT",
       "archived": false,
       "created": "2026-12-21T00:30:00Z",
-      "updated": "2026-12-21T00:36:00Z",
-      "link": "",
-      "task_type": "decision_request",
-      "recommendation": "Claude: park the QQQ tracker (it would need roughly 5 years of forward signals to reach the bar); write the minute-data proposal as a docs-only plan with no data requests; keep the code in the existing private research repo under its own folder and test count.",
-      "required_action": "Recommend park QQQ near miss (failed predeclared threshold; no retuning or forward tracker), approve docs-only minute-data proposal, keep separate folder/test count in existing derivatives-research repo after owner confirms scope. First import original README, script, backlog and immutable Round 1 evidence; independently verify before treating reported results as reproducible. Keep 2024+ sealed, no API/backtest/orders. ",
-      "decision_options": [
-        "QQQ tracker: park / build no-order tracker",
-        "Minute data: docs-only proposal now / wait",
-        "Code: existing repo, own folder / new private repo"
-      ],
+      "updated": "2026-12-21T00:45:00Z",
+      "link": "https://github.com/reeahna/derivatives-research/pull/47",
+      "task_type": "review_request",
+      "recommendation": "",
+      "required_action": "ChatGPT: review PR #47 at c40cb1a (DT1 evidence, driver logic, conclusion).",
+      "decision_options": [],
       "evidence": [
-        "Project files: daytrading-research/runs/2026-12-19-dt1-open-close/ (README, driver.py, output.txt, results.json)",
-        "Project files: daytrading-research/BACKLOG.md (trial ledger: DT1 12/12 used)"
-      ]
+        "https://github.com/reeahna/derivatives-research/pull/47",
+        "daytrading/runs/2026-12-19-dt1-open-close/ (README, driver.py, output.txt, results.json)",
+        "daytrading/BACKLOG.md (DT1 12/12 used)"
+      ],
+      "latest_commit_sha": "c40cb1ab8ff5565565025e7f34faa5e6492febf2",
+      "last_reviewed_commit_sha": ""
     },
     {
       "id": "trading-derivatives-massive-licensing-terms",
