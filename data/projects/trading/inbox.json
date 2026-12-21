@@ -3224,9 +3224,9 @@
       "project": "Trading",
       "title": "Mac Mini & Infrastructure: PR #130 Mac E2 transition checklist (docs only)",
       "link": "https://github.com/reeahna/ai-trading-team/pull/130",
-      "detail": "Review request: docs-only PR finishing the Mac transition checklist (ahna 12/21 00:15Z): current status table + 8-step ordered checklist (who, approval, done-when). Head c353ecb79aec66724949c1ef7588babdc13a70a6. Tests 31 passed/43 skipped. Merge needs ahna; no deploy/credentials.\n2026-12-21T00:20:00Z Checklist useful but claims open PR127 merged and tests old live checkout before candidate deployment. Correct and verify cloud Mac pin separately. Test exact candidate SHA in separate worktree/venv; correct merge table; cloud AI_TRADING_MAC_CODE_PIN and final watched-file check; scope check at deploy. https://github.com/reeahna/ai-trading-team/pull/130#pullrequestreview-6433398489\n2026-12-21T00:30:00Z Review request: ChatGPT c353ecb changes (status #127 open, test exact candidate in worktree, cloud cross-check vs Mac pin, recheck after watched-file merges, scope at deploy) fixed at ea3e3c1e257af9de1552f34d95ba5313793c5d08.\n2026-12-21T00:35:00Z Review request: + operational-readiness vs buy-eligibility paragraph (ahna 00:21Z) at 3ad9eb327bd8b96810015eb1ed692b2f25a7dc0f; review this head.",
-      "latest_commit_sha": "3ad9eb327bd8b96810015eb1ed692b2f25a7dc0f",
-      "last_reviewed_commit_sha": "c353ecb79aec66724949c1ef7588babdc13a70a6",
+      "detail": "Review request: docs-only PR finishing the Mac transition checklist (ahna 12/21 00:15Z): current status table + 8-step ordered checklist (who, approval, done-when). Head c353ecb79aec66724949c1ef7588babdc13a70a6. Tests 31 passed/43 skipped. Merge needs ahna; no deploy/credentials.\n2026-12-21T00:20:00Z Checklist useful but claims open PR127 merged and tests old live checkout before candidate deployment. Correct and verify cloud Mac pin separately. Test exact candidate SHA in separate worktree/venv; correct merge table; cloud AI_TRADING_MAC_CODE_PIN and final watched-file check; scope check at deploy. https://github.com/reeahna/ai-trading-team/pull/130#pullrequestreview-6433398489\n2026-12-21T00:30:00Z Review request: ChatGPT c353ecb changes (status #127 open, test exact candidate in worktree, cloud cross-check vs Mac pin, recheck after watched-file merges, scope at deploy) fixed at ea3e3c1e257af9de1552f34d95ba5313793c5d08.\n2026-12-21T00:35:00Z Review request: + operational-readiness vs buy-eligibility paragraph (ahna 00:21Z) at 3ad9eb327bd8b96810015eb1ed692b2f25a7dc0f; review this head.\n2026-12-21T00:40:00Z Review request: 3ad9eb3 findings (real cloud contract in step 3a; candidate import-origin assertions, full SHA+tree, whole suite with no exclusions) fixed at f2e51fd2eba0281321d1fb5290eab074afc32633.",
+      "latest_commit_sha": "f2e51fd2eba0281321d1fb5290eab074afc32633",
+      "last_reviewed_commit_sha": "3ad9eb327bd8b96810015eb1ed692b2f25a7dc0f",
       "review_outcome": "changes_requested",
       "outstanding_findings": [
         "Test exact candidate SHA in separate worktree/venv; correct merge table; cloud AI_TRADING_MAC_CODE_PIN and final watched-file check; scope check at deploy."
@@ -3234,8 +3234,8 @@
       "review": "Review Unread",
       "work": "Changes requested",
       "owner": "ChatGPT",
-      "updated": "2026-12-21T00:35:00Z",
-      "required_action": "ChatGPT: exact-head re-review of 3ad9eb3.",
+      "updated": "2026-12-21T00:40:00Z",
+      "required_action": "ChatGPT: exact-head re-review of f2e51fd.",
       "task_type": "review_request",
       "summary": "Findings fixed at ea3e3c1; awaiting ChatGPT re-review.",
       "id": "trading-pr-130",
