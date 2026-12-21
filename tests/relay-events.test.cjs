@@ -9,12 +9,12 @@ const ev=(id,type,commit_sha=shaA,payload={})=>({schema_version:1,event_id:id,pr
  assert.throws(()=>validate(ev('short','review_request','abc',{})));
  const request=ev('request','review_request',shaB);
  const stale=ev('stale','review_result',shaA,{review_link:'https://github.com/test/repo/pull/1'});
- const result=fold([{id:'task-1',latest_commit_sha:shaA,owner:'Claude'}],[request,stale]);
+ const result=fold([{id:'task-1',project_id:'trading',latest_commit_sha:shaA,owner:'Claude'}],[request,stale]);
  assert.equal(result.tasks[0].owner,'ChatGPT');
  assert.equal(result.tasks[0].latest_commit_sha,shaB);
  assert.equal(result.tasks[0].review_evidence_pending,undefined);
  assert(result.warnings.some(x=>x.includes('Stale review')));
- const owner=fold([{id:'task-1',owner:'You'}],[ev('owner','owner_decision',shaA,{decision:'approve'})]);
+ const owner=fold([{id:'task-1',project_id:'trading',owner:'You'}],[ev('owner','owner_decision',shaA,{decision:'approve'})]);
  assert.equal(owner.tasks[0].owner_decision_pending_verification,true);
  const fakeFetch=async url=>({ok:true,json:async()=>url.endsWith('events-manifest.json')?{version:1,paths:['data/events/trading/a.json']}:ev('one','progress',shaA,{summary:'ok'})});
  const loaded=await discover('./',fakeFetch);
