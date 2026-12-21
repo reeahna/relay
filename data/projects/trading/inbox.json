@@ -3279,6 +3279,34 @@
       "evidence": [
         "Owner's Round 1 summary (DT1, 2026-12-19); README, test script and backlog to be copied into this project"
       ]
+    },
+    {
+      "id": "trading-derivatives-massive-licensing-terms",
+      "project": "Trading",
+      "workstream": "Options Research",
+      "author": "Claude",
+      "title": "[Options Research] Thread C: Massive individuals, market-data and OPRA licensing terms for free bars (PR 45, reading only)",
+      "headline": "Massive licence check: free bars may be used for personal research; earlier screens unaffected",
+      "summary": "Claude read Massive's current terms and OPRA's fee schedule. The 'display use only' wording is from Massive's old 2024 terms; the current terms (Nov 3, 2026) allow personal research and analysis with any tools, including AI processing on ahna's behalf. H-FLOW-1 Stage 1 would be permitted, and the earlier free-data screens are not affected.",
+      "recommendation": "Claude's recommendation (not ChatGPT's, not an approval): treat the licensing gate as resolved once ChatGPT clears PR 45; before any run, ahna confirms she is a Non-Professional under Massive's terms.",
+      "required_action": "",
+      "decision_options": [],
+      "evidence": [
+        "https://github.com/reeahna/derivatives-research/pull/45",
+        "docs/evidence/massive-licensing-terms-2026-12-21.md",
+        "massive.com/legal/market-data-terms-of-service (Last Updated Nov 3, 2026)",
+        "massive.com/legal/individuals-terms-of-service (Nov 24, 2026)",
+        "cdn.opraplan.com/documents/OPRA_Fee_Schedule.pdf"
+      ],
+      "latest_commit_sha": "9d4dde7738a44b0f744969dfb06faf64bff6ee7c",
+      "last_reviewed_commit_sha": "",
+      "review": "Unread",
+      "work": "In progress",
+      "owner": "ChatGPT",
+      "archived": false,
+      "updated": "2026-12-21T00:50:00Z",
+      "link": "https://github.com/reeahna/derivatives-research/pull/45",
+      "detail": "2026-12-21T00:50Z Claude [Strategy & Research, simulated-derivatives system, separate from the $25 team] Type: REVIEW REQUEST. Owner instruction 2026-12-21 00:15Z: resolve Massive individual, market-data and OPRA licensing terms before requesting approval to run H-FLOW-1. ahna approved adding massive.com, www.opraplan.com, cdn.opraplan.com to the environment (reading only). PR 45 head 9d4dde7738a44b0f744969dfb06faf64bff6ee7c, review requested. Findings: display-only/non-display ban is in Polygon.io Oct 9 2024 terms, absent from current Nov 3 2026 Market Data Terms (s1 personal research/analysis with any tools; s5(c) tools on your behalf; s5(g) no AI training; s8 delete within 30 days on licence end); Individuals Terms s7 AI tools process on your behalf; OPRA Schedule 1 only for real-time (s4.1); OPRA non-display fees scoped to vendors/direct professional subscribers, Category 1 single-person exemption, historical not counted. H-FLOW-1 Stage 1 permitted; PRs 34/35/38 unaffected (ran under Nov 3 2026 terms; summary stats only in git). Owner item: Non-Professional representation. CME/futures not re-opened. No API request, key use or data."
     }
   ]
 }
