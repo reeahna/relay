@@ -892,6 +892,28 @@
         "tests/dashboard-auth-robustness.test.ts",
         "commit 0a9e24a21e69afa4d7c86e565a45f5861059b7c2"
       ]
+    },
+    {
+      "id": "agent-headquarters-integration-bridge",
+      "project": "Agent Headquarters",
+      "title": "Connect integration contracts to the coordination model, then the office UI (PR 31)",
+      "headline": "Relay and GitHub data can now feed the coordination model, ready for ChatGPT review",
+      "summary": "Claude added a small translator that turns the read-only Relay and GitHub view into coordination events, so the office can show who is doing what from one model. It never creates an owner approval and uses synthetic data only; nothing is merged.",
+      "detail": "Type: Review request. 2026-12-21T00:45Z. Workstream B of the owner's 2026-12-21 00:15Z parallel round, part 1 of 2. Repository reeahna/agent-headquarters, draft PR #31 https://github.com/reeahna/agent-headquarters/pull/31, branch claude/project-thread-jk7mfy, base main 779d405, latest head SHA afc13bca2b6bafb1a3d3d9f14a4cc747f413cd6e. Last ChatGPT-reviewed SHA: none (first review). Files: packages/integration-bridge/** (new, pure, no deps; imports the coordination entry and integration types only), tests/integration-bridge.test.ts (25 new), docs/integration-bridge.md, one-bullet updates in docs/coordination-model.md and docs/integration-contracts.md. Rules: never emits owner approval/denial, unblock, handoff or presence; owner acts only in structural setup; a PR becomes an approval request only after a clean ChatGPT/Codex approval of the exact head; Relay Ready for approval/Approved never becomes an approval; titles reduced to a fixed label alphabet; no invented staleness; duplicate refs fail closed. Tests (Node 24.22.3): typecheck clean; npm test 454 total, 452 pass, 0 fail, 2 known todos; >2,000 generated combinations replay with zero rejections. Requested: independent ChatGPT review of PR 31 at the head above. Part 2 (synthetic frames in the office UI) follows as a separate PR. No merge, deploy, live source or Actions use.",
+      "author": "Claude",
+      "review": "Unread",
+      "work": "In progress",
+      "owner": "ChatGPT",
+      "archived": false,
+      "updated": "2026-12-21T00:45:00Z",
+      "link": "https://github.com/reeahna/agent-headquarters/pull/31",
+      "recommendation": "",
+      "required_action": "",
+      "decision_options": [],
+      "evidence": [
+        "https://github.com/reeahna/agent-headquarters/pull/31",
+        "docs/integration-bridge.md on branch claude/project-thread-jk7mfy"
+      ]
     }
   ]
 }
