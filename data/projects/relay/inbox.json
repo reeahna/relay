@@ -51,23 +51,24 @@
       "id": "relay-pr-7",
       "project": "Relay Development",
       "title": "PR #7: Zero-Actions event discovery pilot",
-      "detail": "ChatGPT reviewed exact head e415f4d646cfae2a92c1d5a977074a2406e2a36b: https://github.com/reeahna/relay/pull/7#pullrequestreview-6433343013. Outstanding: Pages/Jekyll browser canary missing; Manifest/event snapshot not pinned; Authenticated evidence and durable retry missing; Body-read timeout not enforced. No merge or deployment authorized.",
+      "detail": "ChatGPT reviewed exact head e415f4d646cfae2a92c1d5a977074a2406e2a36b: https://github.com/reeahna/relay/pull/7#pullrequestreview-6433343013. Outstanding: Pages/Jekyll browser canary missing; Manifest/event snapshot not pinned; Authenticated evidence and durable retry missing; Body-read timeout not enforced. No merge or deployment authorized.\n2026-12-21T00:09:00Z Composite project keys and path binding improved; existing tests contradict new fold, same-head untrusted requests still reset cleared status. Self-review. Update and execute tests; authenticate state changes; byte/time bounds, pinned snapshot, Jekyll preview, reconcile main. https://github.com/reeahna/relay/pull/7#pullrequestreview-6433345006",
       "review": "Acknowledged",
       "work": "Changes requested",
       "owner": "ChatGPT",
-      "updated": "2026-12-21T00:00:00Z",
+      "updated": "2026-12-21T00:09:00Z",
       "archived": false,
       "link": "https://github.com/reeahna/relay/pull/7",
-      "latest_commit_sha": "e415f4d646cfae2a92c1d5a977074a2406e2a36b",
-      "last_reviewed_commit_sha": "e415f4d646cfae2a92c1d5a977074a2406e2a36b",
+      "latest_commit_sha": "d5297c37b0555ac46b9f98a54c6bd6b98e3e51ba",
+      "last_reviewed_commit_sha": "d5297c37b0555ac46b9f98a54c6bd6b98e3e51ba",
       "review_outcome": "changes_requested",
       "outstanding_findings": [
-        "Pages/Jekyll browser canary missing",
-        "Manifest/event snapshot not pinned",
-        "Authenticated evidence and durable retry missing",
-        "Body-read timeout not enforced"
+        "Update and execute tests; authenticate state changes; byte/time bounds, pinned snapshot, Jekyll preview, reconcile main."
       ],
-      "review_link": "https://github.com/reeahna/relay/pull/7#pullrequestreview-6433343013"
+      "review_link": "https://github.com/reeahna/relay/pull/7#pullrequestreview-6433345006",
+      "chatgpt_review_link": "https://github.com/reeahna/relay/pull/7#pullrequestreview-6433345006",
+      "required_action": "Composite project keys and path binding improved; existing tests contradict new fold, same-head untrusted requests still reset cleared status. Self-review.",
+      "summary": "Composite project keys and path binding improved; existing tests contradict new fold, same-head untrusted requests still reset cleared status. Self-review.",
+      "task_type": "progress"
     }
   ]
 }

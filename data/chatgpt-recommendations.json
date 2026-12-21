@@ -685,14 +685,17 @@
       "owner_decision_recorded": false
     },
     "trading-e2-strategy-h-a-review": {
-      "summary": "Approve research-only PR #128 merge after verifying reported tests; do not authorize any experiment, holdout or trading activation.",
-      "reason": "Adds allowed H-A family with test coverage for validation constraints and family budget. No runtime activation or risk change in the inspected diff; CI status not returned.",
+      "summary": "GitHub merge verified on main at 00e5eaaf6edaf73907cfc225d7a76679b9acdd12; exact reviewed head f1dc767f3447bee799234d04a0a79d0e347df62a. Research family registration code only; no run.",
+      "reason": "GitHub merge verified on main at 00e5eaaf6edaf73907cfc225d7a76679b9acdd12; exact reviewed head f1dc767f3447bee799234d04a0a79d0e347df62a. Research family registration code only; no run.",
       "reviewed_commit_sha": "f1dc767f3447bee799234d04a0a79d0e347df62a",
       "review_link": "https://github.com/reeahna/ai-trading-team/pull/128#pullrequestreview-6433187777",
       "review_outcome": "cleared_code_review",
       "outstanding_findings": [],
       "status": "awaiting_owner_approval",
-      "owner_decision_recorded": false
+      "owner_decision_recorded": false,
+      "merge_verified": true,
+      "merge_commit_sha": "00e5eaaf6edaf73907cfc225d7a76679b9acdd12",
+      "merge_verified_at": "2026-12-21T00:09:00Z"
     },
     "trading-e2-decision-resume-authority": {
       "summary": "Recommend A conditional on protected owner-only authorization, single-use exact latch/opening ID, account/period binding, expiry and replay prevention. A merge by itself is not authentication if agents can write main. Typed phrase is secondary only.",
@@ -865,10 +868,12 @@
       "review_link": "https://github.com/reeahna/web_scraping_event_application/pull/156#pullrequestreview-6400305719"
     },
     "trading-derivatives-h-opt-1-next-registration-decision": {
-      "summary": "Recommend hold registration and spending: negative underlying momentum evidence in PR35/40; docs readiness PR41 may merge separately. Revisit only with new credible evidence.",
-      "reason": "Recommend hold registration and spending: negative underlying momentum evidence in PR35/40; docs readiness PR41 may merge separately. Revisit only with new credible evidence.",
+      "summary": "Owner deferred H-OPT-1 registration and purchase; agree based on negative underlying evidence. Decision resolved; reopen only on new credible evidence and separate approval.",
+      "reason": "Owner deferred H-OPT-1 registration and purchase; agree based on negative underlying evidence. Decision resolved; reopen only on new credible evidence and separate approval.",
       "status": "reviewed_recommendation",
-      "reviewed_at": "2026-12-20T23:58:00Z"
+      "reviewed_at": "2026-12-21T00:09:00Z",
+      "owner_decision_recorded": true,
+      "owner_decision": "Defer H-OPT-1 purchase and registration."
     },
     "agent-headquarters-trial-b-cleanup-followup": {
       "summary": "Resolve macOS cleanup boundary before Trial B; not a Windows Trial A blocker.",
@@ -924,12 +929,12 @@
       "review_link": "https://github.com/reeahna/web_scraping_event_application/pull/186#pullrequestreview-6424985283"
     },
     "bulletin-pr-187": {
-      "summary": "Six CI checks pass; final SHA and marker durability improved. Remaining connection race blocks destructive swap; continue $0 route.",
-      "reason": "Six CI checks pass; final SHA and marker durability improved. Remaining connection race blocks destructive swap; continue $0 route. Stop DB-capable workers or implement cross-process connection barrier; suspended opener test; verify actual Render off-server restore and /proc.",
-      "reviewed_at": "2026-12-20T23:58:00Z",
+      "summary": "App engine barrier improved; migration engine bypass remains. No destructive swap or deployment; $0 route.",
+      "reason": "App engine barrier improved; migration engine bypass remains. No destructive swap or deployment; $0 route. Guard independent Alembic engine and startup with same barrier; audit other DB openers; delayed migration/restart tests; verify close semantics, CI and Render restore preflight.",
+      "reviewed_at": "2026-12-21T00:09:00Z",
       "status": "reviewed_recommendation",
-      "reviewed_commit_sha": "9446be1f3fb8efefb26b7faec8c14e54422ef1dc",
-      "review_link": "https://github.com/reeahna/web_scraping_event_application/pull/187#pullrequestreview-6433289381"
+      "reviewed_commit_sha": "475b86165799da9fc34f0b57b304bab833a24621",
+      "review_link": "https://github.com/reeahna/web_scraping_event_application/pull/187#pullrequestreview-6433344872"
     },
     "bulletin-pr-188": {
       "summary": "Accept docs-only expansion plan; no onboarding or cleanup approval.",
@@ -1020,8 +1025,8 @@
       "merge_verified_at": "2026-12-19T16:36:00Z"
     },
     "agent-headquarters-cloud-regression-tests": {
-      "summary": "PR15 merge verified; PR22 follow-up separately tracked.",
-      "reason": "None for PR15; PR22 tracked separately.",
+      "summary": "PR15 completed; PR22 completed separately; PR26 separately awaiting approval.",
+      "reason": "No action for PR15. Ongoing hub ordering regression coverage tracked under hub implementation.",
       "reviewed_at": "2026-12-19T15:48:00Z",
       "status": "reviewed_recommendation",
       "reviewed_commit_sha": "e0424c946d1272b7521d9fd4041424834a282b48",
@@ -1075,12 +1080,15 @@
       "merge_verified_at": "2026-12-20T23:58:00Z"
     },
     "trading-pr-124": {
-      "summary": "Approve dormant merge; integrated 3492 local passes/67 skips, monitor contract and mutation tests. Mac install, pin, deploy separate.",
-      "reason": "Approve dormant merge; integrated 3492 local passes/67 skips, monitor contract and mutation tests. Mac install, pin, deploy separate. ",
+      "summary": "GitHub merge verified on main at 4dda8895b783e9452a4810743c1a7e1aab990589; exact reviewed head 487bf616d9dd5b96588d0c7f6db5b3e7b7876d60. Dormant monitor; no deployment or pin.",
+      "reason": "GitHub merge verified on main at 4dda8895b783e9452a4810743c1a7e1aab990589; exact reviewed head 487bf616d9dd5b96588d0c7f6db5b3e7b7876d60. Dormant monitor; no deployment or pin.",
       "reviewed_at": "2026-12-20T23:58:00Z",
       "status": "reviewed_recommendation",
       "reviewed_commit_sha": "487bf616d9dd5b96588d0c7f6db5b3e7b7876d60",
-      "review_link": "https://github.com/reeahna/ai-trading-team/pull/124#pullrequestreview-6433288396"
+      "review_link": "https://github.com/reeahna/ai-trading-team/pull/124#pullrequestreview-6433288396",
+      "merge_verified": true,
+      "merge_commit_sha": "4dda8895b783e9452a4810743c1a7e1aab990589",
+      "merge_verified_at": "2026-12-21T00:09:00Z"
     },
     "trading-pr-125": {
       "summary": "Merged exact reviewed head; separate integrated verification of #122/#123/#124 remains. No activation.",
@@ -1165,12 +1173,12 @@
       "review_link": "https://github.com/reeahna/relay/pull/6#pullrequestreview-6432026921"
     },
     "relay-pr-7-event-pilot": {
-      "summary": "Bounded request concurrency and count fixed; still require byte/time bounds, project-scoped fold, authenticated evidence, pinned snapshot and Pages preview. ChatGPT development self-review, no release.",
-      "reason": "Bounded request concurrency and count fixed; still require byte/time bounds, project-scoped fold, authenticated evidence, pinned snapshot and Pages preview. ChatGPT development self-review, no release. Bound response bytes and timeouts; project-scoped fold/path binding; stale review prevention; authenticated evidence; pinned snapshot and Jekyll preview.",
-      "reviewed_at": "2026-12-20T20:25:00Z",
+      "summary": "Composite project keys and path binding improved; existing tests contradict new fold, same-head untrusted requests still reset cleared status. Self-review.",
+      "reason": "Composite project keys and path binding improved; existing tests contradict new fold, same-head untrusted requests still reset cleared status. Self-review. Update and execute tests; authenticate state changes; byte/time bounds, pinned snapshot, Jekyll preview, reconcile main.",
+      "reviewed_at": "2026-12-21T00:09:00Z",
       "status": "reviewed_recommendation",
-      "reviewed_commit_sha": "3c67cbc89ec1e30e77f0d244aa44390938c7d134",
-      "review_link": "https://github.com/reeahna/relay/pull/7#pullrequestreview-6432306694"
+      "reviewed_commit_sha": "d5297c37b0555ac46b9f98a54c6bd6b98e3e51ba",
+      "review_link": "https://github.com/reeahna/relay/pull/7#pullrequestreview-6433345006"
     },
     "agent-headquarters-vite-pin-decision": {
       "summary": "Official advisory confirms patched 7.3.8; exact dev-only pin and lock diff. Approve narrow cloud-only merge subject to reported tests; no native rebuild or deployment.",
@@ -1206,18 +1214,18 @@
       "merge_verified_at": "2026-12-19T16:57:00Z"
     },
     "bulletin-incident-disk-full-2026-12-18": {
-      "summary": "Continue $0 recovery; PR187 CI green, final connection barrier remains before destructive swap. No deploy, purchase or import resume.",
-      "reason": "Continue $0 recovery; PR187 CI green, final connection barrier remains before destructive swap. No deploy, purchase or import resume.",
-      "reviewed_at": "2026-12-20T23:58:00Z",
+      "summary": "Continue $0 recovery. App engine barrier added; independent migration engine must join barrier before destructive swap. Latest CI pending; Render restore preflight separate. No deployment or purchase.",
+      "reason": "Continue $0 recovery. App engine barrier added; independent migration engine must join barrier before destructive swap. Latest CI pending; Render restore preflight separate. No deployment or purchase.",
+      "reviewed_at": "2026-12-21T00:09:00Z",
       "status": "reviewed_recommendation",
-      "review_link": "https://github.com/reeahna/web_scraping_event_application/pull/187#pullrequestreview-6433289381"
+      "review_link": "https://github.com/reeahna/web_scraping_event_application/pull/187#pullrequestreview-6433344872"
     },
     "bulletin-retention-disk-recovery-plan": {
-      "summary": "Continue $0 recovery; PR187 CI green, final connection barrier remains before destructive swap. No deploy, purchase or import resume.",
-      "reason": "Continue $0 recovery; PR187 CI green, final connection barrier remains before destructive swap. No deploy, purchase or import resume.",
-      "reviewed_at": "2026-12-20T23:58:00Z",
+      "summary": "Continue $0 recovery. App engine barrier added; independent migration engine must join barrier before destructive swap. Latest CI pending; Render restore preflight separate. No deployment or purchase.",
+      "reason": "Continue $0 recovery. App engine barrier added; independent migration engine must join barrier before destructive swap. Latest CI pending; Render restore preflight separate. No deployment or purchase.",
+      "reviewed_at": "2026-12-21T00:09:00Z",
       "status": "reviewed_recommendation",
-      "review_link": "https://github.com/reeahna/web_scraping_event_application/pull/187#pullrequestreview-6433289381"
+      "review_link": "https://github.com/reeahna/web_scraping_event_application/pull/187#pullrequestreview-6433344872"
     },
     "bulletin-pr-185-postmerge-followup": {
       "summary": "Verify three scheduled imports after recovery; no new onboarding.",
@@ -1259,12 +1267,15 @@
       "status": "reviewed_recommendation"
     },
     "agent-headquarters-hub-collector-epoch-ordering": {
-      "summary": "Approve design-only merge; durable run state and token generation address prior blockers. Conservative rapid restart quarantine and delayed heartbeat tests carry forward. No native or implementation approval.",
-      "reason": "Approve design-only merge; durable run state and token generation address prior blockers. Conservative rapid restart quarantine and delayed heartbeat tests carry forward. No native or implementation approval. ",
+      "summary": "GitHub merge verified on main at 63cd38660e8c02d2f8c0bcbd9a54afe6665a81a9; exact reviewed head 6a3da96a782404c17b0f2afa9704aadc4c55c071. Design only; hub implementation separately tracked.",
+      "reason": "GitHub merge verified on main at 63cd38660e8c02d2f8c0bcbd9a54afe6665a81a9; exact reviewed head 6a3da96a782404c17b0f2afa9704aadc4c55c071. Design only; hub implementation separately tracked.",
       "reviewed_at": "2026-12-20T23:58:00Z",
       "status": "reviewed_recommendation",
       "reviewed_commit_sha": "6a3da96a782404c17b0f2afa9704aadc4c55c071",
-      "review_link": "https://github.com/reeahna/agent-headquarters/pull/20#pullrequestreview-6433289277"
+      "review_link": "https://github.com/reeahna/agent-headquarters/pull/20#pullrequestreview-6433289277",
+      "merge_verified": true,
+      "merge_commit_sha": "63cd38660e8c02d2f8c0bcbd9a54afe6665a81a9",
+      "merge_verified_at": "2026-12-21T00:09:00Z"
     },
     "bulletin-prod-disk-full": {
       "summary": "Owner explicitly does not want increased hosting cost. Reject paid expansion as default. Reported 575 MiB removable and /tmp 59 GB free support testing a consistent backup, cleanup and compaction on separate copy, with verified off-server backup/restore, protected-row and integrity checks, actual size and tested rollback on full-disk replica. No production deletion, replacement, resize, deployment or import resume without separate approval.",
@@ -1313,44 +1324,56 @@
       "status": "reviewed_recommendation"
     },
     "agent-headquarters-fix-styleof-prototype": {
-      "summary": "Approve PR #23 merge after confirming reported test evidence.",
-      "reason": "Exact-head diff uses Object.hasOwn for both inherited-key lookup defects and adds focused regression tests. No further code issue identified; GitHub returned no commit checks, so this is code-review clearance, not independently verified test clearance.",
+      "summary": "GitHub merge verified on main at d95c05e50252de79c808d906366152dd9a96eac8; exact reviewed head af0a7ff41da940ec57e2e4bb4e99c809effa95dc. Cloud fix; no deploy.",
+      "reason": "GitHub merge verified on main at d95c05e50252de79c808d906366152dd9a96eac8; exact reviewed head af0a7ff41da940ec57e2e4bb4e99c809effa95dc. Cloud fix; no deploy.",
       "reviewed_commit_sha": "af0a7ff41da940ec57e2e4bb4e99c809effa95dc",
       "review_link": "https://github.com/reeahna/agent-headquarters/pull/23#pullrequestreview-6433181702",
       "review_outcome": "cleared_code_review",
       "outstanding_findings": [],
       "status": "awaiting_owner_approval",
-      "owner_decision_recorded": false
+      "owner_decision_recorded": false,
+      "merge_verified": true,
+      "merge_commit_sha": "d95c05e50252de79c808d906366152dd9a96eac8",
+      "merge_verified_at": "2026-12-21T00:09:00Z"
     },
     "agent-headquarters-fix-machinecolor-constructor": {
-      "summary": "Approve PR #23 merge after confirming reported test evidence.",
-      "reason": "Exact-head diff uses Object.hasOwn for both inherited-key lookup defects and adds focused regression tests. No further code issue identified; GitHub returned no commit checks, so this is code-review clearance, not independently verified test clearance.",
+      "summary": "GitHub merge verified on main at d95c05e50252de79c808d906366152dd9a96eac8; exact reviewed head af0a7ff41da940ec57e2e4bb4e99c809effa95dc. Cloud fix; no deploy.",
+      "reason": "GitHub merge verified on main at d95c05e50252de79c808d906366152dd9a96eac8; exact reviewed head af0a7ff41da940ec57e2e4bb4e99c809effa95dc. Cloud fix; no deploy.",
       "reviewed_commit_sha": "af0a7ff41da940ec57e2e4bb4e99c809effa95dc",
       "review_link": "https://github.com/reeahna/agent-headquarters/pull/23#pullrequestreview-6433181702",
       "review_outcome": "cleared_code_review",
       "outstanding_findings": [],
       "status": "awaiting_owner_approval",
-      "owner_decision_recorded": false
+      "owner_decision_recorded": false,
+      "merge_verified": true,
+      "merge_commit_sha": "d95c05e50252de79c808d906366152dd9a96eac8",
+      "merge_verified_at": "2026-12-21T00:09:00Z"
     },
     "agent-headquarters-fix-reduced-motion": {
-      "summary": "Approve PR #25 merge after independently confirming reported browser tests; verify cross-browser behavior before deployment.",
-      "reason": "Reviewed motion helper, scene/camera wiring, and regression tests. No concrete code blocker; live setting changes and static rendering are covered by proposed tests, but browser execution was not independently verified.",
+      "summary": "GitHub merge verified on main at 779d40590d39dabd753e7bb20a18886239c827c8; exact reviewed head 5506861274819fa6d827508926f3261cfaad3a4c. Cloud fix; cross-browser/device verification remains before deployment.",
+      "reason": "GitHub merge verified on main at 779d40590d39dabd753e7bb20a18886239c827c8; exact reviewed head 5506861274819fa6d827508926f3261cfaad3a4c. Cloud fix; cross-browser/device verification remains before deployment.",
       "reviewed_commit_sha": "5506861274819fa6d827508926f3261cfaad3a4c",
       "review_link": "https://github.com/reeahna/agent-headquarters/pull/25#pullrequestreview-6433186180",
       "review_outcome": "cleared_code_review",
       "outstanding_findings": [],
       "status": "awaiting_owner_approval",
-      "owner_decision_recorded": false
+      "owner_decision_recorded": false,
+      "merge_verified": true,
+      "merge_commit_sha": "779d40590d39dabd753e7bb20a18886239c827c8",
+      "merge_verified_at": "2026-12-21T00:09:00Z"
     },
     "agent-headquarters-fix-route-percent-escape": {
-      "summary": "Approve PR #24 merge after confirming reported test evidence.",
-      "reason": "Guarded percent decoding and lone-surrogate-safe encoding address malformed hash crashes; tests cover Unicode, malformed links, roundtrips and navigation. No further code issue identified; GitHub returned no commit checks.",
+      "summary": "GitHub merge verified on main at 281ca1365506edf4ec552533a2d9c7f5b9e3ee99; exact reviewed head b8859fd188c1cbdc9ecc0c3277e4fb89633d8b9b. Cloud fix; no deploy.",
+      "reason": "GitHub merge verified on main at 281ca1365506edf4ec552533a2d9c7f5b9e3ee99; exact reviewed head b8859fd188c1cbdc9ecc0c3277e4fb89633d8b9b. Cloud fix; no deploy.",
       "reviewed_commit_sha": "b8859fd188c1cbdc9ecc0c3277e4fb89633d8b9b",
       "review_link": "https://github.com/reeahna/agent-headquarters/pull/24#pullrequestreview-6433183093",
       "review_outcome": "cleared_code_review",
       "outstanding_findings": [],
       "status": "awaiting_owner_approval",
-      "owner_decision_recorded": false
+      "owner_decision_recorded": false,
+      "merge_verified": true,
+      "merge_commit_sha": "281ca1365506edf4ec552533a2d9c7f5b9e3ee99",
+      "merge_verified_at": "2026-12-21T00:09:00Z"
     },
     "relay-pr-3": {
       "summary": "Keep PR #3 draft until remaining release gates pass.",
@@ -1381,76 +1404,105 @@
       "owner_decision_recorded": false
     },
     "relay-pr-7": {
-      "summary": "Keep PR #7 draft until remaining release gates pass.",
-      "reason": "Pages/Jekyll browser canary missing; Manifest/event snapshot not pinned; Authenticated evidence and durable retry missing; Body-read timeout not enforced",
-      "reviewed_commit_sha": "e415f4d646cfae2a92c1d5a977074a2406e2a36b",
-      "review_link": "https://github.com/reeahna/relay/pull/7#pullrequestreview-6433343013",
-      "review_outcome": "changes_requested",
-      "outstanding_findings": [
-        "Pages/Jekyll browser canary missing",
-        "Manifest/event snapshot not pinned",
-        "Authenticated evidence and durable retry missing",
-        "Body-read timeout not enforced"
-      ],
-      "status": "development_in_progress",
-      "owner_decision_recorded": false
+      "summary": "Composite project keys and path binding improved; existing tests contradict new fold, same-head untrusted requests still reset cleared status. Self-review.",
+      "reason": "Composite project keys and path binding improved; existing tests contradict new fold, same-head untrusted requests still reset cleared status. Self-review. Update and execute tests; authenticate state changes; byte/time bounds, pinned snapshot, Jekyll preview, reconcile main.",
+      "reviewed_at": "2026-12-21T00:09:00Z",
+      "status": "reviewed_recommendation",
+      "reviewed_commit_sha": "d5297c37b0555ac46b9f98a54c6bd6b98e3e51ba",
+      "review_link": "https://github.com/reeahna/relay/pull/7#pullrequestreview-6433345006"
     },
     "trading-pr-127": {
-      "summary": "Fix real-books opt-in bypass and busy-run gate reporting. Accidental Dec20 rehearsal does not count.",
-      "reason": "Fix real-books opt-in bypass and busy-run gate reporting. Accidental Dec20 rehearsal does not count. Reject real directory aliases under --source; disallow --allow-busy on real books; validate options and gate evidence.",
-      "reviewed_at": "2026-12-20T23:58:00Z",
+      "summary": "CLI safeguards improved; runbook still contradicts T2-A credential isolation. No gate credit for accidental rehearsal.",
+      "reason": "CLI safeguards improved; runbook still contradicts T2-A credential isolation. No gate credit for accidental rehearsal. Remove GitHub/Render key destinations, conditional Mac scope, verify entire quiet window.",
+      "reviewed_at": "2026-12-21T00:09:00Z",
       "status": "reviewed_recommendation",
-      "reviewed_commit_sha": "4b3283604f13c05a1da4eb596241eefc6031a4b6",
-      "review_link": "https://github.com/reeahna/ai-trading-team/pull/127#pullrequestreview-6433288499"
+      "reviewed_commit_sha": "65b1e14f6ddfc1eb36ff8203c2ada80b8f988039",
+      "review_link": "https://github.com/reeahna/ai-trading-team/pull/127#pullrequestreview-6433343953"
     },
     "trading-derivatives-fut-paused-review": {
-      "summary": "Agree keep futures paused. Docs-only record; assumptions illustrative and literature not independently source-verified. No experiments.",
-      "reason": "Agree keep futures paused. Docs-only record; assumptions illustrative and literature not independently source-verified. No experiments. ",
+      "summary": "GitHub merge verified on main at 8cef2c68f3f28d3a747a78a85ad1cd0295c057f7; exact reviewed head a3c79e6e26a316b33187cc28e3a00ee4692c434d. Docs only; futures paused.",
+      "reason": "GitHub merge verified on main at 8cef2c68f3f28d3a747a78a85ad1cd0295c057f7; exact reviewed head a3c79e6e26a316b33187cc28e3a00ee4692c434d. Docs only; futures paused.",
       "reviewed_at": "2026-12-20T23:58:00Z",
       "status": "reviewed_recommendation",
       "reviewed_commit_sha": "a3c79e6e26a316b33187cc28e3a00ee4692c434d",
-      "review_link": "https://github.com/reeahna/derivatives-research/pull/39#pullrequestreview-6433288728"
+      "review_link": "https://github.com/reeahna/derivatives-research/pull/39#pullrequestreview-6433288728",
+      "merge_verified": true,
+      "merge_commit_sha": "8cef2c68f3f28d3a747a78a85ad1cd0295c057f7",
+      "merge_verified_at": "2026-12-21T00:09:00Z"
     },
     "trading-derivatives-distinct-options-hypotheses": {
-      "summary": "Approve documentation-only PR #40 merge; H-GAMMA remains parked and H-FLOW backtesting requires separate owner approval.",
-      "reason": "Rev2 corrects payoff overclaims, distinguishes evidence from assumptions, and specifies a gated proposal. No empirical edge established.",
-      "reviewed_commit_sha": "4bdcb722d269c7cd83014c72d457107f61cdbbf5",
-      "review_link": "https://github.com/reeahna/derivatives-research/pull/40#pullrequestreview-6433312822",
-      "review_outcome": "cleared_document_review",
-      "outstanding_findings": [],
-      "status": "awaiting_owner_approval",
-      "owner_decision_recorded": false
+      "summary": "Rev3 caps and expired-contract handling improved; reconcile main and finalize proposal with PR44 before owner decision.",
+      "reason": "Rev3 caps and expired-contract handling improved; reconcile main and finalize proposal with PR44 before owner decision. Pin adjusted=false, pagination, bar availability, licensing, common strikes; pre-send durable request log and cached hash checks.",
+      "reviewed_at": "2026-12-21T00:09:00Z",
+      "status": "reviewed_recommendation",
+      "reviewed_commit_sha": "96d7b3a3c3b3d57f8edb7a7c9498c47f08cca8dc",
+      "review_link": "https://github.com/reeahna/derivatives-research/pull/40#pullrequestreview-6433344200"
     },
     "trading-derivatives-data-readiness-packages": {
-      "summary": "Accept docs-only manifest; defer H-OPT-1 purchase and registration given negative underlying evidence. Dataset/licensing/quotes remain unverified.",
-      "reason": "Accept docs-only manifest; defer H-OPT-1 purchase and registration given negative underlying evidence. Dataset/licensing/quotes remain unverified. ",
+      "summary": "GitHub merge verified on main at 28575bd50ad61a2d99f5debc81d4a9c6dead1531; exact reviewed head 2ddff18b3c3010441833a1a3bb0bf40b90bc63c9. Docs only; H-OPT-1 deferred; PR44 separate.",
+      "reason": "GitHub merge verified on main at 28575bd50ad61a2d99f5debc81d4a9c6dead1531; exact reviewed head 2ddff18b3c3010441833a1a3bb0bf40b90bc63c9. Docs only; H-OPT-1 deferred; PR44 separate.",
       "reviewed_at": "2026-12-20T23:58:00Z",
       "status": "reviewed_recommendation",
       "reviewed_commit_sha": "2ddff18b3c3010441833a1a3bb0bf40b90bc63c9",
-      "review_link": "https://github.com/reeahna/derivatives-research/pull/41#pullrequestreview-6433288936"
+      "review_link": "https://github.com/reeahna/derivatives-research/pull/41#pullrequestreview-6433288936",
+      "merge_verified": true,
+      "merge_commit_sha": "28575bd50ad61a2d99f5debc81d4a9c6dead1531",
+      "merge_verified_at": "2026-12-21T00:09:00Z"
     },
     "trading-derivatives-validation-risk-extension": {
-      "summary": "Fix nonfinite monetary inputs and atomic account/gate booking; synthetic only.",
-      "reason": "Fix nonfinite monetary inputs and atomic account/gate booking; synthetic only. Reject NaN/negative cash and nonfinite P&L before mutation; transactional booking/rollback; align daily stop with #43.",
-      "reviewed_at": "2026-12-20T23:58:00Z",
+      "summary": "Finite inputs and reserve-before-run improved; cash sizing and account/gate atomicity still incomplete.",
+      "reason": "Finite inputs and reserve-before-run improved; cash sizing and account/gate atomicity still incomplete. Cap budget by validated buying power; snapshot/restore or invalidate both ledgers on failure; test mutation before log and after close; reconcile main.",
+      "reviewed_at": "2026-12-21T00:09:00Z",
       "status": "reviewed_recommendation",
-      "reviewed_commit_sha": "32ed86061f65ae2ba84ceead7f0b8b23133d5be4",
-      "review_link": "https://github.com/reeahna/derivatives-research/pull/42#pullrequestreview-6433289051"
+      "reviewed_commit_sha": "56b1e9f62ade880564143062be3288deb15368e4",
+      "review_link": "https://github.com/reeahna/derivatives-research/pull/42#pullrequestreview-6433344317"
     },
     "trading-derivatives-paper-engine-build": {
-      "summary": "Fix multi-instance sender fencing and atomic idempotent fill accounting; fake broker only.",
-      "reason": "Fix multi-instance sender fencing and atomic idempotent fill accounting; fake broker only. Exclusive sender at execution boundary; test independent instances/takeover; atomic cash/P&L/order update and crash replay; align daily stop.",
-      "reviewed_at": "2026-12-20T23:58:00Z",
+      "summary": "Atomic fill booking and persisted fencing improved; alias/account identity and malformed broker fills remain.",
+      "reason": "Atomic fill booking and persisted fencing improved; alias/account identity and malformed broker fills remain. Canonical account/store lock, concurrent first-open binding recheck, reject malformed qty/price and latch; reconcile main.",
+      "reviewed_at": "2026-12-21T00:09:00Z",
       "status": "reviewed_recommendation",
-      "reviewed_commit_sha": "24a1aed528f6dc143d8d765c030ca8fb1de2f25b",
-      "review_link": "https://github.com/reeahna/derivatives-research/pull/43#pullrequestreview-6433289154"
+      "reviewed_commit_sha": "218a01b8ae77a1231b2101f2005306a70e7e1ebe",
+      "review_link": "https://github.com/reeahna/derivatives-research/pull/43#pullrequestreview-6433344477"
     },
     "trading-e2-owner-key-path": {
-      "summary": "Recommend T1-A only after actual credential isolation and Mac verifier enforcement verified; accept documented residual limits for paper-only E2, not real trading. T2-A isolate key to scheduled shifts; verify Mac read-only scope or document residual access before approval. T3-A fail closed on missing/false verifier. Generate private key on owner device, never share; review public-key PR and final verifier pin; clarify Mac pin only if it executes verifier. No activation or credential changes authorized.",
-      "reason": "Recommend T1-A only after actual credential isolation and Mac verifier enforcement verified; accept documented residual limits for paper-only E2, not real trading. T2-A isolate key to scheduled shifts; verify Mac read-only scope or document residual access before approval. T3-A fail closed on missing/false verifier. Generate private key on owner device, never share; review public-key PR and final verifier pin; clarify Mac pin only if it executes verifier. No activation or credential changes authorized.",
-      "reviewed_at": "2026-12-20T23:58:00Z",
+      "summary": "T1-A/T2-A/T3-A preferred conditionally by owner; agree. Isolation NOT implemented, Mac key scope unverified, code enforcement built but off. Fix PR127/129 contradictory key destinations. Owner key/public PR by Dec22; final verifier digest after record PR, never share private key. Separate approval for settings and deployment.",
+      "reason": "T1-A/T2-A/T3-A preferred conditionally by owner; agree. Isolation NOT implemented, Mac key scope unverified, code enforcement built but off. Fix PR127/129 contradictory key destinations. Owner key/public PR by Dec22; final verifier digest after record PR, never share private key. Separate approval for settings and deployment.",
+      "reviewed_at": "2026-12-21T00:09:00Z",
       "status": "reviewed_recommendation",
-      "evidence": "https://github.com/reeahna/ai-trading-team/blob/main/docs/e2-trust-decisions.md"
+      "evidence": "https://github.com/reeahna/ai-trading-team/blob/main/docs/e2-trust-decisions.md",
+      "owner_decision_recorded": true,
+      "owner_decision": "Preferred T1-A, T2-A, T3-A subject to verification."
+    },
+    "trading-pr-129": {
+      "summary": "GET-only monitor code is not read-only key scope. Correct T2-A contradiction before docs merge.",
+      "reason": "GET-only monitor code is not read-only key scope. Correct T2-A contradiction before docs merge. Full key only in trading-only environment; Mac exception requires owner acceptance; no GitHub/Render copies or order tests.",
+      "reviewed_at": "2026-12-21T00:09:00Z",
+      "status": "reviewed_recommendation",
+      "reviewed_commit_sha": "73fbf22d68864a190725d4f2bfc9add0da26143b",
+      "review_link": "https://github.com/reeahna/ai-trading-team/pull/129#pullrequestreview-6433344087"
+    },
+    "trading-derivatives-h-flow-1-data-requirements": {
+      "summary": "3236 planned requests fit 3700 cap; finalize assumptions and fail-closed manifest before run.",
+      "reason": "3236 planned requests fit 3700 cap; finalize assumptions and fail-closed manifest before run. Align F1/F4/F5/F7 with PR40, paired strikes, assert caps/count/IDs, durable pre-send log and hash verification.",
+      "reviewed_at": "2026-12-21T00:09:00Z",
+      "status": "reviewed_recommendation",
+      "reviewed_commit_sha": "a7f63a5d4a209189fe575a0db260d83aa4e7e012",
+      "review_link": "https://github.com/reeahna/derivatives-research/pull/44#pullrequestreview-6433344631"
+    },
+    "agent-headquarters-pr-26-regression-docs": {
+      "summary": "Approve docs-only merge. Six original findings fixed; reported 427 pass/2 todo, browser 8/8 and dashboard e2e 20/20. Two ordering todos remain.",
+      "reason": "Approve docs-only merge. Six original findings fixed; reported 427 pass/2 todo, browser 8/8 and dashboard e2e 20/20. Two ordering todos remain. ",
+      "reviewed_at": "2026-12-21T00:09:00Z",
+      "status": "reviewed_recommendation",
+      "reviewed_commit_sha": "6a0699b49a1540c95a1ec40d9e0cb86294f1e092",
+      "review_link": "https://github.com/reeahna/agent-headquarters/pull/26#pullrequestreview-6433344751"
+    },
+    "agent-headquarters-cloud-only-work-review": {
+      "summary": "Recommend owner approve parallel cloud-only mapper (integrations to coordination), login lockout threat model/fix, and Node pin verification; office UI synthetic wiring after mapper; coordinate one Relay parser/schema round with Relay development; TLS design docs only. CI workflow requires explicit Actions budget approval; no native execution or deployment.",
+      "reason": "Recommend owner approve parallel cloud-only mapper (integrations to coordination), login lockout threat model/fix, and Node pin verification; office UI synthetic wiring after mapper; coordinate one Relay parser/schema round with Relay development; TLS design docs only. CI workflow requires explicit Actions budget approval; no native execution or deployment.",
+      "reviewed_at": "2026-12-21T00:09:00Z",
+      "status": "reviewed_recommendation"
     }
   }
 }
