@@ -32,7 +32,7 @@
   if(declared>limit)throw Error('JSON response too large');
   if(typeof response.text==='function'){
    const raw=await response.text();
-   if(new TextEncoder().encode(raw).length>limit)throw Error('JSON response too large');
+   if(raw.length>limit||encodeURIComponent(raw).replace(/%[0-9A-F]{2}/g,'x').length>limit)throw Error('JSON response too large');
    return JSON.parse(raw);
   }
   // Test fetchers without text() retain JSON compatibility.
