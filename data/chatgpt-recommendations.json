@@ -1405,12 +1405,14 @@
       "review_link": "https://github.com/reeahna/derivatives-research/pull/39#pullrequestreview-6433288728"
     },
     "trading-derivatives-distinct-options-hypotheses": {
-      "summary": "Correct categorical structure claims; park gamma; refine unsigned-volume development-only proposal. No H-OPT-1 spend.",
-      "reason": "Correct categorical structure claims; park gamma; refine unsigned-volume development-only proposal. No H-OPT-1 spend. Fixed point-in-time universe, missing vs zero bars, warmup, request cap, no holdout; owner approval before any run.",
-      "reviewed_at": "2026-12-20T23:58:00Z",
-      "status": "reviewed_recommendation",
-      "reviewed_commit_sha": "f646b705bce1547437f0829550ca7a19c3df2f65",
-      "review_link": "https://github.com/reeahna/derivatives-research/pull/40#pullrequestreview-6433288838"
+      "summary": "Approve documentation-only PR #40 merge; H-GAMMA remains parked and H-FLOW backtesting requires separate owner approval.",
+      "reason": "Rev2 corrects payoff overclaims, distinguishes evidence from assumptions, and specifies a gated proposal. No empirical edge established.",
+      "reviewed_commit_sha": "4bdcb722d269c7cd83014c72d457107f61cdbbf5",
+      "review_link": "https://github.com/reeahna/derivatives-research/pull/40#pullrequestreview-6433312822",
+      "review_outcome": "cleared_document_review",
+      "outstanding_findings": [],
+      "status": "awaiting_owner_approval",
+      "owner_decision_recorded": false
     },
     "trading-derivatives-data-readiness-packages": {
       "summary": "Accept docs-only manifest; defer H-OPT-1 purchase and registration given negative underlying evidence. Dataset/licensing/quotes remain unverified.",

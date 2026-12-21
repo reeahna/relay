@@ -3066,14 +3066,14 @@
       "work": "Ready for approval",
       "owner": "You",
       "archived": false,
-      "updated": "2026-12-21T00:06:00Z",
+      "updated": "2026-12-20T23:45:00Z",
       "link": "https://github.com/reeahna/derivatives-research/pull/40",
       "latest_commit_sha": "4bdcb722d269c7cd83014c72d457107f61cdbbf5",
       "last_reviewed_commit_sha": "4bdcb722d269c7cd83014c72d457107f61cdbbf5",
       "last_reviewed_sha": "4bdcb722d269c7cd83014c72d457107f61cdbbf5",
       "outstanding_findings": [],
-      "review_outcome": "cleared",
-      "review_link": "https://github.com/reeahna/derivatives-research/pull/40#pullrequestreview-6433288838",
+      "review_outcome": "cleared_document_review",
+      "review_link": "https://github.com/reeahna/derivatives-research/pull/40#pullrequestreview-6433312822",
       "chatgpt_review_link": "https://github.com/reeahna/derivatives-research/pull/40#pullrequestreview-6433312822"
     },
     {
