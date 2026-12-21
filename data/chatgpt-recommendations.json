@@ -1406,12 +1406,12 @@
       "review_link": "https://github.com/reeahna/relay/pull/7#pullrequestreview-6433352165"
     },
     "trading-pr-127": {
-      "summary": "CLI safeguards improved; runbook still contradicts T2-A credential isolation. No gate credit for accidental rehearsal.",
-      "reason": "CLI safeguards improved; runbook still contradicts T2-A credential isolation. No gate credit for accidental rehearsal. Remove GitHub/Render key destinations, conditional Mac scope, verify entire quiet window.",
-      "reviewed_at": "2026-12-21T00:09:00Z",
+      "summary": "Approve dormant merge. Key inventory and quiet-window checks fixed; rerun integrated suite before separately approved real rehearsal.",
+      "reason": "Approve dormant merge. Key inventory and quiet-window checks fixed; rerun integrated suite before separately approved real rehearsal.",
+      "reviewed_at": "2026-12-21T00:13:00Z",
       "status": "reviewed_recommendation",
-      "reviewed_commit_sha": "65b1e14f6ddfc1eb36ff8203c2ada80b8f988039",
-      "review_link": "https://github.com/reeahna/ai-trading-team/pull/127#pullrequestreview-6433343953"
+      "reviewed_commit_sha": "3c9238776c4b2a854542639819ac308d1aad4d60",
+      "review_link": "https://github.com/reeahna/ai-trading-team/pull/127#pullrequestreview-6433357554"
     },
     "trading-derivatives-fut-paused-review": {
       "summary": "GitHub merge verified on main at 8cef2c68f3f28d3a747a78a85ad1cd0295c057f7; exact reviewed head a3c79e6e26a316b33187cc28e3a00ee4692c434d. Docs only; futures paused.",
@@ -1460,29 +1460,29 @@
       "review_link": "https://github.com/reeahna/derivatives-research/pull/43#pullrequestreview-6433344477"
     },
     "trading-e2-owner-key-path": {
-      "summary": "T1-A/T2-A/T3-A preferred conditionally by owner; agree. Isolation NOT implemented, Mac key scope unverified, code enforcement built but off. Fix PR127/129 contradictory key destinations. Owner key/public PR by Dec22; final verifier digest after record PR, never share private key. Separate approval for settings and deployment.",
-      "reason": "T1-A/T2-A/T3-A preferred conditionally by owner; agree. Isolation NOT implemented, Mac key scope unverified, code enforcement built but off. Fix PR127/129 contradictory key destinations. Owner key/public PR by Dec22; final verifier digest after record PR, never share private key. Separate approval for settings and deployment.",
-      "reviewed_at": "2026-12-21T00:09:00Z",
+      "summary": "T1-A/T2-A/T3-A preferred conditionally. PR127/129 latest cleared docs/tooling, key inventory consistent; actual isolation NOT implemented, Mac key scope unverified, code enforcement built but off. Owner key/public PR by Dec22; final verifier digest after record PR; never share private key. Separate settings/deploy approval.",
+      "reason": "T1-A/T2-A/T3-A preferred conditionally. PR127/129 latest cleared docs/tooling, key inventory consistent; actual isolation NOT implemented, Mac key scope unverified, code enforcement built but off. Owner key/public PR by Dec22; final verifier digest after record PR; never share private key. Separate settings/deploy approval.",
+      "reviewed_at": "2026-12-21T00:13:00Z",
       "status": "reviewed_recommendation",
       "evidence": "https://github.com/reeahna/ai-trading-team/blob/main/docs/e2-trust-decisions.md",
       "owner_decision_recorded": true,
       "owner_decision": "Preferred T1-A, T2-A, T3-A subject to verification."
     },
     "trading-pr-129": {
-      "summary": "T2-A key destinations and explicit Mac exception corrected; reconcile current main and PR127 before merge.",
-      "reason": "T2-A key destinations and explicit Mac exception corrected; reconcile current main and PR127 before merge. Merge conflict and cross-runbook consistency.",
-      "reviewed_at": "2026-12-21T00:11:00Z",
+      "summary": "Approve docs-only merge alongside #127. Mac plan matches T2-A; read-only preferred, full-key exception requires owner acceptance. No deployment.",
+      "reason": "Approve docs-only merge alongside #127. Mac plan matches T2-A; read-only preferred, full-key exception requires owner acceptance. No deployment.",
+      "reviewed_at": "2026-12-21T00:13:00Z",
       "status": "reviewed_recommendation",
-      "reviewed_commit_sha": "b882faf577f2cb7b33845cadc7b2526654758b6a",
-      "review_link": "https://github.com/reeahna/ai-trading-team/pull/129#pullrequestreview-6433351561"
+      "reviewed_commit_sha": "c256050eb915fe0a5165005e0a758133ef4e1167",
+      "review_link": "https://github.com/reeahna/ai-trading-team/pull/129#pullrequestreview-6433357693"
     },
     "trading-derivatives-h-flow-1-data-requirements": {
-      "summary": "Generator fail-closed checks improved; docs and summary still stale vs rev4 and new CSV hash.",
-      "reason": "Generator fail-closed checks improved; docs and summary still stale vs rev4 and new CSV hash. Update memo/summary and manifest hash, align licensing/timestamps with #40, reconcile main.",
-      "reviewed_at": "2026-12-21T00:11:00Z",
+      "summary": "Approve docs-only merge. New display-only licensing concern blocks Stage1; resolve governing terms and options timestamps, synthetic runner review before separate run approval. No data requests.",
+      "reason": "Approve docs-only merge. New display-only licensing concern blocks Stage1; resolve governing terms and options timestamps, synthetic runner review before separate run approval. No data requests.",
+      "reviewed_at": "2026-12-21T00:13:00Z",
       "status": "reviewed_recommendation",
-      "reviewed_commit_sha": "d3b82eb7f5a5fc4c9cd19933d4f5a785556d4e26",
-      "review_link": "https://github.com/reeahna/derivatives-research/pull/44#pullrequestreview-6433351841"
+      "reviewed_commit_sha": "b6f537ea9b6fdf6e51faa59b18e9640f47715a20",
+      "review_link": "https://github.com/reeahna/derivatives-research/pull/44#pullrequestreview-6433357853"
     },
     "agent-headquarters-pr-26-regression-docs": {
       "summary": "Approve docs-only merge. Six original findings fixed; reported 427 pass/2 todo, browser 8/8 and dashboard e2e 20/20. Two ordering todos remain.",
