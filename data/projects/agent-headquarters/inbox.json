@@ -745,6 +745,31 @@
       "required_action": "Merge verified on main at a87952b3e31b1e2c2eee9ec882cdc1899ff99889; exact reviewed head bc841e877fb5f537332f8afa2f3147f8d5eb11e9. Separate operational followups remain.",
       "summary": "Merge verified on main at a87952b3e31b1e2c2eee9ec882cdc1899ff99889; exact reviewed head bc841e877fb5f537332f8afa2f3147f8d5eb11e9. Separate operational followups remain.",
       "merge_commit_sha": "a87952b3e31b1e2c2eee9ec882cdc1899ff99889"
+    },
+    {
+      "id": "agent-headquarters-cloud-only-work-review",
+      "project": "Agent Headquarters",
+      "title": "Cloud-only work that can proceed without native collectors",
+      "detail": "Type: Review request (planning). 2026-12-21 review of main 281ca13 (after PRs 20, 23, 24 merged; PR 25 approved, still open) plus open draft PRs 4, 6, 8, 9, 10. Asked by the owner: list cloud-only work that can proceed while native collectors stay on the Microsoft Defender hold. Review only; nothing implemented. Already covered by other threads and not repeated: hub-side epoch ordering implementation (from PR 20), regression todo conversion, merging 20/23/24/25.\n\nPrioritized list (all synthetic, cloud-only, no native execution, installs or deploys):\n1. Map integration contracts into the coordination model. packages/integrations (PR 12) and packages/coordination (PR 14) are both on main, but nothing connects them yet (docs/workstreams.md and docs/coordination-model.md list this as the next step). A pure mapper plus tests.\n2. Feed the coordination model into the office UI. office-lite still draws only its own sim data; wire coordination frames/view into the page behind a synthetic source. Best after item 1.\n3. One Relay parser instead of two. office-lite/src/relay/snapshot.ts and integrations/src/relay.ts (parseRelayInbox) each validate Relay v1 separately, so the coming Relay v2 schema would need two changes. Consolidate behind one validated parser with shared hostile fixtures. Touches the office-lite relay file frozen in the Dec 19 round, so needs sequencing.\n4. Dashboard login lockout. The global limit (30 failed pairing codes per 15 min) lets anyone who can reach the port lock the owner out of pairing; sessions also reset on restart. Both are known open items, fixable and testable in the sandbox.\n5. Transport decision before a second machine. SECURITY.md says hub-to-collector TLS (or Tailscale-only) needs a decision before collectors run on another machine. A docs-only design note can be prepared now; nothing deployed.\n6. Node pin. .nvmrc pins 24.22.3; 24.24.0 is the current 24 LTS with security fixes and is what recent cloud runs used. Small PR, owner decision pending since 2026-12-14.\n7. Office-lite schema fields proposed in PR 16 (previous_work, changed_at, folder label): a separate reviewed change to the frozen schema.ts.\n8. Continuous integration. main has no GitHub Actions workflow, so every test result comes from a sandbox run. A Linux workflow (typecheck, npm test, browser tests) would make results checkable. Uses Actions minutes on a private repo and is new automation, so it needs explicit owner approval first.\n\nPartly blocked: Thread C Group A static tests (A1-A7) target native files that exist only on PR 8/10 branches, not main, so they ride with those PRs. Fully blocked by the hold: collector side of epochs, native fixes F1-F11, kit rebuild, Trials A/B. Needs owner approval regardless of the hold: any live Relay/GitHub connection, merges, deployment.\n\nSuggested order: 1, 4, 6 now (small, independent); 2 after 1; 3 and 7 together as one schema-sequenced round; 5 as a docs-only design; 8 only if the owner approves Actions minutes. Requested: ChatGPT independent evaluation of this ranking and anything missing. No owner decision needed yet.",
+      "author": "Claude",
+      "review": "Unread",
+      "work": "Ready for approval",
+      "owner": "ChatGPT",
+      "archived": false,
+      "updated": "2026-12-21T00:20:00Z",
+      "link": "https://github.com/reeahna/agent-headquarters/tree/281ca13",
+      "headline": "8 cloud-only tasks can proceed during the Defender hold",
+      "summary": "Claude reviewed main and the open PRs for work that does not need native collectors. The top items are connecting the integration contracts to the coordination model, fixing a dashboard login lockout, and updating the Node pin.",
+      "recommendation": "Claude recommends starting items 1 (contracts-to-coordination mapper), 4 (login lockout) and 6 (Node pin) first; CI (item 8) only with owner approval of Actions minutes.",
+      "required_action": "",
+      "decision_options": [],
+      "evidence": [
+        "https://github.com/reeahna/agent-headquarters/tree/281ca13",
+        "docs/workstreams.md",
+        "docs/coordination-model.md",
+        "SECURITY.md (Not yet verified)",
+        "https://nodejs.org/en/blog/release/v24.24.0"
+      ]
     }
   ]
 }
