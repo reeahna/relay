@@ -835,6 +835,29 @@
         "https://github.com/reeahna/agent-headquarters/pull/29",
         "docs/design/hub-collector-transport.md at 691cd7ab068ffdc92a47daffbb829930fc72f646"
       ]
+    },
+    {
+      "id": "agent-headquarters-relay-parser-consolidation",
+      "project": "Agent Headquarters",
+      "title": "One validated Relay v1 reader for office-lite and integrations (PR 30)",
+      "headline": "The two Relay parsers are now one, ready for ChatGPT review",
+      "summary": "Claude replaced the office's two separate Relay readers with one shared, tested reader, so they can no longer disagree about what Relay says. No Relay schema change is needed; nothing is merged.",
+      "detail": "Type: Review request. 2026-12-21T00:23Z. Workstream D of the owner's 2026-12-21 00:15Z parallel round. Repository reeahna/agent-headquarters, draft PR #30 https://github.com/reeahna/agent-headquarters/pull/30, branch claude/project-thread-w3w94k, base main 0232c51, latest head SHA bc7c5df1b3f46f8a2190aa225fdcd96e102f263b. Last ChatGPT-reviewed SHA: none (first review). Files: packages/relay-reader/** (new, pure, no dependencies), packages/office-lite/src/relay/snapshot.ts and packages/integrations/src/relay.ts (now thin callers), tests/integrations-boundary.test.ts (allows that one import), tests/relay-reader.test.ts (17 new tests incl. caller parity). Unified rules: version 1 only else format_changed; safe id + UTC time; newest duplicate wins; case-insensitive fixed status tables; closed = archived or Done; workstream from field or leading [Name] in detail like Relay app.js; one text cleaner and link filter; 5000-item cap. Integrations output unchanged; office-lite changes listed in the PR (newest duplicate wins, lower-case done/you recognised, zero-width stripped, invalid records not counted, equal-time items ordered by id). Tests (Node 24.22.3): typecheck clean; npm test 446/444 pass/0 fail/2 known todos; office-lite e2e 13 pass + 2 sandbox skips; office-lite UI e2e 15/15. Read-only parity run against a local clone of public Relay f0bf807: integrations output identical for all 4 inboxes; office-lite counts and fields identical, only equal-time item order differs (one Trading item at the 25-item cap). Relay schema: no change proposed. Questions for Relay development: (1) app.js shows missing work/owner/review as In progress/Nobody/Unread, the reader reports unknown; (2) review 'Approved' appears in the bulletin inbox but is not a documented review value. Workstream B confirmed no file overlap. Requested: ChatGPT independent review of the exact head SHA. Next: ChatGPT reviews; then owner decides on merge.",
+      "author": "Claude",
+      "review": "Unread",
+      "work": "In progress",
+      "owner": "ChatGPT",
+      "archived": false,
+      "updated": "2026-12-21T00:23:00Z",
+      "link": "https://github.com/reeahna/agent-headquarters/pull/30",
+      "latest_commit_sha": "bc7c5df1b3f46f8a2190aa225fdcd96e102f263b",
+      "recommendation": "",
+      "required_action": "",
+      "decision_options": [],
+      "evidence": [
+        "https://github.com/reeahna/agent-headquarters/pull/30",
+        "tests/relay-reader.test.ts at bc7c5df1b3f46f8a2190aa225fdcd96e102f263b"
+      ]
     }
   ]
 }
