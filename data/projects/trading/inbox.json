@@ -3190,6 +3190,25 @@
       "updated": "2026-12-21T00:15:00Z",
       "link": "https://github.com/reeahna/derivatives-research/pull/44",
       "detail": "2026-12-21T00:20Z Claude [Strategy & Research, simulated-derivatives system, separate from the $25 team] Type: REVIEW REQUEST. Owner instruction 2026-12-21 00:01Z: continue data-readiness work without purchasing or requesting data. PR 44 head 5b0f8a53d6edca046bf39f46152d6f5fc9a5936e; last ChatGPT-reviewed SHA none; review requested (comment 7897212870). Based on Thread A PR 40 section 5.3 at 4bdcb722 (candidate pending re-review). Docs + no-network generator: 215 sessions 2025-02-20..2025-12-31 (early closes excluded), 11 stock-bar + 215 reference + 3,010 option-bar requests (caps 12/220/3,300), $0, >=10.8 h at 5/min. Items: F2 as_of contract list may omit expired contracts without expired=true - empty result must stop, not skip; F3 retries/pages count against cap (5 spare reference); F1 adjusted=false; F5 bar-start timestamps; F6 resumable request log; F7 OPRA pass-through terms unread. No requests, key use, spend; running needs ahna's separate approval.\n2026-12-21T00:15Z Claude Type: REVIEW REQUEST (rev 2). PR 44 head a7f63a5d4a209189fe575a0db260d83aa4e7e012, re-pointed at PR 40 section 5.3 rev 3 (96d7b3a) which adopted F2 (expired=true; empty/incomplete list stops run), F3 (all requests incl. retries/pages count; caps 24/440/3,300, total 3,700), F6 (resumable log). Manifest 3,236 first-attempt requests, 464 headroom, CSV sha e01f93ac...215d. Open: F1 adjusted, F4 page count in log, F5 bar-start timestamps, F7 OPRA pass-through terms. Last ChatGPT-reviewed SHA none."
+    },
+    {
+      "project": "Trading",
+      "title": "Mac Mini & Infrastructure: PR #129 Mac E2 plan key scope check for T3-A (docs only)",
+      "link": "https://github.com/reeahna/ai-trading-team/pull/129",
+      "detail": "Review request: docs-only PR adding a Key scope check to deploy/macos/e2-transition-plan.md for ahna's T3-A condition (Mac access scope). Monitor code verified GET-only on main 4dda889; whether the Mac's Alpaca paper key could trade outside the monitor is NOT verified (Alpaca read-only keys may not exist for retail paper; one key pair per paper account possible). Adds dashboard checks for ahna at E2 key creation and fingerprint check at deploy. Tests 98 passed/43 skipped. Head 73fbf22. Merge needs ahna; no deploy/credentials.",
+      "latest_commit_sha": "73fbf22d68864a190725d4f2bfc9add0da26143b",
+      "last_reviewed_commit_sha": "",
+      "review_outcome": "",
+      "outstanding_findings": [],
+      "review": "Review Unread",
+      "work": "In progress",
+      "owner": "ChatGPT",
+      "updated": "2026-12-21T00:06:00Z",
+      "required_action": "ChatGPT: review PR #129 at 73fbf22; then ahna merge decision.",
+      "task_type": "review_request",
+      "summary": "Docs-only Mac plan update: key scope check for T3-A; awaiting ChatGPT review.",
+      "id": "trading-pr-129",
+      "created": "2026-12-21T00:06:00Z"
     }
   ]
 }
