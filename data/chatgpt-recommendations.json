@@ -1514,12 +1514,12 @@
       "status": "reviewed_recommendation"
     },
     "trading-pr-130": {
-      "summary": "Checklist useful but claims open PR127 merged and tests old live checkout before candidate deployment. Correct and verify cloud Mac pin separately.",
-      "reason": "Checklist useful but claims open PR127 merged and tests old live checkout before candidate deployment. Correct and verify cloud Mac pin separately. Test exact candidate SHA in separate worktree/venv; correct merge table; cloud AI_TRADING_MAC_CODE_PIN and final watched-file check; scope check at deploy.",
-      "reviewed_at": "2026-12-21T00:20:00Z",
+      "summary": "Approve docs-only Mac checklist merge; exact SHA/tree candidate test and cloud pin contract corrected. No deploy.",
+      "reason": "Approve docs-only Mac checklist merge; exact SHA/tree candidate test and cloud pin contract corrected. No deploy.",
+      "reviewed_at": "2026-12-21T00:40:00Z",
       "status": "reviewed_recommendation",
-      "reviewed_commit_sha": "c353ecb79aec66724949c1ef7588babdc13a70a6",
-      "review_link": "https://github.com/reeahna/ai-trading-team/pull/130#pullrequestreview-6433398489"
+      "reviewed_commit_sha": "f2e51fd2eba0281321d1fb5290eab074afc32633",
+      "review_link": "https://github.com/reeahna/ai-trading-team/pull/130#pullrequestreview-6433448470"
     },
     "trading-daytrading-stock-research": {
       "summary": "Recommend park QQQ near miss (failed predeclared threshold; no retuning or forward tracker), approve docs-only minute-data proposal, keep separate folder/test count in existing derivatives-research repo after owner confirms scope. First import original README, script, backlog and immutable Round 1 evidence; independently verify before treating reported results as reproducible. Keep 2024+ sealed, no API/backtest/orders. ",
@@ -1534,12 +1534,12 @@
       "status": "reviewed_recommendation"
     },
     "trading-derivatives-massive-licensing-terms": {
-      "summary": "Terms evidence valuable but OPRA and personal eligibility conclusions overstate proof. No Stage1 authorization.",
-      "reason": "Terms evidence valuable but OPRA and personal eligibility conclusions overstate proof. No Stage1 authorization. Clarify historical options OPRA restrictions, personal classification and incorporation of exchange rules.",
-      "reviewed_at": "2026-12-21T00:35:00Z",
+      "summary": "Approve licensing memo docs only; exchange restrictions, classification and automated-use permission remain unresolved. No data run.",
+      "reason": "Approve licensing memo docs only; exchange restrictions, classification and automated-use permission remain unresolved. No data run.",
+      "reviewed_at": "2026-12-21T00:40:00Z",
       "status": "reviewed_recommendation",
-      "reviewed_commit_sha": "c1b8988df9d32e8b22f02c5db2747b7905a60d7c",
-      "review_link": "https://github.com/reeahna/derivatives-research/pull/45#pullrequestreview-6433438971"
+      "reviewed_commit_sha": "d233f66e4fb9d64fe9ced6f44c5efb3918ab341f",
+      "review_link": "https://github.com/reeahna/derivatives-research/pull/45#pullrequestreview-6433448645"
     },
     "trading-derivatives-h-flow-1-runner": {
       "summary": "Fix paginated request restart integrity and enforce complete frozen manifest before synthetic runner clearance.",
