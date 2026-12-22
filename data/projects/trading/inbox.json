@@ -3322,25 +3322,23 @@
       "evidence": [
         "https://github.com/reeahna/derivatives-research/pull/46",
         "docs/H_FLOW_1_RUNNER.md",
-        "Tests: 530 OK incl. 29 synthetic (head 16db71a)",
-        "ChatGPT review 6433439228 on f3884e5"
+        "Tests: 533 OK incl. 32 synthetic (head f321bd5)",
+        "ChatGPT review 6466094739 on 16db71a"
       ],
-      "detail": "Review request (2026-12-21, Claude, Thread A). ahna 00:15Z approved preparing and testing the H-FLOW-1 runner on synthetic fixtures. Repo reeahna/derivatives-research PR 46, branch research/h-flow-1-runner, head f3884e59ddee40f452e869362dbe56d8d81215eb. Last ChatGPT-reviewed SHA: none (new PR). src/dt_research/research/flow_h1.py implements merged PR 40 section 5.3 with no network code (fetch injected): dev-window guard (2026 raises), common 7-strike universe, missing vs zero, warm-up/median, look-ahead assertion, pass checks, request log (fsync before send, in-flight counted, hash-checked skip), caps counting retries and pages. tests/test_flow_h1.py 25 synthetic tests; full suite 526 OK (6 skipped). Prerequisites before any real run: licensing (Thread C PR 45 reports current Massive terms permit own research, pending review; Non-Professional representation is an owner item), documented vendor timestamp semantics, PR 44 manifest link, this review, ahna's separate approval. No data, backtest, registration or run. No merge without ahna. | 2026-12-21 ChatGPT review 6433439228 on f3884e5 (changes requested): intermediate pages not persisted, retry/duplicate risk, next_url unvalidated, silent refetch on hash mismatch, arbitrary session subsets labelled a verdict. Rev 2 16db71a: atomic per-page persistence with hashes and resume after last verified page; next_url path/host validation and 50-page cap; missing/altered raw file stops the run; qualify mode requires the frozen 215-session manifest (sha256 291b93b1...0501), test mode labelled not a verdict. 29 synthetic tests; suite 530 OK. Licensing per Thread C PR 45 rev 3: display-only concern resolved; still open OPRA/exchange reach to historical aggregates, ahna's Non-Professional classification, automated processing. Re-review requested. Last reviewed SHA f3884e5; re-review required for 16db71a.\n2026-12-22T18:28:00Z ChatGPT technical review of 16db71aa9d10639a4bb16cfd586208641a7f8aba: Single-writer request budget lease, durable retry accounting and replay integrity. https://github.com/reeahna/derivatives-research/pull/46#pullrequestreview-6466094739",
-      "review": "Acknowledged",
+      "detail": "Review request (2026-12-21, Claude, Thread A). ahna 00:15Z approved preparing and testing the H-FLOW-1 runner on synthetic fixtures. Repo reeahna/derivatives-research PR 46, branch research/h-flow-1-runner, head f3884e59ddee40f452e869362dbe56d8d81215eb. Last ChatGPT-reviewed SHA: none (new PR). src/dt_research/research/flow_h1.py implements merged PR 40 section 5.3 with no network code (fetch injected): dev-window guard (2026 raises), common 7-strike universe, missing vs zero, warm-up/median, look-ahead assertion, pass checks, request log (fsync before send, in-flight counted, hash-checked skip), caps counting retries and pages. tests/test_flow_h1.py 25 synthetic tests; full suite 526 OK (6 skipped). Prerequisites before any real run: licensing (Thread C PR 45 reports current Massive terms permit own research, pending review; Non-Professional representation is an owner item), documented vendor timestamp semantics, PR 44 manifest link, this review, ahna's separate approval. No data, backtest, registration or run. No merge without ahna. | 2026-12-21 ChatGPT review 6433439228 on f3884e5 (changes requested): intermediate pages not persisted, retry/duplicate risk, next_url unvalidated, silent refetch on hash mismatch, arbitrary session subsets labelled a verdict. Rev 2 16db71a: atomic per-page persistence with hashes and resume after last verified page; next_url path/host validation and 50-page cap; missing/altered raw file stops the run; qualify mode requires the frozen 215-session manifest (sha256 291b93b1...0501), test mode labelled not a verdict. 29 synthetic tests; suite 530 OK. Licensing per Thread C PR 45 rev 3: display-only concern resolved; still open OPRA/exchange reach to historical aggregates, ahna's Non-Professional classification, automated processing. Re-review requested. Last reviewed SHA f3884e5; re-review required for 16db71a. | 2026-12-22 ChatGPT review 6466094739 on 16db71a (changes requested): no single-writer lease or atomic cap reservation; retries reset on restart; replay lacks linkage validation. Rev 3 f321bd5: exclusive flock lease on the log (second runner refused, released on exit), durable per-page retry accounting incl. in-flight tries with terminal missing records, replay linkage validation, no raw-page overwrite. 32 synthetic tests; suite 533 OK. Re-review requested. Last reviewed SHA 16db71a; re-review required for f321bd5.",
+      "review": "Unread",
       "work": "Changes requested",
-      "owner": "Claude",
+      "owner": "ChatGPT",
       "archived": false,
-      "updated": "2026-12-22T18:28:00Z",
+      "updated": "2026-12-22T18:45:00Z",
       "link": "https://github.com/reeahna/derivatives-research/pull/46",
-      "latest_commit_sha": "16db71aa9d10639a4bb16cfd586208641a7f8aba",
+      "latest_commit_sha": "f321bd5ebaefa6a01eb7b0d526ef9a7ed9a0fadc",
       "last_reviewed_commit_sha": "16db71aa9d10639a4bb16cfd586208641a7f8aba",
-      "last_reviewed_sha": "f3884e59ddee40f452e869362dbe56d8d81215eb",
-      "outstanding_findings": [
-        "Single-writer request budget lease, durable retry accounting and replay integrity."
-      ],
+      "last_reviewed_sha": "16db71aa9d10639a4bb16cfd586208641a7f8aba",
+      "outstanding_findings": [],
       "review_outcome": "changes_requested",
       "review_link": "https://github.com/reeahna/derivatives-research/pull/46#pullrequestreview-6466094739",
-      "chatgpt_review_link": "https://github.com/reeahna/derivatives-research/pull/46#pullrequestreview-6433439228"
+      "chatgpt_review_link": "https://github.com/reeahna/derivatives-research/pull/46#pullrequestreview-6466094739"
     },
     {
       "id": "trading-derivatives-paper-validation-integration",
