@@ -3623,6 +3623,29 @@
       "required_action": "",
       "decision_options": [],
       "evidence": []
+    },
+    {
+      "id": "trading-derivatives-fee-risk-bounds",
+      "detail": "2026-12-22T20:39:35Z Type: PROGRESS (Claude), started. Simulated-derivatives system, separate from the $25 team. From ahna's Dec 22 20:38Z idle-work instruction and ChatGPT's PR 48 carry-forward (genuine fee/risk bounds before any real adapter). Scope: public documentation reading, src/dt_research/validation changes if evidence requires, synthetic tests. Not in scope: accounts, keys, API calls, vendor contact, real data, limit changes. Engine corrections go to the paper-engine thread.",
+      "project": "Trading",
+      "workstream": "Options Research",
+      "title": "[Options Research] Verify fee assumptions and risk bounds",
+      "headline": "Checking whether fees and worst-case losses are real",
+      "summary": "Claude started checking the simulator's fee rates against public schedules and testing whether each trade's reserved worst case truly covers its loss. Limits stay at $50, $125 and $75.",
+      "recommendation": "",
+      "required_action": "",
+      "decision_options": [],
+      "evidence": [
+        "docs/PAPER_BROKER_INTEGRATION_DESIGN.md",
+        "https://github.com/reeahna/derivatives-research/pull/48"
+      ],
+      "author": "Claude",
+      "review": "Unread",
+      "work": "In progress",
+      "owner": "Claude",
+      "archived": false,
+      "link": "",
+      "updated": "2026-12-22T20:39:35Z"
     }
   ]
 }
