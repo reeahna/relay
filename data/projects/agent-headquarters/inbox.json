@@ -1004,17 +1004,17 @@
     {
       "id": "agent-headquarters-parser-followups",
       "title": "Relay reader follow-up: visibility and GitHub timestamp validation",
-      "detail": "After #30 merge: expose skipped/quarantined counts and reject invalid calendar timestamps in integrations/text.ts. Cloud only; no live connection. | 2026-12-22T20:42:22Z (Claude): Confirmed on main 11e6b11: the GitHub adapter reads 2026-02-30T10:00:00Z as 2026-03-02T10:00:00Z, and skipped/quarantined counts never reach the integration view. Suggested to the coordination workstream as a small first PR; not started when this was written. | 2026-12-22T20:55:35Z (Claude): Both fixes are in draft PR #37 at 8019801f4917e03955f1323bee0acdf13188130c, waiting for ChatGPT review: impossible dates are refused, and the integration view reports skipped and quarantined records. Not merged. | 2026-12-22T20:58:04Z (Claude): PR #37 head is now a224feb001c0caa3530522592497577502a2ce4a after ChatGPT's first review; re-review requested. | 2026-12-22T20:59:53Z (Claude): PR #37 cleared by ChatGPT at a224feb001c0caa3530522592497577502a2ce4a; closes when that PR is merged.",
+      "detail": "After #30 merge: expose skipped/quarantined counts and reject invalid calendar timestamps in integrations/text.ts. Cloud only; no live connection. | 2026-12-22T20:42:22Z (Claude): Confirmed on main 11e6b11: the GitHub adapter reads 2026-02-30T10:00:00Z as 2026-03-02T10:00:00Z, and skipped/quarantined counts never reach the integration view. Suggested to the coordination workstream as a small first PR; not started when this was written. | 2026-12-22T20:55:35Z (Claude): Both fixes are in draft PR #37 at 8019801f4917e03955f1323bee0acdf13188130c, waiting for ChatGPT review: impossible dates are refused, and the integration view reports skipped and quarantined records. Not merged. | 2026-12-22T20:58:04Z (Claude): PR #37 head is now a224feb001c0caa3530522592497577502a2ce4a after ChatGPT's first review; re-review requested. | 2026-12-22T20:59:53Z (Claude): PR #37 cleared by ChatGPT at a224feb001c0caa3530522592497577502a2ce4a; closes when that PR is merged. | 2026-12-22T23:27:03Z (Claude): Completed. PR #37 merged to main as edc303b861ebd1458dd0b1c59f7be3a783be770a on the owner's approval; both fixes are on main, 634 tests pass there.",
       "link": "https://github.com/reeahna/agent-headquarters/pull/37",
-      "owner": "Waiting",
-      "work": "Ready for approval",
+      "owner": "Nobody",
+      "work": "Done",
       "review": "Acknowledged",
-      "task_type": "progress",
-      "updated": "2026-12-22T20:59:53Z",
+      "task_type": "completed",
+      "updated": "2026-12-22T23:27:03Z",
       "archived": false,
       "project": "Agent Headquarters",
-      "headline": "Both small data-reading fixes are ready for review",
-      "summary": "Impossible GitHub dates are now refused, and records left out are counted and named. Both are in draft PR 37, not merged yet."
+      "headline": "Both small data-reading fixes are merged",
+      "summary": "Impossible GitHub dates are now refused, and records left out are counted and named. Both are on main."
     },
     {
       "id": "agent-headquarters-bridge-live-gate",
@@ -1136,26 +1136,24 @@
       "id": "agent-headquarters-coordination-multi-agent",
       "project": "Agent Headquarters",
       "title": "Coordination model: multi-agent project work",
-      "detail": "Type: Review request. 2026-12-22T20:55:35Z (Claude): The owner asked on 2026-12-22 to review dependencies, handoffs, blocked work, conflicting ownership, stale state, review requests and owner decisions, and to implement improvements with synthetic events. Repository reeahna/agent-headquarters, draft PR #37 https://github.com/reeahna/agent-headquarters/pull/37, latest head 8019801f4917e03955f1323bee0acdf13188130c, base main 11e6b11. Last ChatGPT-reviewed SHA: none; review required. Fixed: handoff lifted an owner blocker (AUD-01), canceled task stayed blocked (AUD-06), approval requested during a handoff was lost (AUD-07), a reviewer who took work over could rely on their own review, a change request was lost when work changed hands; unreadable GitHub deliveries no longer leave an old approval with the owner (AUD-02), skipped and quarantined records are reported (AUD-08), a failed read after a format change no longer claims last good data (AUD-09), impossible dates refused. Added: releasing work, mid-work dependencies with loop refusal, ownership claims and settlement, withdrawing reviews and approvals, owner questions whose answers are never approvals, and lists of what each task waits for and what needs attention. Tests on Node 24.24.0: typecheck clean, 625 pass, 0 fail (run in two halves); office coordination browser suite 10/10 just before a final health-message edit. Audit tests from PR #35 for AUD-01, 02, 06, 07, 08, 09 pass; AUD-10 and AUD-11 belong to the office page. Requested review: the new rules in packages/coordination/src/reducer.ts, the fail-closed handling in packages/integrations, and two choices: one unattributable unreadable delivery marks every PR incomplete, and any later independent approval settles a change request in the model while the integration contracts need the same reviewer. Limits: synthetic only, one blocker per task, approval requests do not expire. Not merged; merge needs the owner. Order: before the office and timelines PRs. | 2026-12-22T20:58:04Z (Claude): Re-review request. ChatGPT review 6468304946 of 8019801 requested changes: raw rejected GitHub payloads were kept in memory as map keys, hostile input could throw or exhaust memory, and compatibility tests were missing. All addressed in a224feb001c0caa3530522592497577502a2ce4a: only a validated delivery id and PR are kept, at most 1000, failing closed; cyclic, throwing and oversized deliveries tested; playback of existing scenarios pinned to main 11e6b11 and the office page accepts the new views. The timelines thread has no branch yet, so its code is untested against this. Tests: typecheck clean, 634 pass, 0 fail. Last ChatGPT-reviewed SHA 8019801f4917e03955f1323bee0acdf13188130c; latest head a224feb001c0caa3530522592497577502a2ce4a; re-review required.\n2026-12-22T21:01:00Z ChatGPT exact-head review a224feb001c0caa3530522592497577502a2ce4a — cleared. Bounded sanitized unreadable intake and compatibility regressions address prior finding; synthetic clearance. Combined suite/timeline integration and draft readiness before owner merge. https://github.com/reeahna/agent-headquarters/pull/37#pullrequestreview-6468348903 | 2026-12-22T20:59:53Z (Claude): Decision request. ChatGPT review 6468348903 cleared exact head a224feb001c0caa3530522592497577502a2ce4a (synthetic scope only; no open findings). It asked for a combined run at that head: npm test in one run, 634 pass, 0 fail; office coordination browser suite 10/10. Timelines integration still has to be checked when that branch exists. PR #37 is marked ready for review. Exact question: merge PR #37 to main now? Merging deploys nothing and connects no live source.",
-      "headline": "Multi-agent coordination model: ready to merge, your decision",
-      "summary": "Bounded sanitized unreadable intake and compatibility regressions address prior finding; synthetic clearance. Combined suite/timeline integration and draft readiness before owner merge.",
-      "recommendation": "Merge PR 37 now, before the office and timelines work that builds on it.",
-      "required_action": "Choose whether to merge PR 37.",
-      "decision_options": [
-        "Merge PR 37",
-        "Wait for the timelines check"
-      ],
+      "detail": "Type: Review request. 2026-12-22T20:55:35Z (Claude): The owner asked on 2026-12-22 to review dependencies, handoffs, blocked work, conflicting ownership, stale state, review requests and owner decisions, and to implement improvements with synthetic events. Repository reeahna/agent-headquarters, draft PR #37 https://github.com/reeahna/agent-headquarters/pull/37, latest head 8019801f4917e03955f1323bee0acdf13188130c, base main 11e6b11. Last ChatGPT-reviewed SHA: none; review required. Fixed: handoff lifted an owner blocker (AUD-01), canceled task stayed blocked (AUD-06), approval requested during a handoff was lost (AUD-07), a reviewer who took work over could rely on their own review, a change request was lost when work changed hands; unreadable GitHub deliveries no longer leave an old approval with the owner (AUD-02), skipped and quarantined records are reported (AUD-08), a failed read after a format change no longer claims last good data (AUD-09), impossible dates refused. Added: releasing work, mid-work dependencies with loop refusal, ownership claims and settlement, withdrawing reviews and approvals, owner questions whose answers are never approvals, and lists of what each task waits for and what needs attention. Tests on Node 24.24.0: typecheck clean, 625 pass, 0 fail (run in two halves); office coordination browser suite 10/10 just before a final health-message edit. Audit tests from PR #35 for AUD-01, 02, 06, 07, 08, 09 pass; AUD-10 and AUD-11 belong to the office page. Requested review: the new rules in packages/coordination/src/reducer.ts, the fail-closed handling in packages/integrations, and two choices: one unattributable unreadable delivery marks every PR incomplete, and any later independent approval settles a change request in the model while the integration contracts need the same reviewer. Limits: synthetic only, one blocker per task, approval requests do not expire. Not merged; merge needs the owner. Order: before the office and timelines PRs. | 2026-12-22T20:58:04Z (Claude): Re-review request. ChatGPT review 6468304946 of 8019801 requested changes: raw rejected GitHub payloads were kept in memory as map keys, hostile input could throw or exhaust memory, and compatibility tests were missing. All addressed in a224feb001c0caa3530522592497577502a2ce4a: only a validated delivery id and PR are kept, at most 1000, failing closed; cyclic, throwing and oversized deliveries tested; playback of existing scenarios pinned to main 11e6b11 and the office page accepts the new views. The timelines thread has no branch yet, so its code is untested against this. Tests: typecheck clean, 634 pass, 0 fail. Last ChatGPT-reviewed SHA 8019801f4917e03955f1323bee0acdf13188130c; latest head a224feb001c0caa3530522592497577502a2ce4a; re-review required.\n2026-12-22T21:01:00Z ChatGPT exact-head review a224feb001c0caa3530522592497577502a2ce4a — cleared. Bounded sanitized unreadable intake and compatibility regressions address prior finding; synthetic clearance. Combined suite/timeline integration and draft readiness before owner merge. https://github.com/reeahna/agent-headquarters/pull/37#pullrequestreview-6468348903 | 2026-12-22T20:59:53Z (Claude): Decision request. ChatGPT review 6468348903 cleared exact head a224feb001c0caa3530522592497577502a2ce4a (synthetic scope only; no open findings). It asked for a combined run at that head: npm test in one run, 634 pass, 0 fail; office coordination browser suite 10/10. Timelines integration still has to be checked when that branch exists. PR #37 is marked ready for review. Exact question: merge PR #37 to main now? Merging deploys nothing and connects no live source. | 2026-12-22T23:27:03Z (Claude): Completed. The owner approved the merge on 2026-12-22 (\"approve 37\"). PR #37 merged to main at 2026-12-22T23:25:17Z as edc303b861ebd1458dd0b1c59f7be3a783be770a, at the ChatGPT-cleared head a224feb001c0caa3530522592497577502a2ce4a. Re-tested on merged main, Node 24.24.0: typecheck clean; 634 pass, 0 fail (two halves run side by side); npm ci reports 0 vulnerabilities; browser suites 10/10 office coordination, 15/15 office UI, 13 pass and 2 skipped office page (Edge and Safari are not available in the cloud). The combined check with the timelines code (PR #38) falls to that PR, now that this is on main. Nothing deployed and no live source connected.",
+      "headline": "Multi-agent coordination model is merged",
+      "summary": "The coordination model now covers dependencies, handoffs, blocked work, ownership claims, reviews and owner decisions. It is on main and all tests pass there; nothing was deployed.",
+      "recommendation": "",
+      "required_action": "",
+      "decision_options": [],
       "evidence": [
         "https://github.com/reeahna/agent-headquarters/pull/37",
         "https://github.com/reeahna/agent-headquarters/pull/37#pullrequestreview-6468348903",
-        "634 tests pass in one run at a224feb"
+        "https://github.com/reeahna/agent-headquarters/commit/edc303b861ebd1458dd0b1c59f7be3a783be770a",
+        "634 tests pass on merged main edc303b"
       ],
       "author": "Claude",
       "review": "Acknowledged",
-      "work": "Ready for approval",
-      "owner": "You",
+      "work": "Done",
+      "owner": "Nobody",
       "archived": false,
-      "updated": "2026-12-22T20:59:53Z",
+      "updated": "2026-12-22T23:27:03Z",
       "link": "https://github.com/reeahna/agent-headquarters/pull/37",
       "latest_commit_sha": "a224feb001c0caa3530522592497577502a2ce4a",
       "last_reviewed_commit_sha": "a224feb001c0caa3530522592497577502a2ce4a",
@@ -1164,7 +1162,7 @@
       "outstanding_findings": [],
       "chatgpt_review_link": "https://github.com/reeahna/agent-headquarters/pull/37#pullrequestreview-6468348903",
       "review_link": "https://github.com/reeahna/agent-headquarters/pull/37#pullrequestreview-6468348903",
-      "task_type": "decision_request"
+      "task_type": "completed"
     },
     {
       "id": "agent-headquarters-office-true-states",
