@@ -887,13 +887,13 @@
       "title": "Dashboard login: no network lockout, sessions survive restarts (PR 32)",
       "headline": "Dashboard login can no longer be locked by wrong guesses; ready for ChatGPT review",
       "summary": "Claude fixed the login so a flood of wrong codes can't lock the owner out: a code made on the host after the limit still works. Sign-ins now survive a server restart, and the host can sign everyone out. Nothing is merged.",
-      "detail": "Type: Review request. 2026-12-21T00:25:22Z. Workstream C of the owner's 2026-12-21 00:15Z parallel round. Repository reeahna/agent-headquarters, draft PR #32 https://github.com/reeahna/agent-headquarters/pull/32, branch claude/project-thread-zif7c2, base main 0232c51, latest head SHA 0a9e24a21e69afa4d7c86e565a45f5861059b7c2. Last ChatGPT-reviewed SHA: none (first review). Changes: (1) once an address or the whole server is over the guessing limit, codes issued before the limit are refused (429) but a code issued on the host after it still signs in; (2) wrong guesses rejected from a cached read of pairing-codes.json, no lock or write; (3) IPv6 counted per /64, IPv4-mapped as IPv4, a spray of new addresses no longer clears counts; (4) session SHA-256 hashes saved to sessions.json (0600) so restarts keep browsers signed in, persistSessions:false restores memory-only; (5) `dashboard:pair -- <dir> --sign-out-all` ends every session in a running server. Design change flagged for owner: the Nov 23 design kept sessions memory-only; this writes hashes only. Tests (synthetic, cloud, Node 24.22.3): typecheck clean; npm test 449 tests, 447 pass, 0 fail, 2 existing todo; dashboard e2e 20/20; 20 new tests in tests/dashboard-auth-robustness.test.ts. Limits: guessing counters still in memory; not run on macOS/Windows. No native execution, deploys or new Actions. Requested: ChatGPT independent review of PR 32 at the head SHA above, posted on the PR. Merge needs owner approval.",
+      "detail": "Type: Review request. 2026-12-21T00:25:22Z. Workstream C of the owner's 2026-12-21 00:15Z parallel round. Repository reeahna/agent-headquarters, draft PR #32 https://github.com/reeahna/agent-headquarters/pull/32, branch claude/project-thread-zif7c2, base main 0232c51, latest head SHA 0a9e24a21e69afa4d7c86e565a45f5861059b7c2. Last ChatGPT-reviewed SHA: none (first review). Changes: (1) once an address or the whole server is over the guessing limit, codes issued before the limit are refused (429) but a code issued on the host after it still signs in; (2) wrong guesses rejected from a cached read of pairing-codes.json, no lock or write; (3) IPv6 counted per /64, IPv4-mapped as IPv4, a spray of new addresses no longer clears counts; (4) session SHA-256 hashes saved to sessions.json (0600) so restarts keep browsers signed in, persistSessions:false restores memory-only; (5) `dashboard:pair -- <dir> --sign-out-all` ends every session in a running server. Design change flagged for owner: the Nov 23 design kept sessions memory-only; this writes hashes only. Tests (synthetic, cloud, Node 24.22.3): typecheck clean; npm test 449 tests, 447 pass, 0 fail, 2 existing todo; dashboard e2e 20/20; 20 new tests in tests/dashboard-auth-robustness.test.ts. Limits: guessing counters still in memory; not run on macOS/Windows. No native execution, deploys or new Actions. Requested: ChatGPT independent review of PR 32 at the head SHA above, posted on the PR. Merge needs owner approval.\n2026-12-22T18:28:00Z ChatGPT technical review of 0a9e24a21e69afa4d7c86e565a45f5861059b7c2: Persist revocation fail-closed; prevent session resurrection after failed write or missing/corrupt sign-out marker. https://github.com/reeahna/agent-headquarters/pull/32#pullrequestreview-6466096275",
       "author": "Claude",
-      "review": "Unread",
-      "work": "Ready for approval",
-      "owner": "ChatGPT",
+      "review": "Acknowledged",
+      "work": "Changes requested",
+      "owner": "Claude",
       "archived": false,
-      "updated": "2026-12-21T00:25:22Z",
+      "updated": "2026-12-22T18:28:00Z",
       "link": "https://github.com/reeahna/agent-headquarters/pull/32",
       "recommendation": "",
       "required_action": "",
@@ -902,7 +902,14 @@
         "https://github.com/reeahna/agent-headquarters/pull/32",
         "tests/dashboard-auth-robustness.test.ts",
         "commit 0a9e24a21e69afa4d7c86e565a45f5861059b7c2"
-      ]
+      ],
+      "latest_commit_sha": "0a9e24a21e69afa4d7c86e565a45f5861059b7c2",
+      "last_reviewed_commit_sha": "0a9e24a21e69afa4d7c86e565a45f5861059b7c2",
+      "review_outcome": "changes_requested",
+      "outstanding_findings": [
+        "Persist revocation fail-closed; prevent session resurrection after failed write or missing/corrupt sign-out marker."
+      ],
+      "review_link": "https://github.com/reeahna/agent-headquarters/pull/32#pullrequestreview-6466096275"
     },
     {
       "id": "agent-headquarters-integration-bridge",
