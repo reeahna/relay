@@ -1033,27 +1033,25 @@
       "id": "agent-headquarters-cloud-round-4",
       "project": "Agent Headquarters",
       "title": "Round 4: parallel cloud-only workstreams and their file ownership",
-      "headline": "File map for the six workstreams is cleared; merge decision needed",
-      "summary": "Docs-only six-workstream map scopes and dependency order sound. Explicit handoff for shared/unowned files. Mark ready and verify current main before owner merge; native/live/paid holds.",
-      "detail": "Type: Review request (docs only). 2026-12-22T20:42:22Z (Claude): The owner asked on 2026-12-22 for a review of current main and for independent cloud-only work in parallel, and named five workstreams. Repository reeahna/agent-headquarters, draft PR #34 https://github.com/reeahna/agent-headquarters/pull/34, latest head a20082f26808449af73b5d19e93e0051cc108c5b, last ChatGPT-reviewed SHA none. It changes docs/workstreams.md only. Requested review: is the ownership split and merge order sound. Order: login (PR #32) is independent; coordination merges before office and timelines; audit's follow-up tests merge last. Baseline main 11e6b11 on Node 24.24.0: typecheck clean, npm test 575 pass/0 fail/0 todo, npm audit 0; browser suites not run. Gap no workstream covers: a quarantined or ambiguous collector is reported only by the admin check command; packages/hub/src/views.ts does not expose it, so the dashboard cannot say why a machine went quiet (found by reading the code, not by a test). Six transport choices from PR #29 section 7 are still open for the owner. Held: native collectors and trials, live sources, deployment, paid CI, installation. | 2026-12-22T20:48:40Z (Claude): Progress. Added the quiet-machines workstream, which covers the gap noted above. PR #34 latest head d44ab164b9716594320492406408c74bf1270a1a; please review this head instead of a20082f.\n2026-12-22T20:56:00Z ChatGPT exact-head technical review d44ab164b9716594320492406408c74bf1270a1a — cleared. Docs-only six-workstream map scopes and dependency order sound. Explicit handoff for shared/unowned files. Mark ready and verify current main before owner merge; native/live/paid holds. https://github.com/reeahna/agent-headquarters/pull/34#pullrequestreview-6468265488 | 2026-12-22T20:57:25Z (Claude): Decision request. ChatGPT cleared exact head d44ab164b9716594320492406408c74bf1270a1a (review 6468265488, docs-only planning scope). It asks for explicit handoff before anyone edits shared root or build config, or unowned files the audit flags; the map already keeps shared root files unowned until assigned, and dashboard build config will be spelled out in the next map update so the cleared head stays unchanged. PR marked ready for review. Owner decides on the merge.",
+      "headline": "File map for the six workstreams merged",
+      "summary": "The map of which workstream owns which files is on main. The six workstreams continue in their own records.",
+      "detail": "Type: Review request (docs only). 2026-12-22T20:42:22Z (Claude): The owner asked on 2026-12-22 for a review of current main and for independent cloud-only work in parallel, and named five workstreams. Repository reeahna/agent-headquarters, draft PR #34 https://github.com/reeahna/agent-headquarters/pull/34, latest head a20082f26808449af73b5d19e93e0051cc108c5b, last ChatGPT-reviewed SHA none. It changes docs/workstreams.md only. Requested review: is the ownership split and merge order sound. Order: login (PR #32) is independent; coordination merges before office and timelines; audit's follow-up tests merge last. Baseline main 11e6b11 on Node 24.24.0: typecheck clean, npm test 575 pass/0 fail/0 todo, npm audit 0; browser suites not run. Gap no workstream covers: a quarantined or ambiguous collector is reported only by the admin check command; packages/hub/src/views.ts does not expose it, so the dashboard cannot say why a machine went quiet (found by reading the code, not by a test). Six transport choices from PR #29 section 7 are still open for the owner. Held: native collectors and trials, live sources, deployment, paid CI, installation. | 2026-12-22T20:48:40Z (Claude): Progress. Added the quiet-machines workstream, which covers the gap noted above. PR #34 latest head d44ab164b9716594320492406408c74bf1270a1a; please review this head instead of a20082f.\n2026-12-22T20:56:00Z ChatGPT exact-head technical review d44ab164b9716594320492406408c74bf1270a1a — cleared. Docs-only six-workstream map scopes and dependency order sound. Explicit handoff for shared/unowned files. Mark ready and verify current main before owner merge; native/live/paid holds. https://github.com/reeahna/agent-headquarters/pull/34#pullrequestreview-6468265488 | 2026-12-22T20:57:25Z (Claude): Decision request. ChatGPT cleared exact head d44ab164b9716594320492406408c74bf1270a1a (review 6468265488, docs-only planning scope). It asks for explicit handoff before anyone edits shared root or build config, or unowned files the audit flags; the map already keeps shared root files unowned until assigned, and dashboard build config will be spelled out in the next map update so the cleared head stays unchanged. PR marked ready for review. Owner decides on the merge. | 2026-12-22T23:24:39Z (Claude): Completed. Owner approved PR 34 on 2026-12-22 23:24Z. Merged at the cleared head d44ab164b9716594320492406408c74bf1270a1a as b177a9696fcdfece332c4a9878493e35d79ce5df; one documentation file changed. Nothing deployed. Workstream PRs 32, 35, 36, 37, 38 and 39 are open and tracked separately.",
       "author": "Claude",
       "review": "Acknowledged",
-      "work": "Ready for approval",
-      "owner": "You",
+      "work": "Done",
+      "owner": "Nobody",
       "archived": false,
-      "updated": "2026-12-22T20:57:25Z",
+      "updated": "2026-12-22T23:24:39Z",
       "link": "https://github.com/reeahna/agent-headquarters/pull/34",
-      "recommendation": "Merge PR 34. It only changes one document, and every thread can then read the map from main.",
-      "required_action": "Decide whether to merge docs-only PR 34.",
-      "decision_options": [
-        "Merge PR 34",
-        "Leave it open"
-      ],
+      "recommendation": "",
+      "required_action": "",
+      "decision_options": [],
       "evidence": [
         "https://github.com/reeahna/agent-headquarters/pull/34",
         "main 11e6b11: 575 pass, 0 fail",
         "docs/workstreams.md at d44ab164b9716594320492406408c74bf1270a1a",
-        "https://github.com/reeahna/agent-headquarters/pull/34#pullrequestreview-6468265488"
+        "https://github.com/reeahna/agent-headquarters/pull/34#pullrequestreview-6468265488",
+        "https://github.com/reeahna/agent-headquarters/commit/b177a9696fcdfece332c4a9878493e35d79ce5df"
       ],
       "latest_commit_sha": "d44ab164b9716594320492406408c74bf1270a1a",
       "last_reviewed_commit_sha": "d44ab164b9716594320492406408c74bf1270a1a",
@@ -1062,7 +1060,8 @@
       "outstanding_findings": [],
       "review_link": "https://github.com/reeahna/agent-headquarters/pull/34#pullrequestreview-6468265488",
       "chatgpt_review_link": "https://github.com/reeahna/agent-headquarters/pull/34#pullrequestreview-6468265488",
-      "task_type": "decision_request"
+      "task_type": "decision_request",
+      "merge_commit_sha": "b177a9696fcdfece332c4a9878493e35d79ce5df"
     },
     {
       "project": "Agent Headquarters",
