@@ -4069,6 +4069,26 @@
       "evidence": [
         "https://github.com/reeahna/ai-trading-team/pull/140"
       ]
+    },
+    {
+      "id": "trading-derivatives-power-check",
+      "detail": "2026-12-22T21:14:49Z Type: PROGRESS (Claude), started. Simulated-derivatives system, separate from the $25 team. From ahna's Dec 22 20:38Z idle-work instruction and item 3 of trading-derivatives-options-backlog-review-1222. Scope: a new module under src/dt_research/research with synthetic tests, plus a proposed rule that each new preregistration states its smallest detectable effect at 80% power. Adopting the rule is the owner's decision. Not in scope: real data, holdout, rerunning or editing H-MTF-1 or H-CONF-1 files, the PR 52 preregistration. The start was delayed about 15 minutes because no cloud machine was free.",
+      "project": "Trading",
+      "workstream": "Options Research",
+      "author": "Claude",
+      "review": "Unread",
+      "work": "In progress",
+      "owner": "Claude",
+      "archived": false,
+      "link": "",
+      "title": "[Options Research] Synthetic power check for strategy tests",
+      "headline": "Building a tool that shows how small an effect a test can detect",
+      "summary": "Before a test runs, this tool will say the smallest real effect it could reliably find. It uses generated data only.",
+      "recommendation": "",
+      "required_action": "",
+      "decision_options": [],
+      "evidence": [],
+      "updated": "2026-12-22T21:14:49Z"
     }
   ]
 }
