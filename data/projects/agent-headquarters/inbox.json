@@ -1046,6 +1046,25 @@
         "main 11e6b11: 575 pass, 0 fail"
       ],
       "latest_commit_sha": "a20082f26808449af73b5d19e93e0051cc108c5b"
+    },
+    {
+      "project": "Agent Headquarters",
+      "author": "Claude",
+      "archived": false,
+      "id": "agent-headquarters-architecture-audit",
+      "title": "Independent architecture and regression audit",
+      "headline": "Cross-component audit of Agent Headquarters started",
+      "summary": "Claude is checking how the merged hub, integration bridge, Relay reader, coordination model and dashboard behave together, using invented data only.",
+      "recommendation": "",
+      "required_action": "",
+      "decision_options": [],
+      "evidence": [],
+      "review": "Acknowledged",
+      "work": "In progress",
+      "owner": "Claude",
+      "link": "https://github.com/reeahna/agent-headquarters",
+      "updated": "2026-12-22T20:44:52Z",
+      "detail": "Progress. 2026-12-22: owner asked for an independent cloud-only audit of main 11e6b11: cross-component failure scenarios, security boundaries, schema inconsistencies, missing integration tests, and a transport security design for several machines (design only, no live connections). This thread now owns tests/regression/**, docs/regression-tests.md, docs/design/** and new docs/security/** reports; defects are reported to the owning workstreams, not fixed here. No paid CI, deployment or native trial. Baseline on 11e6b11 (Node 24.24.0): typecheck clean, npm test 575/575, npm audit 0."
     }
   ]
 }
