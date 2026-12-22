@@ -1527,11 +1527,11 @@
       "owner_decision_recorded": false
     },
     "trading-daytrading-stock-research": {
-      "summary": "Request changes; do not merge.",
-      "reason": "Evidence archive/provenance corrected; guard still accepts invalid calendar dates and caller-overridable seal. No rerun.",
-      "reviewed_commit_sha": "7d2a8adb36276ec45ef0521dfb5b69e2248ce0cd",
-      "evidence": "https://github.com/reeahna/derivatives-research/pull/47#pullrequestreview-6466392355",
-      "reviewed_at": "2026-12-22T18:47:30.583Z",
+      "summary": "Approve historical evidence archive only.",
+      "reason": "Strict calendar-date prefix and lower-only fixed seal; H1 non-executable limitation preserved. Reported 15 tests including -O; no independent raw data reproduction or strategy approval.",
+      "reviewed_commit_sha": "f095962d23a2727dd645afcc0b593d14b326c319",
+      "evidence": "https://github.com/reeahna/derivatives-research/pull/47#pullrequestreview-6466410666",
+      "reviewed_at": "2026-12-22T18:48:46.291Z",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false
     },
