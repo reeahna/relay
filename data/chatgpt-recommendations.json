@@ -629,12 +629,12 @@
       "evidence": "https://github.com/reeahna/agent-headquarters/pull/4"
     },
     "agent-headquarters-hybrid-architecture": {
-      "summary": "Hold pending design/code corrections.",
-      "reason": "Replace executable JS status files with safe data embedding; validate Pages schema.",
-      "reviewed_commit_sha": "9c5600bd26fdf44c27d1e5b22944a8adc8c49190",
-      "evidence": "https://github.com/reeahna/agent-headquarters/pull/6#pullrequestreview-6378875796",
+      "summary": "Stage 1 architecture accepted; historical draft remains unmerged.",
+      "reason": "Exact-head scoped architecture review and owner approval recorded; separate stage/native/live gates retained.",
+      "reviewed_commit_sha": "e1e691c54a922fb39fa4e01bdc783a2e4dfcf4e4",
+      "evidence": "https://github.com/reeahna/agent-headquarters/pull/6#pullrequestreview-6379241885",
       "status": "reviewed_recommendation",
-      "owner_decision_recorded": false
+      "owner_decision_recorded": true
     },
     "trading-derivatives-fut-candidates": {
       "summary": "Park VWAP and momentum on insufficient evidence; not failed backtests. Preserve ledger and holdout. PR21 review https://github.com/reeahna/derivatives-research/pull/21#pullrequestreview-6379758979 at 6a222426e5e551408437926a8de722745d881ad3.",
@@ -922,7 +922,7 @@
     },
     "bulletin-pr-186": {
       "summary": "Hold already approved filter merge until recovery.",
-      "reason": "Owner explicitly instructed wait for disk recovery; unchanged reviewed head. Reconcile current main and CI after recovery.",
+      "reason": "Exact observed TIAA title filter scoped cleared; owner-approved merge held until recovery. Exact-head test/postgres/scope successful, browsers skipped; current main verification after recovery.",
       "reviewed_at": "2026-12-22T19:23:53.157Z",
       "status": "reviewed_recommendation",
       "reviewed_commit_sha": "ac34adf78313e4872fae7891fd2b479b2abb9f66",
@@ -964,7 +964,7 @@
     },
     "bulletin-pr-190": {
       "summary": "Hold repeat-run list change until recovery.",
-      "reason": "Owner accepted bounded list-only tradeoff, not merge; require current-main CI/browser verification and owner approval.",
+      "reason": "Owner accepted bounded list-only false-positive tradeoff; separate merge approval required after recovery and direct-link/browser verification. Exact-head test/postgres/scope successful, browsers skipped; current main verification after recovery.",
       "reviewed_at": "2026-12-22T19:23:53.157Z",
       "status": "reviewed_recommendation",
       "reviewed_commit_sha": "31012f335a205882971d03b5b276a19cf827a731",
@@ -1750,6 +1750,14 @@
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false,
       "review_link": "https://github.com/reeahna/web_scraping_event_application/pull/192#pullrequestreview-6467832272"
+    },
+    "relay-automatic-review-delivery": {
+      "summary": "Do not rely on scheduled review until repaired and verified.",
+      "reason": "Both scheduled reviewers are disabled. Relay check last ran Dec 15 04:27 UTC: 404 delivery, no linked conversation ID, paused itself; no message sent. Automatic Relay PR Re-reviews last ran Dec 14 19:38 UTC, no visible result, disabled; no verified end-to-end execution. PR 52 also received a Codex review-not-enabled response. Manual review/writeback verified separately. Do not re-enable broken delivery or assume Codex is active; design direct authenticated review/writeback with durable retry and verify one complete run before claiming automatic coverage.",
+      "reviewed_at": "2026-12-22T20:25:00Z",
+      "status": "reviewed_recommendation",
+      "owner_decision_recorded": false,
+      "evidence": "https://github.com/reeahna/derivatives-research/pull/52#issuecomment-7966190331"
     }
   }
 }

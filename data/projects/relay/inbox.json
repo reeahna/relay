@@ -67,6 +67,29 @@
       "required_action": "Size/timeout checks incomplete: body buffered before size check, timeout ends at headers.",
       "summary": "Size/timeout checks incomplete: body buffered before size check, timeout ends at headers.",
       "task_type": "progress"
+    },
+    {
+      "id": "relay-automatic-review-delivery",
+      "project": "Relay Development",
+      "title": "Automatic Relay reviews: disabled; delivery and writeback verification needed",
+      "headline": "Automatic Relay reviewers are not running",
+      "summary": "Both schedules disabled; last Relay check returned 404. Manual review works; automation needs verified end-to-end delivery and writeback.",
+      "detail": "2026-12-22T20:25:00Z Independent automation audit. Both scheduled reviewers are disabled. Relay check last ran Dec 15 04:27 UTC: 404 delivery, no linked conversation ID, paused itself; no message sent. Automatic Relay PR Re-reviews last ran Dec 14 19:38 UTC, no visible result, disabled; no verified end-to-end execution. PR 52 also received a Codex review-not-enabled response. Manual review/writeback verified separately. Do not re-enable broken delivery or assume Codex is active; design direct authenticated review/writeback with durable retry and verify one complete run before claiming automatic coverage.",
+      "author": "ChatGPT",
+      "review": "Acknowledged",
+      "work": "In progress",
+      "owner": "ChatGPT",
+      "task_type": "blocked",
+      "archived": false,
+      "updated": "2026-12-22T20:25:00Z",
+      "link": "https://github.com/reeahna/relay/pull/6",
+      "required_action": "Repair and verify automated review delivery/writeback in Relay development; keep schedules paused until a successful end-to-end test. No schedule changes made.",
+      "evidence": [
+        "Automation Relay check: last run 2026-12-15 04:27 UTC, delivery 404; disabled",
+        "Automation Automatic Relay PR Re-reviews: last run 2026-12-14 19:38 UTC; disabled",
+        "https://github.com/reeahna/derivatives-research/pull/52#issuecomment-7966190331",
+        "https://github.com/reeahna/relay/commit/d03a38f402b5478b79b173ff5f067f518b6584c5"
+      ]
     }
   ]
 }
