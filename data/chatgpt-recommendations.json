@@ -1649,13 +1649,13 @@
     },
     "agent-headquarters-dashboard-login-lockout": {
       "summary": "Request changes; do not merge.",
-      "reason": "Non-expiring leases fix prior defect. Pairing-code unlink fsync failure permits revival; stat errors treated as missing, marker scan failures can permit auth; signout CLI claims applied after failed flush. Fail closed and require durable confirmation; regression tests.",
-      "reviewed_commit_sha": "ff0a92005af2c31cdc626f4cd7c4184e3de2fa7a",
-      "evidence": "https://github.com/reeahna/agent-headquarters/pull/32#pullrequestreview-6468267749",
-      "reviewed_at": "2026-12-22T20:56:00Z",
+      "reason": "Hostname not PID namespace; scope temp cleanup to verified identity. Prior code unlink fsync, marker read errors and false signout confirmation unresolved.",
+      "reviewed_commit_sha": "51e64c834a35559bf1b8fbe000a7f92595b39dee",
+      "evidence": "https://github.com/reeahna/agent-headquarters/pull/32#pullrequestreview-6468349809",
+      "reviewed_at": "2026-12-22T21:01:00Z",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false,
-      "review_link": "https://github.com/reeahna/agent-headquarters/pull/32#pullrequestreview-6468267749"
+      "review_link": "https://github.com/reeahna/agent-headquarters/pull/32#pullrequestreview-6468349809"
     },
     "trading-pr-132": {
       "summary": "Merge verified; Evidence counting only; gate unchanged.",
@@ -1773,22 +1773,22 @@
       "owner_decision_recorded": false
     },
     "trading-preflight-wiring": {
-      "summary": "Request changes; do not merge.",
-      "reason": "Merge activates whole-shift stop including exits. Verify actual scheduled environment read-only preflight, exact exit status and final line, failure alert and rollback; successful no-packages fixture.",
-      "reviewed_commit_sha": "293a163ee4e1a6fa49ebed7c46efd18abeb94d08",
-      "review_link": "https://github.com/reeahna/ai-trading-team/pull/134#pullrequestreview-6468264686",
-      "evidence": "https://github.com/reeahna/ai-trading-team/pull/134#pullrequestreview-6468264686",
-      "reviewed_at": "2026-12-22T20:56:00Z",
+      "summary": "Approve scoped merge after exact-head verification.",
+      "reason": "Scoped E1 clearance after exact-head tests/alert readiness and explicit approval; merge changes scheduled behavior. E2 actual isolated environment preflight remains required.",
+      "reviewed_commit_sha": "8a1f04184eca73d2d4ec496a39dd4a790815877d",
+      "review_link": "https://github.com/reeahna/ai-trading-team/pull/134#pullrequestreview-6468350226",
+      "evidence": "https://github.com/reeahna/ai-trading-team/pull/134#pullrequestreview-6468350226",
+      "reviewed_at": "2026-12-22T21:01:00Z",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false
     },
     "trading-derivatives-paper-engine-defects-1222": {
       "summary": "Request changes; do not merge.",
-      "reason": "Keep draft: strengthen D2 no-op/flatten assertions, D3 durable halt or entry fence, D4 single sender/no unaudited sends, D5 never-sent proof. Eight engine defects remain; remove expectedFailure after fixes.",
-      "reviewed_commit_sha": "ea135e4f9d2ba998127f39fb8f89273b45ccbce9",
-      "review_link": "https://github.com/reeahna/derivatives-research/pull/56#pullrequestreview-6468265083",
-      "evidence": "https://github.com/reeahna/derivatives-research/pull/56#pullrequestreview-6468265083",
-      "reviewed_at": "2026-12-22T20:56:00Z",
+      "reason": "Strengthened D2-D5 expectations; keep draft until #57 fixed/merged, remove expectedFailure and full suite on actual main. Test expectation clearance only.",
+      "reviewed_commit_sha": "edc147ded17136d846b529421c0cd968a8348988",
+      "review_link": "https://github.com/reeahna/derivatives-research/pull/56#pullrequestreview-6468349352",
+      "evidence": "https://github.com/reeahna/derivatives-research/pull/56#pullrequestreview-6468349352",
+      "reviewed_at": "2026-12-22T21:01:00Z",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false
     },
@@ -1855,6 +1855,86 @@
       "reason": "Phone/email settings reported by owner, not independently verified. Alerts resolving before delivery remain with monitoring thread; no new drill or dummy-job execution approved.",
       "reviewed_at": "2026-12-22T20:56:00Z",
       "status": "reviewed_recommendation"
+    },
+    "agent-headquarters-coordination-multi-agent": {
+      "summary": "Approve scoped merge after exact-head verification.",
+      "reason": "Bounded sanitized unreadable intake and compatibility regressions address prior finding; synthetic clearance. Combined suite/timeline integration and draft readiness before owner merge.",
+      "reviewed_commit_sha": "a224feb001c0caa3530522592497577502a2ce4a",
+      "review_link": "https://github.com/reeahna/agent-headquarters/pull/37#pullrequestreview-6468348903",
+      "evidence": "https://github.com/reeahna/agent-headquarters/pull/37#pullrequestreview-6468348903",
+      "reviewed_at": "2026-12-22T21:01:00Z",
+      "status": "reviewed_recommendation",
+      "owner_decision_recorded": false
+    },
+    "agent-headquarters-quiet-reasons": {
+      "summary": "Request changes; do not merge.",
+      "reason": "Fresh heartbeat bypasses registry refusal/rotation; fix precedence, test fresh rejected registry, correct AUD-12, combined browser failure.",
+      "reviewed_commit_sha": "85b713c08b524fb5c838e031d365aa5268472e10",
+      "review_link": "https://github.com/reeahna/agent-headquarters/pull/36#pullrequestreview-6468305380",
+      "evidence": "https://github.com/reeahna/agent-headquarters/pull/36#pullrequestreview-6468305380",
+      "reviewed_at": "2026-12-22T21:01:00Z",
+      "status": "reviewed_recommendation",
+      "owner_decision_recorded": false
+    },
+    "trading-derivatives-paper-engine-safety": {
+      "summary": "Request changes; do not merge.",
+      "reason": "Anchor directory fsync and lineage/checkpoint missing; equal/ahead forks accepted. Startup audit before sender lock races journal. Verify acknowledgement durability; retain cap pending separate review.",
+      "reviewed_commit_sha": "fc08286a7a84fc9bbd1b7ca75a2a57db7835ab2f",
+      "review_link": "https://github.com/reeahna/derivatives-research/pull/57#pullrequestreview-6468305793",
+      "evidence": "https://github.com/reeahna/derivatives-research/pull/57#pullrequestreview-6468305793",
+      "reviewed_at": "2026-12-22T21:01:00Z",
+      "status": "reviewed_recommendation",
+      "owner_decision_recorded": false
+    },
+    "trading-pr-137": {
+      "summary": "Request changes; do not merge.",
+      "reason": "Truncated phone batch marks omitted critical events delivered; bounded batches, per-event/channel durable delivery and partial retry. No-channel not delivered.",
+      "reviewed_commit_sha": "9fbc40a75cbed1358bdb66f54c280d14e9229d83",
+      "review_link": "https://github.com/reeahna/ai-trading-team/pull/137#pullrequestreview-6468306229",
+      "evidence": "https://github.com/reeahna/ai-trading-team/pull/137#pullrequestreview-6468306229",
+      "reviewed_at": "2026-12-22T21:01:00Z",
+      "status": "reviewed_recommendation",
+      "owner_decision_recorded": false
+    },
+    "trading-pr-136": {
+      "summary": "Request changes; do not merge.",
+      "reason": "Require PR merge time/ancestry at audited push, overall deadline with alert reserve, per-call timeout and idempotent issue creation.",
+      "reviewed_commit_sha": "05c36432326a3576f36298bd1847e927cb8cd2d8",
+      "review_link": "https://github.com/reeahna/ai-trading-team/pull/136#pullrequestreview-6468306670",
+      "evidence": "https://github.com/reeahna/ai-trading-team/pull/136#pullrequestreview-6468306670",
+      "reviewed_at": "2026-12-22T21:01:00Z",
+      "status": "reviewed_recommendation",
+      "owner_decision_recorded": false
+    },
+    "agent-headquarters-architecture-audit": {
+      "summary": "Request changes; do not merge.",
+      "reason": "Keep draft until round-4 fixes; map todo tests to fixes, remove markers, strengthen AUD-07 specific assertion; reconcile AUD numbering and combined tests.",
+      "reviewed_commit_sha": "dc144d6b4abb345f1bbf354d99156c854f5b77e6",
+      "review_link": "https://github.com/reeahna/agent-headquarters/pull/35#pullrequestreview-6468307113",
+      "evidence": "https://github.com/reeahna/agent-headquarters/pull/35#pullrequestreview-6468307113",
+      "reviewed_at": "2026-12-22T21:01:00Z",
+      "status": "reviewed_recommendation",
+      "owner_decision_recorded": false
+    },
+    "trading-pr-135": {
+      "summary": "Request changes; do not merge.",
+      "reason": "Bind counted versions to approved compatible versions; fail closed on unknown/mixed unless owner approves. Verify restore/truncation boundary; test journal cutoff.",
+      "reviewed_commit_sha": "7b3c68d173449712f6b20da2abd4695e4a1c9bde",
+      "review_link": "https://github.com/reeahna/ai-trading-team/pull/135#pullrequestreview-6468307487",
+      "evidence": "https://github.com/reeahna/ai-trading-team/pull/135#pullrequestreview-6468307487",
+      "reviewed_at": "2026-12-22T21:01:00Z",
+      "status": "reviewed_recommendation",
+      "owner_decision_recorded": false
+    },
+    "trading-pr-138": {
+      "summary": "Request changes; do not merge.",
+      "reason": "Fetch before state/repo identity guard; validate trusted origin first. Raw git stderr may leak credentials; sanitize. Full suite after stub required, single-branch history regression.",
+      "reviewed_commit_sha": "d81a70bd91993117c948e43b770e2ef58557e7b3",
+      "review_link": "https://github.com/reeahna/ai-trading-team/pull/138#pullrequestreview-6468350719",
+      "evidence": "https://github.com/reeahna/ai-trading-team/pull/138#pullrequestreview-6468350719",
+      "reviewed_at": "2026-12-22T21:01:00Z",
+      "status": "reviewed_recommendation",
+      "owner_decision_recorded": false
     }
   }
 }
