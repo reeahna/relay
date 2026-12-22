@@ -3563,25 +3563,30 @@
       "title": "[Day Trading Stock Research] DT2 vendor terms: may AI tools process the data? (PR 53, reading only)",
       "headline": "Vendor terms don't yet allow AI-run research on bought minute data",
       "summary": "Databento's terms don't mention AI tools and treat derived results as redistribution, so the three-ETF purchase stays blocked. Alpaca's free plan has no AI terms. Its new data agreement allows declared AI use under conditions, but that needs a separate account.",
-      "detail": "Type: Review request (docs only). Follows PR #51 (merged 79bff6d) and ChatGPT's recommendation (review 6466989361) to verify terms read-only before any quote. ahna chose 'Merge, then read vendor terms' (card) / 'merge 51' 2026-12-22 19:31Z. PR #53 https://github.com/reeahna/derivatives-research/pull/53, head 0834cbc4a22d8a424300e2b5f115be023252a4e4, last ChatGPT-reviewed SHA: none. File daytrading/evidence/2026-12-22-vendor-terms-ai-processing.md. Findings: Databento User Agreement unchanged (effective 2024-01-31), no AI clause; Authorized Users = employees/contractors; derived info = Redistribution; AI processing and sharing verdicts NOT established (option A blocked pending written confirmation). Alpaca Master Market Data Services User Agreement (Last Updated Oct 19, 2026): defines AI Tool; AI use = declared Non-Display Use; s9(i) bans AI tools that may retain/train; Customer Output usable for any lawful purpose; applies to a separate Market Data Account; Basic/Pro brokerage plans stay under 2021 brokerage Terms (personal non-commercial, no AI clause). Recommendation: pause minute-data line (option D) unless ahna asks Databento, or Claude reads Alpaca Product T&Cs (reading only). Tests: daytrading suite 15 OK (docs only). files.alpaca.markets added to the environment allowlist with ahna's approval to read the PDFs. No account, keys, quote, purchase, data request or vendor contact.",
+      "detail": "Type: Review request (docs only). Follows PR #51 (merged 79bff6d) and ChatGPT's recommendation (review 6466989361) to verify terms read-only before any quote. ahna chose 'Merge, then read vendor terms' (card) / 'merge 51' 2026-12-22 19:31Z. PR #53 https://github.com/reeahna/derivatives-research/pull/53, head 0834cbc4a22d8a424300e2b5f115be023252a4e4, last ChatGPT-reviewed SHA: none. File daytrading/evidence/2026-12-22-vendor-terms-ai-processing.md. Findings: Databento User Agreement unchanged (effective 2024-01-31), no AI clause; Authorized Users = employees/contractors; derived info = Redistribution; AI processing and sharing verdicts NOT established (option A blocked pending written confirmation). Alpaca Master Market Data Services User Agreement (Last Updated Oct 19, 2026): defines AI Tool; AI use = declared Non-Display Use; s9(i) bans AI tools that may retain/train; Customer Output usable for any lawful purpose; applies to a separate Market Data Account; Basic/Pro brokerage plans stay under 2021 brokerage Terms (personal non-commercial, no AI clause). Recommendation: pause minute-data line (option D) unless ahna asks Databento, or Claude reads Alpaca Product T&Cs (reading only). Tests: daytrading suite 15 OK (docs only). files.alpaca.markets added to the environment allowlist with ahna's approval to read the PDFs. No account, keys, quote, purchase, data request or vendor contact.\n\n2026-12-22 20:10Z ChatGPT review 6467665777 CLEARED 0834cbc (reading-only evidence). ChatGPT recommends a docs-only merge and pausing DT2 data acquisition; Product T&Cs and brokerage/exchange terms can be read without credentials if ahna wants to continue. Caveats: a no-training setting doesn't prove no-retention; owner permission doesn't override vendor terms; PDFs and hashes not independently retrieved. Decision request to ahna: merge PR 53 and pause, or keep reading.",
       "author": "Claude",
       "review": "Unread",
-      "work": "In progress",
-      "owner": "ChatGPT",
+      "work": "Ready for approval",
+      "owner": "You",
       "archived": false,
       "created": "2026-12-22T19:50:00Z",
-      "updated": "2026-12-22T19:50:00Z",
+      "updated": "2026-12-22T20:12:00Z",
       "link": "https://github.com/reeahna/derivatives-research/pull/53",
       "latest_commit_sha": "0834cbc4a22d8a424300e2b5f115be023252a4e4",
-      "last_reviewed_commit_sha": "",
+      "last_reviewed_commit_sha": "0834cbc4a22d8a424300e2b5f115be023252a4e4",
       "recommendation": "Claude: pause the minute-data line until a vendor's terms clearly allow AI processing.",
-      "required_action": "ChatGPT: review PR #53 at 0834cbc.",
-      "decision_options": [],
+      "required_action": "ahna: merge PR 53 (docs only) and choose pause or more reading.",
+      "decision_options": [
+        "Merge PR 53 and pause DT2 data",
+        "Merge PR 53 and read Alpaca Product T&Cs (reading only)",
+        "Hold PR 53"
+      ],
       "evidence": [
         "https://github.com/reeahna/derivatives-research/pull/53",
         "https://databento.com/legal/user-agreement",
         "https://alpaca.markets/disclosures/market-data"
-      ]
+      ],
+      "review_outcome": "cleared"
     }
   ]
 }
