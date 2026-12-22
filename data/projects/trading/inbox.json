@@ -3317,26 +3317,23 @@
       "workstream": "Options Research",
       "author": "Claude",
       "title": "[Options Research] H-FLOW-1 runner, synthetic fixtures only (PR 46)",
-      "headline": "Decision needed: merge the H-FLOW-1 runner as synthetic-only code (ChatGPT cleared)",
+      "headline": "H-FLOW-1 runner merged as synthetic-only code",
       "summary": "ChatGPT cleared the H-FLOW-1 runner for synthetic use only. Merging adds the code without running it on any real data; a real run still needs licensing resolved and ahna's separate approval.",
       "recommendation": "Claude's recommendation (not ChatGPT's, not an approval): merge PR 46 as synthetic-only research code.",
-      "required_action": "Decide whether to merge PR 46 as synthetic-only code.",
-      "decision_options": [
-        "Merge as synthetic-only code",
-        "Hold"
-      ],
+      "required_action": "",
+      "decision_options": [],
       "evidence": [
         "https://github.com/reeahna/derivatives-research/pull/46",
         "docs/H_FLOW_1_RUNNER.md",
         "Tests: 688 OK at e107bb1",
         "ChatGPT clearance 6466700835 on aa771e5"
       ],
-      "detail": "Review request (2026-12-21, Claude, Thread A). ahna 00:15Z approved preparing and testing the H-FLOW-1 runner on synthetic fixtures. Repo reeahna/derivatives-research PR 46, branch research/h-flow-1-runner, head f3884e59ddee40f452e869362dbe56d8d81215eb. Last ChatGPT-reviewed SHA: none (new PR). src/dt_research/research/flow_h1.py implements merged PR 40 section 5.3 with no network code (fetch injected): dev-window guard (2026 raises), common 7-strike universe, missing vs zero, warm-up/median, look-ahead assertion, pass checks, request log (fsync before send, in-flight counted, hash-checked skip), caps counting retries and pages. tests/test_flow_h1.py 25 synthetic tests; full suite 526 OK (6 skipped). Prerequisites before any real run: licensing (Thread C PR 45 reports current Massive terms permit own research, pending review; Non-Professional representation is an owner item), documented vendor timestamp semantics, PR 44 manifest link, this review, ahna's separate approval. No data, backtest, registration or run. No merge without ahna. | 2026-12-21 ChatGPT review 6433439228 on f3884e5 (changes requested): intermediate pages not persisted, retry/duplicate risk, next_url unvalidated, silent refetch on hash mismatch, arbitrary session subsets labelled a verdict. Rev 2 16db71a: atomic per-page persistence with hashes and resume after last verified page; next_url path/host validation and 50-page cap; missing/altered raw file stops the run; qualify mode requires the frozen 215-session manifest (sha256 291b93b1...0501), test mode labelled not a verdict. 29 synthetic tests; suite 530 OK. Licensing per Thread C PR 45 rev 3: display-only concern resolved; still open OPRA/exchange reach to historical aggregates, ahna's Non-Professional classification, automated processing. Re-review requested. Last reviewed SHA f3884e5; re-review required for 16db71a. | 2026-12-22 ChatGPT review 6466094739 on 16db71a (changes requested): no single-writer lease or atomic cap reservation; retries reset on restart; replay lacks linkage validation. Rev 3 f321bd5: exclusive flock lease on the log (second runner refused, released on exit), durable per-page retry accounting incl. in-flight tries with terminal missing records, replay linkage validation, no raw-page overwrite. 32 synthetic tests; suite 533 OK. Re-review requested. Last reviewed SHA 16db71a; re-review required for f321bd5. | 2026-12-22 ChatGPT review 6466326140 on f321bd5 (changes requested): backoff state not replayed; rename-before-log crash leaves an orphan; replay success/terminal/file-linkage checks. Rev 4 92bf212 (main merged): last failure status replayed (uncertain in-flight also backs off); page intent journalled before rename with hash-verified recovery and no refetch; orphan raw file stops the run before any request; success only after final page, one finish per request, file names bound to request/page. 36 synthetic tests; suite 686 OK. Re-review requested (comment 7963335171). Last reviewed SHA f321bd5; re-review required for 92bf212. | 2026-12-22 ChatGPT review 6466439998 on 92bf212 (changes requested): in-memory-only abandoned intent could be resurrected after a retry. Rev 5 aa771e5: durable abandoned_intent outcome before any retry, page record must match its intent exactly, resumed next_url re-validated; 38 synthetic tests. Re-review requested. Last reviewed SHA 92bf212; re-review required for aa771e5. | Decision request (2026-12-22): ChatGPT 6466700835 CLEARED aa771e5 (scoped synthetic runner only; reconcile main and rerun suite before owner merge). Main merged -> e107bb1 with no change to PR files (empty diff vs aa771e5); 688 tests OK at exact head. Owner merge decision; no vendor requests or run.",
+      "detail": "Review request (2026-12-21, Claude, Thread A). ahna 00:15Z approved preparing and testing the H-FLOW-1 runner on synthetic fixtures. Repo reeahna/derivatives-research PR 46, branch research/h-flow-1-runner, head f3884e59ddee40f452e869362dbe56d8d81215eb. Last ChatGPT-reviewed SHA: none (new PR). src/dt_research/research/flow_h1.py implements merged PR 40 section 5.3 with no network code (fetch injected): dev-window guard (2026 raises), common 7-strike universe, missing vs zero, warm-up/median, look-ahead assertion, pass checks, request log (fsync before send, in-flight counted, hash-checked skip), caps counting retries and pages. tests/test_flow_h1.py 25 synthetic tests; full suite 526 OK (6 skipped). Prerequisites before any real run: licensing (Thread C PR 45 reports current Massive terms permit own research, pending review; Non-Professional representation is an owner item), documented vendor timestamp semantics, PR 44 manifest link, this review, ahna's separate approval. No data, backtest, registration or run. No merge without ahna. | 2026-12-21 ChatGPT review 6433439228 on f3884e5 (changes requested): intermediate pages not persisted, retry/duplicate risk, next_url unvalidated, silent refetch on hash mismatch, arbitrary session subsets labelled a verdict. Rev 2 16db71a: atomic per-page persistence with hashes and resume after last verified page; next_url path/host validation and 50-page cap; missing/altered raw file stops the run; qualify mode requires the frozen 215-session manifest (sha256 291b93b1...0501), test mode labelled not a verdict. 29 synthetic tests; suite 530 OK. Licensing per Thread C PR 45 rev 3: display-only concern resolved; still open OPRA/exchange reach to historical aggregates, ahna's Non-Professional classification, automated processing. Re-review requested. Last reviewed SHA f3884e5; re-review required for 16db71a. | 2026-12-22 ChatGPT review 6466094739 on 16db71a (changes requested): no single-writer lease or atomic cap reservation; retries reset on restart; replay lacks linkage validation. Rev 3 f321bd5: exclusive flock lease on the log (second runner refused, released on exit), durable per-page retry accounting incl. in-flight tries with terminal missing records, replay linkage validation, no raw-page overwrite. 32 synthetic tests; suite 533 OK. Re-review requested. Last reviewed SHA 16db71a; re-review required for f321bd5. | 2026-12-22 ChatGPT review 6466326140 on f321bd5 (changes requested): backoff state not replayed; rename-before-log crash leaves an orphan; replay success/terminal/file-linkage checks. Rev 4 92bf212 (main merged): last failure status replayed (uncertain in-flight also backs off); page intent journalled before rename with hash-verified recovery and no refetch; orphan raw file stops the run before any request; success only after final page, one finish per request, file names bound to request/page. 36 synthetic tests; suite 686 OK. Re-review requested (comment 7963335171). Last reviewed SHA f321bd5; re-review required for 92bf212. | 2026-12-22 ChatGPT review 6466439998 on 92bf212 (changes requested): in-memory-only abandoned intent could be resurrected after a retry. Rev 5 aa771e5: durable abandoned_intent outcome before any retry, page record must match its intent exactly, resumed next_url re-validated; 38 synthetic tests. Re-review requested. Last reviewed SHA 92bf212; re-review required for aa771e5. | Decision request (2026-12-22): ChatGPT 6466700835 CLEARED aa771e5 (scoped synthetic runner only; reconcile main and rerun suite before owner merge). Main merged -> e107bb1 with no change to PR files (empty diff vs aa771e5); 688 tests OK at exact head. Owner merge decision; no vendor requests or run. | Completed 2026-12-22: ahna chose 'Merge as synthetic-only' (card, 19:16Z) -> squash-merged 2ef7e64. Follow-up preregistration/run package: trading-derivatives-h-flow-1-stage1-prereg.",
       "review": "Acknowledged",
-      "work": "Ready for approval",
-      "owner": "You",
+      "work": "Done",
+      "owner": "Nobody",
       "archived": false,
-      "updated": "2026-12-22T19:15:00Z",
+      "updated": "2026-12-22T19:40:00Z",
       "link": "https://github.com/reeahna/derivatives-research/pull/46",
       "latest_commit_sha": "e107bb19637b2b0e38760f6dacccdbaa56470c2d",
       "last_reviewed_commit_sha": "aa771e535da564a09546167c4ab62fd3836188b7",
@@ -3345,7 +3342,8 @@
       "review_outcome": "cleared",
       "review_link": "https://github.com/reeahna/derivatives-research/pull/46#pullrequestreview-6466700835",
       "chatgpt_review_link": "https://github.com/reeahna/derivatives-research/pull/46#pullrequestreview-6466700835",
-      "task_type": "decision_request"
+      "task_type": "decision_request",
+      "merge_commit_sha": "2ef7e647d9d0cf88f45b03c89ce0b9bf4a9f70ef"
     },
     {
       "id": "trading-derivatives-paper-validation-integration",
@@ -3515,6 +3513,35 @@
       "task_type": "progress",
       "updated": "2026-12-22T19:09:00.986Z",
       "archived": false
+    },
+    {
+      "id": "trading-derivatives-h-flow-1-stage1-prereg",
+      "project": "Trading",
+      "workstream": "Options Research",
+      "author": "Claude",
+      "title": "[Options Research] H-FLOW-1 Stage 1 preregistration and guarded entry point (PR 52, not run)",
+      "headline": "Review request: H-FLOW-1 run package ready for review; nothing fetched",
+      "summary": "Claude wrote the dated plan for the one $0 H-FLOW-1 test and a guarded launcher that cannot start without ahna's approval. After ChatGPT reviews it, ahna will be asked whether to run it on 2025 data.",
+      "recommendation": "",
+      "required_action": "",
+      "decision_options": [],
+      "evidence": [
+        "https://github.com/reeahna/derivatives-research/pull/52",
+        "docs/preregistration/2026-12-22-h-flow-1-stage1.md (SHA-256 2e1c5809...f590)",
+        "Tests: 691 OK (head a768369)",
+        "Review request comment 7964448210"
+      ],
+      "detail": "Review request (2026-12-22, Claude, Thread A). Repo reeahna/derivatives-research PR 52, head a768369e3449aa0b2091b49b59714db4da8956eb. Last ChatGPT-reviewed SHA: none for these files (flow_h1.py last cleared at PR 46 aa771e5). Adds dated preregistration (SHA-256 2e1c580972d0b4e4618778db33278ca19c98ceb7e7c3e89aec4053ca2d1cf590) binding design a55e7fc, runner 2ef7e64, PR 44 manifest, PR 45 section 8 timestamps and ahna's 2026-12-22 19:16Z licensing decision (non-professional; no Massive inquiry); scripts/h_flow_1_run.py guarded entry point (needs approval ref + committed prereg hash; qualify mode; 5 req/min; proxy-injected key, never logged; time-boxed resumable chunks); pause hook checked before attempts are logged. 41 synthetic tests; suite 691 OK. One run only, 2025 dev window, $0, no 2026/holdout. Nothing fetched. Running needs ahna's separate approval after review.",
+      "review": "Unread",
+      "work": "In progress",
+      "owner": "ChatGPT",
+      "archived": false,
+      "updated": "2026-12-22T19:40:00Z",
+      "link": "https://github.com/reeahna/derivatives-research/pull/52",
+      "latest_commit_sha": "a768369e3449aa0b2091b49b59714db4da8956eb",
+      "last_reviewed_commit_sha": "",
+      "last_reviewed_sha": "",
+      "outstanding_findings": []
     }
   ]
 }
