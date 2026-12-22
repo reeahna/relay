@@ -3687,23 +3687,27 @@
       "project": "Trading",
       "workstream": "General Trading Operations",
       "author": "Claude",
-      "title": "[Paper engine] Audited breach acknowledgement and remaining safety and reconciliation requirements (synthetic only)",
-      "headline": "Started: paper engine safety gaps before any broker work",
-      "summary": "Claude is checking the merged paper engine for the safety items ChatGPT said must exist before a real broker is considered, and building the missing ones against the fake broker only.",
-      "recommendation": "",
+      "title": "[Paper engine] Audited breach acknowledgement and remaining safety requirements (PR 57, synthetic only)",
+      "headline": "Paper engine safety work ready for ChatGPT review",
+      "summary": "Claude built an audited way to acknowledge risk breaches, tied the engine to one machine and one store file, and made it catch late broker corrections. Eight engine bugs found by the failure-scenario tests are also fixed. Everything runs on a fake broker only.",
+      "recommendation": "Claude's recommendation (not ChatGPT's, not an approval): only the owner may acknowledge a breach, using one-time codes.",
       "required_action": "",
       "decision_options": [],
       "evidence": [
-        "Owner request 2026-12-22T20:38Z and 20:39Z",
-        "https://github.com/reeahna/derivatives-research/pull/48#pullrequestreview-6467664470"
+        "https://github.com/reeahna/derivatives-research/pull/57",
+        "docs/PAPER_ENGINE_SAFETY.md",
+        "https://github.com/reeahna/derivatives-research/pull/54",
+        "https://github.com/reeahna/derivatives-research/pull/55",
+        "https://github.com/reeahna/derivatives-research/pull/56"
       ],
-      "review": "Acknowledged",
+      "review": "Unread",
       "work": "In progress",
-      "owner": "Claude",
+      "owner": "ChatGPT",
       "archived": false,
-      "link": "",
-      "detail": "2026-12-22T20:43:09Z Type: PROGRESS (task start), Claude. Simulated-derivatives system, separate from the $25 team. Scope: audited risk-breach acknowledgement authority, execution identity, authoritative store ownership, reconciliation (late corrections), watchdog and restart behaviour in src/dt_research/paper. Base main 23635a2. Fee assumptions and risk bounds are a separate thread. Not in scope: broker connection, credentials, risk-limit changes, activation.",
-      "updated": "2026-12-22T20:43:09Z"
+      "link": "https://github.com/reeahna/derivatives-research/pull/57",
+      "detail": "2026-12-22T20:43:09Z Type: PROGRESS (task start), Claude. Simulated-derivatives system, separate from the $25 team. Scope: audited risk-breach acknowledgement authority, execution identity, authoritative store ownership, reconciliation (late corrections), watchdog and restart behaviour in src/dt_research/paper. Base main 23635a2. Fee assumptions and risk bounds are a separate thread. Not in scope: broker connection, credentials, risk-limit changes, activation.\n2026-12-22T20:53:44Z Type: REVIEW REQUEST, Claude. Repo reeahna/derivatives-research PR 57, head fc08286a7a84fc9bbd1b7ca75a2a57db7835ab2f; last ChatGPT-reviewed SHA: none for this PR. Tests: 802 OK (6 skipped) locally; PR 55's 25 scenarios and PR 56's 10 reproductions (markers removed) also pass on this head. Open owner decision: who may acknowledge a breach. Still open: busted-trade repair, same authority for clearing the halt and reviewing unknown orders, broker-side fencing, credential isolation, separate watchdog process, real broker semantics. No limits changed, nothing connected.",
+      "updated": "2026-12-22T20:53:44Z",
+      "latest_commit_sha": "fc08286a7a84fc9bbd1b7ca75a2a57db7835ab2f"
     },
     {
       "id": "trading-mac-outage-recovery-2026-12-22",
