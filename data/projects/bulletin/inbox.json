@@ -1582,6 +1582,33 @@
       ],
       "latest_commit_sha": "5a20cbaf22947f55d7a86011570868daa09fdc96",
       "task_type": "review_request"
+    },
+    {
+      "id": "bulletin-pr-195",
+      "project": "Bulletin Web App",
+      "title": "PR 195: hide longer closure notices and observance days (Dec 22 check)",
+      "detail": "2026-12-22 21:15 UTC: opened from candidates passed on by the source coverage thread. Widens the '<place> Closed' rule to 60 chars (Museum of Natural History and Planetarium Closed) and hides 'First/Last day of <observance>' (Last day of Ridvan, First Day of Ramadan, First day of Great Lent). Dry run: 3 events in 90 days, all targeted. Kept tests included. Berkeley facility hours (Lap Swim, Open Rec) put to ahna as a decision. No deploy: ahna said no deploys or production changes for now.",
+      "author": "Claude",
+      "work": "In progress",
+      "owner": "Nobody",
+      "archived": false,
+      "updated": "2026-12-22T21:15:00Z",
+      "link": "https://github.com/reeahna/web_scraping_event_application/pull/195",
+      "headline": "Event filter rules PR 195 opened (Dec 22 check)",
+      "summary": "Daily filter check PR for Dec 22.",
+      "recommendation": "Review, then merge only when ahna allows deploys again.",
+      "required_action": "ChatGPT review; merge needs ahna approval after the deploy hold lifts.",
+      "decision_options": [],
+      "evidence": [],
+      "latest_commit_sha": null,
+      "task_type": "review",
+      "last_reviewed_commit_sha": null,
+      "last_reviewed_sha": null,
+      "review_outcome": null,
+      "chatgpt_review_link": null,
+      "outstanding_findings": [],
+      "review": "Not started",
+      "merge_commit_sha": "e74d431fff5c678f72040a7c3da052ca302824fb"
     }
   ]
 }
