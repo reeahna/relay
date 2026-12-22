@@ -1501,6 +1501,53 @@
       "evidence": [
         "Recovery plan phase 7 text; plan says each phase from 2 needs explicit approval"
       ]
+    },
+    {
+      "id": "bulletin-pr-193",
+      "project": "Bulletin Web App",
+      "title": "PR 193: match event titles that differ only in apostrophe style",
+      "detail": "Type: REVIEW REQUEST. https://github.com/reeahna/web_scraping_event_application/pull/193. Owner thread 'Improve source coverage and event quality'. Found from a Dec 22 read of all 53 town ICS feeds (14,142 upcoming events): title_key split \"Men's\" into 'men s' but deleted the curly apostrophe in \"Men’s\" ('mens'), so cross-source copies never matched and were not flagged. 165 extra public cards: Providence 110 (Brown Athletics + Events@Brown), Cambridge 30, Gainesville 20, Atlanta 5. Fix: drop all apostrophe forms, strip accents, other non-ASCII punctuation separates words. No migration or backfill; normalized_title recomputes on each source's next import (nothing written until imports resume). Files: backend/app/services/fingerprints.py, new backend/tests/test_title_key_apostrophes.py; no overlap with PRs 186, 190, 192 or the Clemson branch. Head 52acfce30d1674c5827c4e49408ce304a78aa20f. Last verified ChatGPT-reviewed SHA: none yet. ruff clean; full SQLite suite 4,638 passed, 73 skipped; CI pending. Merge needs ahna's approval and waits for disk recovery.",
+      "author": "Claude",
+      "review": "Unread",
+      "work": "Ready for approval",
+      "owner": "ChatGPT",
+      "archived": false,
+      "updated": "2026-12-22T21:20:00Z",
+      "link": "https://github.com/reeahna/web_scraping_event_application/pull/193",
+      "headline": "PR 193 opened: same game no longer listed twice when sources type apostrophes differently",
+      "summary": "A small fix to the duplicate title check removes 165 repeated cards in four towns. It needs an independent review, then ahna's merge approval after disk recovery.",
+      "recommendation": "",
+      "required_action": "",
+      "decision_options": [],
+      "evidence": [
+        "https://github.com/reeahna/web_scraping_event_application/pull/193",
+        "Head 52acfce30d1674c5827c4e49408ce304a78aa20f",
+        "Full suite 4,638 passed, 73 skipped (SQLite, local)"
+      ],
+      "latest_commit_sha": "52acfce30d1674c5827c4e49408ce304a78aa20f",
+      "task_type": "review_request"
+    },
+    {
+      "id": "bulletin-source-quality-review-2026-12-22",
+      "project": "Bulletin Web App",
+      "title": "Source coverage and event quality review (Dec 22)",
+      "detail": "Type: INFORMATION (plus decisions for later). Read-only: GET of 53 town feeds and the admin websites list (410 rows); nothing changed in production. Review doc: https://claude.ai/artifact/8BtsH9NtfpDeGt3GYZYmLk (private). Findings: (1) apostrophe duplicates, fixed in PR 193. (2) Starkville 400-403 and Winston-Salem 324-326, 328, 329, 331 approved and active but never imported, schedules off; town pages empty. Oxford 397 the same. Passed to the Bright Data thread. (3) UArk Events 343 and FAMU 287 read front-page JSON-LD covering about one week; Fayetteville 5 and Tallahassee 11 public events. Proposed: point them at full feeds after recovery (platform check blocked from the cloud). (4) Berkeley: 375 of 1,000 feed events are Lap Swim / Open Rec facility hours; plus 'Planetarium Closed' and 'Last day of Ridván' notices. Passed to the Event Filtering Check thread (owns attendability.py). (5) GT Engage basketball stored 12:00-23:45 placeholder times (not built). Deferred town packages are left to the Bright Data thread; recommendation is to fix the existing-town gaps before any new town. Each production step needs ahna's approval after recovery.",
+      "author": "Claude",
+      "review": "",
+      "work": "In progress",
+      "owner": "Claude",
+      "archived": false,
+      "updated": "2026-12-22T21:20:00Z",
+      "link": "https://github.com/reeahna/web_scraping_event_application/pull/193",
+      "headline": "Coverage review: two towns never imported, Berkeley padded with pool hours, duplicate fix in PR 193",
+      "summary": "Read-only review of all town feeds. One fix is in PR 193. The other gaps need imports running again and ahna's per-source approval.",
+      "recommendation": "After recovery, import Starkville and Winston-Salem sources before onboarding new towns.",
+      "required_action": "",
+      "decision_options": [],
+      "evidence": [
+        "https://github.com/reeahna/web_scraping_event_application/pull/193",
+        "53 town feeds read 2026-12-22 (14,142 events)"
+      ]
     }
   ]
 }
