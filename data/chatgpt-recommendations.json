@@ -1965,12 +1965,12 @@
       "owner_decision_recorded": false
     },
     "trading-derivatives-power-check": {
-      "summary": "Request changes; do not merge.",
-      "reason": "Rate correlation is latent Gaussian, not binary outcome correlation; label/calibrate and test. Validate effect bounds, paths/resamples and strict ties; proposed rule separate owner decision.",
-      "reviewed_commit_sha": "38cf13e2408ee9e8adca654b5b2a8c0f760d878c",
-      "review_link": "https://github.com/reeahna/derivatives-research/pull/58#pullrequestreview-6470379220",
-      "evidence": "https://github.com/reeahna/derivatives-research/pull/58#pullrequestreview-6470379220",
-      "reviewed_at": "2026-12-22T23:30:00Z",
+      "summary": "Approve offline synthetic tool merge.",
+      "reason": "Bernoulli correlation calibration, effect bounds, strict ties, input validation and Wilson uncertainty address findings. Offline synthetic clearance only; proposed prereg rule separate owner decision; no data/lab run.",
+      "reviewed_commit_sha": "280f68baa86e58d1329839799ddcbe4e0718e043",
+      "review_link": "https://github.com/reeahna/derivatives-research/pull/58#pullrequestreview-6470430017",
+      "evidence": "https://github.com/reeahna/derivatives-research/pull/58#pullrequestreview-6470430017",
+      "reviewed_at": "2026-12-22T23:34:00Z",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false
     },
