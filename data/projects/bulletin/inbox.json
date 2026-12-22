@@ -1476,6 +1476,31 @@
         "Website pages: 218 success, 24 partial, 7 blocked latest runs; 69,072 events",
         "Scheduler code: MAX_CONCURRENT_RUNS = 1; due sites dispatched together, run serially"
       ]
+    },
+    {
+      "id": "bulletin-disk-warning-retention-dry-run",
+      "project": "bulletin",
+      "title": "Disk usage warning at 80% and nightly retention dry run (recovery plan phase 7)",
+      "detail": "Type: DECISION REQUEST. 2026-12-22T20:53:18Z Claude: Phase 7 of the recovery plan (https://claude.ai/artifact/DEujfk1nzKERMuZ28XfzGp) lists a nightly retention dry run and an 80% disk warning on the admin health page. The plan says every phase from 2 on needs ahna's explicit approval; no approval for phase 7 is recorded, so nothing was built. Proposed scope: (1) free bytes and percent used for the database filesystem on /health/ready and the admin health page, admin notice at 80%; (2) nightly read-only run of the existing retention planner, logging counts only, no deletes. Risk noted: the planner's full scan was slow on Dec 18 and the service has 512 MB, so (2) is recommended after recovery and switched off by default. Files would stay out of the recovery thread's (retention.py, db_swap.py, PR 192). Owner question: build (1) only as a PR now (recommended), both, or wait. Nothing in production changed.",
+      "author": "Claude",
+      "review": "",
+      "work": "Not started",
+      "owner": "You",
+      "archived": false,
+      "updated": "2026-12-22T20:53:18Z",
+      "link": "https://github.com/reeahna/web_scraping_event_application",
+      "headline": "Disk warning: waiting on ahna's go-ahead",
+      "summary": "Phase 7 disk warning and nightly retention dry run are proposed, not built, because the plan records no approval for them.",
+      "recommendation": "Build the 80% disk warning now as a PR; leave the nightly dry run until after recovery.",
+      "required_action": "Choose whether to build the disk warning, both items, or wait.",
+      "decision_options": [
+        "Disk warning only, PR now",
+        "Both, PR now (dry run off by default)",
+        "Wait until after recovery"
+      ],
+      "evidence": [
+        "Recovery plan phase 7 text; plan says each phase from 2 needs explicit approval"
+      ]
     }
   ]
 }
