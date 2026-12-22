@@ -1628,9 +1628,9 @@
       "owner_decision_recorded": false
     },
     "trading-daytrading-dt2-minute-data-proposal": {
-      "summary": "Merge verified; Proposal only; reading-only vendor checks tracked separately.",
+      "summary": "Verified #49 merged; proposal only, follow-up #51 tracked separately.",
       "reason": "Eight distinct trials, point-in-time data, portfolio risk and vendor gate; proposal only. Proposal only; reading-only vendor checks tracked separately.",
-      "reviewed_commit_sha": "1a0ff03e3c88d6360908ea3d67875ff99684a015",
+      "reviewed_commit_sha": "2feef97120f0a7fc24802ce03e2e835b0d8df213",
       "evidence": "https://github.com/reeahna/derivatives-research/pull/49#pullrequestreview-6466327294",
       "reviewed_at": "2026-12-22T18:47:30.583Z",
       "status": "reviewed_recommendation",
@@ -1697,11 +1697,11 @@
       "owner_decision_recorded": false
     },
     "trading-daytrading-dt2-vendor-evidence": {
-      "summary": "Request changes; do not merge.",
-      "reason": "QQQ listing+Nasdaq duplicate; clarify pre-seal MINI coverage, auction availability, exact source evidence, terms and F1/F2 dependencies. No quote/account/purchase.",
-      "reviewed_commit_sha": "2feef97120f0a7fc24802ce03e2e835b0d8df213",
-      "evidence": "https://github.com/reeahna/derivatives-research/pull/51#pullrequestreview-6466935782",
-      "reviewed_at": "2026-12-22T19:23:53.157Z",
+      "summary": "Request changes; no merge or data authorization.",
+      "reason": "Prior vendor evidence fixes accepted; prevent retrospective exclusion of trades on later auction, use completed 09:35 bar only after 09:36, correct stale venue label, require vendor permission/terms for derived outputs.",
+      "reviewed_commit_sha": "ebd94f6c4bc1ed192e4f7c9e7168eb9240b1e71c",
+      "evidence": "https://github.com/reeahna/derivatives-research/pull/51#pullrequestreview-6466960827",
+      "reviewed_at": "2026-12-22T19:24:57.807Z",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false
     }

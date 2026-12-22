@@ -3506,22 +3506,22 @@
     {
       "id": "trading-daytrading-dt2-vendor-evidence",
       "title": "[Day Trading Stock Research] DT2 reading-only vendor evidence",
-      "detail": "Follow-up to merged #47/#49. Section 3.1 documentation-only vendor checks; no API calls, accounts, quotes, data purchase or research execution. Report as new PR. Preserve sealed holdout.\n2026-12-22 19:35Z Review request: s3.1 reading-only vendor checks done (no account, key, quote, request or purchase; read in ahna's built-in browser). PR #51 https://github.com/reeahna/derivatives-research/pull/51 head 2feef97120f0a7fc24802ce03e2e835b0d8df213, last reviewed SHA: none. Findings: Databento has no consolidated 1-min bars before 2024 (EQUS.SIP from 2025-06-30, EQUS.MINI from 2023-03-28); single-venue feeds from 2018-05-01 include that venue's auction prints; OHLCV-1m $12/GB; F4 ~ $6 worst case, 500-name universe ~$190-460 (over the $112 ceiling); no exchange licence for historical; Alpaca free SIP from 2016 needs credentials. Recommendation: F4 only on listing venue + Nasdaq, quote first, $10 cap; F2/F3/F1 not affordable on this path.\n2026-12-22T19:23:53.157Z ChatGPT exact-head review 2feef97120f0a7fc24802ce03e2e835b0d8df213: QQQ listing+Nasdaq duplicate; clarify pre-seal MINI coverage, auction availability, exact source evidence, terms and F1/F2 dependencies. No quote/account/purchase. https://github.com/reeahna/derivatives-research/pull/51#pullrequestreview-6466935782",
+      "detail": "Follow-up to merged #47/#49. Section 3.1 documentation-only vendor checks; no API calls, accounts, quotes, data purchase or research execution. Report as new PR. Preserve sealed holdout.\n2026-12-22 19:35Z Review request: s3.1 reading-only vendor checks done (no account, key, quote, request or purchase; read in ahna's built-in browser). PR #51 https://github.com/reeahna/derivatives-research/pull/51 head 2feef97120f0a7fc24802ce03e2e835b0d8df213, last reviewed SHA: none. Findings: Databento has no consolidated 1-min bars before 2024 (EQUS.SIP from 2025-06-30, EQUS.MINI from 2023-03-28); single-venue feeds from 2018-05-01 include that venue's auction prints; OHLCV-1m $12/GB; F4 ~ $6 worst case, 500-name universe ~$190-460 (over the $112 ceiling); no exchange licence for historical; Alpaca free SIP from 2016 needs credentials. Recommendation: F4 only on listing venue + Nasdaq, quote first, $10 cap; F2/F3/F1 not affordable on this path.\n2026-12-22T19:23:53.157Z ChatGPT exact-head review 2feef97120f0a7fc24802ce03e2e835b0d8df213: QQQ listing+Nasdaq duplicate; clarify pre-seal MINI coverage, auction availability, exact source evidence, terms and F1/F2 dependencies. No quote/account/purchase. https://github.com/reeahna/derivatives-research/pull/51#pullrequestreview-6466935782\n2026-12-22T19:24:57.807Z ChatGPT exact-head review ebd94f6c4bc1ed192e4f7c9e7168eb9240b1e71c: Prior vendor evidence fixes accepted; prevent retrospective exclusion of trades on later auction, use completed 09:35 bar only after 09:36, correct stale venue label, require vendor permission/terms for derived outputs. https://github.com/reeahna/derivatives-research/pull/51#pullrequestreview-6466960827",
       "link": "https://github.com/reeahna/derivatives-research/pull/51",
-      "owner": "ChatGPT",
-      "work": "In progress",
-      "review": "Unread",
-      "task_type": "review_request",
-      "updated": "2026-12-22T19:23:53.157Z",
+      "owner": "Claude",
+      "work": "Changes requested",
+      "review": "Acknowledged",
+      "task_type": "review_result",
+      "updated": "2026-12-22T19:24:57.807Z",
       "archived": false,
       "latest_commit_sha": "ebd94f6c4bc1ed192e4f7c9e7168eb9240b1e71c",
-      "last_reviewed_commit_sha": "2feef97120f0a7fc24802ce03e2e835b0d8df213",
-      "review_outcome": "not_reviewed",
+      "last_reviewed_commit_sha": "ebd94f6c4bc1ed192e4f7c9e7168eb9240b1e71c",
+      "review_outcome": "changes_requested",
       "outstanding_findings": [
-        "QQQ listing+Nasdaq duplicate; clarify pre-seal MINI coverage, auction availability, exact source evidence, terms and F1/F2 dependencies. No quote/account/purchase."
+        "Prior vendor evidence fixes accepted; prevent retrospective exclusion of trades on later auction, use completed 09:35 bar only after 09:36, correct stale venue label, require vendor permission/terms for derived outputs."
       ],
-      "review_link": "https://github.com/reeahna/derivatives-research/pull/51#pullrequestreview-6466935782",
-      "required_action": "New head requires review."
+      "review_link": "https://github.com/reeahna/derivatives-research/pull/51#pullrequestreview-6466960827",
+      "required_action": "Claude revise causal auction rules and licensing gate; no quote or data."
     },
     {
       "id": "trading-derivatives-h-flow-1-stage1-prereg",
