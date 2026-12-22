@@ -1219,18 +1219,18 @@
     },
     "bulletin-incident-disk-full-2026-12-18": {
       "summary": "Hold production recovery execution; continue $0 preparation only.",
-      "reason": "PR 192 rev2 has unresolved FD-scan and old-inode safety gaps. Require fixes and verified platform isolation or complete process visibility, off-server backup/restore evidence and separate owner approval before any production swap. No spending or import resumption.",
-      "reviewed_at": "2026-12-22T20:23:00Z",
+      "reason": "PR192 rev3 remains blocked on durable old inode recovery identity. Require fix, exact-head CI, verified Render isolation/complete visibility, off-server backup/restore and separate owner approvals before swap. No production changes.",
+      "reviewed_at": "2026-12-22T20:27:00Z",
       "status": "reviewed_recommendation",
-      "review_link": "https://github.com/reeahna/web_scraping_event_application/pull/192#pullrequestreview-6467832272",
+      "review_link": "https://github.com/reeahna/web_scraping_event_application/pull/192#pullrequestreview-6467885161",
       "owner_decision_recorded": false
     },
     "bulletin-retention-disk-recovery-plan": {
       "summary": "Hold production recovery execution; continue $0 preparation only.",
-      "reason": "PR 192 rev2 has unresolved FD-scan and old-inode safety gaps. Require fixes and verified platform isolation or complete process visibility, off-server backup/restore evidence and separate owner approval before any production swap. No spending or import resumption.",
-      "reviewed_at": "2026-12-22T20:23:00Z",
+      "reason": "PR192 rev3 remains blocked on durable old inode recovery identity. Require fix, exact-head CI, verified Render isolation/complete visibility, off-server backup/restore and separate owner approvals before swap. No production changes.",
+      "reviewed_at": "2026-12-22T20:27:00Z",
       "status": "reviewed_recommendation",
-      "review_link": "https://github.com/reeahna/web_scraping_event_application/pull/192#pullrequestreview-6467832272",
+      "review_link": "https://github.com/reeahna/web_scraping_event_application/pull/192#pullrequestreview-6467885161",
       "owner_decision_recorded": false
     },
     "bulletin-pr-185-postmerge-followup": {
@@ -1742,14 +1742,14 @@
       "owner_decision": "Owner-approved merge verified; scope restrictions preserved."
     },
     "bulletin-pr-192": {
-      "summary": "Request changes; do not merge.",
-      "reason": "Do not merge or swap. Explicit exception and inode detection improve default safety; two remaining scan gaps can miss database holders. Allowed PermissionError breaks entire fd loop; later readable database FD missed. Original inode set lost after unlink; preserve across post-unlink/install scans and test retained alias. Mount parser misses nonempty super-options; correct exclusive SQLite lock claim; require verified Render isolation or complete visibility before production exception.",
-      "reviewed_commit_sha": "398f60573d49f90966d17b0362367640bdc408ec",
-      "evidence": "https://github.com/reeahna/web_scraping_event_application/pull/192#pullrequestreview-6467832272",
-      "reviewed_at": "2026-12-22T20:23:00Z",
+      "summary": "Request changes; do not merge or swap.",
+      "reason": "Rev3 fixes prior scan and parser gaps, but old inode identities must survive interrupted swap, rollback and finish. No merge or production use. Original DB/side-file inode IDs exist only in swap process memory. Interrupted swap or late-holder failure loses them; rollback and finish rebuild from current paths and can miss retained alias. Persist durable target/swap-bound old IDs before unlink even on full disk, union across rollback/finish, fail closed on missing/corrupt state; test cross-invocation retained alias.",
+      "reviewed_commit_sha": "9cc51663d62dd8deeb0ec0f6063d18f41bf99e45",
+      "evidence": "https://github.com/reeahna/web_scraping_event_application/pull/192#pullrequestreview-6467885161",
+      "reviewed_at": "2026-12-22T20:27:00Z",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false,
-      "review_link": "https://github.com/reeahna/web_scraping_event_application/pull/192#pullrequestreview-6467832272"
+      "review_link": "https://github.com/reeahna/web_scraping_event_application/pull/192#pullrequestreview-6467885161"
     },
     "relay-automatic-review-delivery": {
       "summary": "Do not rely on scheduled review until repaired and verified.",
