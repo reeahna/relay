@@ -1895,12 +1895,12 @@
       "owner_decision_recorded": false
     },
     "trading-pr-137": {
-      "summary": "Request changes; do not merge.",
-      "reason": "500-ID channel history cap can duplicate issues or lose recovery; durable per-event channel state until terminal retention, >500 regression and queued backlog age/status.",
-      "reviewed_commit_sha": "9d46ccaf5d551fc04f7e97c6ca16ff15dcaad1cd",
-      "review_link": "https://github.com/reeahna/ai-trading-team/pull/137#pullrequestreview-6470375061",
-      "evidence": "https://github.com/reeahna/ai-trading-team/pull/137#pullrequestreview-6470375061",
-      "reviewed_at": "2026-12-22T23:30:00Z",
+      "summary": "Approve scoped merge after verification.",
+      "reason": "Durable per-event channel timestamps, queued age and bounded recovery sends address findings. Exact-head full suite and Mac migration/rollback before deploy; server acceptance not handset receipt. No deploy.",
+      "reviewed_commit_sha": "b21f7ba9e4ec076c94cd72aa4793a84225ec095b",
+      "review_link": "https://github.com/reeahna/ai-trading-team/pull/137#pullrequestreview-6470444819",
+      "evidence": "https://github.com/reeahna/ai-trading-team/pull/137#pullrequestreview-6470444819",
+      "reviewed_at": "2026-12-22T23:35:00Z",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false
     },
@@ -1956,11 +1956,11 @@
     },
     "trading-pr-140": {
       "summary": "Request changes; do not merge.",
-      "reason": "Draft blank pin intentionally red; final filled pin, combined #133/#138, real-active-period integration and exact exit-code/last-line preflight required. No activation.",
-      "reviewed_commit_sha": "75ed0d7c4c1de362e78b18ca2350128e1c5aa2c4",
-      "review_link": "https://github.com/reeahna/ai-trading-team/pull/140#pullrequestreview-6470392434",
-      "evidence": "https://github.com/reeahna/ai-trading-team/pull/140#pullrequestreview-6470392434",
-      "reviewed_at": "2026-12-22T23:30:00Z",
+      "reason": "Rehearsal and exact exit/line improved. Draft blank pin remains red; final pin, isolated environment, #133/#138 combined tests, signed gate and owner approval. No merge.",
+      "reviewed_commit_sha": "c10789ca9bed463d8ec8aeb99a8039a774decbdc",
+      "review_link": "https://github.com/reeahna/ai-trading-team/pull/140#pullrequestreview-6470445166",
+      "evidence": "https://github.com/reeahna/ai-trading-team/pull/140#pullrequestreview-6470445166",
+      "reviewed_at": "2026-12-22T23:35:00Z",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false
     },
