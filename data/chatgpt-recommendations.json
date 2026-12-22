@@ -1628,15 +1628,14 @@
       "owner_decision_recorded": false
     },
     "trading-daytrading-dt2-minute-data-proposal": {
-      "summary": "Verified #49 merged; proposal only, follow-up #51 tracked separately.",
-      "reason": "Eight distinct trials, point-in-time data, portfolio risk and vendor gate; proposal only. Proposal only; reading-only vendor checks tracked separately.",
-      "reviewed_commit_sha": "2feef97120f0a7fc24802ce03e2e835b0d8df213",
+      "summary": "Verified #49 merged; proposal only.",
+      "reason": "Eight distinct trials, point-in-time data, portfolio risk and vendor gate; no data access. #51 tracked separately.",
+      "reviewed_commit_sha": "1a0ff03e3c88d6360908ea3d67875ff99684a015",
       "evidence": "https://github.com/reeahna/derivatives-research/pull/49#pullrequestreview-6466327294",
-      "reviewed_at": "2026-12-22T18:47:30.583Z",
+      "merge_commit_sha": "a8c6ec6139ca0c79c932b639d52a1dc2293c51e4",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": true,
-      "merge_commit_sha": "a8c6ec6139ca0c79c932b639d52a1dc2293c51e4",
-      "owner_decision": "Owner merge instruction recorded in Relay; merge verified on GitHub. No deployment or activation inferred."
+      "owner_decision": "Merge verified; proposal only."
     },
     "agent-headquarters-dashboard-login-lockout": {
       "summary": "Request changes; do not merge.",
@@ -1697,11 +1696,11 @@
       "owner_decision_recorded": false
     },
     "trading-daytrading-dt2-vendor-evidence": {
-      "summary": "Request changes; no merge or data authorization.",
-      "reason": "Prior vendor evidence fixes accepted; prevent retrospective exclusion of trades on later auction, use completed 09:35 bar only after 09:36, correct stale venue label, require vendor permission/terms for derived outputs.",
-      "reviewed_commit_sha": "ebd94f6c4bc1ed192e4f7c9e7168eb9240b1e71c",
-      "evidence": "https://github.com/reeahna/derivatives-research/pull/51#pullrequestreview-6466960827",
-      "reviewed_at": "2026-12-22T19:24:57.807Z",
+      "summary": "Recommend documentation-only merge; terms verification first.",
+      "reason": "Causal auction rule, completed bars and vendor permission gate corrected. Docs-only clearance; retain 10:00 earliest F4 signal, specify contemporaneous missing-cross and halt/early-close rules at preregistration. Vendor facts reported, not independently live verified. No quote/account/data/spend.",
+      "reviewed_commit_sha": "2a1207dae9c7b94c987c6d77457cb0f9894a57bb",
+      "evidence": "https://github.com/reeahna/derivatives-research/pull/51#pullrequestreview-6466989361",
+      "reviewed_at": "2026-12-22T19:26:24.510Z",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false
     }
