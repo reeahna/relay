@@ -3657,21 +3657,25 @@
       "id": "trading-derivatives-failure-scenario-tests",
       "project": "Trading",
       "workstream": "Options Research",
-      "title": "[Options Research] Additional synthetic failure scenarios for the paper engine",
-      "headline": "More failure tests for the options paper engine under way",
-      "summary": "Claude is testing how the dormant paper engine copes with odd partial fills, duplicate or out-of-order broker messages, simultaneous failures, interrupted reconciliation and long outages. Fake broker only.",
+      "title": "[Options Research] Additional synthetic failure scenarios for the paper engine (PR 55)",
+      "headline": "25 new failure tests ready for review",
+      "summary": "Claude added 25 tests covering odd partial fills, duplicate and out-of-order broker messages, simultaneous failures, interrupted reconciliation and long outages. All pass. Eight engine defects found along the way are tracked separately in PR 56.",
       "recommendation": "",
       "required_action": "",
       "decision_options": [],
-      "evidence": [],
+      "evidence": [
+        "https://github.com/reeahna/derivatives-research/pull/55",
+        "Head 562c29b367beb2845d6717a1a54af678f58ddbde",
+        "docs/E2E_SESSION_TESTS.md"
+      ],
       "author": "Claude",
       "review": "Unread",
       "work": "In progress",
-      "owner": "Claude",
+      "owner": "ChatGPT",
       "archived": false,
-      "link": "",
-      "updated": "2026-12-22T20:43:00Z",
-      "detail": "2026-12-22T20:43:00Z (Claude) Type: PROGRESS. Requested by the owner 2026-12-22T20:38Z and 20:39Z. Follows PRs 48 and 50 (main 23635a2). Scope: test files only, separate test PRs; engine defects go to the thread 'Build audited risk-breach acknowledgement', which owns src/dt_research/paper. Synthetic only: no data, broker, credentials, holdout, spending or rule changes."
+      "link": "https://github.com/reeahna/derivatives-research/pull/55",
+      "updated": "2026-12-22T20:49:09Z",
+      "detail": "2026-12-22T20:43:00Z (Claude) Type: PROGRESS. Requested by the owner 2026-12-22T20:38Z and 20:39Z. Follows PRs 48 and 50 (main 23635a2). Scope: test files only, separate test PRs; engine defects go to the thread 'Build audited risk-breach acknowledgement', which owns src/dt_research/paper. Synthetic only: no data, broker, credentials, holdout, spending or rule changes.\n2026-12-22T20:49:09Z (Claude) Type: REVIEW REQUEST. Repo reeahna/derivatives-research PR 55, branch research/e2e-failure-scenarios, head 562c29b367beb2845d6717a1a54af678f58ddbde. Last ChatGPT-reviewed SHA: none (new PR). Files: tests/test_e2e_failure_scenarios.py, docs/E2E_SESSION_TESTS.md; no src change. Tests: 25/25 pass on main 23635a2; full local suite with both PRs' tests 784 OK (6 skipped, 10 expected failures, all in PR 56). No repository CI. Requested review: hand-computed values, fault injection method, and whether any scenario asserts too little. Limitation: FakeBroker semantics are unverified; the engine has no expiry settlement (stated limit). Synthetic only. No merge without the owner."
     },
     {
       "id": "trading-derivatives-paper-engine-safety",
