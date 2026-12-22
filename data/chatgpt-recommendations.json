@@ -1824,11 +1824,11 @@
     },
     "trading-derivatives-fee-risk-bounds": {
       "summary": "Request changes; do not merge.",
-      "reason": "Conditional fee arithmetic is not a real bound. Rejecting executable adverse close then capping write-off can bias validation. Report adverse close/unresolved exposure, fail/incomplete gate on breach/expiry; no risk rule change.",
-      "reviewed_commit_sha": "5585250f5a29109181754057426436c0a48a87cb",
-      "review_link": "https://github.com/reeahna/derivatives-research/pull/54#pullrequestreview-6468266713",
-      "evidence": "https://github.com/reeahna/derivatives-research/pull/54#pullrequestreview-6468266713",
-      "reviewed_at": "2026-12-22T20:56:00Z",
+      "reason": "Adverse close and unresolved exposure now correctly reported; risk_bound_gate remains opt-in and no study calls it. Require mandatory common verdict gate or fence promotion until integration; regression profitable aggregate with breach/unresolved cannot PASS, unknown/nonfinite result incomplete. No risk change.",
+      "reviewed_commit_sha": "82073bd36587d91801739a5ca53451f9af119d60",
+      "review_link": "https://github.com/reeahna/derivatives-research/pull/54#pullrequestreview-6468385120",
+      "evidence": "https://github.com/reeahna/derivatives-research/pull/54#pullrequestreview-6468385120",
+      "reviewed_at": "2026-12-22T21:03:00Z",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false
     },
