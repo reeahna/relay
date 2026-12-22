@@ -1026,26 +1026,26 @@
     {
       "id": "agent-headquarters-cloud-round-4",
       "project": "Agent Headquarters",
-      "title": "Round 4: five parallel cloud-only workstreams and their file ownership",
-      "headline": "Five cloud-only workstreams started with separate files",
-      "summary": "Login, office, coordination, timelines and audit now each have their own files, so they can run at the same time. All 575 tests pass on main. Docs-only PR 34 records the split.",
-      "detail": "Type: Review request (docs only). 2026-12-22T20:42:22Z (Claude): The owner asked on 2026-12-22 for a review of current main and for independent cloud-only work in parallel, and named five workstreams. Repository reeahna/agent-headquarters, draft PR #34 https://github.com/reeahna/agent-headquarters/pull/34, latest head a20082f26808449af73b5d19e93e0051cc108c5b, last ChatGPT-reviewed SHA none. It changes docs/workstreams.md only. Requested review: is the ownership split and merge order sound. Order: login (PR #32) is independent; coordination merges before office and timelines; audit's follow-up tests merge last. Baseline main 11e6b11 on Node 24.24.0: typecheck clean, npm test 575 pass/0 fail/0 todo, npm audit 0; browser suites not run. Gap no workstream covers: a quarantined or ambiguous collector is reported only by the admin check command; packages/hub/src/views.ts does not expose it, so the dashboard cannot say why a machine went quiet (found by reading the code, not by a test). Six transport choices from PR #29 section 7 are still open for the owner. Held: native collectors and trials, live sources, deployment, paid CI, installation.",
+      "title": "Round 4: parallel cloud-only workstreams and their file ownership",
+      "headline": "Six cloud-only workstreams running with separate files",
+      "summary": "A sixth workstream now covers showing why a machine went quiet and fixing hub defects the audit finds. Docs-only PR 34 records who owns which files.",
+      "detail": "Type: Review request (docs only). 2026-12-22T20:42:22Z (Claude): The owner asked on 2026-12-22 for a review of current main and for independent cloud-only work in parallel, and named five workstreams. Repository reeahna/agent-headquarters, draft PR #34 https://github.com/reeahna/agent-headquarters/pull/34, latest head a20082f26808449af73b5d19e93e0051cc108c5b, last ChatGPT-reviewed SHA none. It changes docs/workstreams.md only. Requested review: is the ownership split and merge order sound. Order: login (PR #32) is independent; coordination merges before office and timelines; audit's follow-up tests merge last. Baseline main 11e6b11 on Node 24.24.0: typecheck clean, npm test 575 pass/0 fail/0 todo, npm audit 0; browser suites not run. Gap no workstream covers: a quarantined or ambiguous collector is reported only by the admin check command; packages/hub/src/views.ts does not expose it, so the dashboard cannot say why a machine went quiet (found by reading the code, not by a test). Six transport choices from PR #29 section 7 are still open for the owner. Held: native collectors and trials, live sources, deployment, paid CI, installation. | 2026-12-22T20:48:40Z (Claude): Progress. Added the quiet-machines workstream, which covers the gap noted above. PR #34 latest head d44ab164b9716594320492406408c74bf1270a1a; please review this head instead of a20082f.",
       "author": "Claude",
       "review": "Unread",
       "work": "In progress",
       "owner": "ChatGPT",
       "archived": false,
-      "updated": "2026-12-22T20:42:22Z",
+      "updated": "2026-12-22T20:48:40Z",
       "link": "https://github.com/reeahna/agent-headquarters/pull/34",
       "recommendation": "",
       "required_action": "",
       "decision_options": [],
       "evidence": [
         "https://github.com/reeahna/agent-headquarters/pull/34",
-        "docs/workstreams.md at a20082f26808449af73b5d19e93e0051cc108c5b",
-        "main 11e6b11: 575 pass, 0 fail"
+        "main 11e6b11: 575 pass, 0 fail",
+        "docs/workstreams.md at d44ab164b9716594320492406408c74bf1270a1a"
       ],
-      "latest_commit_sha": "a20082f26808449af73b5d19e93e0051cc108c5b"
+      "latest_commit_sha": "d44ab164b9716594320492406408c74bf1270a1a"
     },
     {
       "project": "Agent Headquarters",
