@@ -1571,10 +1571,10 @@
     },
     "agent-headquarters-hub-epoch-implementation": {
       "summary": "Request changes; do not merge.",
-      "reason": "Init bypasses registry lock; atomic no-overwrite init and digest CAS; test delayed init vs admin save.",
-      "reviewed_commit_sha": "8bf06f1afd73d7aa1cc89ab00d0136aa42edc207",
-      "evidence": "https://github.com/reeahna/agent-headquarters/pull/27#pullrequestreview-6466936373",
-      "reviewed_at": "2026-12-22T19:23:53.157Z",
+      "reason": "Init race fixed; digest CAS reads registry twice, permitting same-revision edit between reads to be overwritten. Hash original loaded snapshot, require cooperative edits.",
+      "reviewed_commit_sha": "659cd4477dcfacf435d8bfb5d95cb52c223d8ba1",
+      "evidence": "https://github.com/reeahna/agent-headquarters/pull/27#pullrequestreview-6467006469",
+      "reviewed_at": "2026-12-22T19:27:26.111Z",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false
     },
@@ -1659,10 +1659,10 @@
     },
     "trading-derivatives-e2e-session-tests": {
       "summary": "Request changes; do not merge.",
-      "reason": "Add crash after fill commit before halt, restart entry refusal; blocked on #48; remove legacy oracle after merge.",
-      "reviewed_commit_sha": "a047a2d55bfc61bbea6adeecf9ae33c473cd745c",
-      "evidence": "https://github.com/reeahna/derivatives-research/pull/50#pullrequestreview-6466935308",
-      "reviewed_at": "2026-12-22T19:23:53.157Z",
+      "reason": "New crash regression reproduces missing durable halt (one combined failure). Hold until #48 fixes and combined current-head suite green; remove legacy oracle.",
+      "reviewed_commit_sha": "2ece5dafc0f7b659b409f00a85a89c64c20d6682",
+      "evidence": "https://github.com/reeahna/derivatives-research/pull/50#pullrequestreview-6467005996",
+      "reviewed_at": "2026-12-22T19:27:26.111Z",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false
     },
