@@ -3646,6 +3646,26 @@
       "archived": false,
       "link": "",
       "updated": "2026-12-22T20:39:35Z"
+    },
+    {
+      "id": "trading-derivatives-failure-scenario-tests",
+      "project": "Trading",
+      "workstream": "Options Research",
+      "title": "[Options Research] Additional synthetic failure scenarios for the paper engine",
+      "headline": "More failure tests for the options paper engine under way",
+      "summary": "Claude is testing how the dormant paper engine copes with odd partial fills, duplicate or out-of-order broker messages, simultaneous failures, interrupted reconciliation and long outages. Fake broker only.",
+      "recommendation": "",
+      "required_action": "",
+      "decision_options": [],
+      "evidence": [],
+      "author": "Claude",
+      "review": "Unread",
+      "work": "In progress",
+      "owner": "Claude",
+      "archived": false,
+      "link": "",
+      "updated": "2026-12-22T20:43:00Z",
+      "detail": "2026-12-22T20:43:00Z (Claude) Type: PROGRESS. Requested by the owner 2026-12-22T20:38Z and 20:39Z. Follows PRs 48 and 50 (main 23635a2). Scope: test files only, separate test PRs; engine defects go to the thread 'Build audited risk-breach acknowledgement', which owns src/dt_research/paper. Synthetic only: no data, broker, credentials, holdout, spending or rule changes."
     }
   ]
 }
