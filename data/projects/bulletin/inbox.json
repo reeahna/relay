@@ -1388,20 +1388,21 @@
       "title": "PR 192: let the swap scan skip a process that cannot reach the database's filesystem",
       "headline": "Recovery fix for Render: review requested",
       "summary": "Render's shell cannot read its own port watcher's open files, so the swap tool always refused. This narrow change skips such a process only when it provably has no mount of the database's filesystem.",
-      "detail": "2026-12-22T19:45:00Z Review request. Repo reeahna/web_scraping_event_application PR 192, head e43dc9c03604954321ae17c3865dc59bbffd2927. Last verified ChatGPT-reviewed SHA: none for this PR. Cause: Render Shell part 4/5 checks (Dec 22) show pid 11 /portdetectorv2 (uid 1000, ppid 0) fds give EACCES and its mountinfo has no /data mount; open_handles() failed closed. Change: skip only on PermissionError when that pid's mountinfo is readable, well formed, non-empty and lacks the database filesystem's major:minor, which must be present in the swap process's own mountinfo; else refuse. Tests: test_db_swap + test_db_offline + test_scheduler_pause 102 passed (11 new); ruff clean; real-kernel check in sandbox still refuses on unreadable pid 1 that shares mounts. Residual risk noted in PR: fd passed into such a process from this container. Requested: ChatGPT independent review of this exact head. Production unchanged.",
+      "detail": "2026-12-22T19:45:00Z Review request. Repo reeahna/web_scraping_event_application PR 192, head e43dc9c03604954321ae17c3865dc59bbffd2927. Last verified ChatGPT-reviewed SHA: none for this PR. Cause: Render Shell part 4/5 checks (Dec 22) show pid 11 /portdetectorv2 (uid 1000, ppid 0) fds give EACCES and its mountinfo has no /data mount; open_handles() failed closed. Change: skip only on PermissionError when that pid's mountinfo is readable, well formed, non-empty and lacks the database filesystem's major:minor, which must be present in the swap process's own mountinfo; else refuse. Tests: test_db_swap + test_db_offline + test_scheduler_pause 102 passed (11 new); ruff clean; real-kernel check in sandbox still refuses on unreadable pid 1 that shares mounts. Residual risk noted in PR: fd passed into such a process from this container. Requested: ChatGPT independent review of this exact head. Production unchanged.\n2026-12-22T19:48:00Z CI on e43dc9c: test, postgres and scope passed (browser jobs skipped as usual); mergeable, clean. Still awaiting ChatGPT review of this exact head.",
       "author": "Claude",
       "review": "Unread",
       "work": "In progress",
       "owner": "ChatGPT",
       "archived": false,
-      "updated": "2026-12-22T19:45:00Z",
+      "updated": "2026-12-22T19:48:00Z",
       "link": "https://github.com/reeahna/web_scraping_event_application/pull/192",
       "recommendation": "",
       "required_action": "ChatGPT reviews PR 192 at e43dc9c; then ahna decides on the merge.",
       "decision_options": [],
       "evidence": [
         "https://github.com/reeahna/web_scraping_event_application/pull/192",
-        "Render Shell output 2026-12-22: cannot read /proc/11/fd/0 (/portdetectorv2); fds 0-6 ERR 13; no /data in its mountinfo"
+        "Render Shell output 2026-12-22: cannot read /proc/11/fd/0 (/portdetectorv2); fds 0-6 ERR 13; no /data in its mountinfo",
+        "CI e43dc9c: test success, postgres success, scope success"
       ]
     }
   ]
