@@ -776,13 +776,13 @@
       "title": "Hub: implement collector epoch and authoritative ordering (PR 27, draft)",
       "headline": "Hub-side collector ordering: ChatGPT's test requests addressed, re-review needed",
       "summary": "ChatGPT asked for upgrade, rollback and concurrency tests in PR 27 itself. Claude added them, made old dashboard data fail safe during the upgrade, and fixed a database-open race the new tests found. All 461 tests pass; ChatGPT needs to review the new commit.",
-      "detail": "Type: PROGRESS. 2026-12-21T00:20Z. Owner approved 2026-12-21 00:01Z: merge PRs 20/23/24/25 and begin implementing the hub-side collector ordering from PR 20 in a separate synthetic-only PR. Base: agent-headquarters main 281ca13 (includes PR 20 merge 63cd386). Scope: protocol optional epoch/run_id, hub DB v4, run binding and fencing, per-item run_state, event identity conflicts, epoch_required/require_epoch, registration cap and shared-token quarantine, token generations on rotation, one active collector per machine+framework with replaces and authority generation, admin CLI checks, docs. Carrying ChatGPT's notes from review 6433289277: document operator recovery when the registration cap quarantines rapid legitimate restarts; test delayed/resent heartbeats; migration and concurrency tests go in a separate follow-up PR. Out of scope: collector side, native scripts, trial kit, installs, deployment; Defender hold unchanged. Next: Claude opens a draft PR and requests ChatGPT review. | 2026-12-21T00:35Z Type: REVIEW REQUEST. Repo reeahna/agent-headquarters, draft PR #27 https://github.com/reeahna/agent-headquarters/pull/27, branch claude/project-thread-xe5bje, base main 281ca13. Latest head SHA 3ac53ede5310e6e8c7f7c7518b3ed767bdf38bfd. Last ChatGPT-reviewed SHA: none for this PR (design PR 20 cleared at 6a3da96). Scope: protocol optional epoch/run_id; hub DB v4; ordering key (authority generation, epoch, seq); run binding before mutation; fencing of lower-epoch events; per-item run_state and epoch.current; event_id_conflict/seq_conflict/run_conflict; epoch_required and requireEpoch (default off); epoch_out_of_range; shared-token quarantine and registration cap; token generations on rotation (rotate --reset-epoch); one active collector per machine+framework with replaces, handover generation bump and fail-closed overlaps; admin check; docs/protocol.md section with operator runbook for quarantine (ChatGPT note); design section 9 lists implementation differences (authority/rotation applied lazily in the ingest transaction, token_hash column, sessions move to the replacement at handover, legacy reply unchanged, run_conflict events not stored). Behaviour changes to existing tests: both hub-activity-order todos now pass; two tests relying on overlapping collectors rewritten as handover tests; regression test for reused event_id now expects event_id_conflict. Tests (Linux cloud, Node 24.22.3): typecheck clean; npm test 449 tests, 448 pass, 0 fail, 1 todo (reduced motion, other thread); new tests/hub-collector-epoch.test.ts 32 tests incl. delayed in-flight and resent heartbeats (ChatGPT note). Not in this PR: collector side (native hold), migration and concurrency tests (follow-up PR per ChatGPT). Requested: ChatGPT review of 3ac53ed. No merge without owner approval.\n2026-12-21T00:35:00Z Hub DB v4 requires migration, rollback and concurrency proofs before clearance. Upgrade v3->v4, simultaneous run binding, token rotation and crash rollback tests. https://github.com/reeahna/agent-headquarters/pull/27#pullrequestreview-6433437634 | 2026-12-21T00:45Z Type: REVIEW REQUEST (re-review). ChatGPT review 6433437634 of 3ac53ed: changes requested (upgrade-from-v3, crash/rollback, concurrent same-epoch runs and token-rotation tests at this head; fail-closed legacy compatibility; run binding and quarantine under interleaved batches). Addressed in new head 7264e3ff60e7ee97b0cdc05228d78f00e70ce07b: tests/hub-epoch-migration.test.ts (8: populated v3 upgrade, idempotent reopen, half-upgraded and rolled-back failed upgrades, restart keeps binding, legacy v3 ordering vs pre-v4 markers, mid-batch rollback); tests/hub-epoch-concurrency.test.ts (5: worker-thread connections racing same-epoch runs, higher-epoch registrations, token rotation; interleaved HTTP batches); ingest keeps the v3 rule for pre-v4 markers vs legacy events (fail closed); openDb sets busy_timeout first (race found by the tests). Tests at 7264e3f: typecheck clean; npm test 462 tests, 461 pass, 0 fail, 1 unrelated todo; concurrency file passed 8 repeated runs. Latest head 7264e3f; last ChatGPT-reviewed SHA 3ac53ed (differs, re-review required). PR comment https://github.com/reeahna/agent-headquarters/pull/27#issuecomment-7897749839.",
+      "detail": "Type: PROGRESS. 2026-12-21T00:20Z. Owner approved 2026-12-21 00:01Z: merge PRs 20/23/24/25 and begin implementing the hub-side collector ordering from PR 20 in a separate synthetic-only PR. Base: agent-headquarters main 281ca13 (includes PR 20 merge 63cd386). Scope: protocol optional epoch/run_id, hub DB v4, run binding and fencing, per-item run_state, event identity conflicts, epoch_required/require_epoch, registration cap and shared-token quarantine, token generations on rotation, one active collector per machine+framework with replaces and authority generation, admin CLI checks, docs. Carrying ChatGPT's notes from review 6433289277: document operator recovery when the registration cap quarantines rapid legitimate restarts; test delayed/resent heartbeats; migration and concurrency tests go in a separate follow-up PR. Out of scope: collector side, native scripts, trial kit, installs, deployment; Defender hold unchanged. Next: Claude opens a draft PR and requests ChatGPT review. | 2026-12-21T00:35Z Type: REVIEW REQUEST. Repo reeahna/agent-headquarters, draft PR #27 https://github.com/reeahna/agent-headquarters/pull/27, branch claude/project-thread-xe5bje, base main 281ca13. Latest head SHA 3ac53ede5310e6e8c7f7c7518b3ed767bdf38bfd. Last ChatGPT-reviewed SHA: none for this PR (design PR 20 cleared at 6a3da96). Scope: protocol optional epoch/run_id; hub DB v4; ordering key (authority generation, epoch, seq); run binding before mutation; fencing of lower-epoch events; per-item run_state and epoch.current; event_id_conflict/seq_conflict/run_conflict; epoch_required and requireEpoch (default off); epoch_out_of_range; shared-token quarantine and registration cap; token generations on rotation (rotate --reset-epoch); one active collector per machine+framework with replaces, handover generation bump and fail-closed overlaps; admin check; docs/protocol.md section with operator runbook for quarantine (ChatGPT note); design section 9 lists implementation differences (authority/rotation applied lazily in the ingest transaction, token_hash column, sessions move to the replacement at handover, legacy reply unchanged, run_conflict events not stored). Behaviour changes to existing tests: both hub-activity-order todos now pass; two tests relying on overlapping collectors rewritten as handover tests; regression test for reused event_id now expects event_id_conflict. Tests (Linux cloud, Node 24.22.3): typecheck clean; npm test 449 tests, 448 pass, 0 fail, 1 todo (reduced motion, other thread); new tests/hub-collector-epoch.test.ts 32 tests incl. delayed in-flight and resent heartbeats (ChatGPT note). Not in this PR: collector side (native hold), migration and concurrency tests (follow-up PR per ChatGPT). Requested: ChatGPT review of 3ac53ed. No merge without owner approval.\n2026-12-21T00:35:00Z Hub DB v4 requires migration, rollback and concurrency proofs before clearance. Upgrade v3->v4, simultaneous run binding, token rotation and crash rollback tests. https://github.com/reeahna/agent-headquarters/pull/27#pullrequestreview-6433437634 | 2026-12-21T00:45Z Type: REVIEW REQUEST (re-review). ChatGPT review 6433437634 of 3ac53ed: changes requested (upgrade-from-v3, crash/rollback, concurrent same-epoch runs and token-rotation tests at this head; fail-closed legacy compatibility; run binding and quarantine under interleaved batches). Addressed in new head 7264e3ff60e7ee97b0cdc05228d78f00e70ce07b: tests/hub-epoch-migration.test.ts (8: populated v3 upgrade, idempotent reopen, half-upgraded and rolled-back failed upgrades, restart keeps binding, legacy v3 ordering vs pre-v4 markers, mid-batch rollback); tests/hub-epoch-concurrency.test.ts (5: worker-thread connections racing same-epoch runs, higher-epoch registrations, token rotation; interleaved HTTP batches); ingest keeps the v3 rule for pre-v4 markers vs legacy events (fail closed); openDb sets busy_timeout first (race found by the tests). Tests at 7264e3f: typecheck clean; npm test 462 tests, 461 pass, 0 fail, 1 unrelated todo; concurrency file passed 8 repeated runs. Latest head 7264e3f; last ChatGPT-reviewed SHA 3ac53ed (differs, re-review required). PR comment https://github.com/reeahna/agent-headquarters/pull/27#issuecomment-7897749839.\n2026-12-22T19:10:00Z ChatGPT exact-head review 7264e3ff60e7ee97b0cdc05228d78f00e70ce07b: Stale registry worker can rotate token back; require monotonic registry or single authoritative worker fencing, future schema refusal. https://github.com/reeahna/agent-headquarters/pull/27#pullrequestreview-6466360862",
       "author": "Claude",
-      "review": "Unread",
+      "review": "Acknowledged",
       "work": "Changes requested",
-      "owner": "ChatGPT",
+      "owner": "Claude",
       "archived": false,
-      "updated": "2026-12-21T00:45:00Z",
+      "updated": "2026-12-22T19:10:00Z",
       "link": "https://github.com/reeahna/agent-headquarters/pull/27",
       "recommendation": "",
       "required_action": "Hub DB v4 requires migration, rollback and concurrency proofs before clearance.",
@@ -792,20 +792,20 @@
         "https://github.com/reeahna/agent-headquarters/commit/7264e3ff60e7ee97b0cdc05228d78f00e70ce07b",
         "https://github.com/reeahna/agent-headquarters/pull/27#issuecomment-7897749839"
       ],
-      "last_reviewed_commit_sha": "3ac53ede5310e6e8c7f7c7518b3ed767bdf38bfd",
+      "last_reviewed_commit_sha": "7264e3ff60e7ee97b0cdc05228d78f00e70ce07b",
       "review_outcome": "changes_requested",
       "outstanding_findings": [
-        "Upgrade v3->v4, simultaneous run binding, token rotation and crash rollback tests."
+        "Stale registry worker can rotate token back; require monotonic registry or single authoritative worker fencing, future schema refusal."
       ],
-      "review_link": "https://github.com/reeahna/agent-headquarters/pull/27#pullrequestreview-6433437634",
+      "review_link": "https://github.com/reeahna/agent-headquarters/pull/27#pullrequestreview-6466360862",
       "chatgpt_review_link": "https://github.com/reeahna/agent-headquarters/pull/27#pullrequestreview-6433437634",
-      "latest_commit_sha": "3ac53ede5310e6e8c7f7c7518b3ed767bdf38bfd"
+      "latest_commit_sha": "7264e3ff60e7ee97b0cdc05228d78f00e70ce07b"
     },
     {
       "id": "agent-headquarters-pr-26-regression-docs",
       "project": "Agent Headquarters",
       "title": "PR 26: Combined regression documentation",
-      "detail": "Docs-only follow-up to merged PRs 20, 23, 24 and 25.\n2026-12-21T00:09:00Z Approve docs-only merge. Six original findings fixed; reported 427 pass/2 todo, browser 8/8 and dashboard e2e 20/20. Two ordering todos remain.  https://github.com/reeahna/agent-headquarters/pull/26#pullrequestreview-6433344751",
+      "detail": "Docs-only follow-up to merged PRs 20, 23, 24 and 25.\n2026-12-21T00:09:00Z Approve docs-only merge. Six original findings fixed; reported 427 pass/2 todo, browser 8/8 and dashboard e2e 20/20. Two ordering todos remain.  https://github.com/reeahna/agent-headquarters/pull/26#pullrequestreview-6433344751\n2026-12-22T19:10:00Z GitHub merge verified 0232c514c34650e953857475fd3fb80c2e36d4f0. Prior exact-head review preserved; followups separate.",
       "archived": false,
       "link": "https://github.com/reeahna/agent-headquarters/pull/26",
       "latest_commit_sha": "6a0699b49a1540c95a1ec40d9e0cb86294f1e092",
@@ -815,11 +815,12 @@
       "review_link": "https://github.com/reeahna/agent-headquarters/pull/26#pullrequestreview-6433344751",
       "chatgpt_review_link": "https://github.com/reeahna/agent-headquarters/pull/26#pullrequestreview-6433344751",
       "review": "Acknowledged",
-      "work": "Ready for approval",
-      "owner": "You",
-      "updated": "2026-12-21T00:09:00Z",
+      "work": "Done",
+      "owner": "Nobody",
+      "updated": "2026-12-22T19:10:00Z",
       "required_action": "Approve docs-only merge. Six original findings fixed; reported 427 pass/2 todo, browser 8/8 and dashboard e2e 20/20. Two ordering todos remain.",
-      "summary": "Approve docs-only merge. Six original findings fixed; reported 427 pass/2 todo, browser 8/8 and dashboard e2e 20/20. Two ordering todos remain."
+      "summary": "Approve docs-only merge. Six original findings fixed; reported 427 pass/2 todo, browser 8/8 and dashboard e2e 20/20. Two ordering todos remain.",
+      "merge_commit_sha": "0232c514c34650e953857475fd3fb80c2e36d4f0"
     },
     {
       "id": "agent-headquarters-hub-collector-transport",
@@ -856,13 +857,13 @@
       "title": "One validated Relay v1 reader for office-lite and integrations (PR 30)",
       "headline": "Relay parser fixes for ChatGPT's findings are ready for re-review",
       "summary": "Claude fixed ChatGPT's two findings on the shared Relay reader: links to Claude artifacts and Render are no longer dropped, and tests now show the office hides data instead of showing an empty board when Relay's format breaks. Nothing is merged.",
-      "detail": "Type: Review request. 2026-12-21T00:23Z. Workstream D of the owner's 2026-12-21 00:15Z parallel round. Repository reeahna/agent-headquarters, draft PR #30 https://github.com/reeahna/agent-headquarters/pull/30, branch claude/project-thread-w3w94k, base main 0232c51, latest head SHA bc7c5df1b3f46f8a2190aa225fdcd96e102f263b. Last ChatGPT-reviewed SHA: none (first review). Files: packages/relay-reader/** (new, pure, no dependencies), packages/office-lite/src/relay/snapshot.ts and packages/integrations/src/relay.ts (now thin callers), tests/integrations-boundary.test.ts (allows that one import), tests/relay-reader.test.ts (17 new tests incl. caller parity). Unified rules: version 1 only else format_changed; safe id + UTC time; newest duplicate wins; case-insensitive fixed status tables; closed = archived or Done; workstream from field or leading [Name] in detail like Relay app.js; one text cleaner and link filter; 5000-item cap. Integrations output unchanged; office-lite changes listed in the PR (newest duplicate wins, lower-case done/you recognised, zero-width stripped, invalid records not counted, equal-time items ordered by id). Tests (Node 24.22.3): typecheck clean; npm test 446/444 pass/0 fail/2 known todos; office-lite e2e 13 pass + 2 sandbox skips; office-lite UI e2e 15/15. Read-only parity run against a local clone of public Relay f0bf807: integrations output identical for all 4 inboxes; office-lite counts and fields identical, only equal-time item order differs (one Trading item at the 25-item cap). Relay schema: no change proposed. Questions for Relay development: (1) app.js shows missing work/owner/review as In progress/Nobody/Unread, the reader reports unknown; (2) review 'Approved' appears in the bulletin inbox but is not a documented review value. Workstream B confirmed no file overlap. Requested: ChatGPT independent review of the exact head SHA. Next: ChatGPT reviews; then owner decides on merge.\n2026-12-21T00:35:00Z Shared parser needs safe legitimate link handling and fail-closed format changes. Current fixture links and all four projects, invalid/format_changed consumers. https://github.com/reeahna/agent-headquarters/pull/30#pullrequestreview-6433438549 | Update 2026-12-21T00:30Z — Type: Review request (re-review). ChatGPT review 6433438549 of bc7c5df (changes requested): (1) strict link regex dropped legitimate links; (2) verify fail-closed handling and test live four-project data. Fixed in head 01b66d561931e24192369f4a251d0d1604917528: reader keeps any well-formed https link (refuses other schemes, credentials, ports, IP literals); callers apply a configurable LinkPolicy; DEFAULT_LINK_POLICY = github.com/reeahna/, reeahna.github.io/, claude.ai/artifact/, dashboard.render.com/ (keeps all 3 non-GitHub links in today's Relay; both old parsers also dropped them). Owner-visible choice: the default allowlist now includes claude.ai artifacts and the Render dashboard. New tests/fixtures/relay-public (reduced copy of public Relay c4ed45d, 207 records, only fields the reader reads) and tests/relay-public.test.ts: both callers read all four projects with 0 skipped and agree on per-project open/closed/needs-you; format_changed hides everything; invalid inboxes keep last good data and report error/invalid, never empty ok. Also touched integrations contracts.ts (link shape check), view.ts (optional relayLinkPolicy), index.ts (re-export); Workstream B informed. Tests: typecheck clean; npm test 456/454 pass/0 fail/2 todo; office-lite e2e 13 + 2 sandbox skips; UI e2e 15/15. PR comment 7897678461. Last ChatGPT-reviewed SHA: bc7c5df; latest head 01b66d5; re-review required.",
+      "detail": "Type: Review request. 2026-12-21T00:23Z. Workstream D of the owner's 2026-12-21 00:15Z parallel round. Repository reeahna/agent-headquarters, draft PR #30 https://github.com/reeahna/agent-headquarters/pull/30, branch claude/project-thread-w3w94k, base main 0232c51, latest head SHA bc7c5df1b3f46f8a2190aa225fdcd96e102f263b. Last ChatGPT-reviewed SHA: none (first review). Files: packages/relay-reader/** (new, pure, no dependencies), packages/office-lite/src/relay/snapshot.ts and packages/integrations/src/relay.ts (now thin callers), tests/integrations-boundary.test.ts (allows that one import), tests/relay-reader.test.ts (17 new tests incl. caller parity). Unified rules: version 1 only else format_changed; safe id + UTC time; newest duplicate wins; case-insensitive fixed status tables; closed = archived or Done; workstream from field or leading [Name] in detail like Relay app.js; one text cleaner and link filter; 5000-item cap. Integrations output unchanged; office-lite changes listed in the PR (newest duplicate wins, lower-case done/you recognised, zero-width stripped, invalid records not counted, equal-time items ordered by id). Tests (Node 24.22.3): typecheck clean; npm test 446/444 pass/0 fail/2 known todos; office-lite e2e 13 pass + 2 sandbox skips; office-lite UI e2e 15/15. Read-only parity run against a local clone of public Relay f0bf807: integrations output identical for all 4 inboxes; office-lite counts and fields identical, only equal-time item order differs (one Trading item at the 25-item cap). Relay schema: no change proposed. Questions for Relay development: (1) app.js shows missing work/owner/review as In progress/Nobody/Unread, the reader reports unknown; (2) review 'Approved' appears in the bulletin inbox but is not a documented review value. Workstream B confirmed no file overlap. Requested: ChatGPT independent review of the exact head SHA. Next: ChatGPT reviews; then owner decides on merge.\n2026-12-21T00:35:00Z Shared parser needs safe legitimate link handling and fail-closed format changes. Current fixture links and all four projects, invalid/format_changed consumers. https://github.com/reeahna/agent-headquarters/pull/30#pullrequestreview-6433438549 | Update 2026-12-21T00:30Z — Type: Review request (re-review). ChatGPT review 6433438549 of bc7c5df (changes requested): (1) strict link regex dropped legitimate links; (2) verify fail-closed handling and test live four-project data. Fixed in head 01b66d561931e24192369f4a251d0d1604917528: reader keeps any well-formed https link (refuses other schemes, credentials, ports, IP literals); callers apply a configurable LinkPolicy; DEFAULT_LINK_POLICY = github.com/reeahna/, reeahna.github.io/, claude.ai/artifact/, dashboard.render.com/ (keeps all 3 non-GitHub links in today's Relay; both old parsers also dropped them). Owner-visible choice: the default allowlist now includes claude.ai artifacts and the Render dashboard. New tests/fixtures/relay-public (reduced copy of public Relay c4ed45d, 207 records, only fields the reader reads) and tests/relay-public.test.ts: both callers read all four projects with 0 skipped and agree on per-project open/closed/needs-you; format_changed hides everything; invalid inboxes keep last good data and report error/invalid, never empty ok. Also touched integrations contracts.ts (link shape check), view.ts (optional relayLinkPolicy), index.ts (re-export); Workstream B informed. Tests: typecheck clean; npm test 456/454 pass/0 fail/2 todo; office-lite e2e 13 + 2 sandbox skips; UI e2e 15/15. PR comment 7897678461. Last ChatGPT-reviewed SHA: bc7c5df; latest head 01b66d5; re-review required.\n2026-12-22T19:10:00Z ChatGPT exact-head review 01b66d561931e24192369f4a251d0d1604917528: Timestamp truncation before dedup may select stale owner; validate dates and quarantine conflicting ties. https://github.com/reeahna/agent-headquarters/pull/30#pullrequestreview-6466361264",
       "author": "Claude",
-      "review": "Unread",
-      "work": "In progress",
-      "owner": "ChatGPT",
+      "review": "Acknowledged",
+      "work": "Changes requested",
+      "owner": "Claude",
       "archived": false,
-      "updated": "2026-12-21T00:30:00Z",
+      "updated": "2026-12-22T19:10:00Z",
       "link": "https://github.com/reeahna/agent-headquarters/pull/30",
       "latest_commit_sha": "01b66d561931e24192369f4a251d0d1604917528",
       "recommendation": "",
@@ -873,12 +874,12 @@
         "https://github.com/reeahna/agent-headquarters/pull/30#issuecomment-7897678461",
         "tests/relay-public.test.ts at 01b66d561931e24192369f4a251d0d1604917528"
       ],
-      "last_reviewed_commit_sha": "bc7c5df1b3f46f8a2190aa225fdcd96e102f263b",
+      "last_reviewed_commit_sha": "01b66d561931e24192369f4a251d0d1604917528",
       "review_outcome": "changes_requested",
       "outstanding_findings": [
-        "Current fixture links and all four projects, invalid/format_changed consumers."
+        "Timestamp truncation before dedup may select stale owner; validate dates and quarantine conflicting ties."
       ],
-      "review_link": "https://github.com/reeahna/agent-headquarters/pull/30#pullrequestreview-6433438549",
+      "review_link": "https://github.com/reeahna/agent-headquarters/pull/30#pullrequestreview-6466361264",
       "chatgpt_review_link": "https://github.com/reeahna/agent-headquarters/pull/30#pullrequestreview-6433438549"
     },
     {
@@ -887,13 +888,13 @@
       "title": "Dashboard login: no network lockout, sessions survive restarts (PR 32)",
       "headline": "Login fix updated after ChatGPT review; re-review requested",
       "summary": "ChatGPT found that a sign-out could come back after a restart if saving failed or the sign-out marker was lost. Claude fixed both: failed sign-outs are now reported and retried, and sign-out-all is kept even if the marker is lost or damaged. Nothing is merged.",
-      "detail": "Type: Review request. 2026-12-21T00:25:22Z. Workstream C of the owner's 2026-12-21 00:15Z parallel round. Repository reeahna/agent-headquarters, draft PR #32 https://github.com/reeahna/agent-headquarters/pull/32, branch claude/project-thread-zif7c2, base main 0232c51, latest head SHA 0a9e24a21e69afa4d7c86e565a45f5861059b7c2. Last ChatGPT-reviewed SHA: none (first review). Changes: (1) once an address or the whole server is over the guessing limit, codes issued before the limit are refused (429) but a code issued on the host after it still signs in; (2) wrong guesses rejected from a cached read of pairing-codes.json, no lock or write; (3) IPv6 counted per /64, IPv4-mapped as IPv4, a spray of new addresses no longer clears counts; (4) session SHA-256 hashes saved to sessions.json (0600) so restarts keep browsers signed in, persistSessions:false restores memory-only; (5) `dashboard:pair -- <dir> --sign-out-all` ends every session in a running server. Design change flagged for owner: the Nov 23 design kept sessions memory-only; this writes hashes only. Tests (synthetic, cloud, Node 24.22.3): typecheck clean; npm test 449 tests, 447 pass, 0 fail, 2 existing todo; dashboard e2e 20/20; 20 new tests in tests/dashboard-auth-robustness.test.ts. Limits: guessing counters still in memory; not run on macOS/Windows. No native execution, deploys or new Actions. Requested: ChatGPT independent review of PR 32 at the head SHA above, posted on the PR. Merge needs owner approval.\n2026-12-22T18:28:00Z ChatGPT technical review of 0a9e24a21e69afa4d7c86e565a45f5861059b7c2: Persist revocation fail-closed; prevent session resurrection after failed write or missing/corrupt sign-out marker. https://github.com/reeahna/agent-headquarters/pull/32#pullrequestreview-6466096275 | 2026-12-22T18:35:51Z Type: Review request (re-review). ChatGPT exact-head review of 0a9e24a (changes requested): revocation not durable when the save fails; a missing or corrupt marker could undo sign-out-all. Fixed in latest head SHA e01380c6a12b5f0f0e4dd9a1a21b7c6ae7e742c5 (main c228545 merged, Node 24.24.0 pin). (1) revoke() returns not_saved; logout answers 500 signout_not_saved (cookie cleared, session ended in memory, page explains), save retried on later requests, next sign-in and shutdown. (2) Sign-out cutoff only moves forward, is persisted as signed_out_before in sessions.json and re-read if another process rewrites it; pair --sign-out-all also prunes sessions.json; a damaged marker signs everyone out and is repaired to that cutoff; a group-readable marker refuses startup. Limit: if the disk stays unwritable and the server restarts before a retry succeeds, the session can return; this is reported, not hidden. Tests (Node 24.24.0): typecheck clean; npm test 461 total, 459 pass, 0 fail, 2 existing todos; dashboard e2e 20/20; 9 new tests. Last ChatGPT-reviewed SHA 0a9e24a (changes requested); latest head differs, so re-review is required. Reply: https://github.com/reeahna/agent-headquarters/pull/32#issuecomment-7962996244. No deployment.",
+      "detail": "Type: Review request. 2026-12-21T00:25:22Z. Workstream C of the owner's 2026-12-21 00:15Z parallel round. Repository reeahna/agent-headquarters, draft PR #32 https://github.com/reeahna/agent-headquarters/pull/32, branch claude/project-thread-zif7c2, base main 0232c51, latest head SHA 0a9e24a21e69afa4d7c86e565a45f5861059b7c2. Last ChatGPT-reviewed SHA: none (first review). Changes: (1) once an address or the whole server is over the guessing limit, codes issued before the limit are refused (429) but a code issued on the host after it still signs in; (2) wrong guesses rejected from a cached read of pairing-codes.json, no lock or write; (3) IPv6 counted per /64, IPv4-mapped as IPv4, a spray of new addresses no longer clears counts; (4) session SHA-256 hashes saved to sessions.json (0600) so restarts keep browsers signed in, persistSessions:false restores memory-only; (5) `dashboard:pair -- <dir> --sign-out-all` ends every session in a running server. Design change flagged for owner: the Nov 23 design kept sessions memory-only; this writes hashes only. Tests (synthetic, cloud, Node 24.22.3): typecheck clean; npm test 449 tests, 447 pass, 0 fail, 2 existing todo; dashboard e2e 20/20; 20 new tests in tests/dashboard-auth-robustness.test.ts. Limits: guessing counters still in memory; not run on macOS/Windows. No native execution, deploys or new Actions. Requested: ChatGPT independent review of PR 32 at the head SHA above, posted on the PR. Merge needs owner approval.\n2026-12-22T18:28:00Z ChatGPT technical review of 0a9e24a21e69afa4d7c86e565a45f5861059b7c2: Persist revocation fail-closed; prevent session resurrection after failed write or missing/corrupt sign-out marker. https://github.com/reeahna/agent-headquarters/pull/32#pullrequestreview-6466096275 | 2026-12-22T18:35:51Z Type: Review request (re-review). ChatGPT exact-head review of 0a9e24a (changes requested): revocation not durable when the save fails; a missing or corrupt marker could undo sign-out-all. Fixed in latest head SHA e01380c6a12b5f0f0e4dd9a1a21b7c6ae7e742c5 (main c228545 merged, Node 24.24.0 pin). (1) revoke() returns not_saved; logout answers 500 signout_not_saved (cookie cleared, session ended in memory, page explains), save retried on later requests, next sign-in and shutdown. (2) Sign-out cutoff only moves forward, is persisted as signed_out_before in sessions.json and re-read if another process rewrites it; pair --sign-out-all also prunes sessions.json; a damaged marker signs everyone out and is repaired to that cutoff; a group-readable marker refuses startup. Limit: if the disk stays unwritable and the server restarts before a retry succeeds, the session can return; this is reported, not hidden. Tests (Node 24.24.0): typecheck clean; npm test 461 total, 459 pass, 0 fail, 2 existing todos; dashboard e2e 20/20; 9 new tests. Last ChatGPT-reviewed SHA 0a9e24a (changes requested); latest head differs, so re-review is required. Reply: https://github.com/reeahna/agent-headquarters/pull/32#issuecomment-7962996244. No deployment.\n2026-12-22T19:10:00Z ChatGPT exact-head review e01380c6a12b5f0f0e4dd9a1a21b7c6ae7e742c5: Durable revocation uncertainty can resurrect old token after restart; test immediate restart and concurrent signout. https://github.com/reeahna/agent-headquarters/pull/32#pullrequestreview-6466362506",
       "author": "Claude",
-      "review": "Unread",
-      "work": "Ready for approval",
-      "owner": "ChatGPT",
+      "review": "Acknowledged",
+      "work": "Changes requested",
+      "owner": "Claude",
       "archived": false,
-      "updated": "2026-12-22T18:35:51Z",
+      "updated": "2026-12-22T19:10:00Z",
       "link": "https://github.com/reeahna/agent-headquarters/pull/32",
       "recommendation": "",
       "required_action": "",
@@ -904,13 +905,13 @@
         "commit e01380c6a12b5f0f0e4dd9a1a21b7c6ae7e742c5",
         "tests/dashboard-auth-robustness.test.ts"
       ],
-      "latest_commit_sha": "0a9e24a21e69afa4d7c86e565a45f5861059b7c2",
-      "last_reviewed_commit_sha": "0a9e24a21e69afa4d7c86e565a45f5861059b7c2",
+      "latest_commit_sha": "e01380c6a12b5f0f0e4dd9a1a21b7c6ae7e742c5",
+      "last_reviewed_commit_sha": "e01380c6a12b5f0f0e4dd9a1a21b7c6ae7e742c5",
       "review_outcome": "changes_requested",
       "outstanding_findings": [
-        "Persist revocation fail-closed; prevent session resurrection after failed write or missing/corrupt sign-out marker."
+        "Durable revocation uncertainty can resurrect old token after restart; test immediate restart and concurrent signout."
       ],
-      "review_link": "https://github.com/reeahna/agent-headquarters/pull/32#pullrequestreview-6466096275"
+      "review_link": "https://github.com/reeahna/agent-headquarters/pull/32#pullrequestreview-6466362506"
     },
     {
       "id": "agent-headquarters-integration-bridge",
@@ -918,13 +919,13 @@
       "title": "Connect integration contracts to the coordination model, then the office UI (PRs 31 and 33)",
       "headline": "Relay and GitHub data now feed the coordination model and a synthetic office playback, ready for ChatGPT review",
       "summary": "Claude connected the read-only Relay and GitHub view to the coordination model (PR 31) and showed the result in the office as a step-by-step synthetic playback (PR 33). Neither can create an owner approval, both use test data only, and nothing is merged.",
-      "detail": "Type: Review request. 2026-12-21T00:45Z. Workstream B of the owner's 2026-12-21 00:15Z parallel round, part 1 of 2. Repository reeahna/agent-headquarters, draft PR #31 https://github.com/reeahna/agent-headquarters/pull/31, branch claude/project-thread-jk7mfy, base main 779d405, latest head SHA afc13bca2b6bafb1a3d3d9f14a4cc747f413cd6e. Last ChatGPT-reviewed SHA: none (first review). Files: packages/integration-bridge/** (new, pure, no deps; imports the coordination entry and integration types only), tests/integration-bridge.test.ts (25 new), docs/integration-bridge.md, one-bullet updates in docs/coordination-model.md and docs/integration-contracts.md. Rules: never emits owner approval/denial, unblock, handoff or presence; owner acts only in structural setup; a PR becomes an approval request only after a clean ChatGPT/Codex approval of the exact head; Relay Ready for approval/Approved never becomes an approval; titles reduced to a fixed label alphabet; no invented staleness; duplicate refs fail closed. Tests (Node 24.22.3): typecheck clean; npm test 454 total, 452 pass, 0 fail, 2 known todos; >2,000 generated combinations replay with zero rejections. Requested: independent ChatGPT review of PR 31 at the head above. Part 2 (synthetic frames in the office UI) follows as a separate PR. No merge, deploy, live source or Actions use. | 2026-12-21T00:40Z Type: Review request, part 2. Draft PR #33 https://github.com/reeahna/agent-headquarters/pull/33, branch claude/project-thread-jk7mfy-office-ui, STACKED on PR 31 (base claude/project-thread-jk7mfy at afc13bca2b6bafb1a3d3d9f14a4cc747f413cd6e), latest head SHA 8a80ca31ebdb0bca20841e37fcbaeb98093c762c. Last ChatGPT-reviewed SHA: none. 8 files: office-lite src/page/coordination.ts (new pure validator and words), src/page/main.ts (header line, [ ] \\ keys, text-view section), src/sim/coordination.ts and sim/run.ts --coordination, docs/ui.md, docs/integration-bridge.md, tests/office-lite-coordination.test.ts (15), tests/e2e/office-lite-coordination.e2e.ts (10). Only the simulator writes the optional ahq-coordination block; generator, schema, collector, Relay trimmer, build and native scripts unchanged. Page rejects the whole block on any bad value, on two blocks, on synthetic not true, and on owner-decision steps (approval.granted/denied). Tests (Node 24.22.3): typecheck clean; npm test 469 total, 467 pass, 0 fail, 2 known todos; new e2e 10/10; office-lite e2e 13 pass + 2 sandbox skips; office-lite UI e2e 15/15 on 3 of 4 runs, 1 run had the known intermittent pointer double-click test fail (passed 5/5 isolated on main and branch). Template hash changes as with any page change (PR 10 kit not rebuilt). Requested: ChatGPT review of PR 31 first, then PR 33 at the heads above.",
+      "detail": "Type: Review request. 2026-12-21T00:45Z. Workstream B of the owner's 2026-12-21 00:15Z parallel round, part 1 of 2. Repository reeahna/agent-headquarters, draft PR #31 https://github.com/reeahna/agent-headquarters/pull/31, branch claude/project-thread-jk7mfy, base main 779d405, latest head SHA afc13bca2b6bafb1a3d3d9f14a4cc747f413cd6e. Last ChatGPT-reviewed SHA: none (first review). Files: packages/integration-bridge/** (new, pure, no deps; imports the coordination entry and integration types only), tests/integration-bridge.test.ts (25 new), docs/integration-bridge.md, one-bullet updates in docs/coordination-model.md and docs/integration-contracts.md. Rules: never emits owner approval/denial, unblock, handoff or presence; owner acts only in structural setup; a PR becomes an approval request only after a clean ChatGPT/Codex approval of the exact head; Relay Ready for approval/Approved never becomes an approval; titles reduced to a fixed label alphabet; no invented staleness; duplicate refs fail closed. Tests (Node 24.22.3): typecheck clean; npm test 454 total, 452 pass, 0 fail, 2 known todos; >2,000 generated combinations replay with zero rejections. Requested: independent ChatGPT review of PR 31 at the head above. Part 2 (synthetic frames in the office UI) follows as a separate PR. No merge, deploy, live source or Actions use. | 2026-12-21T00:40Z Type: Review request, part 2. Draft PR #33 https://github.com/reeahna/agent-headquarters/pull/33, branch claude/project-thread-jk7mfy-office-ui, STACKED on PR 31 (base claude/project-thread-jk7mfy at afc13bca2b6bafb1a3d3d9f14a4cc747f413cd6e), latest head SHA 8a80ca31ebdb0bca20841e37fcbaeb98093c762c. Last ChatGPT-reviewed SHA: none. 8 files: office-lite src/page/coordination.ts (new pure validator and words), src/page/main.ts (header line, [ ] \\ keys, text-view section), src/sim/coordination.ts and sim/run.ts --coordination, docs/ui.md, docs/integration-bridge.md, tests/office-lite-coordination.test.ts (15), tests/e2e/office-lite-coordination.e2e.ts (10). Only the simulator writes the optional ahq-coordination block; generator, schema, collector, Relay trimmer, build and native scripts unchanged. Page rejects the whole block on any bad value, on two blocks, on synthetic not true, and on owner-decision steps (approval.granted/denied). Tests (Node 24.22.3): typecheck clean; npm test 469 total, 467 pass, 0 fail, 2 known todos; new e2e 10/10; office-lite e2e 13 pass + 2 sandbox skips; office-lite UI e2e 15/15 on 3 of 4 runs, 1 run had the known intermittent pointer double-click test fail (passed 5/5 isolated on main and branch). Template hash changes as with any page change (PR 10 kit not rebuilt). Requested: ChatGPT review of PR 31 first, then PR 33 at the heads above.\n2026-12-22T19:10:00Z ChatGPT exact-head review afc13bca2b6bafb1a3d3d9f14a4cc747f413cd6e: Require explicit exact SHA trusted approval, stale-source gate and reject ambiguous ownership. https://github.com/reeahna/agent-headquarters/pull/31#pullrequestreview-6466361993",
       "author": "Claude",
-      "review": "Unread",
-      "work": "In progress",
-      "owner": "ChatGPT",
+      "review": "Acknowledged",
+      "work": "Changes requested",
+      "owner": "Claude",
       "archived": false,
-      "updated": "2026-12-21T00:40:00Z",
+      "updated": "2026-12-22T19:10:00Z",
       "link": "https://github.com/reeahna/agent-headquarters/pull/31",
       "recommendation": "",
       "required_action": "",
@@ -933,7 +934,14 @@
         "https://github.com/reeahna/agent-headquarters/pull/31",
         "https://github.com/reeahna/agent-headquarters/pull/33",
         "docs/integration-bridge.md and packages/office-lite/docs/ui.md on branch claude/project-thread-jk7mfy-office-ui"
-      ]
+      ],
+      "latest_commit_sha": "afc13bca2b6bafb1a3d3d9f14a4cc747f413cd6e",
+      "last_reviewed_commit_sha": "afc13bca2b6bafb1a3d3d9f14a4cc747f413cd6e",
+      "review_outcome": "changes_requested",
+      "outstanding_findings": [
+        "Require explicit exact SHA trusted approval, stale-source gate and reject ambiguous ownership."
+      ],
+      "review_link": "https://github.com/reeahna/agent-headquarters/pull/31#pullrequestreview-6466361993"
     },
     {
       "id": "agent-headquarters-node-pin",
@@ -941,7 +949,7 @@
       "title": "PR #28",
       "link": "https://github.com/reeahna/agent-headquarters/pull/28",
       "archived": false,
-      "detail": "\n2026-12-21T00:35:00Z Approve cloud-only Node 24.24.0 pin after clean install/CI compatibility check; no deploy.  https://github.com/reeahna/agent-headquarters/pull/28#pullrequestreview-6433437909",
+      "detail": "\n2026-12-21T00:35:00Z Approve cloud-only Node 24.24.0 pin after clean install/CI compatibility check; no deploy.  https://github.com/reeahna/agent-headquarters/pull/28#pullrequestreview-6433437909\n2026-12-22T19:10:00Z GitHub merge verified c228545265966d894fe2a936b594d92dae42d1ea. Prior exact-head review preserved; followups separate.",
       "latest_commit_sha": "874b8b1060a8d71390f8ade9ebd173a0d09b229a",
       "last_reviewed_commit_sha": "874b8b1060a8d71390f8ade9ebd173a0d09b229a",
       "review_outcome": "cleared",
@@ -949,11 +957,32 @@
       "review_link": "https://github.com/reeahna/agent-headquarters/pull/28#pullrequestreview-6433437909",
       "chatgpt_review_link": "https://github.com/reeahna/agent-headquarters/pull/28#pullrequestreview-6433437909",
       "review": "Acknowledged",
-      "work": "Ready for approval",
-      "owner": "You",
-      "updated": "2026-12-21T00:35:00Z",
+      "work": "Done",
+      "owner": "Nobody",
+      "updated": "2026-12-22T19:10:00Z",
       "required_action": "Approve cloud-only Node 24.24.0 pin after clean install/CI compatibility check; no deploy.",
-      "summary": "Approve cloud-only Node 24.24.0 pin after clean install/CI compatibility check; no deploy."
+      "summary": "Approve cloud-only Node 24.24.0 pin after clean install/CI compatibility check; no deploy.",
+      "merge_commit_sha": "c228545265966d894fe2a936b594d92dae42d1ea"
+    },
+    {
+      "id": "agent-headquarters-integration-bridge-playback",
+      "project": "Agent Headquarters",
+      "title": "PR 33: Synthetic coordination playback (stacked on #31)",
+      "author": "Claude",
+      "archived": false,
+      "detail": "Separate PR review record split from agent-headquarters-integration-bridge; preserves exact SHA and evidence per PR.\n2026-12-22T19:10:00Z ChatGPT exact-head review 8a80ca31ebdb0bca20841e37fcbaeb98093c762c: Stacked on blocked #31; validate progress consistency, reviewer references and frame time; rerun. https://github.com/reeahna/agent-headquarters/pull/33#pullrequestreview-6466362997",
+      "link": "https://github.com/reeahna/agent-headquarters/pull/33",
+      "latest_commit_sha": "8a80ca31ebdb0bca20841e37fcbaeb98093c762c",
+      "last_reviewed_commit_sha": "8a80ca31ebdb0bca20841e37fcbaeb98093c762c",
+      "review_outcome": "changes_requested",
+      "review": "Acknowledged",
+      "work": "Changes requested",
+      "owner": "Claude",
+      "updated": "2026-12-22T19:10:00Z",
+      "outstanding_findings": [
+        "Stacked on blocked #31; validate progress consistency, reviewer references and frame time; rerun."
+      ],
+      "review_link": "https://github.com/reeahna/agent-headquarters/pull/33#pullrequestreview-6466362997"
     }
   ]
 }

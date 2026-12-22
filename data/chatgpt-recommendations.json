@@ -929,12 +929,13 @@
       "review_link": "https://github.com/reeahna/web_scraping_event_application/pull/186#pullrequestreview-6424985283"
     },
     "bulletin-pr-187": {
-      "summary": "Migration barrier fixed; prove all direct database openers and suspended connection cannot bypass swap, plus Render restore drill.",
-      "reason": "Migration barrier fixed; prove all direct database openers and suspended connection cannot bypass swap, plus Render restore drill. Adversarial suspended opener and process restart, direct sqlite audit, off-server restore and /proc verification.",
-      "reviewed_at": "2026-12-21T00:35:00Z",
+      "summary": "Request changes; do not merge.",
+      "reason": "Raw opener after final scan can create new target; explicit quiescence, unexpected target refusal and real Render restore/CI gates.",
+      "reviewed_commit_sha": "568d292fa77d5b52222df441bd745985472bf207",
+      "evidence": "https://github.com/reeahna/web_scraping_event_application/pull/187#pullrequestreview-6466363510",
+      "reviewed_at": "2026-12-22T19:10:00Z",
       "status": "reviewed_recommendation",
-      "reviewed_commit_sha": "1246dee96ffe5ffc519c15d7c37fb5d561884c79",
-      "review_link": "https://github.com/reeahna/web_scraping_event_application/pull/187#pullrequestreview-6433439364"
+      "owner_decision_recorded": false
     },
     "bulletin-pr-188": {
       "summary": "Accept docs-only expansion plan; no onboarding or cleanup approval.",
@@ -1500,12 +1501,14 @@
       "merge_verified_at": "2026-12-21T00:20:00Z"
     },
     "agent-headquarters-pr-26-regression-docs": {
-      "summary": "Approve docs-only merge. Six original findings fixed; reported 427 pass/2 todo, browser 8/8 and dashboard e2e 20/20. Two ordering todos remain.",
-      "reason": "Approve docs-only merge. Six original findings fixed; reported 427 pass/2 todo, browser 8/8 and dashboard e2e 20/20. Two ordering todos remain. ",
+      "summary": "Merge verified; preserve follow-up work.",
+      "reason": "Approve docs-only merge. Six original findings fixed; reported 427 pass/2 todo, browser 8/8 and dashboard e2e 20/20. Two ordering todos remain.  GitHub merge verified at 0232c514c34650e953857475fd3fb80c2e36d4f0",
       "reviewed_at": "2026-12-21T00:09:00Z",
       "status": "reviewed_recommendation",
       "reviewed_commit_sha": "6a0699b49a1540c95a1ec40d9e0cb86294f1e092",
-      "review_link": "https://github.com/reeahna/agent-headquarters/pull/26#pullrequestreview-6433344751"
+      "review_link": "https://github.com/reeahna/agent-headquarters/pull/26#pullrequestreview-6433344751",
+      "owner_decision_recorded": true,
+      "owner_decision": "Merge verified; not inferred review approval."
     },
     "agent-headquarters-cloud-only-work-review": {
       "summary": "Recommend owner approve parallel cloud-only mapper (integrations to coordination), login lockout threat model/fix, and Node pin verification; office UI synthetic wiring after mapper; coordinate one Relay parser/schema round with Relay development; TLS design docs only. CI workflow requires explicit Actions budget approval; no native execution or deployment.",
@@ -1515,10 +1518,10 @@
     },
     "trading-pr-130": {
       "summary": "Recommend scoped merge, owner approval required.",
-      "reason": "Three-phase checklist resolves pin sequencing; docs-only, refresh stale #127 row and candidate SHA.",
-      "reviewed_commit_sha": "76831096733251c4ca0909949b9e3dba11af8b78",
-      "evidence": "https://github.com/reeahna/ai-trading-team/pull/130#pullrequestreview-6466324800",
-      "reviewed_at": "2026-12-22T19:00:00Z",
+      "reason": "Exact delta fixes #127 status; docs-only checklist, separate Mac approvals.",
+      "reviewed_commit_sha": "300eaa145968e3cab2f21621c5cf12e0ddf23611",
+      "evidence": "https://github.com/reeahna/ai-trading-team/pull/130#pullrequestreview-6466360398",
+      "reviewed_at": "2026-12-22T19:10:00Z",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false
     },
@@ -1555,20 +1558,23 @@
       "owner_decision_recorded": false
     },
     "agent-headquarters-hub-epoch-implementation": {
-      "summary": "Hub DB v4 requires migration, rollback and concurrency proofs before clearance.",
-      "reason": "Hub DB v4 requires migration, rollback and concurrency proofs before clearance. Upgrade v3->v4, simultaneous run binding, token rotation and crash rollback tests.",
-      "reviewed_at": "2026-12-21T00:35:00Z",
+      "summary": "Request changes; do not merge.",
+      "reason": "Stale registry worker can rotate token back; require monotonic registry or single authoritative worker fencing, future schema refusal.",
+      "reviewed_commit_sha": "7264e3ff60e7ee97b0cdc05228d78f00e70ce07b",
+      "evidence": "https://github.com/reeahna/agent-headquarters/pull/27#pullrequestreview-6466360862",
+      "reviewed_at": "2026-12-22T19:10:00Z",
       "status": "reviewed_recommendation",
-      "reviewed_commit_sha": "3ac53ede5310e6e8c7f7c7518b3ed767bdf38bfd",
-      "review_link": "https://github.com/reeahna/agent-headquarters/pull/27#pullrequestreview-6433437634"
+      "owner_decision_recorded": false
     },
     "agent-headquarters-node-pin": {
-      "summary": "Approve cloud-only Node 24.24.0 pin after clean install/CI compatibility check; no deploy.",
-      "reason": "Approve cloud-only Node 24.24.0 pin after clean install/CI compatibility check; no deploy. ",
+      "summary": "Merge verified; preserve follow-up work.",
+      "reason": "Approve cloud-only Node 24.24.0 pin after clean install/CI compatibility check; no deploy.  GitHub merge verified at c228545265966d894fe2a936b594d92dae42d1ea",
       "reviewed_at": "2026-12-21T00:35:00Z",
       "status": "reviewed_recommendation",
       "reviewed_commit_sha": "874b8b1060a8d71390f8ade9ebd173a0d09b229a",
-      "review_link": "https://github.com/reeahna/agent-headquarters/pull/28#pullrequestreview-6433437909"
+      "review_link": "https://github.com/reeahna/agent-headquarters/pull/28#pullrequestreview-6433437909",
+      "owner_decision_recorded": true,
+      "owner_decision": "Merge verified; not inferred review approval."
     },
     "agent-headquarters-hub-collector-transport": {
       "summary": "Approve transport design documentation only; no native implementation or credentials.",
@@ -1579,12 +1585,13 @@
       "review_link": "https://github.com/reeahna/agent-headquarters/pull/29#pullrequestreview-6433438243"
     },
     "agent-headquarters-relay-parser-consolidation": {
-      "summary": "Shared parser needs safe legitimate link handling and fail-closed format changes.",
-      "reason": "Shared parser needs safe legitimate link handling and fail-closed format changes. Current fixture links and all four projects, invalid/format_changed consumers.",
-      "reviewed_at": "2026-12-21T00:35:00Z",
+      "summary": "Request changes; do not merge.",
+      "reason": "Timestamp truncation before dedup may select stale owner; validate dates and quarantine conflicting ties.",
+      "reviewed_commit_sha": "01b66d561931e24192369f4a251d0d1604917528",
+      "evidence": "https://github.com/reeahna/agent-headquarters/pull/30#pullrequestreview-6466361264",
+      "reviewed_at": "2026-12-22T19:10:00Z",
       "status": "reviewed_recommendation",
-      "reviewed_commit_sha": "bc7c5df1b3f46f8a2190aa225fdcd96e102f263b",
-      "review_link": "https://github.com/reeahna/agent-headquarters/pull/30#pullrequestreview-6433438549"
+      "owner_decision_recorded": false
     },
     "trading-pr-131": {
       "summary": "Recommend scoped merge, owner approval required.",
@@ -1615,10 +1622,10 @@
     },
     "agent-headquarters-dashboard-login-lockout": {
       "summary": "Request changes; do not merge.",
-      "reason": "Persist revocation fail-closed; prevent session resurrection after failed write or missing/corrupt sign-out marker.",
-      "reviewed_commit_sha": "0a9e24a21e69afa4d7c86e565a45f5861059b7c2",
-      "evidence": "https://github.com/reeahna/agent-headquarters/pull/32#pullrequestreview-6466096275",
-      "reviewed_at": "2026-12-22T18:28:00Z",
+      "reason": "Durable revocation uncertainty can resurrect old token after restart; test immediate restart and concurrent signout.",
+      "reviewed_commit_sha": "e01380c6a12b5f0f0e4dd9a1a21b7c6ae7e742c5",
+      "evidence": "https://github.com/reeahna/agent-headquarters/pull/32#pullrequestreview-6466362506",
+      "reviewed_at": "2026-12-22T19:10:00Z",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false
     },
@@ -1637,6 +1644,24 @@
       "reviewed_commit_sha": "027a47b1f9189eee722dcb2aaa857a62a949a2e7",
       "evidence": "https://github.com/reeahna/derivatives-research/pull/50#pullrequestreview-6466327863",
       "reviewed_at": "2026-12-22T19:00:00Z",
+      "status": "reviewed_recommendation",
+      "owner_decision_recorded": false
+    },
+    "agent-headquarters-integration-bridge": {
+      "summary": "Request changes; do not merge.",
+      "reason": "Require explicit exact SHA trusted approval, stale-source gate and reject ambiguous ownership.",
+      "reviewed_commit_sha": "afc13bca2b6bafb1a3d3d9f14a4cc747f413cd6e",
+      "evidence": "https://github.com/reeahna/agent-headquarters/pull/31#pullrequestreview-6466361993",
+      "reviewed_at": "2026-12-22T19:10:00Z",
+      "status": "reviewed_recommendation",
+      "owner_decision_recorded": false
+    },
+    "agent-headquarters-integration-bridge-playback": {
+      "summary": "Request changes; do not merge.",
+      "reason": "Stacked on blocked #31; validate progress consistency, reviewer references and frame time; rerun.",
+      "reviewed_commit_sha": "8a80ca31ebdb0bca20841e37fcbaeb98093c762c",
+      "evidence": "https://github.com/reeahna/agent-headquarters/pull/33#pullrequestreview-6466362997",
+      "reviewed_at": "2026-12-22T19:10:00Z",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false
     }
