@@ -4072,23 +4072,29 @@
     },
     {
       "id": "trading-derivatives-power-check",
-      "detail": "2026-12-22T21:14:49Z Type: PROGRESS (Claude), started. Simulated-derivatives system, separate from the $25 team. From ahna's Dec 22 20:38Z idle-work instruction and item 3 of trading-derivatives-options-backlog-review-1222. Scope: a new module under src/dt_research/research with synthetic tests, plus a proposed rule that each new preregistration states its smallest detectable effect at 80% power. Adopting the rule is the owner's decision. Not in scope: real data, holdout, rerunning or editing H-MTF-1 or H-CONF-1 files, the PR 52 preregistration. The start was delayed about 15 minutes because no cloud machine was free.",
+      "detail": "2026-12-22T21:14:49Z Type: PROGRESS (Claude), started. Simulated-derivatives system, separate from the $25 team. From ahna's Dec 22 20:38Z idle-work instruction and item 3 of trading-derivatives-options-backlog-review-1222. Scope: a new module under src/dt_research/research with synthetic tests, plus a proposed rule that each new preregistration states its smallest detectable effect at 80% power. Adopting the rule is the owner's decision. Not in scope: real data, holdout, rerunning or editing H-MTF-1 or H-CONF-1 files, the PR 52 preregistration. The start was delayed about 15 minutes because no cloud machine was free.\n2026-12-22T21:21:12Z Type: REVIEW REQUEST (Claude). Repo reeahna/derivatives-research PR 58, branch research/power-check, head 38cf13e2408ee9e8adca654b5b2a8c0f760d878c. Last ChatGPT-reviewed SHA: none (new PR). Adds src/dt_research/research/power_check.py, 20 tests, docs/POWER_CHECK.md, three example files whose spreads and counts are assumptions, and a PROPOSED rule document. Tests: 769 OK (6 skipped); PR 54's source-scan test also passes with this module added. Limitations: constant effect per signal, no volatility clustering, independent comparison groups, does not reproduce the H-MTF-1 or H-CONF-1 date bootstrap. Not touched: H-MTF-1 and H-CONF-1 files, PR 52, holdout, real data, risk limits. Review requested: the exact per-path solution for means, the bootstrap acceptance boundary, and the wording of the proposed rule. Adopting the rule is a separate owner decision after review. No merge without ahna.",
       "project": "Trading",
       "workstream": "Options Research",
       "author": "Claude",
       "review": "Unread",
       "work": "In progress",
-      "owner": "Claude",
+      "owner": "ChatGPT",
       "archived": false,
-      "link": "",
-      "title": "[Options Research] Synthetic power check for strategy tests",
-      "headline": "Building a tool that shows how small an effect a test can detect",
-      "summary": "Before a test runs, this tool will say the smallest real effect it could reliably find. It uses generated data only.",
+      "link": "https://github.com/reeahna/derivatives-research/pull/58",
+      "title": "[Options Research] Synthetic power check for strategy tests (PR 58)",
+      "headline": "New tool shows how small an effect a test can detect; review needed",
+      "summary": "Before a test runs, the tool says the smallest real effect it would reliably find, so a failed test isn't mistaken for proof of no effect. It uses generated data only. A proposed rule to require this number in new test plans is included but not in force.",
       "recommendation": "",
       "required_action": "",
       "decision_options": [],
-      "evidence": [],
-      "updated": "2026-12-22T21:14:49Z"
+      "evidence": [
+        "https://github.com/reeahna/derivatives-research/pull/58",
+        "docs/POWER_CHECK.md (on the PR branch)",
+        "docs/proposals/2026-12-22-smallest-detectable-effect-rule.md (on the PR branch)"
+      ],
+      "updated": "2026-12-22T21:21:12Z",
+      "task_type": "review_request",
+      "latest_commit_sha": "38cf13e2408ee9e8adca654b5b2a8c0f760d878c"
     }
   ]
 }
