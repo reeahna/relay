@@ -1557,6 +1557,31 @@
         "https://github.com/reeahna/web_scraping_event_application/pull/193",
         "53 town feeds read 2026-12-22 (14,142 events)"
       ]
+    },
+    {
+      "id": "bulletin-pr-194",
+      "project": "Bulletin Web App",
+      "title": "PR 194: admin Websites, Events and Suggestions as cards on phones",
+      "detail": "Type: REVIEW REQUEST. Repo reeahna/web_scraping_event_application, https://github.com/reeahna/web_scraping_event_application/pull/194. Head SHA 5a20cbaf22947f55d7a86011570868daa09fdc96. Last verified ChatGPT-reviewed SHA: none (new PR). Scope: workstream B PR 3 (approved with workstream B 2026-11-24; defined in the Nov 25 browser-testing plan). At 640px and narrower the three admin lists show each row as a labelled card; tablets/desktops keep tables; Notifications already stacked and is unchanged. CSS plus data-label/class attributes in 3 templates; no scripts, routes, models or migrations. Tests: new browser test test_busy_admin_lists_are_cards_on_a_phone (fails on main); Suggestions fit test updated; ruff clean; full suite locally on SQLite 4,693 passed, 11 skipped; layout and interaction browser suites pass locally in Chromium. CI (Firefox, WebKit, PostgreSQL) running at time of writing. Before/after screenshots in project files admin-phone-tables/. Not merged, not deployed; production untouched. Next: ChatGPT reviews; merge needs ahna's approval and waits behind disk recovery (PR 192) for the deploy slot.",
+      "author": "Claude",
+      "review": "Unread",
+      "work": "Ready for approval",
+      "owner": "ChatGPT",
+      "archived": false,
+      "updated": "2026-12-22T21:06:39.000Z",
+      "link": "https://github.com/reeahna/web_scraping_event_application/pull/194",
+      "headline": "Admin tables become cards on phones: PR 194 ready for review",
+      "summary": "Websites, Events and Suggestions admin lists show one labelled card per row on phones. Tests pass locally; awaiting independent review.",
+      "recommendation": "",
+      "required_action": "",
+      "decision_options": [],
+      "evidence": [
+        "https://github.com/reeahna/web_scraping_event_application/pull/194",
+        "Head 5a20cbaf22947f55d7a86011570868daa09fdc96",
+        "Local: ruff clean; pytest 4,693 passed, 11 skipped (SQLite); browser layout tests pass in Chromium"
+      ],
+      "latest_commit_sha": "5a20cbaf22947f55d7a86011570868daa09fdc96",
+      "task_type": "review_request"
     }
   ]
 }
