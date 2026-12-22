@@ -3710,29 +3710,27 @@
       "project": "Trading",
       "workstream": "Mac Mini & Infrastructure",
       "title": "[Mac Mini & Infrastructure] Mac mini outage recovery and missed notifications: findings and verification plan",
-      "detail": "[Mac Mini & Infrastructure] Type: DECISION REQUEST | 2026-12-22T20:43:57Z: Read-only investigation requested by the owner 2026-12-22 20:39Z. No power cut, restart, settings change or deployment. FINDINGS: (1) The Mac did not power itself on after the 12/3 outage or the 12/3 evening test although autorestart is 1; cause unknown; manual power-on stays the owner's accepted exception (12/14). (2) On 12/3 Healthchecks marked the monitor down at 9:10 AM ET, but the owner confirmed no alert arrived. The owner reported delivery fixed and proven on 12/11 (phone and email); what was wrong was not recorded. (3) The monitor starts at boot before login, but a restarted monitor never reports its own downtime, and fault alerts raised while offline are closed unsent when the network returns. Both reproduced with fake services on deployed 87f63ae and main 63e8d52; 60 existing monitor tests passed on each. (4) The main check is documented as weekdays about 9:10 AM to 4:10 PM ET only; the second 'AI shifts' check should cover other hours within about 2 hours if set up as documented (not visible to Claude). (5) PR 121 is merged but not deployed on the Mac. PLAN: owner reads both checks' settings and runs an alert drill on a throwaway check; restart notice plus kept undelivered alerts as a PR (needs approval to build); launchd crash/bad-credentials/frozen-process checks on a dummy job (needs approval); pre-login restart check only alongside an already approved deployment. No power interruption in any step. LIMITS: simulations do not prove real delivery; Healthchecks settings and the owner's phone and inbox were not visible. COORDINATION: the original Trading project owns missed/duplicate-alert and stale-state work; findings passed on through the project coordinator.",
+      "detail": "[Mac Mini & Infrastructure] Type: DECISION REQUEST | 2026-12-22T20:43:57Z: Read-only investigation requested by the owner 2026-12-22 20:39Z. No power cut, restart, settings change or deployment. FINDINGS: (1) The Mac did not power itself on after the 12/3 outage or the 12/3 evening test although autorestart is 1; cause unknown; manual power-on stays the owner's accepted exception (12/14). (2) On 12/3 Healthchecks marked the monitor down at 9:10 AM ET, but the owner confirmed no alert arrived. The owner reported delivery fixed and proven on 12/11 (phone and email); what was wrong was not recorded. (3) The monitor starts at boot before login, but a restarted monitor never reports its own downtime, and fault alerts raised while offline are closed unsent when the network returns. Both reproduced with fake services on deployed 87f63ae and main 63e8d52; 60 existing monitor tests passed on each. (4) The main check is documented as weekdays about 9:10 AM to 4:10 PM ET only; the second 'AI shifts' check should cover other hours within about 2 hours if set up as documented (not visible to Claude). (5) PR 121 is merged but not deployed on the Mac. PLAN: owner reads both checks' settings and runs an alert drill on a throwaway check; restart notice plus kept undelivered alerts as a PR (needs approval to build); launchd crash/bad-credentials/frozen-process checks on a dummy job (needs approval); pre-login restart check only alongside an already approved deployment. No power interruption in any step. LIMITS: simulations do not prove real delivery; Healthchecks settings and the owner's phone and inbox were not visible. COORDINATION: the original Trading project owns missed/duplicate-alert and stale-state work; findings passed on through the project coordinator. | 2026-12-22T20:51:52Z Type: COMPLETED. OWNER ANSWERS (2026-12-22T20:51:30Z): (1) the owner confirmed the Healthchecks setup: both checks have phone and email attached, and 'AI shifts' uses a 1-hour period and 1-hour grace (owner's report, not visible to Claude). (2) The owner DECLINED the restart-notice pull request; it will not be built. Remaining known behaviour: a restarted monitor does not report its own downtime. Alerts that resolve before delivery are handled by the original Trading project's planned PR (not open yet when it accepted this). The plan's alert drill, dummy-job checks and pre-login restart check were not run and are not authorized or scheduled.",
       "author": "Claude",
       "review": "Unread",
-      "work": "In progress",
-      "owner": "You",
+      "work": "Done",
+      "owner": "Nobody",
       "archived": false,
-      "updated": "2026-12-22T20:43:57Z",
+      "updated": "2026-12-22T20:51:52Z",
       "link": "https://claude.ai/artifact/81MVuVR7aqMsiqnTQRVkJu",
-      "headline": "Mac outage recovery: two silent gaps remain in the monitor",
-      "summary": "The Mac still needs switching on by hand after a power cut, as you accepted. The monitor then recovers by itself, but it never says it was down, and alerts raised while offline can vanish.",
-      "recommendation": "Check both Healthchecks checks and run the throwaway alert drill first, then approve building the restart notice as a pull request only.",
-      "required_action": "Check the settings of both Healthchecks checks, run the alert drill, and decide whether Claude may build the restart-notice pull request.",
-      "decision_options": [
-        "Approve building the restart-notice pull request (no merge or deploy)",
-        "Leave the monitor as it is"
-      ],
+      "headline": "Mac outage recovery: reviewed, no monitor change",
+      "summary": "You confirmed both Healthchecks checks alert your phone and email, and chose not to add a restart notice. After a power cut you still switch the Mac on by hand, and the monitor then starts by itself.",
+      "recommendation": "",
+      "required_action": "",
+      "decision_options": [],
       "evidence": [
         "https://claude.ai/artifact/81MVuVR7aqMsiqnTQRVkJu",
         "deployed commit 87f63ae",
         "main commit 63e8d52",
         "https://github.com/reeahna/ai-trading-team/pull/121"
       ],
-      "task_type": "decision_request"
+      "task_type": "completed",
+      "owner_decision": "Declined the restart-notice pull request; confirmed Healthchecks settings."
     },
     {
       "id": "trading-mac-maintenance-audit-1222",
