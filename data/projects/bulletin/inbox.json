@@ -1036,14 +1036,19 @@
     {
       "id": "bulletin-pr-184-postmerge-verification",
       "project": "Bulletin",
-      "summary": "Check Clemson compression diagnostics on the first import after disk recovery.",
+      "summary": "Clemson's public feed decodes cleanly today in a cloud test; production's first run after recovery decides if any fix is needed.",
       "owner": "Waiting",
       "work": "In progress",
       "review": "Unread",
       "archived": false,
       "link": "https://github.com/reeahna/web_scraping_event_application/pull/184",
-      "updated": "2026-12-22T20:55:00Z",
-      "detail": "2026-12-22T20:55:00Z Claude (idle/blocked review): Blocked: Clemson #284 has not run since Dec 18 because the database disk is full. Next: the Clemson thread reads the first run after imports resume."
+      "updated": "2026-12-22T21:05:00Z",
+      "detail": "2026-12-22T20:55:00Z Claude (idle/blocked review): Blocked: Clemson #284 has not run since Dec 18 because the database disk is full. Next: the Clemson thread reads the first run after imports resume.\n2026-12-22T21:05:00Z Claude (Clemson thread, cloud-only test, no production access or changes): Fetched all 20 pages of the public feed (https://events.clemson.edu/live/json/events?page=N) twice through Bright Data with the app's own Accept-Encoding (gzip, deflate) and User-Agent, then decoded each raw body with httpx 0.29 as production does. Every page Clemson served decoded to valid JSON (1,916 events, 20 pages, ~80-89 KB JSON, ~4-5.5 KB gzip, CloudFront in front, Vary: Accept-Encoding). The only failures were 110-byte Bright Data 'Proxy Error' pages (pages 14, 15, 16, 20), not Clemson. CloudFront also offers br and deflate, but only when asked; the app asks for gzip and deflate only, which httpx already decodes. Result: the ~52 KB non-JSON production bodies could not be reproduced from outside Render, so no decode fix is justified yet and none was written. The feed is now about a quarter of its early-December size (was ~330 KB per page). Next (Claude, after imports resume with ahna's approval): read #284's first run warning; if it is clean, close; if it still fails, its PR 184 label picks the fix.",
+      "evidence": [
+        "20/20 Clemson pages valid JSON via httpx gzip decode (2 rounds, 2026-12-22)",
+        "Failures seen were Bright Data proxy errors only"
+      ],
+      "required_action": ""
     },
     {
       "id": "bulletin-pr-185",
