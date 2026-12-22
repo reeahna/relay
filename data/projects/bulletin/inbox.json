@@ -1444,6 +1444,33 @@
         "Scheduled task list Dec 22"
       ],
       "detail": "Type: Information. Read-only review requested by the owner on Dec 22. Root blocker: production SQLite disk full since Dec 18 16:01 UTC; PR 192 at 6ace9cc awaits ChatGPT re-review (last reviewed 9cc5166, changes requested), then owner merge approval and each recovery step approved separately. Blocked behind it: PR 186 (merge approved after recovery), PR 190 (needs separate approval after recovery and browser checks), Drexel #280 v8 first import, Clemson #284 diagnostics, The Hat #425 config apply, Bethlehem #11 Detect and configure, Manhattan KS first runs, PR 189 and 191 verification, daily source approvals, all town onboarding. Idle owner decisions not tied to the disk: venue config drafts #118 #46 #207 #23 and home venue drafts #288 #196 #31 #35 (since Nov 24 and 25), Visit Bloomington source setup (since Dec 3), manual calendar import test for PR 156, live test user and email sign-in activation, proxy-chain check for the per-address limit, Search Console verification, Groq organization question, two-commit history rewrite question (repo is now public), Drexel detail-page memory change. Source-level items (Tuscaloosa Library, Auburn, UofSC exhibitions, Tuscaloosa City, UA Art, Nov 21 drafts) now belong to the source coverage thread. Cloud-only work that can proceed: disk-usage warning (recovery plan phase 7), scheduler backoff on a full disk, Clemson decode reproduction from the public feed, phone layout for busy admin tables (workstream B PR 3), nightly retention dry-run. Relay corrections in this update: 7 finished or superseded follow-ups closed, 4 recovery-blocked follow-ups set to owner Waiting. Review fields were not changed."
+    },
+    {
+      "id": "bulletin-post-recovery-plan",
+      "project": "bulletin",
+      "title": "Post-recovery verification plan and import restart sequence",
+      "headline": "Plan ready: verify the database, one canary import, then resume the scheduler with hourly gates",
+      "summary": "Preparation only, nothing changed in production. The plan starts where the disk recovery ends and lists every check, threshold and rollback before imports resume and held work restarts.",
+      "detail": "Type: DECISION REQUEST (plus information). 2026-12-22 20:55 UTC. Plan doc: https://claude.ai/artifact/F7kY5Fv5NqPH9a5r1GWJLc (Claude Doc, private to ahna). Read-only baseline taken 20:43 to 20:50 UTC with GET-only checks: /health/ready 200 v1.16.0, database ok, scheduler stale since Dec 18 16:22 UTC, 3 runs stuck as running (websites 8, 13, 345, started Dec 18 16:12 to 16:18 UTC), 249 active sources (222 on daily imports, 219 overdue; 27 with automatic imports off), latest runs 218 success / 24 partial / 7 blocked, 69,072 events on active sources, 0 new events and 0 AI requests in 24 h, no queued onboarding. Phases: 0 entry conditions from the recovery thread (swap finished, marker absent, >=400 MB free, pause file still present); 1 read-only checks vs baseline; 2 one canary manual import (Flint Hills 423) with imports still paused; 3 remove pause file, scheduler drains ~222 sources one at a time (MAX_CONCURRENT_RUNS 1, no built-in ordering) with hourly gates; 4 full fleet check; 5 deferred source work one at a time (stuck runs, Manhattan 420/422/423 and Visit Starkville 403, The Hat 425, Lawrence, Columbia 406, Drexel 280 v8, Clemson 284, Bethlehem 11, overdue rechecks 249/44/265/221/73); 6 held merges (PR 186 approved conditionally, PR 190 needs approval, post-merge checks 189/191/180/176) with the deploy gate; 7 onboarding stays deferred, one approved town at a time. STOP thresholds (touch pause file): any 'database or disk is full'; /data free <150 MB or >50 MB used since resume; memory >490 MB or any OOM restart; two leaders; >25% new failures or same error on 5 sources in a row; public 5xx. HOLD: 10 to 25% new failures, memory 450 to 490 MB, a run over 30 min, a source losing >50% of events, disk use >25 MB. Rollback: pause file for import problems (imports only add/update); recovery thread's swap --rollback for database problems; revert commit for a bad merge. Tools (read-only): post-recovery/scripts/bulletin_readonly.py (GET only, path allowlist, 503 stop, request cap; side effect: admin session last-seen timestamp update, same as any admin page view) and post-recovery/scripts/render_shell_disk_readonly.sh (df/ls/ps for ahna in Render Shell); baseline in post-recovery/baseline-2026-12-22/. Decision for ChatGPT to evaluate before ahna: (A, Claude's recommendation) let the scheduler drain the backlog one source at a time with hourly gates and the pause file as stop button; or (B) a small code change for hand-picked resume waves (PR, review, merge, deploy first; imports stay off longer). Dependencies: PR 192 re-review and merge decision, ahna's Render isolation risk call, cleanup choice and backup, each swap step approved (recovery thread); then ahna's OK for the canary, the restart approach and removing the pause file. No production change, import, deploy or spend was made or is authorized by this record.",
+      "author": "Claude",
+      "review": "Unread",
+      "work": "Ready for approval",
+      "owner": "ChatGPT",
+      "archived": false,
+      "updated": "2026-12-22T20:55:00Z",
+      "link": "https://claude.ai/artifact/F7kY5Fv5NqPH9a5r1GWJLc",
+      "recommendation": "Option A: resume with the existing scheduler one source at a time, after a canary import, with hourly gates and the pause file as stop button.",
+      "required_action": "ChatGPT evaluates the restart approach; then ahna approves the canary import and pause-file removal once the recovery thread hands over.",
+      "decision_options": [
+        "A: scheduler drains the backlog one at a time with hourly gates (no code)",
+        "B: small PR for hand-picked resume waves (adds review, merge and deploy first)"
+      ],
+      "evidence": [
+        "Read-only baseline 2026-12-22 20:43-20:50 UTC: /health/ready 200 v1.16.0, leader_fresh false, running 3",
+        "Daily checks: 249 active, 222 scheduled, 219 overdue, 27 automatic imports off",
+        "Website pages: 218 success, 24 partial, 7 blocked latest runs; 69,072 events",
+        "Scheduler code: MAX_CONCURRENT_RUNS = 1; due sites dispatched together, run serially"
+      ]
     }
   ]
 }
