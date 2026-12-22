@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "event_id": "relay-pr7-canary-review-f4081f7",
+  "project_id": "trading",
+  "record_id": "pilot-task-001",
+  "source": "ChatGPT",
+  "event_type": "review_result",
+  "created_at": "2026-12-15T02:26:00Z",
+  "commit_sha": "f4081f713ec1c854df94e4b781ee0478d1518b0c",
+  "evidence_url": "https://github.com/reeahna/relay/pull/7#issuecomment-7721127786",
+  "payload": {
+    "review_outcome": "follow_up_required",
+    "review_link": "https://github.com/reeahna/relay/pull/7#issuecomment-7721127786",
+    "outstanding_findings": [
+      "GitHub Pages manifest not verified",
+      "End-to-end live browser display not verified"
+    ],
+    "summary": "Synthetic pilot routing of a real GitHub PR comment; not an approval."
+  }
+}
