@@ -1623,10 +1623,10 @@
     },
     "agent-headquarters-dashboard-login-lockout": {
       "summary": "Request changes; do not merge.",
-      "reason": "Durable revocation uncertainty can resurrect old token after restart; test immediate restart and concurrent signout.",
-      "reviewed_commit_sha": "e01380c6a12b5f0f0e4dd9a1a21b7c6ae7e742c5",
-      "evidence": "https://github.com/reeahna/agent-headquarters/pull/32#pullrequestreview-6466362506",
-      "reviewed_at": "2026-12-22T18:47:30.583Z",
+      "reason": "Boot open/closed protocol fixes single-process crash; lifetime server lease and durable fsync boot marker still required to prevent stale clean flush or power-loss resurrection.",
+      "reviewed_commit_sha": "01c5f08c7fe4ea10dca0c0f0dc31a25e2ec7b9c9",
+      "evidence": "https://github.com/reeahna/agent-headquarters/pull/32#pullrequestreview-6466463942",
+      "reviewed_at": "2026-12-22T18:51:38.107Z",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false
     },
