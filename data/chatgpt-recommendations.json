@@ -1551,19 +1551,19 @@
     },
     "trading-derivatives-h-flow-1-runner": {
       "summary": "Request changes; do not merge.",
-      "reason": "429 backoff not restored on replay; orphan page crash and final-page linkage need tests.",
-      "reviewed_commit_sha": "f321bd5ebaefa6a01eb7b0d526ef9a7ed9a0fadc",
-      "evidence": "https://github.com/reeahna/derivatives-research/pull/46#pullrequestreview-6466326140",
-      "reviewed_at": "2026-12-22T18:47:30.583Z",
+      "reason": "Missing-file intent not durably abandoned; retry then replay may recover stale intent against new page. Persist abandonment, bind intent/page and validate resumed URL.",
+      "reviewed_commit_sha": "92bf212427daa151ec57cd5f489786222359f753",
+      "evidence": "https://github.com/reeahna/derivatives-research/pull/46#pullrequestreview-6466439998",
+      "reviewed_at": "2026-12-22T18:50:40.320Z",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false
     },
     "agent-headquarters-hub-epoch-implementation": {
       "summary": "Request changes; do not merge.",
-      "reason": "Stale registry worker can rotate token back; require monotonic registry or single authoritative worker fencing, future schema refusal.",
-      "reviewed_commit_sha": "7264e3ff60e7ee97b0cdc05228d78f00e70ce07b",
-      "evidence": "https://github.com/reeahna/agent-headquarters/pull/27#pullrequestreview-6466360862",
-      "reviewed_at": "2026-12-22T18:47:30.583Z",
+      "reason": "Retired known-token history insufficient for never-observed stale registry token or holder; monotonic registry generation or authoritative single-worker fence.",
+      "reviewed_commit_sha": "439cdc10a1b794708cfdd8d6a64a941d5fdf8245",
+      "evidence": "https://github.com/reeahna/agent-headquarters/pull/27#pullrequestreview-6466441012",
+      "reviewed_at": "2026-12-22T18:50:40.320Z",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false
     },
@@ -1586,11 +1586,11 @@
       "review_link": "https://github.com/reeahna/agent-headquarters/pull/29#pullrequestreview-6433438243"
     },
     "agent-headquarters-relay-parser-consolidation": {
-      "summary": "Request changes; do not merge.",
-      "reason": "Timestamp truncation before dedup may select stale owner; validate dates and quarantine conflicting ties.",
-      "reviewed_commit_sha": "01b66d561931e24192369f4a251d0d1604917528",
-      "evidence": "https://github.com/reeahna/agent-headquarters/pull/30#pullrequestreview-6466361264",
-      "reviewed_at": "2026-12-22T18:47:30.583Z",
+      "summary": "Recommend scoped merge, owner approval required.",
+      "reason": "Full timestamp precision, calendar validation and conflicting duplicate quarantine; cloud-only parser clearance.",
+      "reviewed_commit_sha": "f0643fa1911788985d0d27a60419feb0bbe42753",
+      "evidence": "https://github.com/reeahna/agent-headquarters/pull/30#pullrequestreview-6466441421",
+      "reviewed_at": "2026-12-22T18:50:40.320Z",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false
     },
@@ -1604,11 +1604,11 @@
       "owner_decision_recorded": false
     },
     "trading-derivatives-paper-validation-integration": {
-      "summary": "Scoped synthetic code clearance; hold merge until combined tests.",
-      "reason": "Prior-session exposure independently blocks entries, recovery records overdue positions, deadline miss before flatten; synthetic clearance only. Combined #50 tests and exact-head merge checks remain.",
+      "summary": "Request changes; do not merge.",
+      "reason": "Prior overnight/deadline fixes cleared, but new cross-PR multi-leg fee accounting defect requires correction or conservative bound and combined tests.",
       "reviewed_commit_sha": "de517694551d36fe64924bacdaf1ae83830c115f",
-      "evidence": "https://github.com/reeahna/derivatives-research/pull/48#pullrequestreview-6466392820",
-      "reviewed_at": "2026-12-22T18:47:30.583Z",
+      "evidence": "https://github.com/reeahna/derivatives-research/pull/48#pullrequestreview-6466446998",
+      "reviewed_at": "2026-12-22T18:50:40.320Z",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false
     },
@@ -1641,28 +1641,28 @@
     },
     "trading-derivatives-e2e-session-tests": {
       "summary": "Request changes; do not merge.",
-      "reason": "Orderly restart vs crash, independent fee/risk oracle, retest current #48.",
-      "reviewed_commit_sha": "027a47b1f9189eee722dcb2aaa857a62a949a2e7",
-      "evidence": "https://github.com/reeahna/derivatives-research/pull/50#pullrequestreview-6466327863",
-      "reviewed_at": "2026-12-22T18:47:30.583Z",
+      "reason": "Independent tests expose multi-leg SEC fee defect; correct or bound fees, rerun latest #48 and assert persisted deadline miss.",
+      "reviewed_commit_sha": "ecbc5cd43d2b7e58fb881560df445917b1ca9dc7",
+      "evidence": "https://github.com/reeahna/derivatives-research/pull/50#pullrequestreview-6466440586",
+      "reviewed_at": "2026-12-22T18:50:40.320Z",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false
     },
     "agent-headquarters-integration-bridge": {
-      "summary": "Request changes; do not merge.",
-      "reason": "Require explicit exact SHA trusted approval, stale-source gate and reject ambiguous ownership.",
-      "reviewed_commit_sha": "afc13bca2b6bafb1a3d3d9f14a4cc747f413cd6e",
-      "evidence": "https://github.com/reeahna/agent-headquarters/pull/31#pullrequestreview-6466361993",
-      "reviewed_at": "2026-12-22T18:47:30.583Z",
+      "summary": "Recommend scoped merge, owner approval required.",
+      "reason": "Full SHA/verdict checks, source health and ambiguous ownership fix; synthetic mapping only.",
+      "reviewed_commit_sha": "56c686ebc637a2715cf339b839bc4cbaa62a469a",
+      "evidence": "https://github.com/reeahna/agent-headquarters/pull/31#pullrequestreview-6466441863",
+      "reviewed_at": "2026-12-22T18:50:40.320Z",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false
     },
     "agent-headquarters-integration-bridge-playback": {
       "summary": "Request changes; do not merge.",
-      "reason": "Stacked on blocked #31; validate progress consistency, reviewer references and frame time; rerun.",
-      "reviewed_commit_sha": "8a80ca31ebdb0bca20841e37fcbaeb98093c762c",
-      "evidence": "https://github.com/reeahna/agent-headquarters/pull/33#pullrequestreview-6466362997",
-      "reviewed_at": "2026-12-22T18:47:30.583Z",
+      "reason": "Revised base clears mapping, own validator still lacks progress/reference/frame-time checks.",
+      "reviewed_commit_sha": "ee482616ce205f536dd238eaec7ee02c39c9873c",
+      "evidence": "https://github.com/reeahna/agent-headquarters/pull/33#pullrequestreview-6466442370",
+      "reviewed_at": "2026-12-22T18:50:40.320Z",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false
     },
