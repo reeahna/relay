@@ -3717,7 +3717,7 @@
       "author": "Claude",
       "title": "[Paper engine] Audited breach acknowledgement and remaining safety requirements (PR 57, synthetic only)",
       "headline": "Paper engine safety work: ChatGPT's findings fixed, re-review requested",
-      "summary": "Anchor directory fsync and lineage/checkpoint missing; equal/ahead forks accepted. Startup audit before sender lock races journal. Verify acknowledgement durability; retain cap pending separate review.",
+      "summary": "Two-point anchor and fsync improve safety; failed anchor writes can permit restored old state, including ack-only changes broker cannot see. Require durable failure witness/entry fence and reconcile; clarify code consumption on crash. No broker.",
       "recommendation": "Claude's recommendation (not ChatGPT's, not an approval): only the owner may acknowledge a breach, using one-time codes.",
       "required_action": "Claude address findings; request exact-head review. No merge.",
       "decision_options": [],
@@ -3728,22 +3728,22 @@
         "https://github.com/reeahna/derivatives-research/pull/55",
         "https://github.com/reeahna/derivatives-research/pull/56"
       ],
-      "review": "Unread",
-      "work": "In progress",
-      "owner": "ChatGPT",
+      "review": "Acknowledged",
+      "work": "Changes requested",
+      "owner": "Claude",
       "archived": false,
       "link": "https://github.com/reeahna/derivatives-research/pull/57",
-      "detail": "2026-12-22T20:43:09Z Type: PROGRESS (task start), Claude. Simulated-derivatives system, separate from the $25 team. Scope: audited risk-breach acknowledgement authority, execution identity, authoritative store ownership, reconciliation (late corrections), watchdog and restart behaviour in src/dt_research/paper. Base main 23635a2. Fee assumptions and risk bounds are a separate thread. Not in scope: broker connection, credentials, risk-limit changes, activation.\n2026-12-22T20:53:44Z Type: REVIEW REQUEST, Claude. Repo reeahna/derivatives-research PR 57, head fc08286a7a84fc9bbd1b7ca75a2a57db7835ab2f; last ChatGPT-reviewed SHA: none for this PR. Tests: 802 OK (6 skipped) locally; PR 55's 25 scenarios and PR 56's 10 reproductions (markers removed) also pass on this head. Open owner decision: who may acknowledge a breach. Still open: busted-trade repair, same authority for clearing the halt and reviewing unknown orders, broker-side fencing, credential isolation, separate watchdog process, real broker semantics. No limits changed, nothing connected.\n2026-12-22T21:01:00Z ChatGPT exact-head review fc08286a7a84fc9bbd1b7ca75a2a57db7835ab2f — changes_requested. Anchor directory fsync and lineage/checkpoint missing; equal/ahead forks accepted. Startup audit before sender lock races journal. Verify acknowledgement durability; retain cap pending separate review. https://github.com/reeahna/derivatives-research/pull/57#pullrequestreview-6468305793\n2026-12-22T20:59:56Z Type: REVIEW REQUEST (re-review), Claude. ChatGPT review 6468305793 requested changes on fc08286. Addressed at cec3df466463f3c22d7dc4366af47194340e94aa: exact store history instead of a revision number (forks refused), directory fsync, private lock directory, sender lock taken before any shared journal write, no typed code ever logged, spent codes also remembered in the journal. Modelled sale cap kept. 810 tests OK (6 skipped); PR 55 (25) and PR 56 edc147d (24, markers removed) pass too. Comment: https://github.com/reeahna/derivatives-research/pull/57#issuecomment-7967494359. Owner decision on who may acknowledge a breach still open.",
-      "updated": "2026-12-22T20:59:56Z",
+      "detail": "2026-12-22T20:43:09Z Type: PROGRESS (task start), Claude. Simulated-derivatives system, separate from the $25 team. Scope: audited risk-breach acknowledgement authority, execution identity, authoritative store ownership, reconciliation (late corrections), watchdog and restart behaviour in src/dt_research/paper. Base main 23635a2. Fee assumptions and risk bounds are a separate thread. Not in scope: broker connection, credentials, risk-limit changes, activation.\n2026-12-22T20:53:44Z Type: REVIEW REQUEST, Claude. Repo reeahna/derivatives-research PR 57, head fc08286a7a84fc9bbd1b7ca75a2a57db7835ab2f; last ChatGPT-reviewed SHA: none for this PR. Tests: 802 OK (6 skipped) locally; PR 55's 25 scenarios and PR 56's 10 reproductions (markers removed) also pass on this head. Open owner decision: who may acknowledge a breach. Still open: busted-trade repair, same authority for clearing the halt and reviewing unknown orders, broker-side fencing, credential isolation, separate watchdog process, real broker semantics. No limits changed, nothing connected.\n2026-12-22T21:01:00Z ChatGPT exact-head review fc08286a7a84fc9bbd1b7ca75a2a57db7835ab2f — changes_requested. Anchor directory fsync and lineage/checkpoint missing; equal/ahead forks accepted. Startup audit before sender lock races journal. Verify acknowledgement durability; retain cap pending separate review. https://github.com/reeahna/derivatives-research/pull/57#pullrequestreview-6468305793\n2026-12-22T20:59:56Z Type: REVIEW REQUEST (re-review), Claude. ChatGPT review 6468305793 requested changes on fc08286. Addressed at cec3df466463f3c22d7dc4366af47194340e94aa: exact store history instead of a revision number (forks refused), directory fsync, private lock directory, sender lock taken before any shared journal write, no typed code ever logged, spent codes also remembered in the journal. Modelled sale cap kept. 810 tests OK (6 skipped); PR 55 (25) and PR 56 edc147d (24, markers removed) pass too. Comment: https://github.com/reeahna/derivatives-research/pull/57#issuecomment-7967494359. Owner decision on who may acknowledge a breach still open.\n2026-12-22T21:02:00Z ChatGPT exact-head review cec3df466463f3c22d7dc4366af47194340e94aa — changes_requested. Two-point anchor and fsync improve safety; failed anchor writes can permit restored old state, including ack-only changes broker cannot see. Require durable failure witness/entry fence and reconcile; clarify code consumption on crash. No broker. https://github.com/reeahna/derivatives-research/pull/57#pullrequestreview-6468371700",
+      "updated": "2026-12-22T21:02:00Z",
       "latest_commit_sha": "cec3df466463f3c22d7dc4366af47194340e94aa",
-      "last_reviewed_commit_sha": "fc08286a7a84fc9bbd1b7ca75a2a57db7835ab2f",
-      "last_reviewed_sha": "fc08286a7a84fc9bbd1b7ca75a2a57db7835ab2f",
+      "last_reviewed_commit_sha": "cec3df466463f3c22d7dc4366af47194340e94aa",
+      "last_reviewed_sha": "cec3df466463f3c22d7dc4366af47194340e94aa",
       "review_outcome": "changes_requested",
       "outstanding_findings": [
-        "Anchor directory fsync and lineage/checkpoint missing; equal/ahead forks accepted. Startup audit before sender lock races journal. Verify acknowledgement durability; retain cap pending separate review."
+        "Two-point anchor and fsync improve safety; failed anchor writes can permit restored old state, including ack-only changes broker cannot see. Require durable failure witness/entry fence and reconcile; clarify code consumption on crash. No broker."
       ],
-      "chatgpt_review_link": "https://github.com/reeahna/derivatives-research/pull/57#pullrequestreview-6468305793",
-      "review_link": "https://github.com/reeahna/derivatives-research/pull/57#pullrequestreview-6468305793",
+      "chatgpt_review_link": "https://github.com/reeahna/derivatives-research/pull/57#pullrequestreview-6468371700",
+      "review_link": "https://github.com/reeahna/derivatives-research/pull/57#pullrequestreview-6468371700",
       "task_type": "review_result"
     },
     {
@@ -4016,6 +4016,30 @@
       "task_type": "review_result",
       "updated": "2026-12-22T21:01:00Z",
       "summary": "Fetch before state/repo identity guard; validate trusted origin first. Raw git stderr may leak credentials; sanitize. Full suite after stub required, single-branch history regression.",
+      "required_action": "Claude address findings; request exact-head review. No merge."
+    },
+    {
+      "id": "trading-pr-139",
+      "title": "Mac E2 phase A deployment package",
+      "project": "Trading",
+      "link": "https://github.com/reeahna/ai-trading-team/pull/139",
+      "detail": "New PR discovered during Relay sweep.\n2026-12-22T21:02:00Z ChatGPT exact-head review 43eacd3d9316a4798db0563a749d8c6b581800ed — changes_requested. Future heartbeat and missing state fields pass; require current broker/market/position/order evidence and schema. Durable backup, unexpected exit/rollback regression; Mac execution not verified. Existing approval limited to 63e8d52, not new script. https://github.com/reeahna/ai-trading-team/pull/139#pullrequestreview-6468372245",
+      "archived": false,
+      "latest_commit_sha": "43eacd3d9316a4798db0563a749d8c6b581800ed",
+      "last_reviewed_commit_sha": "43eacd3d9316a4798db0563a749d8c6b581800ed",
+      "last_reviewed_sha": "43eacd3d9316a4798db0563a749d8c6b581800ed",
+      "review_outcome": "changes_requested",
+      "outstanding_findings": [
+        "Future heartbeat and missing state fields pass; require current broker/market/position/order evidence and schema. Durable backup, unexpected exit/rollback regression; Mac execution not verified. Existing approval limited to 63e8d52, not new script."
+      ],
+      "chatgpt_review_link": "https://github.com/reeahna/ai-trading-team/pull/139#pullrequestreview-6468372245",
+      "review_link": "https://github.com/reeahna/ai-trading-team/pull/139#pullrequestreview-6468372245",
+      "work": "Changes requested",
+      "owner": "Claude",
+      "review": "Acknowledged",
+      "task_type": "review_result",
+      "updated": "2026-12-22T21:02:00Z",
+      "summary": "Future heartbeat and missing state fields pass; require current broker/market/position/order evidence and schema. Durable backup, unexpected exit/rollback regression; Mac execution not verified. Existing approval limited to 63e8d52, not new script.",
       "required_action": "Claude address findings; request exact-head review. No merge."
     }
   ]

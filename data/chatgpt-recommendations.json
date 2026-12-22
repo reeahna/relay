@@ -1868,21 +1868,21 @@
     },
     "agent-headquarters-quiet-reasons": {
       "summary": "Request changes; do not merge.",
-      "reason": "Fresh heartbeat bypasses registry refusal/rotation; fix precedence, test fresh rejected registry, correct AUD-12, combined browser failure.",
-      "reviewed_commit_sha": "85b713c08b524fb5c838e031d365aa5268472e10",
-      "review_link": "https://github.com/reeahna/agent-headquarters/pull/36#pullrequestreview-6468305380",
-      "evidence": "https://github.com/reeahna/agent-headquarters/pull/36#pullrequestreview-6468305380",
-      "reviewed_at": "2026-12-22T21:01:00Z",
+      "reason": "Prior registry refusal precedence unresolved; verify metric scope, protocol key narrowing compatibility and clock bucket high-water. No live deployment.",
+      "reviewed_commit_sha": "ac2c9874b043b3a0aea5800dcbbc788de0f8f120",
+      "review_link": "https://github.com/reeahna/agent-headquarters/pull/36#pullrequestreview-6468371292",
+      "evidence": "https://github.com/reeahna/agent-headquarters/pull/36#pullrequestreview-6468371292",
+      "reviewed_at": "2026-12-22T21:02:00Z",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false
     },
     "trading-derivatives-paper-engine-safety": {
       "summary": "Request changes; do not merge.",
-      "reason": "Anchor directory fsync and lineage/checkpoint missing; equal/ahead forks accepted. Startup audit before sender lock races journal. Verify acknowledgement durability; retain cap pending separate review.",
-      "reviewed_commit_sha": "fc08286a7a84fc9bbd1b7ca75a2a57db7835ab2f",
-      "review_link": "https://github.com/reeahna/derivatives-research/pull/57#pullrequestreview-6468305793",
-      "evidence": "https://github.com/reeahna/derivatives-research/pull/57#pullrequestreview-6468305793",
-      "reviewed_at": "2026-12-22T21:01:00Z",
+      "reason": "Two-point anchor and fsync improve safety; failed anchor writes can permit restored old state, including ack-only changes broker cannot see. Require durable failure witness/entry fence and reconcile; clarify code consumption on crash. No broker.",
+      "reviewed_commit_sha": "cec3df466463f3c22d7dc4366af47194340e94aa",
+      "review_link": "https://github.com/reeahna/derivatives-research/pull/57#pullrequestreview-6468371700",
+      "evidence": "https://github.com/reeahna/derivatives-research/pull/57#pullrequestreview-6468371700",
+      "reviewed_at": "2026-12-22T21:02:00Z",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false
     },
@@ -1933,6 +1933,16 @@
       "review_link": "https://github.com/reeahna/ai-trading-team/pull/138#pullrequestreview-6468350719",
       "evidence": "https://github.com/reeahna/ai-trading-team/pull/138#pullrequestreview-6468350719",
       "reviewed_at": "2026-12-22T21:01:00Z",
+      "status": "reviewed_recommendation",
+      "owner_decision_recorded": false
+    },
+    "trading-pr-139": {
+      "summary": "Request changes; do not merge.",
+      "reason": "Future heartbeat and missing state fields pass; require current broker/market/position/order evidence and schema. Durable backup, unexpected exit/rollback regression; Mac execution not verified. Existing approval limited to 63e8d52, not new script.",
+      "reviewed_commit_sha": "43eacd3d9316a4798db0563a749d8c6b581800ed",
+      "review_link": "https://github.com/reeahna/ai-trading-team/pull/139#pullrequestreview-6468372245",
+      "evidence": "https://github.com/reeahna/ai-trading-team/pull/139#pullrequestreview-6468372245",
+      "reviewed_at": "2026-12-22T21:02:00Z",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false
     }
