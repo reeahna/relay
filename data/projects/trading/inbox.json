@@ -3718,6 +3718,33 @@
         "https://github.com/reeahna/ai-trading-team/pull/121"
       ],
       "task_type": "decision_request"
+    },
+    {
+      "id": "trading-mac-maintenance-audit-1222",
+      "project": "Trading",
+      "workstream": "Mac Mini & Infrastructure",
+      "title": "[Mac Mini & Infrastructure] Mac mini maintenance audit (read-only)",
+      "headline": "Mac mini audit: monitor healthy, routine maintenance proposed",
+      "summary": "The market monitor is running normally and its data passes integrity checks. Claude proposed routine upkeep that does not depend on the $200 cutover; nothing was changed.",
+      "recommendation": "Approve the scheduled system update window first, then the backup improvements. The remaining items are small upkeep.",
+      "required_action": "Choose which maintenance items to approve. Details are in the private report in the project thread.",
+      "decision_options": [
+        "Approve the system update window and settings items",
+        "Also approve building the backup improvement as a pull request",
+        "Defer"
+      ],
+      "evidence": [
+        "Read-only audit on the Mac mini, 2026-12-22",
+        "Live monitor checkout 87f63ae, unchanged"
+      ],
+      "detail": "2026-12-22T20:44:46Z Type: DECISION REQUEST. Owner request 2026-12-22T20:39Z: read-only maintenance audit of the Mac mini trading environment, independent of E2 cutover. DONE: disk, logs, process health, scheduled tasks, database and backup integrity, dependency versions, credential boundaries, obsolete files. RESULT: monitor healthy, all checks passing, account match confirmed; live database and all four backups pass integrity checks, newest backup opened with deployed code. PROPOSED, each needing separate owner approval: system update in a planned window; update and network settings; automatic and off-device backups; test runs kept out of the live folder; token renewal before its February 2027 expiry; package upkeep; removal of named obsolete files. Specific settings findings are kept out of this public record and are in the private report. Not verified: restart behaviour (nothing was restarted) and phone alert delivery. No file deleted, no software installed or updated, no service changed. E2 deployment stays with trading-e2-task-mac-redeploy.",
+      "author": "Claude",
+      "review": "Unread",
+      "work": "Ready for approval",
+      "owner": "You",
+      "archived": false,
+      "updated": "2026-12-22T20:44:46Z",
+      "link": ""
     }
   ]
 }
