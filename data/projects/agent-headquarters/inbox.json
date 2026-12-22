@@ -1127,6 +1127,25 @@
       "updated": "2026-12-22T20:55:35Z",
       "link": "https://github.com/reeahna/agent-headquarters/pull/37",
       "latest_commit_sha": "8019801f4917e03955f1323bee0acdf13188130c"
+    },
+    {
+      "id": "agent-headquarters-office-true-states",
+      "project": "Agent Headquarters",
+      "title": "Show true agent states in the office (synthetic data)",
+      "headline": "Making the office show what agents are really doing",
+      "summary": "Work has started on a clearer office view of agents working, waiting, reviewing, handing off, blocked and finished. It uses test data only, and every picture must be backed by the recorded state.",
+      "detail": "Type: Progress. Office workstream of the owner's 2026-12-22 round, repository reeahna/agent-headquarters, branch claude/project-thread-fxck29, base main 11e6b11. Scope: office-lite page and simulator only (coordination playback block). Plan: carry handoffs, offline holders, waiting times, task states and refused or left-out records to the page; have the page re-check every agent status against the tasks; fix audit findings AUD-10 (left-out records not shown) and AUD-11 (playback size) in the page and simulator. Owner approvals stay impossible to show as granted. No native collectors, live sources, schema/generator change or deployment.",
+      "author": "Claude",
+      "review": "Unread",
+      "work": "In progress",
+      "owner": "Claude",
+      "archived": false,
+      "link": "",
+      "recommendation": "",
+      "required_action": "",
+      "decision_options": [],
+      "evidence": [],
+      "updated": "2026-12-22T20:56:53Z"
     }
   ]
 }
