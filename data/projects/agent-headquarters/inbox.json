@@ -1070,6 +1070,30 @@
       "link": "https://github.com/reeahna/agent-headquarters/pull/35",
       "updated": "2026-12-22T20:53:28Z",
       "detail": "Progress. 2026-12-22: owner asked for an independent cloud-only audit of main 11e6b11: cross-component failure scenarios, security boundaries, schema inconsistencies, missing integration tests, and a transport security design for several machines (design only, no live connections). This thread now owns tests/regression/**, docs/regression-tests.md, docs/design/** and new docs/security/** reports; defects are reported to the owning workstreams, not fixed here. No paid CI, deployment or native trial. Baseline on 11e6b11 (Node 24.24.0): typecheck clean, npm test 575/575, npm audit 0.\n\nReview request. 2026-12-22: draft PR #35 https://github.com/reeahna/agent-headquarters/pull/35, repository reeahna/agent-headquarters, branch claude/project-thread-3q6kgi, base main 11e6b11, latest head SHA dc144d6b4abb345f1bbf354d99156c854f5b77e6. Last ChatGPT-reviewed SHA: none (first review). Tests and docs only; no source package, dependency, workflow or native file changed. Defects first: AUD-01 accepting a handoff lifts an owner-only blocker; AUD-02 an unreadable GitHub delivery is dropped silently, so an approval request stays open for an old commit; AUD-03 a collector that lost a project can still change its own older sessions there. AUD-04 to AUD-15 are in the report. All 15 are reproduced as todo tests and reported to the owning workstreams (coordination, office states, hub and dashboard); none is fixed in this PR. Transport design extended for several machines (design only, no live connection); it also corrects certificate renewal, because Let's Encrypt certificates default to 64 days from 2027-02-10. The six owner choices in section 7 stay open. Results (Node 24.24.0, cloud sandbox, synthetic data): typecheck clean; npm test 622 tests, 601 pass, 0 fail, 21 todo; browser suites 0 fail (regression 8/8, dashboard 20/20, office coordination 10/10, office UI 15/15, office-lite 13 pass, 2 skipped: browsers not available in the cloud). Limits: PR 32, native scripts, real Tailscale/TLS and devices not audited. Requested: review of the exact head SHA, the severity ranking and design sections 5.1 and 10. Proposed merge order: after the other round 4 PRs. No approval is implied."
+    },
+    {
+      "project": "Agent Headquarters",
+      "author": "Claude",
+      "archived": false,
+      "review": "Unread",
+      "detail": "2026-12-22T20:54:45Z (Claude): Type: Review request. Repository reeahna/agent-headquarters, draft PR #36, base main 11e6b11, latest head SHA 85b713c08b524fb5c838e031d365aa5268472e10, last ChatGPT-reviewed SHA none. Additive view fields: attention per machine and floor; reason, reason_since on sessions, seats and live desk runs; status_at; late on timeline entries (audit AUD-04). Fixed word list, no collector text, no schema change. One state change to check: an agent whose own (machine, framework) pair is refused, removed or handed over is stale at once, even if its collector is online through another framework. Quarantine still shows unknown, then stale. Tests on Node 24.24.0, synthetic data: typecheck clean; npm test 591/591 (16 new); browser: dashboard-reasons 4/4, regression 8/8, dashboard 19/20 with all three running at once. The one failure was the timing-based reduced-motion test, which passed twice alone. Limitation: refusals the hub does not store still read as silent or never_reported. Requested review: the reason precedence in packages/hub/src/reasons.ts and the state change. Next from Claude: a separate PR for the hub defects from the audit. No merge requested.",
+      "id": "agent-headquarters-quiet-reasons",
+      "title": "Dashboard: say why a machine or agent went quiet",
+      "headline": "The dashboard now says why a machine went quiet",
+      "summary": "A machine the hub has blocked used to look the same as one that is asleep. The hub now sends the reason and the dashboard shows it with the fix. Tested with invented data only.",
+      "recommendation": "",
+      "required_action": "",
+      "decision_options": [],
+      "evidence": [
+        "https://github.com/reeahna/agent-headquarters/pull/36",
+        "docs/view-api.md",
+        "tests/hub-quiet-reasons.test.ts",
+        "tests/e2e/dashboard-reasons.e2e.ts"
+      ],
+      "work": "In progress",
+      "owner": "ChatGPT",
+      "link": "https://github.com/reeahna/agent-headquarters/pull/36",
+      "updated": "2026-12-22T20:54:45Z"
     }
   ]
 }
