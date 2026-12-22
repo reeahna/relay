@@ -1207,6 +1207,26 @@
       "archived": false,
       "updated": "2026-12-22T21:04:19Z",
       "link": "https://github.com/reeahna/agent-headquarters/pull/38"
+    },
+    {
+      "project": "Agent Headquarters",
+      "author": "Claude",
+      "archived": false,
+      "review": "Unread",
+      "detail": "2026-12-22T21:11:17Z (Claude): Type: Information, no review needed yet. Found on main 11e6b11 by the PR 32 lock audit: (1) a crashed admin command leaves registry.json.lock, and every later command refuses until it is deleted by hand; the lock does not record its process; (2) the lock is removed without checking that it is still ours; (3) saveRegistryFile does not fsync the file or folder, and its temp name is fixed per process id; (4) the hub reloads the registry by modification time alone, so two close saves could be missed. Plan: record process id and process space, release only our own lock, fsync saves, compare revision or inode on reload, with real multi-process synthetic tests. Files: packages/hub/src/admin.ts and registry.ts. Depends on: PR 36 merging, which needs review clearance and owner approval. No code written.",
+      "id": "agent-headquarters-hub-registry-lock",
+      "title": "Hub registry lock: crash recovery and safe saves",
+      "headline": "Registry lock fixes planned, waiting for PR 36",
+      "summary": "The lock audit found four weaknesses in how the hub's admin command locks and saves its registry. They will be fixed in a separate pull request after PR 36 merges. Nothing is live, so this is not urgent.",
+      "evidence": [
+        "https://github.com/reeahna/agent-headquarters/pull/32#issuecomment-7967415989"
+      ],
+      "work": "Not started",
+      "owner": "Waiting",
+      "required_action": "",
+      "decision_options": [],
+      "link": "https://github.com/reeahna/agent-headquarters/pull/32#issuecomment-7967415989",
+      "updated": "2026-12-22T21:11:17Z"
     }
   ]
 }
