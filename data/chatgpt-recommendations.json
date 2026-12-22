@@ -1514,19 +1514,22 @@
       "status": "reviewed_recommendation"
     },
     "trading-pr-130": {
-      "summary": "Request changes; do not merge.",
-      "reason": "Contradictory pre/post-PR6 code pin sequencing.",
-      "reviewed_commit_sha": "861f9bb6474e70691bda25b2c3e7d6ec1d927c49",
-      "evidence": "https://github.com/reeahna/ai-trading-team/pull/130#pullrequestreview-6466093262",
-      "reviewed_at": "2026-12-22T18:28:00Z",
+      "summary": "Recommend scoped merge, owner approval required.",
+      "reason": "Three-phase checklist resolves pin sequencing; docs-only, refresh stale #127 row and candidate SHA.",
+      "reviewed_commit_sha": "76831096733251c4ca0909949b9e3dba11af8b78",
+      "evidence": "https://github.com/reeahna/ai-trading-team/pull/130#pullrequestreview-6466324800",
+      "reviewed_at": "2026-12-22T19:00:00Z",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false
     },
     "trading-daytrading-stock-research": {
-      "summary": "Recommend park QQQ near miss (failed predeclared threshold; no retuning or forward tracker), approve docs-only minute-data proposal, keep separate folder/test count in existing derivatives-research repo after owner confirms scope. First import original README, script, backlog and immutable Round 1 evidence; independently verify before treating reported results as reproducible. Keep 2024+ sealed, no API/backtest/orders. ",
-      "reason": "Recommend park QQQ near miss (failed predeclared threshold; no retuning or forward tracker), approve docs-only minute-data proposal, keep separate folder/test count in existing derivatives-research repo after owner confirms scope. First import original README, script, backlog and immutable Round 1 evidence; independently verify before treating reported results as reproducible. Keep 2024+ sealed, no API/backtest/orders. ",
-      "reviewed_at": "2026-12-21T00:20:00Z",
-      "status": "reviewed_recommendation"
+      "summary": "Request changes; do not merge.",
+      "reason": "H1 same-open signal/fill non-executable; preserve evidence, document limitations and date guard.",
+      "reviewed_commit_sha": "c40cb1ab8ff5565565025e7f34faa5e6492febf2",
+      "evidence": "https://github.com/reeahna/derivatives-research/pull/47#pullrequestreview-6466326581",
+      "reviewed_at": "2026-12-22T19:00:00Z",
+      "status": "reviewed_recommendation",
+      "owner_decision_recorded": false
     },
     "trading-e2-task-mac-redeploy": {
       "summary": "PR124/129 merged dormant; PR130 checklist changes requested. Prepare exact candidate SHA test in separate checkout, verify cloud/local pins and key scope. No deploy until owner approval.",
@@ -1544,10 +1547,10 @@
     },
     "trading-derivatives-h-flow-1-runner": {
       "summary": "Request changes; do not merge.",
-      "reason": "Single-writer request budget lease, durable retry accounting and replay integrity.",
-      "reviewed_commit_sha": "16db71aa9d10639a4bb16cfd586208641a7f8aba",
-      "evidence": "https://github.com/reeahna/derivatives-research/pull/46#pullrequestreview-6466094739",
-      "reviewed_at": "2026-12-22T18:28:00Z",
+      "reason": "429 backoff not restored on replay; orphan page crash and final-page linkage need tests.",
+      "reviewed_commit_sha": "f321bd5ebaefa6a01eb7b0d526ef9a7ed9a0fadc",
+      "evidence": "https://github.com/reeahna/derivatives-research/pull/46#pullrequestreview-6466326140",
+      "reviewed_at": "2026-12-22T19:00:00Z",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false
     },
@@ -1584,29 +1587,29 @@
       "review_link": "https://github.com/reeahna/agent-headquarters/pull/30#pullrequestreview-6433438549"
     },
     "trading-pr-131": {
-      "summary": "Request changes; do not merge.",
-      "reason": "Bound trust-file read before allocation; regular-file/no-follow checks and strict JSON schema.",
-      "reviewed_commit_sha": "f68281957787611f63b3bdc59df22382ace3e44d",
-      "evidence": "https://github.com/reeahna/ai-trading-team/pull/131#pullrequestreview-6466094159",
-      "reviewed_at": "2026-12-22T18:28:00Z",
+      "summary": "Recommend scoped merge, owner approval required.",
+      "reason": "Bounded regular-file descriptor read and strict JSON fix findings; dormant code only.",
+      "reviewed_commit_sha": "a596b2f40793ab473ce0674b4cc0b676e5141e13",
+      "evidence": "https://github.com/reeahna/ai-trading-team/pull/131#pullrequestreview-6466325287",
+      "reviewed_at": "2026-12-22T19:00:00Z",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false
     },
     "trading-derivatives-paper-validation-integration": {
       "summary": "Request changes; do not merge.",
-      "reason": "Prior-session failed exits must remain exposure or block entries; distinguish early flatten from deadline failure.",
-      "reviewed_commit_sha": "e87831206a6128277a443313c0da74af1f6c7857",
-      "evidence": "https://github.com/reeahna/derivatives-research/pull/48#pullrequestreview-6466095282",
-      "reviewed_at": "2026-12-22T18:28:00Z",
+      "reason": "Startup pre-tick overnight exposure gap; deadline miss must be recorded before late flatten.",
+      "reviewed_commit_sha": "e517c41ef1decd8fb1aaa5dbbc8cfaba5a988a99",
+      "evidence": "https://github.com/reeahna/derivatives-research/pull/48#pullrequestreview-6466326954",
+      "reviewed_at": "2026-12-22T19:00:00Z",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false
     },
     "trading-daytrading-dt2-minute-data-proposal": {
-      "summary": "Request changes; do not merge.",
-      "reason": "Full-universe minute ranking data, prior-family trial accounting, explicit stops and portfolio risk, vendor evidence.",
-      "reviewed_commit_sha": "479cb7e2f06d108a04d3a3ec9caa8f73a91ae06b",
-      "evidence": "https://github.com/reeahna/derivatives-research/pull/49#pullrequestreview-6466095820",
-      "reviewed_at": "2026-12-22T18:28:00Z",
+      "summary": "Recommend scoped merge, owner approval required.",
+      "reason": "Eight distinct trials, point-in-time data, portfolio risk and vendor gate; proposal only.",
+      "reviewed_commit_sha": "1a0ff03e3c88d6360908ea3d67875ff99684a015",
+      "evidence": "https://github.com/reeahna/derivatives-research/pull/49#pullrequestreview-6466327294",
+      "reviewed_at": "2026-12-22T19:00:00Z",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false
     },
@@ -1616,6 +1619,24 @@
       "reviewed_commit_sha": "0a9e24a21e69afa4d7c86e565a45f5861059b7c2",
       "evidence": "https://github.com/reeahna/agent-headquarters/pull/32#pullrequestreview-6466096275",
       "reviewed_at": "2026-12-22T18:28:00Z",
+      "status": "reviewed_recommendation",
+      "owner_decision_recorded": false
+    },
+    "trading-pr-132": {
+      "summary": "Recommend scoped merge, owner approval required.",
+      "reason": "Correct previous-session coverage, unchanged 10-session gate; no signature.",
+      "reviewed_commit_sha": "be3e5227ff69dffd6557c2ae1202749c08e7cb4a",
+      "evidence": "https://github.com/reeahna/ai-trading-team/pull/132#pullrequestreview-6466325729",
+      "reviewed_at": "2026-12-22T19:00:00Z",
+      "status": "reviewed_recommendation",
+      "owner_decision_recorded": false
+    },
+    "trading-derivatives-e2e-session-tests": {
+      "summary": "Request changes; do not merge.",
+      "reason": "Orderly restart vs crash, independent fee/risk oracle, retest current #48.",
+      "reviewed_commit_sha": "027a47b1f9189eee722dcb2aaa857a62a949a2e7",
+      "evidence": "https://github.com/reeahna/derivatives-research/pull/50#pullrequestreview-6466327863",
+      "reviewed_at": "2026-12-22T19:00:00Z",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false
     }

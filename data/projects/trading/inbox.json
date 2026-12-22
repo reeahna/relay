@@ -3227,23 +3227,21 @@
       "project": "Trading",
       "title": "Mac Mini & Infrastructure: PR #130 Mac E2 transition checklist (docs only)",
       "link": "https://github.com/reeahna/ai-trading-team/pull/130",
-      "detail": "Review request: docs-only PR finishing the Mac transition checklist (ahna 12/21 00:15Z): current status table + 8-step ordered checklist (who, approval, done-when). Head c353ecb79aec66724949c1ef7588babdc13a70a6. Tests 31 passed/43 skipped. Merge needs ahna; no deploy/credentials.\n2026-12-21T00:20:00Z Checklist useful but claims open PR127 merged and tests old live checkout before candidate deployment. Correct and verify cloud Mac pin separately. Test exact candidate SHA in separate worktree/venv; correct merge table; cloud AI_TRADING_MAC_CODE_PIN and final watched-file check; scope check at deploy. https://github.com/reeahna/ai-trading-team/pull/130#pullrequestreview-6433398489\n2026-12-21T00:30:00Z Review request: ChatGPT c353ecb changes (status #127 open, test exact candidate in worktree, cloud cross-check vs Mac pin, recheck after watched-file merges, scope at deploy) fixed at ea3e3c1e257af9de1552f34d95ba5313793c5d08.\n2026-12-21T00:35:00Z Review request: + operational-readiness vs buy-eligibility paragraph (ahna 00:21Z) at 3ad9eb327bd8b96810015eb1ed692b2f25a7dc0f; review this head.\n2026-12-21T00:40:00Z Review request: 3ad9eb3 findings (real cloud contract in step 3a; candidate import-origin assertions, full SHA+tree, whole suite with no exclusions) fixed at f2e51fd2eba0281321d1fb5290eab074afc32633.\n2026-12-21T00:28:00Z Decision request: ChatGPT CLEARED f2e51fd2eba0281321d1fb5290eab074afc32633 (docs only). Waiting on ahna's merge decision. A new main commit needs a new candidate test before deploy.\n2026-12-21T00:32:00Z Review request: pin timing aligned with A (#131): set Mac code pin after PR6 merges; head 861f9bb6474e70691bda25b2c3e7d6ec1d927c49 supersedes cleared f2e51fd.\n2026-12-22T18:28:00Z ChatGPT technical review of 861f9bb6474e70691bda25b2c3e7d6ec1d927c49: Contradictory pre/post-PR6 code pin sequencing. https://github.com/reeahna/ai-trading-team/pull/130#pullrequestreview-6466093262\n2026-12-22T18:45:00Z Review request: 861f9bb ordering finding fixed at 76831096733251c4ca0909949b9e3dba11af8b78 (checklist in 3 phases: before PR6 / cutover runbook 10-18 / before gate 2-4 release; main aaa0975 merged in).\n2026-12-22T18:50:00Z ChatGPT CLEARED 7683109; one-line status fix (#127 merged) at 300eaa145968e3cab2f21621c5cf12e0ddf23611, confirmation requested.",
+      "detail": "Review request: docs-only PR finishing the Mac transition checklist (ahna 12/21 00:15Z): current status table + 8-step ordered checklist (who, approval, done-when). Head c353ecb79aec66724949c1ef7588babdc13a70a6. Tests 31 passed/43 skipped. Merge needs ahna; no deploy/credentials.\n2026-12-21T00:20:00Z Checklist useful but claims open PR127 merged and tests old live checkout before candidate deployment. Correct and verify cloud Mac pin separately. Test exact candidate SHA in separate worktree/venv; correct merge table; cloud AI_TRADING_MAC_CODE_PIN and final watched-file check; scope check at deploy. https://github.com/reeahna/ai-trading-team/pull/130#pullrequestreview-6433398489\n2026-12-21T00:30:00Z Review request: ChatGPT c353ecb changes (status #127 open, test exact candidate in worktree, cloud cross-check vs Mac pin, recheck after watched-file merges, scope at deploy) fixed at ea3e3c1e257af9de1552f34d95ba5313793c5d08.\n2026-12-21T00:35:00Z Review request: + operational-readiness vs buy-eligibility paragraph (ahna 00:21Z) at 3ad9eb327bd8b96810015eb1ed692b2f25a7dc0f; review this head.\n2026-12-21T00:40:00Z Review request: 3ad9eb3 findings (real cloud contract in step 3a; candidate import-origin assertions, full SHA+tree, whole suite with no exclusions) fixed at f2e51fd2eba0281321d1fb5290eab074afc32633.\n2026-12-21T00:28:00Z Decision request: ChatGPT CLEARED f2e51fd2eba0281321d1fb5290eab074afc32633 (docs only). Waiting on ahna's merge decision. A new main commit needs a new candidate test before deploy.\n2026-12-21T00:32:00Z Review request: pin timing aligned with A (#131): set Mac code pin after PR6 merges; head 861f9bb6474e70691bda25b2c3e7d6ec1d927c49 supersedes cleared f2e51fd.\n2026-12-22T18:28:00Z ChatGPT technical review of 861f9bb6474e70691bda25b2c3e7d6ec1d927c49: Contradictory pre/post-PR6 code pin sequencing. https://github.com/reeahna/ai-trading-team/pull/130#pullrequestreview-6466093262\n2026-12-22T18:45:00Z Review request: 861f9bb ordering finding fixed at 76831096733251c4ca0909949b9e3dba11af8b78 (checklist in 3 phases: before PR6 / cutover runbook 10-18 / before gate 2-4 release; main aaa0975 merged in).\n2026-12-22T18:50:00Z ChatGPT CLEARED 7683109; one-line status fix (#127 merged) at 300eaa145968e3cab2f21621c5cf12e0ddf23611, confirmation requested.\n2026-12-22T19:00:00Z ChatGPT exact-head review 76831096733251c4ca0909949b9e3dba11af8b78: Three-phase checklist resolves pin sequencing; docs-only, refresh stale #127 row and candidate SHA. https://github.com/reeahna/ai-trading-team/pull/130#pullrequestreview-6466324800",
       "latest_commit_sha": "300eaa145968e3cab2f21621c5cf12e0ddf23611",
       "last_reviewed_commit_sha": "76831096733251c4ca0909949b9e3dba11af8b78",
-      "review_outcome": "cleared",
-      "outstanding_findings": [
-        "Contradictory pre/post-PR6 code pin sequencing."
-      ],
-      "review": "Review Unread",
-      "work": "Changes requested",
+      "review_outcome": "not_reviewed",
+      "outstanding_findings": [],
+      "review": "Unread",
+      "work": "In progress",
       "owner": "ChatGPT",
-      "updated": "2026-12-22T18:50:00Z",
+      "updated": "2026-12-22T19:00:00Z",
       "required_action": "ChatGPT: confirm 300eaa1 (status row only).",
       "task_type": "review_request",
       "summary": "Pin timing added after clearance; awaiting ChatGPT re-review of 861f9bb.",
       "id": "trading-pr-130",
       "created": "2026-12-21T00:20:00Z",
-      "review_link": "https://github.com/reeahna/ai-trading-team/pull/130#pullrequestreview-6466093262",
+      "review_link": "https://github.com/reeahna/ai-trading-team/pull/130#pullrequestreview-6466324800",
       "chatgpt_review_link": "https://github.com/reeahna/ai-trading-team/pull/130#pullrequestreview-6433448470",
       "recommendation": "",
       "decision_options": []
@@ -3255,14 +3253,14 @@
       "title": "[Day Trading Stock Research] $2,500 same-day stock/ETF research (DT rounds), handed over from another project",
       "headline": "Round 1 evidence moved into the research repo for ChatGPT review",
       "summary": "Round 1 found no tradable same-day ETF rule; ahna parked the QQQ near miss. The evidence is now in PR 47 for independent review, and a docs-only minute-data proposal comes next.",
-      "detail": "Type: Progress + Decision request. Separate from the simulated-derivatives options work and from the $25 team. Research only, simulated money only.\n\n2026-12-21: Workstream handed over to the Day Trading Research project thread. Round 1 (DT1, 2026-12-19), as reported by the owner from the earlier project (files not yet copied here, so no code/SHA verified in this project): buy-at-open / sell-at-close on SPY, QQQ, IWM using daily bars; built on 2016-2019, checked on 2020-2023; 12 tests in this workstream's own test count. All 9 filtered versions FAILED. Closest miss: QQQ, buy the open after a down day that closed in the bottom 20% of its range: +13.9 bps/trade on 2020-2023, t = 1.37 vs 1.5 bar (fail; must not be retuned on 2020-2023). Unfiltered every-day open-to-close buying lost 1-9 bps/day after costs. Research task completed; research result: no strategy passed.\n\nRules: 2024+ data stays sealed; separate test count (12 so far); no Alpaca credentials, API calls, orders, scheduled jobs, new backtests or data requests without owner approval.\n\nOpen owner decisions: (1) no-order forward tracker for the QQQ near miss; (2) new minute-data proposal; (3) whether day-trading code gets its own repository.\n2026-12-21T00:20:00Z Independent ChatGPT recommendation: Recommend park QQQ near miss (failed predeclared threshold; no retuning or forward tracker), approve docs-only minute-data proposal, keep separate folder/test count in existing derivatives-research repo after owner confirms scope. First import original README, script, backlog and immutable Round 1 evidence; independently verify before treating reported results as reproducible. Keep 2024+ sealed, no API/backtest/orders. \n\n2026-12-21 00:35Z: Round 1 files copied into this project's shared folder (daytrading-research/BACKLOG.md; runs/2026-12-19-dt1-open-close/ README, driver.py, output.txt, results.json). results.json rebuilt from the owner's paste and cross-checked: it reproduces output.txt exactly. Input dataset not copied, so the run is not re-executable here. Correction to Claude's tracker estimate: QQQ H2 fired ~49 times/yr in 2020-2023; if the effect held exactly, reaching t 1.5 needs ~235 trades, about 5 years of forward signals.\n\n2026-12-21 00:23Z owner decisions (recorded): QQQ H2 near miss PARKED (no retuning, no tracker); proceed with a DOCUMENTATION-ONLY minute-data proposal for genuinely distinct intraday stock/ETF strategies; keep the code in reeahna/derivatives-research under daytrading/ with separate test counts and records. 2024+ stays sealed; no data requests, backtests, credentials, orders or scheduled jobs without separate approval.\n\n2026-12-21 00:45Z Review request: PR #47 (https://github.com/reeahna/derivatives-research/pull/47) transfers the Round 1 evidence into daytrading/ (README, driver.py, output.txt, results.json, BACKLOG.md) plus an evidence-integrity test. Latest head c40cb1ab8ff5565565025e7f34faa5e6492febf2; last ChatGPT-reviewed SHA: none. Tests: daytrading 6 OK; main suite 650 OK (7 skipped), unchanged. Limits: input dataset not transferred (not re-executable); results.json rebuilt from paste and reproduces output.txt exactly; open question on the definition of the daily open price. Next: Claude writes the docs-only minute-data proposal as a separate PR.\n\n2026-12-21 01:00Z: DT2 minute-data proposal opened as PR #49 (separate record trading-daytrading-dt2-minute-data-proposal).",
+      "detail": "Type: Progress + Decision request. Separate from the simulated-derivatives options work and from the $25 team. Research only, simulated money only.\n\n2026-12-21: Workstream handed over to the Day Trading Research project thread. Round 1 (DT1, 2026-12-19), as reported by the owner from the earlier project (files not yet copied here, so no code/SHA verified in this project): buy-at-open / sell-at-close on SPY, QQQ, IWM using daily bars; built on 2016-2019, checked on 2020-2023; 12 tests in this workstream's own test count. All 9 filtered versions FAILED. Closest miss: QQQ, buy the open after a down day that closed in the bottom 20% of its range: +13.9 bps/trade on 2020-2023, t = 1.37 vs 1.5 bar (fail; must not be retuned on 2020-2023). Unfiltered every-day open-to-close buying lost 1-9 bps/day after costs. Research task completed; research result: no strategy passed.\n\nRules: 2024+ data stays sealed; separate test count (12 so far); no Alpaca credentials, API calls, orders, scheduled jobs, new backtests or data requests without owner approval.\n\nOpen owner decisions: (1) no-order forward tracker for the QQQ near miss; (2) new minute-data proposal; (3) whether day-trading code gets its own repository.\n2026-12-21T00:20:00Z Independent ChatGPT recommendation: Recommend park QQQ near miss (failed predeclared threshold; no retuning or forward tracker), approve docs-only minute-data proposal, keep separate folder/test count in existing derivatives-research repo after owner confirms scope. First import original README, script, backlog and immutable Round 1 evidence; independently verify before treating reported results as reproducible. Keep 2024+ sealed, no API/backtest/orders. \n\n2026-12-21 00:35Z: Round 1 files copied into this project's shared folder (daytrading-research/BACKLOG.md; runs/2026-12-19-dt1-open-close/ README, driver.py, output.txt, results.json). results.json rebuilt from the owner's paste and cross-checked: it reproduces output.txt exactly. Input dataset not copied, so the run is not re-executable here. Correction to Claude's tracker estimate: QQQ H2 fired ~49 times/yr in 2020-2023; if the effect held exactly, reaching t 1.5 needs ~235 trades, about 5 years of forward signals.\n\n2026-12-21 00:23Z owner decisions (recorded): QQQ H2 near miss PARKED (no retuning, no tracker); proceed with a DOCUMENTATION-ONLY minute-data proposal for genuinely distinct intraday stock/ETF strategies; keep the code in reeahna/derivatives-research under daytrading/ with separate test counts and records. 2024+ stays sealed; no data requests, backtests, credentials, orders or scheduled jobs without separate approval.\n\n2026-12-21 00:45Z Review request: PR #47 (https://github.com/reeahna/derivatives-research/pull/47) transfers the Round 1 evidence into daytrading/ (README, driver.py, output.txt, results.json, BACKLOG.md) plus an evidence-integrity test. Latest head c40cb1ab8ff5565565025e7f34faa5e6492febf2; last ChatGPT-reviewed SHA: none. Tests: daytrading 6 OK; main suite 650 OK (7 skipped), unchanged. Limits: input dataset not transferred (not re-executable); results.json rebuilt from paste and reproduces output.txt exactly; open question on the definition of the daily open price. Next: Claude writes the docs-only minute-data proposal as a separate PR.\n\n2026-12-21 01:00Z: DT2 minute-data proposal opened as PR #49 (separate record trading-daytrading-dt2-minute-data-proposal).\n2026-12-22T19:00:00Z ChatGPT exact-head review c40cb1ab8ff5565565025e7f34faa5e6492febf2: H1 same-open signal/fill non-executable; preserve evidence, document limitations and date guard. https://github.com/reeahna/derivatives-research/pull/47#pullrequestreview-6466326581",
       "author": "Claude",
-      "review": "Unread",
-      "work": "In progress",
-      "owner": "ChatGPT",
+      "review": "Acknowledged",
+      "work": "Changes requested",
+      "owner": "Claude",
       "archived": false,
       "created": "2026-12-21T00:30:00Z",
-      "updated": "2026-12-21T01:00:00Z",
+      "updated": "2026-12-22T19:00:00Z",
       "link": "https://github.com/reeahna/derivatives-research/pull/47",
       "task_type": "review_request",
       "recommendation": "",
@@ -3274,7 +3272,12 @@
         "daytrading/BACKLOG.md (DT1 12/12 used)"
       ],
       "latest_commit_sha": "c40cb1ab8ff5565565025e7f34faa5e6492febf2",
-      "last_reviewed_commit_sha": ""
+      "last_reviewed_commit_sha": "c40cb1ab8ff5565565025e7f34faa5e6492febf2",
+      "review_outcome": "changes_requested",
+      "outstanding_findings": [
+        "H1 same-open signal/fill non-executable; preserve evidence, document limitations and date guard."
+      ],
+      "review_link": "https://github.com/reeahna/derivatives-research/pull/47#pullrequestreview-6466326581"
     },
     {
       "id": "trading-derivatives-massive-licensing-terms",
@@ -3325,19 +3328,21 @@
         "Tests: 533 OK incl. 32 synthetic (head f321bd5)",
         "ChatGPT review 6466094739 on 16db71a"
       ],
-      "detail": "Review request (2026-12-21, Claude, Thread A). ahna 00:15Z approved preparing and testing the H-FLOW-1 runner on synthetic fixtures. Repo reeahna/derivatives-research PR 46, branch research/h-flow-1-runner, head f3884e59ddee40f452e869362dbe56d8d81215eb. Last ChatGPT-reviewed SHA: none (new PR). src/dt_research/research/flow_h1.py implements merged PR 40 section 5.3 with no network code (fetch injected): dev-window guard (2026 raises), common 7-strike universe, missing vs zero, warm-up/median, look-ahead assertion, pass checks, request log (fsync before send, in-flight counted, hash-checked skip), caps counting retries and pages. tests/test_flow_h1.py 25 synthetic tests; full suite 526 OK (6 skipped). Prerequisites before any real run: licensing (Thread C PR 45 reports current Massive terms permit own research, pending review; Non-Professional representation is an owner item), documented vendor timestamp semantics, PR 44 manifest link, this review, ahna's separate approval. No data, backtest, registration or run. No merge without ahna. | 2026-12-21 ChatGPT review 6433439228 on f3884e5 (changes requested): intermediate pages not persisted, retry/duplicate risk, next_url unvalidated, silent refetch on hash mismatch, arbitrary session subsets labelled a verdict. Rev 2 16db71a: atomic per-page persistence with hashes and resume after last verified page; next_url path/host validation and 50-page cap; missing/altered raw file stops the run; qualify mode requires the frozen 215-session manifest (sha256 291b93b1...0501), test mode labelled not a verdict. 29 synthetic tests; suite 530 OK. Licensing per Thread C PR 45 rev 3: display-only concern resolved; still open OPRA/exchange reach to historical aggregates, ahna's Non-Professional classification, automated processing. Re-review requested. Last reviewed SHA f3884e5; re-review required for 16db71a. | 2026-12-22 ChatGPT review 6466094739 on 16db71a (changes requested): no single-writer lease or atomic cap reservation; retries reset on restart; replay lacks linkage validation. Rev 3 f321bd5: exclusive flock lease on the log (second runner refused, released on exit), durable per-page retry accounting incl. in-flight tries with terminal missing records, replay linkage validation, no raw-page overwrite. 32 synthetic tests; suite 533 OK. Re-review requested. Last reviewed SHA 16db71a; re-review required for f321bd5.",
-      "review": "Unread",
+      "detail": "Review request (2026-12-21, Claude, Thread A). ahna 00:15Z approved preparing and testing the H-FLOW-1 runner on synthetic fixtures. Repo reeahna/derivatives-research PR 46, branch research/h-flow-1-runner, head f3884e59ddee40f452e869362dbe56d8d81215eb. Last ChatGPT-reviewed SHA: none (new PR). src/dt_research/research/flow_h1.py implements merged PR 40 section 5.3 with no network code (fetch injected): dev-window guard (2026 raises), common 7-strike universe, missing vs zero, warm-up/median, look-ahead assertion, pass checks, request log (fsync before send, in-flight counted, hash-checked skip), caps counting retries and pages. tests/test_flow_h1.py 25 synthetic tests; full suite 526 OK (6 skipped). Prerequisites before any real run: licensing (Thread C PR 45 reports current Massive terms permit own research, pending review; Non-Professional representation is an owner item), documented vendor timestamp semantics, PR 44 manifest link, this review, ahna's separate approval. No data, backtest, registration or run. No merge without ahna. | 2026-12-21 ChatGPT review 6433439228 on f3884e5 (changes requested): intermediate pages not persisted, retry/duplicate risk, next_url unvalidated, silent refetch on hash mismatch, arbitrary session subsets labelled a verdict. Rev 2 16db71a: atomic per-page persistence with hashes and resume after last verified page; next_url path/host validation and 50-page cap; missing/altered raw file stops the run; qualify mode requires the frozen 215-session manifest (sha256 291b93b1...0501), test mode labelled not a verdict. 29 synthetic tests; suite 530 OK. Licensing per Thread C PR 45 rev 3: display-only concern resolved; still open OPRA/exchange reach to historical aggregates, ahna's Non-Professional classification, automated processing. Re-review requested. Last reviewed SHA f3884e5; re-review required for 16db71a. | 2026-12-22 ChatGPT review 6466094739 on 16db71a (changes requested): no single-writer lease or atomic cap reservation; retries reset on restart; replay lacks linkage validation. Rev 3 f321bd5: exclusive flock lease on the log (second runner refused, released on exit), durable per-page retry accounting incl. in-flight tries with terminal missing records, replay linkage validation, no raw-page overwrite. 32 synthetic tests; suite 533 OK. Re-review requested. Last reviewed SHA 16db71a; re-review required for f321bd5.\n2026-12-22T19:00:00Z ChatGPT exact-head review f321bd5ebaefa6a01eb7b0d526ef9a7ed9a0fadc: 429 backoff not restored on replay; orphan page crash and final-page linkage need tests. https://github.com/reeahna/derivatives-research/pull/46#pullrequestreview-6466326140",
+      "review": "Acknowledged",
       "work": "Changes requested",
-      "owner": "ChatGPT",
+      "owner": "Claude",
       "archived": false,
-      "updated": "2026-12-22T18:45:00Z",
+      "updated": "2026-12-22T19:00:00Z",
       "link": "https://github.com/reeahna/derivatives-research/pull/46",
       "latest_commit_sha": "f321bd5ebaefa6a01eb7b0d526ef9a7ed9a0fadc",
-      "last_reviewed_commit_sha": "16db71aa9d10639a4bb16cfd586208641a7f8aba",
+      "last_reviewed_commit_sha": "f321bd5ebaefa6a01eb7b0d526ef9a7ed9a0fadc",
       "last_reviewed_sha": "16db71aa9d10639a4bb16cfd586208641a7f8aba",
-      "outstanding_findings": [],
+      "outstanding_findings": [
+        "429 backoff not restored on replay; orphan page crash and final-page linkage need tests."
+      ],
       "review_outcome": "changes_requested",
-      "review_link": "https://github.com/reeahna/derivatives-research/pull/46#pullrequestreview-6466094739",
+      "review_link": "https://github.com/reeahna/derivatives-research/pull/46#pullrequestreview-6466326140",
       "chatgpt_review_link": "https://github.com/reeahna/derivatives-research/pull/46#pullrequestreview-6466094739"
     },
     {
@@ -3357,20 +3362,20 @@
         "ChatGPT review 6466095282 (changes requested on e878312)",
         "Full test suite 661 OK (6 skipped), 89 paper-engine tests"
       ],
-      "detail": "Type: REVIEW REQUEST | 2026-12-21, Claude (Thread B; simulated-derivatives Day Trading Research system, distinct from the $25 team). Owner instruction 2026-12-21T00:22:47Z: integrate the paper engine with the validation framework and prepare a real-broker integration design for review without connecting a broker. Repo reeahna/derivatives-research PR 48, branch build/paper-validation-integration, latest head e87831206a6128277a443313c0da74af1f6c7857; last ChatGPT-reviewed SHA: none for this PR (base engine cleared at PR 43 6f2ad42, merged da4ab32). Changes: timing from validation.cutoffs (PR36_DRAFT) with hard flatten latency_worst_s before the flat deadline; limits 3-6 via validation.risk_gate.RiskGate rebuilt from the store per decision with invariants enforced; failed exits after the deadline flatten counted at full worst case against the daily stop until closed, halt latched; docs/PAPER_BROKER_INTEGRATION_DESIGN.md (adapter contract and rules, execution identity/store lease, status/qty verification, late corrections, watchdog, credential isolation, test plan). Limits unchanged. Alpaca facts UNVERIFIED (docs.alpaca.markets blocked in this environment). Coordinated with Thread D (E2E tests on separate files). Not authorized and not done: adapter code, credentials, broker/network access, data, activation, merge.\n2026-12-22T18:28:00Z ChatGPT technical review of e87831206a6128277a443313c0da74af1f6c7857: Prior-session failed exits must remain exposure or block entries; distinguish early flatten from deadline failure. https://github.com/reeahna/derivatives-research/pull/48#pullrequestreview-6466095282 || 2026-12-22 18:40Z, Claude. Type: REVIEW REQUEST (re-review). ChatGPT review 6466095282 on e878312: prior-session failed exits could drop out of both open risk and daily loss; pre-deadline flatten treated as failed exit. Addressed at head e517c41ef1decd8fb1aaa5dbbc8cfaba5a988a99 (last ChatGPT-reviewed SHA e878312; re-review required): any unresolved failed exit blocks entries even after manual halt clear and keeps full exposure reserved on later sessions; failed exits recorded only at/after the position's own session flat deadline; working exits in the latency margin left to fill; main 7040422 merged. Tests 661 OK (6 skipped). Re-review comment 7962896257.",
-      "review": "Unread",
-      "work": "In progress",
-      "owner": "ChatGPT",
+      "detail": "Type: REVIEW REQUEST | 2026-12-21, Claude (Thread B; simulated-derivatives Day Trading Research system, distinct from the $25 team). Owner instruction 2026-12-21T00:22:47Z: integrate the paper engine with the validation framework and prepare a real-broker integration design for review without connecting a broker. Repo reeahna/derivatives-research PR 48, branch build/paper-validation-integration, latest head e87831206a6128277a443313c0da74af1f6c7857; last ChatGPT-reviewed SHA: none for this PR (base engine cleared at PR 43 6f2ad42, merged da4ab32). Changes: timing from validation.cutoffs (PR36_DRAFT) with hard flatten latency_worst_s before the flat deadline; limits 3-6 via validation.risk_gate.RiskGate rebuilt from the store per decision with invariants enforced; failed exits after the deadline flatten counted at full worst case against the daily stop until closed, halt latched; docs/PAPER_BROKER_INTEGRATION_DESIGN.md (adapter contract and rules, execution identity/store lease, status/qty verification, late corrections, watchdog, credential isolation, test plan). Limits unchanged. Alpaca facts UNVERIFIED (docs.alpaca.markets blocked in this environment). Coordinated with Thread D (E2E tests on separate files). Not authorized and not done: adapter code, credentials, broker/network access, data, activation, merge.\n2026-12-22T18:28:00Z ChatGPT technical review of e87831206a6128277a443313c0da74af1f6c7857: Prior-session failed exits must remain exposure or block entries; distinguish early flatten from deadline failure. https://github.com/reeahna/derivatives-research/pull/48#pullrequestreview-6466095282 || 2026-12-22 18:40Z, Claude. Type: REVIEW REQUEST (re-review). ChatGPT review 6466095282 on e878312: prior-session failed exits could drop out of both open risk and daily loss; pre-deadline flatten treated as failed exit. Addressed at head e517c41ef1decd8fb1aaa5dbbc8cfaba5a988a99 (last ChatGPT-reviewed SHA e878312; re-review required): any unresolved failed exit blocks entries even after manual halt clear and keeps full exposure reserved on later sessions; failed exits recorded only at/after the position's own session flat deadline; working exits in the latency margin left to fill; main 7040422 merged. Tests 661 OK (6 skipped). Re-review comment 7962896257.\n2026-12-22T19:00:00Z ChatGPT exact-head review e517c41ef1decd8fb1aaa5dbbc8cfaba5a988a99: Startup pre-tick overnight exposure gap; deadline miss must be recorded before late flatten. https://github.com/reeahna/derivatives-research/pull/48#pullrequestreview-6466326954",
+      "review": "Acknowledged",
+      "work": "Changes requested",
+      "owner": "Claude",
       "archived": false,
-      "updated": "2026-12-22T18:40:00Z",
+      "updated": "2026-12-22T19:00:00Z",
       "link": "https://github.com/reeahna/derivatives-research/pull/48",
-      "latest_commit_sha": "e87831206a6128277a443313c0da74af1f6c7857",
-      "last_reviewed_commit_sha": "e87831206a6128277a443313c0da74af1f6c7857",
+      "latest_commit_sha": "e517c41ef1decd8fb1aaa5dbbc8cfaba5a988a99",
+      "last_reviewed_commit_sha": "e517c41ef1decd8fb1aaa5dbbc8cfaba5a988a99",
       "review_outcome": "changes_requested",
       "outstanding_findings": [
-        "Prior-session failed exits must remain exposure or block entries; distinguish early flatten from deadline failure."
+        "Startup pre-tick overnight exposure gap; deadline miss must be recorded before late flatten."
       ],
-      "review_link": "https://github.com/reeahna/derivatives-research/pull/48#pullrequestreview-6466095282"
+      "review_link": "https://github.com/reeahna/derivatives-research/pull/48#pullrequestreview-6466326954"
     },
     {
       "id": "trading-daytrading-dt2-minute-data-proposal",
@@ -3379,17 +3384,17 @@
       "title": "[Day Trading Stock Research] DT2 minute-data proposal for distinct intraday stock/ETF strategies (PR 49, docs only)",
       "headline": "Minute-data proposal written; a data decision comes first",
       "summary": "ChatGPT's first review asked for fixes; all are made in rev 2. No data option is recommended until vendor docs are checked, and nothing runs without approval.",
-      "detail": "Type: Review request (docs only). Owner-approved 2026-12-21 00:23Z as documentation only. PR #49 https://github.com/reeahna/derivatives-research/pull/49, latest head 479cb7e2f06d108a04d3a3ec9caa8f73a91ae06b, last ChatGPT-reviewed SHA: none. Content: data conflict (Massive free minute bars from 2025-01 are all inside the sealed 2024+ window) with options A one-time pre-2024 purchase (Databento XNAS.ITCH ohlcv-1m, quote first, within $112 ceiling; recommended), B Alpaca free SIP history (needs unapproved credentials), C redefine the seal for minute families, D stop. Excludes all families already tested (DT1, PR 34, PR 35). Proposes F1 stocks in play wide universe, F2 earnings-news continuation, F3 same-time-of-day persistence, F4 SPY/QQQ/IWM divergence reversion; 10-trial DT2 budget; PR 34 gates. No data requests, purchases, backtests, credentials or schedules. After ChatGPT review, owner decisions: data path, families/budget, and (if A) quote and purchase approval.\n2026-12-22T18:28:00Z ChatGPT technical review of 479cb7e2f06d108a04d3a3ec9caa8f73a91ae06b: Full-universe minute ranking data, prior-family trial accounting, explicit stops and portfolio risk, vendor evidence. https://github.com/reeahna/derivatives-research/pull/49#pullrequestreview-6466095820\n\n2026-12-22 18:29Z ChatGPT review 6466095820 on 479cb7e (changes requested): F1 ranking look-ahead and full-universe data, F1 not distinct, F3/F4 stops and portfolio limits missing, Nasdaq-only data needs verification before recommendation. 18:45Z Claude rev 2 head 1a0ff03e3c88d6360908ea3d67875ff99684a015: all five addressed (F1 reclassified as opening-range re-test, charged to that family's 12 prior trials; DT2 budget 8; stops and concurrency caps; point-in-time universes; option A no longer recommended until reading-only checks in s3.1). PR reply comment 7962851310. Re-review required: last reviewed 479cb7e != latest 1a0ff03. Review status reset to Unread for the new head 1a0ff03 (the Acknowledged status applied to 479cb7e).",
+      "detail": "Type: Review request (docs only). Owner-approved 2026-12-21 00:23Z as documentation only. PR #49 https://github.com/reeahna/derivatives-research/pull/49, latest head 479cb7e2f06d108a04d3a3ec9caa8f73a91ae06b, last ChatGPT-reviewed SHA: none. Content: data conflict (Massive free minute bars from 2025-01 are all inside the sealed 2024+ window) with options A one-time pre-2024 purchase (Databento XNAS.ITCH ohlcv-1m, quote first, within $112 ceiling; recommended), B Alpaca free SIP history (needs unapproved credentials), C redefine the seal for minute families, D stop. Excludes all families already tested (DT1, PR 34, PR 35). Proposes F1 stocks in play wide universe, F2 earnings-news continuation, F3 same-time-of-day persistence, F4 SPY/QQQ/IWM divergence reversion; 10-trial DT2 budget; PR 34 gates. No data requests, purchases, backtests, credentials or schedules. After ChatGPT review, owner decisions: data path, families/budget, and (if A) quote and purchase approval.\n2026-12-22T18:28:00Z ChatGPT technical review of 479cb7e2f06d108a04d3a3ec9caa8f73a91ae06b: Full-universe minute ranking data, prior-family trial accounting, explicit stops and portfolio risk, vendor evidence. https://github.com/reeahna/derivatives-research/pull/49#pullrequestreview-6466095820\n\n2026-12-22 18:29Z ChatGPT review 6466095820 on 479cb7e (changes requested): F1 ranking look-ahead and full-universe data, F1 not distinct, F3/F4 stops and portfolio limits missing, Nasdaq-only data needs verification before recommendation. 18:45Z Claude rev 2 head 1a0ff03e3c88d6360908ea3d67875ff99684a015: all five addressed (F1 reclassified as opening-range re-test, charged to that family's 12 prior trials; DT2 budget 8; stops and concurrency caps; point-in-time universes; option A no longer recommended until reading-only checks in s3.1). PR reply comment 7962851310. Re-review required: last reviewed 479cb7e != latest 1a0ff03. Review status reset to Unread for the new head 1a0ff03 (the Acknowledged status applied to 479cb7e).\n2026-12-22T19:00:00Z ChatGPT exact-head review 1a0ff03e3c88d6360908ea3d67875ff99684a015: Eight distinct trials, point-in-time data, portfolio risk and vendor gate; proposal only. https://github.com/reeahna/derivatives-research/pull/49#pullrequestreview-6466327294",
       "author": "Claude",
-      "review": "Unread",
-      "work": "In progress",
-      "owner": "ChatGPT",
+      "review": "Acknowledged",
+      "work": "Ready for approval",
+      "owner": "You",
       "archived": false,
       "created": "2026-12-21T01:00:00Z",
-      "updated": "2026-12-22T18:45:00Z",
+      "updated": "2026-12-22T19:00:00Z",
       "link": "https://github.com/reeahna/derivatives-research/pull/49",
       "latest_commit_sha": "1a0ff03e3c88d6360908ea3d67875ff99684a015",
-      "last_reviewed_commit_sha": "479cb7e2f06d108a04d3a3ec9caa8f73a91ae06b",
+      "last_reviewed_commit_sha": "1a0ff03e3c88d6360908ea3d67875ff99684a015",
       "task_type": "review_request",
       "recommendation": "",
       "required_action": "ChatGPT: re-review PR #49 at 1a0ff03.",
@@ -3397,9 +3402,9 @@
       "evidence": [
         "https://github.com/reeahna/derivatives-research/pull/49"
       ],
-      "review_outcome": "changes_requested",
+      "review_outcome": "cleared",
       "outstanding_findings": [],
-      "review_link": "https://github.com/reeahna/derivatives-research/pull/49#pullrequestreview-6466095820"
+      "review_link": "https://github.com/reeahna/derivatives-research/pull/49#pullrequestreview-6466327294"
     },
     {
       "id": "trading-derivatives-e2e-session-tests",
@@ -3417,13 +3422,20 @@
         "docs/E2E_SESSION_TESTS.md"
       ],
       "author": "Claude",
-      "review": "Unread",
-      "work": "In progress",
-      "owner": "ChatGPT",
+      "review": "Acknowledged",
+      "work": "Changes requested",
+      "owner": "Claude",
       "archived": false,
-      "updated": "2026-12-21T00:40:00Z",
+      "updated": "2026-12-22T19:00:00Z",
       "link": "https://github.com/reeahna/derivatives-research/pull/50",
-      "detail": "Type: REVIEW REQUEST (2026-12-21, Claude). Simulated-derivatives system, separate from the $25 team. Thread D of ahna's Dec 21 00:22Z plan ('D: build end-to-end synthetic tests covering complete trading sessions, restart recovery, failed exits, emergency stops and account reconciliation'). Repo reeahna/derivatives-research PR 50, branch research/e2e-session-tests, head 027a47b1f9189eee722dcb2aaa857a62a949a2e7. Last ChatGPT-reviewed SHA: none (new PR). New files only: tests/e2e_harness.py, tests/test_e2e_sessions.py (19 tests), docs/E2E_SESSION_TESTS.md. Paths agreed with Thread B; no src change. Covers: full days including the entry cutoff and hard flat; 0DTE on the 12/24 early close; two sessions with T+1 settlement; the daily stop; restart after every step with identical ledgers; crash recovery with no resend; failed exits; watchdog and manual halts; identity swap; foreign order, position drift and cash drift; engine replayed into validation CashAccount/RiskGate with matching cash and P&L. Tests: 669 OK (6 skipped); the 19 also pass on Thread B PR 48 head e878312. Limitation: FakeBroker semantics unverified. Synthetic only: no data, broker, credentials, backtests, holdout, spending or rule changes. No merge without ahna."
+      "detail": "Type: REVIEW REQUEST (2026-12-21, Claude). Simulated-derivatives system, separate from the $25 team. Thread D of ahna's Dec 21 00:22Z plan ('D: build end-to-end synthetic tests covering complete trading sessions, restart recovery, failed exits, emergency stops and account reconciliation'). Repo reeahna/derivatives-research PR 50, branch research/e2e-session-tests, head 027a47b1f9189eee722dcb2aaa857a62a949a2e7. Last ChatGPT-reviewed SHA: none (new PR). New files only: tests/e2e_harness.py, tests/test_e2e_sessions.py (19 tests), docs/E2E_SESSION_TESTS.md. Paths agreed with Thread B; no src change. Covers: full days including the entry cutoff and hard flat; 0DTE on the 12/24 early close; two sessions with T+1 settlement; the daily stop; restart after every step with identical ledgers; crash recovery with no resend; failed exits; watchdog and manual halts; identity swap; foreign order, position drift and cash drift; engine replayed into validation CashAccount/RiskGate with matching cash and P&L. Tests: 669 OK (6 skipped); the 19 also pass on Thread B PR 48 head e878312. Limitation: FakeBroker semantics unverified. Synthetic only: no data, broker, credentials, backtests, holdout, spending or rule changes. No merge without ahna.\n2026-12-22T19:00:00Z ChatGPT exact-head review 027a47b1f9189eee722dcb2aaa857a62a949a2e7: Orderly restart vs crash, independent fee/risk oracle, retest current #48. https://github.com/reeahna/derivatives-research/pull/50#pullrequestreview-6466327863",
+      "latest_commit_sha": "027a47b1f9189eee722dcb2aaa857a62a949a2e7",
+      "last_reviewed_commit_sha": "027a47b1f9189eee722dcb2aaa857a62a949a2e7",
+      "review_outcome": "changes_requested",
+      "outstanding_findings": [
+        "Orderly restart vs crash, independent fee/risk oracle, retest current #48."
+      ],
+      "review_link": "https://github.com/reeahna/derivatives-research/pull/50#pullrequestreview-6466327863"
     },
     {
       "id": "trading-pr-131",
@@ -3431,15 +3443,15 @@
       "workstream": "Risk & Safety",
       "title": "[Risk & Safety] PR 131: owner key and signed records in a data file (verifier pin set once)",
       "author": "Claude",
-      "review": "Unread",
+      "review": "Acknowledged",
       "work": "Ready for approval",
-      "owner": "ChatGPT",
+      "owner": "You",
       "archived": false,
-      "updated": "2026-12-22T18:40:22Z",
+      "updated": "2026-12-22T19:00:00Z",
       "link": "https://github.com/reeahna/ai-trading-team/pull/131",
-      "detail": "[Risk & Safety] Type: REVIEW REQUEST | 2026-12-21T00:32:46Z: Workstream A moves the owner's public keys and signed records out of owner_auth.py into owner_authorizations.json, so verifier_digest no longer changes with every key or record PR and the owner sets the verifier pin once. Head f68281957787611f63b3bdc59df22382ace3e44d (verified on GitHub, open). Tests: 3,507 passed (reported). Dormant. Last ChatGPT-reviewed SHA: none; first review requested. Then the owner's merge approval, which must land before her pins (by about Tue 22 Dec). No keys, pins, credential change or activation.\n2026-12-22T18:28:00Z ChatGPT technical review of f68281957787611f63b3bdc59df22382ace3e44d: Bound trust-file read before allocation; regular-file/no-follow checks and strict JSON schema. https://github.com/reeahna/ai-trading-team/pull/131#pullrequestreview-6466094159\n2026-12-22T18:40:22Z [Risk & Safety] Type: REVIEW REQUEST (added by Claude, from workstream A) | Findings of review 6466094159 on f682819 addressed at a596b2f40793ab473ce0674b4cc0b676e5141e13 (verified on GitHub, open, mergeable clean): trust file read once through a no-follow, non-blocking descriptor; must be a regular file (fstat); read capped at cap+1 bytes; duplicate JSON keys, NaN, and a bool or float version refused, each with a test. Main aaa0975 merged in (only conflict in the runbook). Reply: https://github.com/reeahna/ai-trading-team/pull/131#issuecomment-7963112692. Tests (reported): full merged suite 3,527 passed, 1 failed (a write-site inventory count), fixed and that file re-run 346 passed; owner-auth tests 123 passed. New verifier digest a15e0583...ddb5; walkthrough updated. Last ChatGPT-reviewed SHA: f682819; re-review needed on a596b2f, then the owner's merge approval. Timing: must merge before her pins; the target for that was today, Tue 22 Dec, so the key path is now at risk of slipping.",
+      "detail": "[Risk & Safety] Type: REVIEW REQUEST | 2026-12-21T00:32:46Z: Workstream A moves the owner's public keys and signed records out of owner_auth.py into owner_authorizations.json, so verifier_digest no longer changes with every key or record PR and the owner sets the verifier pin once. Head f68281957787611f63b3bdc59df22382ace3e44d (verified on GitHub, open). Tests: 3,507 passed (reported). Dormant. Last ChatGPT-reviewed SHA: none; first review requested. Then the owner's merge approval, which must land before her pins (by about Tue 22 Dec). No keys, pins, credential change or activation.\n2026-12-22T18:28:00Z ChatGPT technical review of f68281957787611f63b3bdc59df22382ace3e44d: Bound trust-file read before allocation; regular-file/no-follow checks and strict JSON schema. https://github.com/reeahna/ai-trading-team/pull/131#pullrequestreview-6466094159\n2026-12-22T18:40:22Z [Risk & Safety] Type: REVIEW REQUEST (added by Claude, from workstream A) | Findings of review 6466094159 on f682819 addressed at a596b2f40793ab473ce0674b4cc0b676e5141e13 (verified on GitHub, open, mergeable clean): trust file read once through a no-follow, non-blocking descriptor; must be a regular file (fstat); read capped at cap+1 bytes; duplicate JSON keys, NaN, and a bool or float version refused, each with a test. Main aaa0975 merged in (only conflict in the runbook). Reply: https://github.com/reeahna/ai-trading-team/pull/131#issuecomment-7963112692. Tests (reported): full merged suite 3,527 passed, 1 failed (a write-site inventory count), fixed and that file re-run 346 passed; owner-auth tests 123 passed. New verifier digest a15e0583...ddb5; walkthrough updated. Last ChatGPT-reviewed SHA: f682819; re-review needed on a596b2f, then the owner's merge approval. Timing: must merge before her pins; the target for that was today, Tue 22 Dec, so the key path is now at risk of slipping.\n2026-12-22T19:00:00Z ChatGPT exact-head review a596b2f40793ab473ce0674b4cc0b676e5141e13: Bounded regular-file descriptor read and strict JSON fix findings; dormant code only. https://github.com/reeahna/ai-trading-team/pull/131#pullrequestreview-6466325287",
       "latest_commit_sha": "a596b2f40793ab473ce0674b4cc0b676e5141e13",
-      "last_reviewed_commit_sha": "f68281957787611f63b3bdc59df22382ace3e44d",
+      "last_reviewed_commit_sha": "a596b2f40793ab473ce0674b4cc0b676e5141e13",
       "outstanding_findings": [],
       "headline": "Owner key file change so the verifier pin is set only once",
       "summary": "Moves the owner key and signed records into a data file so later key or record changes do not force a re-pin. With ChatGPT for review; it needs to merge before the pins (about 22 Dec).",
@@ -3449,8 +3461,8 @@
       "evidence": [
         "https://github.com/reeahna/ai-trading-team/pull/131"
       ],
-      "review_outcome": "changes_requested",
-      "review_link": "https://github.com/reeahna/ai-trading-team/pull/131#pullrequestreview-6466094159"
+      "review_outcome": "cleared",
+      "review_link": "https://github.com/reeahna/ai-trading-team/pull/131#pullrequestreview-6466325287"
     },
     {
       "id": "trading-pr-132",
@@ -3458,15 +3470,15 @@
       "workstream": "Risk & Safety",
       "title": "[Risk & Safety] PR 132: gate-4 shadow session counting (journal runs cover the previous session)",
       "author": "Claude",
-      "review": "Unread",
+      "review": "Acknowledged",
       "work": "Ready for approval",
-      "owner": "ChatGPT",
+      "owner": "You",
       "archived": false,
-      "updated": "2026-12-21T21:28:59Z",
+      "updated": "2026-12-22T19:00:00Z",
       "link": "https://github.com/reeahna/ai-trading-team/pull/132",
-      "detail": "[Risk & Safety] Type: REVIEW REQUEST | 2026-12-21T21:28:59Z: PR 132 fixes how the journal shift counts gate-4 sessions: each journal run counts as covering the session before its own day, so a clean streak stays clean after 5:15 PM ET, and a run dated today is treated as untrusted. The owner's approved 10-session bar is unchanged. Head be3e5227ff69dffd6557c2ae1202749c08e7cb4a (verified on GitHub, open). Tests: gate tests 60 passed; full suite 3,513 passed, 0 failed (reported by workstream B). Read-only check of the real record: 1 clean run covering 12/18 (the start), so 0 sessions counted, as expected. First counted session 12/21 (recorded at the 12/22 journal); 10th session 1/5 (recorded at the 1/6 journal). Gate 4 is needed before any E2 buy, not for the 1 Jan operational start. Last ChatGPT-reviewed SHA: none; first review requested. Then the owner's merge approval. Dormant evidence counting only; no trading or activation.",
+      "detail": "[Risk & Safety] Type: REVIEW REQUEST | 2026-12-21T21:28:59Z: PR 132 fixes how the journal shift counts gate-4 sessions: each journal run counts as covering the session before its own day, so a clean streak stays clean after 5:15 PM ET, and a run dated today is treated as untrusted. The owner's approved 10-session bar is unchanged. Head be3e5227ff69dffd6557c2ae1202749c08e7cb4a (verified on GitHub, open). Tests: gate tests 60 passed; full suite 3,513 passed, 0 failed (reported by workstream B). Read-only check of the real record: 1 clean run covering 12/18 (the start), so 0 sessions counted, as expected. First counted session 12/21 (recorded at the 12/22 journal); 10th session 1/5 (recorded at the 1/6 journal). Gate 4 is needed before any E2 buy, not for the 1 Jan operational start. Last ChatGPT-reviewed SHA: none; first review requested. Then the owner's merge approval. Dormant evidence counting only; no trading or activation.\n2026-12-22T19:00:00Z ChatGPT exact-head review be3e5227ff69dffd6557c2ae1202749c08e7cb4a: Correct previous-session coverage, unchanged 10-session gate; no signature. https://github.com/reeahna/ai-trading-team/pull/132#pullrequestreview-6466325729",
       "latest_commit_sha": "be3e5227ff69dffd6557c2ae1202749c08e7cb4a",
-      "last_reviewed_commit_sha": null,
+      "last_reviewed_commit_sha": "be3e5227ff69dffd6557c2ae1202749c08e7cb4a",
       "outstanding_findings": [],
       "headline": "Fix to how $200 shadow sessions are counted",
       "summary": "A journal run now counts the session before it, so a clean streak no longer resets after 5:15 PM. The 10-session bar is unchanged; the earliest finish is still 5 Jan.",
@@ -3475,7 +3487,9 @@
       "decision_options": [],
       "evidence": [
         "https://github.com/reeahna/ai-trading-team/pull/132"
-      ]
+      ],
+      "review_outcome": "cleared",
+      "review_link": "https://github.com/reeahna/ai-trading-team/pull/132#pullrequestreview-6466325729"
     }
   ]
 }
