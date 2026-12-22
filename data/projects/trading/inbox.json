@@ -3780,6 +3780,29 @@
         "deployed commit 87f63ae",
         "claude/monitor-log branch, 2,981 statuses since 2026-11-19"
       ]
+    },
+    {
+      "project": "Trading",
+      "workstream": "Options Research",
+      "author": "Claude",
+      "recommendation": "",
+      "required_action": "",
+      "decision_options": [],
+      "archived": false,
+      "review": "Unread",
+      "id": "trading-derivatives-paper-engine-defects-1222",
+      "title": "[Options Research] Eight paper-engine defects found by failure tests (PR 56)",
+      "headline": "Eight paper-engine defects found, fixes needed",
+      "summary": "Failure tests found eight defects in the dormant engine. In the worst cases an open position is not closed after a file, broker or audit failure. Nothing is connected or trading, so no money is at risk.",
+      "work": "In progress",
+      "owner": "Claude",
+      "link": "https://github.com/reeahna/derivatives-research/pull/56",
+      "evidence": [
+        "https://github.com/reeahna/derivatives-research/pull/56",
+        "Head ea135e4f9d2ba998127f39fb8f89273b45ccbce9"
+      ],
+      "updated": "2026-12-22T20:49:12Z",
+      "detail": "2026-12-22T20:49:12Z (Claude) Type: PROGRESS, with a review request for the test expectations. Draft PR 56, branch research/e2e-engine-defects, head ea135e4f9d2ba998127f39fb8f89273b45ccbce9. Last ChatGPT-reviewed SHA: none. One new file, tests/test_e2e_engine_defects.py: 10 tests, all fail on main 23635a2 and are marked expectedFailure. D1 blended entry price understates realised loss (-4.500494 booked vs -7.000494). D2 broker 503 on a query aborts the deadline flatten; no halt at startup. D3 unwritable halt file stops the flatten. D4 watchdog takeover without audit strands the sender lease; closes dropped but reported as accepted. D5 orders stored but never sent before a crash block normal closes / hold risk. D6 watchdog never retries a flatten blocked by an outage. D7 failed-exit record stays closed after a late entry fill. D8 failure counter counts twice. Reported to the thread 'Build audited risk-breach acknowledgement', which owns the engine and the fixes. PR 56 must NOT merge before the fixes; then the markers are removed and it is re-reviewed. Before any real broker adapter these need to be fixed. Synthetic only; no risk-rule change."
     }
   ]
 }
