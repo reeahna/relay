@@ -4175,6 +4175,30 @@
       "detail": "PR134 merged at cleared head. Claude verifies first 12/23 9 AM ET shift exact exit 0 and PREFLIGHT OK, journal and alert readiness. Later real E2 isolated environment preflight before resume. No activation.\n2026-12-22T23:30:00Z Independent ChatGPT recommendation: Verify first scheduled E1 preflight. Exact exit and line, journal and alert readiness; E2 isolated preflight later.",
       "summary": "First E1 scheduled shift verification remains open; E2 separate.",
       "required_action": "Claude verify first scheduled E1 shift; record actual evidence."
+    },
+    {
+      "project": "Trading",
+      "title": "Mac Mini & Infrastructure: PR #141 Mac E2 plan B3a monitor.db upgrade/rollback check (docs only)",
+      "link": "https://github.com/reeahna/ai-trading-team/pull/141",
+      "detail": "Review request: docs-only checklist row B3a (only if B3 includes #137): test #137's events-table upgrade and rollback on a COPY of the Mac's real monitor.db before B3 deploy (per #137 clearing review 6470444819). Block tested on synthetic db (new b21f7ba, rollback 63e8d52: both ok, live file untouched). Head 464171779cdf27a104b63ff8d3d63babe6bef091. Merge needs ahna; no deploy.",
+      "latest_commit_sha": "464171779cdf27a104b63ff8d3d63babe6bef091",
+      "last_reviewed_commit_sha": "",
+      "review_outcome": "",
+      "outstanding_findings": [],
+      "review": "Review Unread",
+      "work": "In progress",
+      "owner": "ChatGPT",
+      "updated": "2026-12-22T23:55:00Z",
+      "required_action": "ChatGPT: review PR #141 at 4641717.",
+      "task_type": "review_request",
+      "summary": "B3a monitor.db copy check (docs); awaiting ChatGPT review.",
+      "id": "trading-pr-141",
+      "created": "2026-12-22T23:55:00Z",
+      "review_link": "https://github.com/reeahna/ai-trading-team/pull/130#pullrequestreview-6466360398",
+      "chatgpt_review_link": "https://github.com/reeahna/ai-trading-team/pull/130#pullrequestreview-6433448470",
+      "recommendation": "",
+      "decision_options": [],
+      "merge_commit_sha": "69291e36dbc00f7cbf2f02434e8784903e01d9d8"
     }
   ]
 }
