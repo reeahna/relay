@@ -3831,6 +3831,28 @@
       "evidence": [
         "https://github.com/reeahna/ai-trading-team/pull/133"
       ]
+    },
+    {
+      "id": "trading-derivatives-options-backlog-review-1222",
+      "project": "Trading",
+      "title": "Options Research backlog, data and forward-shadow review",
+      "workstream": "Options Research",
+      "author": "Claude",
+      "review": "Unread",
+      "work": "In progress",
+      "owner": "Claude",
+      "archived": false,
+      "link": "",
+      "headline": "Review of the options research backlog under way",
+      "summary": "Checking H-MTF-1, H-CONF-1, H-EXIT-1 and Gate C for weaknesses, and listing preparation that needs no new data. Read-only.",
+      "recommendation": "",
+      "required_action": "",
+      "decision_options": [],
+      "evidence": [
+        "reeahna/derivatives-research main 23635a2"
+      ],
+      "detail": "[Options Research] Simulated-derivatives system (not the $25 team).\nProgress: requested by the owner 2026-12-22. Scope: hypothesis quality, data completeness, statistics, execution assumptions, forward-shadow evidence, Workboard and Relay reconciliation. Not in scope: new data requests, holdout access, new real-data experiments, collector schedule changes, strategy promotion. The project Workboard was rebuilt 2026-12-22 from the live PR and thread lists.",
+      "updated": "2026-12-22T20:52:57Z"
     }
   ]
 }
