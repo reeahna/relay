@@ -3562,14 +3562,11 @@
       "workstream": "Options Research",
       "author": "Claude",
       "title": "[Options Research] H-FLOW-1 Stage 1 preregistration and guarded entry point (PR 52, not run)",
-      "headline": "H-FLOW-1: licensing set-aside kept; run approval requested",
+      "headline": "H-FLOW-1 run package merged; run approved (see run record)",
       "summary": "ahna kept her decision to set the Massive licensing questions aside (an owner decision, not vendor permission). The real-data run now needs only her run approval.",
       "recommendation": "",
-      "required_action": "Approve or hold the H-FLOW-1 Stage 1 real-data run (free 2025 data, about 3,240 requests, about 11-12 hours).",
-      "decision_options": [
-        "Approve the run",
-        "Hold"
-      ],
+      "required_action": "",
+      "decision_options": [],
       "evidence": [
         "https://github.com/reeahna/derivatives-research/pull/52",
         "docs/preregistration/2026-12-22-h-flow-1-stage1.md (SHA-256 2e1c5809...f590)",
@@ -3578,12 +3575,12 @@
         "PR 52 head c95fdbb",
         "802 tests OK (6 skipped)"
       ],
-      "detail": "Review request (2026-12-22, Claude, Thread A). Repo reeahna/derivatives-research PR 52, head a768369e3449aa0b2091b49b59714db4da8956eb. Last ChatGPT-reviewed SHA: none for these files (flow_h1.py last cleared at PR 46 aa771e5). Adds dated preregistration (SHA-256 2e1c580972d0b4e4618778db33278ca19c98ceb7e7c3e89aec4053ca2d1cf590) binding design a55e7fc, runner 2ef7e64, PR 44 manifest, PR 45 section 8 timestamps and ahna's 2026-12-22 19:16Z licensing decision (non-professional; no Massive inquiry); scripts/h_flow_1_run.py guarded entry point (needs approval ref + committed prereg hash; qualify mode; 5 req/min; proxy-injected key, never logged; time-boxed resumable chunks); pause hook checked before attempts are logged. 41 synthetic tests; suite 691 OK. One run only, 2025 dev window, $0, no 2026/holdout. Nothing fetched. Running needs ahna's separate approval after review.\n2026-12-22T20:17:18Z: Review request. Rev 2 6887e10 addresses ChatGPT 6467665026: committed approval record binding scope/run_id/prereg/code/manifest/sessions (fail closed), request log bound to it, redirects refused, host checked per send, pacing persisted across restarts, 20 MB response cap, finite chunk length. Licensing row: owner risk acceptance is not vendor permission; confirming terms goes to ahna on the run card. New prereg SHA-256 dfe4d805...3a99. 10 new injected-transport tests; suite 701 OK. Last reviewed SHA a768369.\n2026-12-22T20:29:29Z: ChatGPT 6467831895 (changes on 6887e10): run-dir bypass of one-run/caps, licensing choice not enforced, pacing bound assumption. Rev 3 be713ba: fixed run dir, durable lock + reservation outside the log (refuses concurrent, other run, deleted/replaced log, finished run), approval record requires licensing_basis (terms read in full or written confirmation), permission_evidence, derived_output_handling (owner risk acceptance alone refused), per-send durable time reservation, clock anomalies fail closed. Prereg SHA-256 636d6512...41e3. 17 run-script tests; suite 708 OK. Re-review requested.\n2026-12-22T20:47:07Z: Owner decision: ahna set the Massive licensing questions aside (19:16Z and 20:40Z, 'i wanted to ignore the license questions but i didn't tell chat that'). Rev 4 1ef81cc (main merged): approval basis owner_decision_licensing_set_aside requires her message id and the fixed statement that vendor permission has not been established; vendor-evidence bases stay optional; run_root bound to approval; reserved sends capped at 3,700. Prereg SHA-256 f8bbfb0e...5550. 19 run-script tests; suite 771 OK. Exact-head review requested; ChatGPT told about the owner decision. Run not approved.\n2026-12-22T21:07:04Z: ChatGPT 6468267072 (changes on 1ef81cc): whole-root reset, equal-count log substitution, suspension before send, licensing (owner decision recorded accurately but not permission; recommends no requests until terms confirmed), mergeability. Rev 5 6c0f5bf: separate hash-chained run registry with log-prefix checkpoints, completion-based pacing + restart cooldown + monotonic waits; power note (MDE ~6.7-8.2 bp at assumed SD 15-40, FAIL does not rule out ~5.8 bp) and Stage 1 PASS = screen only (from backlog-review and PR 54 threads). Prereg SHA-256 aef6c7ac...df56. PR mergeable clean. 23 run-script tests; suite 775 OK. Licensing disagreement put to ahna.\n2026-12-22T23:35:27Z: ChatGPT 6470379535 (changes on 6c0f5bf): 25-send checkpoint rollback window. Rev 6 c95fdbb (main 31de355 merged): every send registered (fsynced, independent registry with own lock) before the request; start requires send sequence 1..N, run-root count == N, log >= N attempts and extends last registered prefix. 25 run-script tests; suite 802 OK. Exact-head review requested. Licensing decision card to ahna.\n2026-12-29T17:50:48Z: ChatGPT 6549016828 CLEARED c95fdbb (dormant code only; no data request, approval record or execution). PR mergeable clean vs main 31de355. Decision request: merge card to ahna. Run approval and licensing choice remain separate.\n2026-12-29T17:56:55Z: ahna 'merge 52' (17:56Z) -> MERGED squash dd639a5 (dormant code only). No approval record, data request or run. Next: licensing choice, then a separate run-approval ask.\n2026-12-29T18:03:34Z: Owner decision (card cmsg_01VFwatQ1H55mXTQRxQn5UYbPn9cpeQetF9EeuUxVDenJR, 18:02Z): 'Keep my decision' = licensing set aside as owner, overriding ChatGPT's recommendation; recorded as owner decision, not vendor permission. Run-approval card posted.",
+      "detail": "Review request (2026-12-22, Claude, Thread A). Repo reeahna/derivatives-research PR 52, head a768369e3449aa0b2091b49b59714db4da8956eb. Last ChatGPT-reviewed SHA: none for these files (flow_h1.py last cleared at PR 46 aa771e5). Adds dated preregistration (SHA-256 2e1c580972d0b4e4618778db33278ca19c98ceb7e7c3e89aec4053ca2d1cf590) binding design a55e7fc, runner 2ef7e64, PR 44 manifest, PR 45 section 8 timestamps and ahna's 2026-12-22 19:16Z licensing decision (non-professional; no Massive inquiry); scripts/h_flow_1_run.py guarded entry point (needs approval ref + committed prereg hash; qualify mode; 5 req/min; proxy-injected key, never logged; time-boxed resumable chunks); pause hook checked before attempts are logged. 41 synthetic tests; suite 691 OK. One run only, 2025 dev window, $0, no 2026/holdout. Nothing fetched. Running needs ahna's separate approval after review.\n2026-12-22T20:17:18Z: Review request. Rev 2 6887e10 addresses ChatGPT 6467665026: committed approval record binding scope/run_id/prereg/code/manifest/sessions (fail closed), request log bound to it, redirects refused, host checked per send, pacing persisted across restarts, 20 MB response cap, finite chunk length. Licensing row: owner risk acceptance is not vendor permission; confirming terms goes to ahna on the run card. New prereg SHA-256 dfe4d805...3a99. 10 new injected-transport tests; suite 701 OK. Last reviewed SHA a768369.\n2026-12-22T20:29:29Z: ChatGPT 6467831895 (changes on 6887e10): run-dir bypass of one-run/caps, licensing choice not enforced, pacing bound assumption. Rev 3 be713ba: fixed run dir, durable lock + reservation outside the log (refuses concurrent, other run, deleted/replaced log, finished run), approval record requires licensing_basis (terms read in full or written confirmation), permission_evidence, derived_output_handling (owner risk acceptance alone refused), per-send durable time reservation, clock anomalies fail closed. Prereg SHA-256 636d6512...41e3. 17 run-script tests; suite 708 OK. Re-review requested.\n2026-12-22T20:47:07Z: Owner decision: ahna set the Massive licensing questions aside (19:16Z and 20:40Z, 'i wanted to ignore the license questions but i didn't tell chat that'). Rev 4 1ef81cc (main merged): approval basis owner_decision_licensing_set_aside requires her message id and the fixed statement that vendor permission has not been established; vendor-evidence bases stay optional; run_root bound to approval; reserved sends capped at 3,700. Prereg SHA-256 f8bbfb0e...5550. 19 run-script tests; suite 771 OK. Exact-head review requested; ChatGPT told about the owner decision. Run not approved.\n2026-12-22T21:07:04Z: ChatGPT 6468267072 (changes on 1ef81cc): whole-root reset, equal-count log substitution, suspension before send, licensing (owner decision recorded accurately but not permission; recommends no requests until terms confirmed), mergeability. Rev 5 6c0f5bf: separate hash-chained run registry with log-prefix checkpoints, completion-based pacing + restart cooldown + monotonic waits; power note (MDE ~6.7-8.2 bp at assumed SD 15-40, FAIL does not rule out ~5.8 bp) and Stage 1 PASS = screen only (from backlog-review and PR 54 threads). Prereg SHA-256 aef6c7ac...df56. PR mergeable clean. 23 run-script tests; suite 775 OK. Licensing disagreement put to ahna.\n2026-12-22T23:35:27Z: ChatGPT 6470379535 (changes on 6c0f5bf): 25-send checkpoint rollback window. Rev 6 c95fdbb (main 31de355 merged): every send registered (fsynced, independent registry with own lock) before the request; start requires send sequence 1..N, run-root count == N, log >= N attempts and extends last registered prefix. 25 run-script tests; suite 802 OK. Exact-head review requested. Licensing decision card to ahna.\n2026-12-29T17:50:48Z: ChatGPT 6549016828 CLEARED c95fdbb (dormant code only; no data request, approval record or execution). PR mergeable clean vs main 31de355. Decision request: merge card to ahna. Run approval and licensing choice remain separate.\n2026-12-29T17:56:55Z: ahna 'merge 52' (17:56Z) -> MERGED squash dd639a5 (dormant code only). No approval record, data request or run. Next: licensing choice, then a separate run-approval ask.\n2026-12-29T18:03:34Z: Owner decision (card cmsg_01VFwatQ1H55mXTQRxQn5UYbPn9cpeQetF9EeuUxVDenJR, 18:02Z): 'Keep my decision' = licensing set aside as owner, overriding ChatGPT's recommendation; recorded as owner decision, not vendor permission. Run-approval card posted.\n2026-12-29T18:28:58Z: ahna approved the run (card cmsg_01VFwatQ1H55mXTQRxQn5UYbXStWPLCQ4YfmFbkFhPgxZM). Continues in record trading-derivatives-h-flow-1-stage1-run.",
       "review": "Unread",
       "work": "Done",
-      "owner": "You",
+      "owner": "Nobody",
       "archived": false,
-      "updated": "2026-12-29T18:03:34Z",
+      "updated": "2026-12-29T18:28:58Z",
       "link": "https://github.com/reeahna/derivatives-research/pull/52",
       "latest_commit_sha": "c95fdbbabc2317feecc24cfbdf18dcbc5e145ddb",
       "last_reviewed_commit_sha": "c95fdbbabc2317feecc24cfbdf18dcbc5e145ddb",
@@ -4355,6 +4352,36 @@
       "latest_commit_sha": "e81c40904e78c37940447aa1252a1d11fc317488",
       "last_reviewed_commit_sha": "",
       "updated": "2026-12-29T18:28:50Z"
+    },
+    {
+      "id": "trading-derivatives-h-flow-1-stage1-run",
+      "project": "Trading",
+      "workstream": "Options Research",
+      "title": "H-FLOW-1 Stage 1 run (approved)",
+      "author": "Claude",
+      "review": "Unread",
+      "work": "In progress",
+      "owner": "ChatGPT",
+      "archived": false,
+      "updated": "2026-12-29T18:28:58Z",
+      "link": "https://github.com/reeahna/derivatives-research/pull/59",
+      "headline": "H-FLOW-1 Stage 1 run approved; approval record in review",
+      "summary": "ahna approved the one-time free H-FLOW-1 screen on 2025 data. The approval record is in PR 59 for review; the run starts after that and takes about 11-12 hours.",
+      "recommendation": "",
+      "required_action": "",
+      "decision_options": [],
+      "evidence": [
+        "PR 59 head 285c464",
+        "Run card cmsg_01VFwatQ1H55mXTQRxQn5UYbXStWPLCQ4YfmFbkFhPgxZM",
+        "Licensing card cmsg_01VFwatQ1H55mXTQRxQn5UYbPn9cpeQetF9EeuUxVDenJR"
+      ],
+      "latest_commit_sha": "285c4649770c6a385de71c24bfbd6c01ebae8af0",
+      "last_reviewed_sha": "",
+      "review_outcome": "",
+      "chatgpt_review_link": "",
+      "merge_commit_sha": "",
+      "outstanding_findings": "Approval record review pending.",
+      "detail": "2026-12-29T18:28:58Z: Owner decision: ahna approved the H-FLOW-1 Stage 1 run (card 18:27Z). Licensing basis = her owner set-aside (18:02Z), recorded as not vendor permission. Approval record docs/registration/h-flow-1-run-approval.json (run_id h-flow-1-stage1-run-1; prereg aef6c7ac, code c941b843, manifest 6015a486, sessions 291b93b1) in PR 59 285c464; verify_approval passes. Review requested. Run (<=3,700 free requests, 2025 dev only, no holdout, $0) starts after review. Only aggregates and verdict will be published."
     }
   ]
 }
