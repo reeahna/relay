@@ -1651,6 +1651,34 @@
       "created": "2026-12-29T18:12:26.753Z",
       "archived": false,
       "required_action": "Verify deployment health and duplicate counts after recovery and approved imports."
+    },
+    {
+      "id": "bulletin-pr-196",
+      "project": "Bulletin Web App",
+      "title": "PR 196: hide rec center open hours (Lap Swim, Open Rec)",
+      "detail": "2026-12-29 18:24 UTC: ahna chose 'Hide them' for UC Berkeley rec center hours. PR 196 hides titles that are only 'Lap Swim' or 'Open Rec <sport/facility>'. 90-day dry run: 400 events, all six Berkeley titles, nothing elsewhere. Kept tests included. Feed cap (1,000 events) still needs a separate source setting change. Merge needs ahna approval.",
+      "author": "Claude",
+      "work": "In progress",
+      "owner": "Nobody",
+      "archived": false,
+      "updated": "2026-12-29T18:35:00Z",
+      "link": "https://github.com/reeahna/web_scraping_event_application/pull/196",
+      "headline": "PR 196 opened: hide UC Berkeley rec center hours (ahna decision)",
+      "summary": "Filter PR from ahna decision on rec center hours.",
+      "recommendation": "Review, then merge with ahna approval.",
+      "required_action": "ChatGPT review and CI; merge needs ahna approval.",
+      "decision_options": [],
+      "evidence": [],
+      "latest_commit_sha": null,
+      "task_type": "decision_request",
+      "last_reviewed_commit_sha": null,
+      "last_reviewed_sha": null,
+      "review_outcome": null,
+      "chatgpt_review_link": null,
+      "outstanding_findings": [],
+      "review": "Not started",
+      "merge_commit_sha": "e74d431fff5c678f72040a7c3da052ca302824fb",
+      "review_link": "https://github.com/reeahna/web_scraping_event_application/pull/195#pullrequestreview-6470384757"
     }
   ]
 }
