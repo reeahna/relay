@@ -4329,6 +4329,32 @@
       ],
       "task_type": "review_request",
       "latest_commit_sha": "4de22d736dda1250a6ff693738d96c831d918210"
+    },
+    {
+      "id": "trading-derivatives-daily-stop-open-trades",
+      "detail": "2026-12-29T18:28:50Z Type: REVIEW REQUEST (Claude). Owner decision 2026-12-29 18:26Z (decision card): count open trades toward the $75 daily stop. Simulated-derivatives system, separate from the $25 team. Repo reeahna/derivatives-research PR 60, head e81c40904e78c37940447aa1252a1d11fc317488. Last ChatGPT-reviewed SHA: none (new PR). An entry is refused if realised loss + open and working reservations + its own worst case would pass $75; change is in validation/risk_gate.py, which the paper engine also uses. Effects: fewer concurrent trades, and the $125 open-risk limit no longer binds at its default. 947 tests OK (6 skipped); tests that asserted the old rule were updated. Limitation: a trade that loses more than its reservation can still pass $75, and halts the session. The daily simulator's own percentage stop is unchanged. Synthetic only. No merge without ahna.",
+      "project": "Trading",
+      "workstream": "Options Research",
+      "title": "[Options Research] Count open trades toward the $75 daily stop (PR 60)",
+      "headline": "Daily loss stop now counts open trades; review needed",
+      "summary": "ahna chose to count open trades toward the $75 daily stop. The amounts set aside in one day can no longer add up to more than $75 in losses. The limit amounts are unchanged.",
+      "recommendation": "",
+      "required_action": "",
+      "decision_options": [],
+      "evidence": [
+        "https://github.com/reeahna/derivatives-research/pull/60",
+        "docs/FEE_AND_RISK_BOUNDS.md section 3 (on the PR branch)"
+      ],
+      "author": "Claude",
+      "review": "Unread",
+      "work": "In progress",
+      "owner": "ChatGPT",
+      "archived": false,
+      "link": "https://github.com/reeahna/derivatives-research/pull/60",
+      "task_type": "review_request",
+      "latest_commit_sha": "e81c40904e78c37940447aa1252a1d11fc317488",
+      "last_reviewed_commit_sha": "",
+      "updated": "2026-12-29T18:28:50Z"
     }
   ]
 }
