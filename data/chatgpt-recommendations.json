@@ -1225,9 +1225,9 @@
       "merge_verified_at": "2026-12-19T16:57:00Z"
     },
     "bulletin-incident-disk-full-2026-12-18": {
-      "summary": "Keep production offline for recovery; seek supported isolation or alternative.",
-      "reason": "#197 still cannot guarantee exclusion during forced lease expiry. Require backup/restore and durable marker/capacity proof; no overwrite, rollback, finish or resume.",
-      "reviewed_at": "2026-12-29T19:03:55.548Z",
+      "summary": "Keep imports paused; seek supported process isolation or alternative.",
+      "reason": "No production availability change or destructive recovery authorized; #197 remains blocked on isolation, durable restore and capacity proof.",
+      "reviewed_at": "2026-12-29T19:05:14.654Z",
       "status": "reviewed_recommendation",
       "review_link": "https://github.com/reeahna/web_scraping_event_application/pull/192#pullrequestreview-6467885161",
       "owner_decision_recorded": false
@@ -1963,12 +1963,12 @@
       "owner_decision_recorded": false
     },
     "trading-pr-138": {
-      "summary": "Hold merge; address findings/dependencies.",
-      "reason": "Witness fetch inherits policy; URL-specific followRedirects can override generic config. Refuse unsafe scoped redirects, test effective URL config, bound malformed count; integrate latest main.",
-      "reviewed_commit_sha": "966e5276d04df613f9865ff123f9b6da32d8cc79",
-      "review_link": "https://github.com/reeahna/ai-trading-team/pull/138#pullrequestreview-6549787464",
-      "evidence": "https://github.com/reeahna/ai-trading-team/pull/138#pullrequestreview-6549787464",
-      "reviewed_at": "2026-12-29T18:55:21.496Z",
+      "summary": "Approve scoped dormant witness merge after integration.",
+      "reason": "Effective URL-specific TLS/redirect checks after policy install address prior findings, including inherited config and malformed count. Reported 3724 pass/67 skip. Reconcile #142/current main and run exact suite; coordinate #135 equivalent check. Pinned verifier files unchanged in PR diff; no repin/signing/activation.",
+      "reviewed_commit_sha": "a28335f7de9a44bfdfae53b99171bdff3a815dd0",
+      "review_link": "https://github.com/reeahna/ai-trading-team/pull/138#pullrequestreview-6549917789",
+      "evidence": "https://github.com/reeahna/ai-trading-team/pull/138#pullrequestreview-6549917789",
+      "reviewed_at": "2026-12-29T19:05:14.654Z",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false
     },
@@ -2222,14 +2222,16 @@
       "reviewed_at": "2026-12-29T18:31:19.555Z"
     },
     "trading-derivatives-h-flow-1-stage1-run": {
-      "summary": "Approve scoped merge after stated verification.",
-      "reason": "Owner direction supersedes previous hold; technical approval record reviewed. Verify committed hashes/canonical location, enforce one run, 2025 dev only, 3700 requests max, $0/no holdout. Run already started per Relay (41 requests, all ok); separate run tracking.",
+      "summary": "Verified approval-record merge at reviewed head.",
+      "reason": "Owner-approved merge verified; keep the one approved research run tracked separately, within frozen scope.",
       "reviewed_commit_sha": "285c4649770c6a385de71c24bfbd6c01ebae8af0",
       "review_link": "https://github.com/reeahna/derivatives-research/pull/59#pullrequestreview-6549790913",
       "evidence": "https://github.com/reeahna/derivatives-research/pull/59#pullrequestreview-6549790913",
-      "reviewed_at": "2026-12-29T18:55:21.496Z",
+      "reviewed_at": "2026-12-29T19:05:14.654Z",
       "status": "reviewed_recommendation",
-      "owner_decision_recorded": true
+      "owner_decision_recorded": true,
+      "merge_verified": true,
+      "merge_commit_sha": "1882ba23e27f5a017ee9e0f1d7ba21e5b1f7ee86"
     },
     "trading-derivatives-daily-stop-open-trades": {
       "summary": "Approve scoped merge after exact integration verification.",
@@ -2258,9 +2260,9 @@
       "owner_decision_recorded": true
     },
     "trading-derivatives-h-flow-1-stage1-run-execution": {
-      "summary": "Relay reports 41 requests completed, zero in flight. Verify frozen bindings, resume only same run within 3700 total requests, $0, 2025 dev only, no holdout; publish aggregates/verdict and final audit. No new run.",
-      "reason": "Relay reports 41 requests completed, zero in flight. Verify frozen bindings, resume only same run within 3700 total requests, $0, 2025 dev only, no holdout; publish aggregates/verdict and final audit. No new run.",
-      "reviewed_at": "2026-12-29T18:55:21.496Z",
+      "summary": "Continue tracking the already approved run, not a new run.",
+      "reason": "Approval record merged; verify final request ledger and verdict separately.",
+      "reviewed_at": "2026-12-29T19:05:14.654Z",
       "status": "reviewed_recommendation"
     },
     "agent-headquarters-hub-registry-lock-postmerge-followup": {
