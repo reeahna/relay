@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "event_id": "sync-protocol-probe-20261214",
+  "record_id": "sync-protocol-probe",
+  "project_id": "_test",
+  "event_type": "diagnostic",
+  "source": "ChatGPT",
+  "created_at": "2026-12-15T00:42:00Z",
+  "payload": {
+    "note": "Connector create_file permission test on non-deployed design branch; no operational record update."
+  }
+}
