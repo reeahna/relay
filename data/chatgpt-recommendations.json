@@ -1914,11 +1914,11 @@
     },
     "trading-pr-137": {
       "summary": "Hold merge; address findings/dependencies.",
-      "reason": "Open-alert priority helps; old monitor still evicts during long rollback or >500 open alerts. Require rollback preflight/volume guard and reconciliation; #144 integrated full suite and real DB copy before deploy.",
-      "reviewed_commit_sha": "88465c649637f671ce91f579a74b03937fe859c4",
-      "review_link": "https://github.com/reeahna/ai-trading-team/pull/137#pullrequestreview-6549502147",
-      "evidence": "https://github.com/reeahna/ai-trading-team/pull/137#pullrequestreview-6549502147",
-      "reviewed_at": "2026-12-29T18:31:19.555Z",
+      "reason": "Rollback guard/manual reconciliation improve >500 alert handling. Meta and event reads use separate autocommit SELECTs; require read transaction, concurrent update test and quiesced exact DB preflight. Manual check not continuous enforcement; #144 integrated full suite pending.",
+      "reviewed_commit_sha": "a8ab7f47d7f22ce4bc999447536544c805d2101e",
+      "review_link": "https://github.com/reeahna/ai-trading-team/pull/137#pullrequestreview-6549552814",
+      "evidence": "https://github.com/reeahna/ai-trading-team/pull/137#pullrequestreview-6549552814",
+      "reviewed_at": "2026-12-29T18:34:47.937Z",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false
     },
@@ -1947,12 +1947,12 @@
       "merge_commit_sha": "36607dedb5b2d8af620cc45b2c37b594c45dc788"
     },
     "trading-pr-135": {
-      "summary": "Hold merge pending shared transport integration and full suite.",
-      "reason": "GitHub head unchanged 9cebfb1; mergeable now true, #138 shares helper but actual witness fetch needs fix. #144 full suite and material version decision separate.",
-      "reviewed_commit_sha": "9cebfb1d14436048de5fbdc89df0bce0aad65de7",
-      "review_link": "https://github.com/reeahna/ai-trading-team/pull/135#pullrequestreview-6549313244",
-      "evidence": "https://github.com/reeahna/ai-trading-team/pull/135#pullrequestreview-6549313244",
-      "reviewed_at": "2026-12-29T18:31:19.555Z",
+      "summary": "Hold merge; address findings/dependencies.",
+      "reason": "Main merge leaves transport code unchanged; #138 actual witness fetch unresolved, current merge conflict and five lab failures. Reconcile #141/#144/current main and rerun full suite; gate 4 unverified.",
+      "reviewed_commit_sha": "890f6d3180253283b590416e5907c577f8d2a207",
+      "review_link": "https://github.com/reeahna/ai-trading-team/pull/135#pullrequestreview-6549552477",
+      "evidence": "https://github.com/reeahna/ai-trading-team/pull/135#pullrequestreview-6549552477",
+      "reviewed_at": "2026-12-29T18:34:47.937Z",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false
     },
