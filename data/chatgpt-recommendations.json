@@ -1221,8 +1221,8 @@
     },
     "bulletin-incident-disk-full-2026-12-18": {
       "summary": "Keep imports stopped; seek supported non-replacement recovery.",
-      "reason": "#192 now refuses opaque swap/rollback but finish remains unsafe with opaque released record. Require supported in-place or verified full-visibility alternative, backup/restore and separate approvals. No production action.",
-      "reviewed_at": "2026-12-29T18:12:26.753Z",
+      "reason": "#192 now refuses all opaque mutating operations; cannot run on observed Render process visibility. Separate reviewed recovery, backup/restore and approvals required.",
+      "reviewed_at": "2026-12-29T18:14:27.713Z",
       "status": "reviewed_recommendation",
       "review_link": "https://github.com/reeahna/web_scraping_event_application/pull/192#pullrequestreview-6467885161",
       "owner_decision_recorded": false
@@ -1749,14 +1749,14 @@
       "owner_decision": "Owner-approved merge verified; scope restrictions preserved."
     },
     "bulletin-pr-192": {
-      "summary": "Request changes; do not merge.",
-      "reason": "Opaque swap/rollback refusal and O_PATH regression fixed; finish still permits opaque released=true despite not proving release. Refuse opaque finish and preserve marker; supported recovery separately reviewed. No production action.",
-      "reviewed_commit_sha": "7ec513f632348e172c43cadb4838d3e4111faa09",
-      "evidence": "https://github.com/reeahna/web_scraping_event_application/pull/192#pullrequestreview-6549262187",
-      "reviewed_at": "2026-12-29T18:10:51.700Z",
+      "summary": "Approve fail-closed tooling only after exact CI/current-main.",
+      "reason": "Opaque swap, rollback and finish all refuse before lock; legacy marker regression addresses finding. Code-only clearance subject to exact CI/current-main and owner approval; Render swap impossible under observed process visibility. Supported recovery separate.",
+      "reviewed_commit_sha": "3be2bd147da53dda1ed2af78d7181ac33cfaa399",
+      "evidence": "https://github.com/reeahna/web_scraping_event_application/pull/192#pullrequestreview-6549314314",
+      "reviewed_at": "2026-12-29T18:14:27.713Z",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false,
-      "review_link": "https://github.com/reeahna/web_scraping_event_application/pull/192#pullrequestreview-6549262187"
+      "review_link": "https://github.com/reeahna/web_scraping_event_application/pull/192#pullrequestreview-6549314314"
     },
     "relay-automatic-review-delivery": {
       "summary": "Automatic reviewers remain disabled; manual workflow is not automatic coverage.",
@@ -1909,12 +1909,12 @@
       "merge_commit_sha": "2dc0f7bdfcd8669c0926265a2772b29dd73dbed9"
     },
     "trading-pr-137": {
-      "summary": "Request changes or hold for dependencies; do not merge.",
-      "reason": "New finding supersedes prior clearance: rollback old code records phone_alerted but new code only migrates when columns absent, so later re-upgrade can lose all-clear. Idempotent reconciliation and rollback/re-upgrade regression required.",
-      "reviewed_commit_sha": "b21f7ba9e4ec076c94cd72aa4793a84225ec095b",
-      "review_link": "https://github.com/reeahna/ai-trading-team/pull/137#pullrequestreview-6549016259",
-      "evidence": "https://github.com/reeahna/ai-trading-team/pull/137#pullrequestreview-6549016259",
-      "reviewed_at": "2026-12-29T17:46:05Z",
+      "summary": "Request changes; do not merge.",
+      "reason": "Bidirectional legacy delivery migration accepted for retained IDs; five main lab isolation failures and >500 legacy-ID rollback preflight remain. No Mac deploy.",
+      "reviewed_commit_sha": "f53f2a1356b7c271212c96b08b123d94e8783f26",
+      "review_link": "https://github.com/reeahna/ai-trading-team/pull/137#pullrequestreview-6549313540",
+      "evidence": "https://github.com/reeahna/ai-trading-team/pull/137#pullrequestreview-6549313540",
+      "reviewed_at": "2026-12-29T18:14:27.713Z",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false
     },
@@ -1942,11 +1942,11 @@
     },
     "trading-pr-135": {
       "summary": "Request changes; do not merge.",
-      "reason": "Effective URL fixed; SSH transport trust and scoped config failures remain. Prefer verified HTTPS, fail closed on config errors, test and unify with #138. Version compatibility remains owner decision.",
-      "reviewed_commit_sha": "cc43b3d7f18d6becb7f4488cc4851154d1328974",
-      "review_link": "https://github.com/reeahna/ai-trading-team/pull/135#pullrequestreview-6549260734",
-      "evidence": "https://github.com/reeahna/ai-trading-team/pull/135#pullrequestreview-6549260734",
-      "reviewed_at": "2026-12-29T18:10:51.700Z",
+      "reason": "HTTPS transport fixes accepted; merge conflicts, exact integrated full suite including lab isolation and shared #138 check remain. Material version decision separate.",
+      "reviewed_commit_sha": "9cebfb1d14436048de5fbdc89df0bce0aad65de7",
+      "review_link": "https://github.com/reeahna/ai-trading-team/pull/135#pullrequestreview-6549313244",
+      "evidence": "https://github.com/reeahna/ai-trading-team/pull/135#pullrequestreview-6549313244",
+      "reviewed_at": "2026-12-29T18:14:27.713Z",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false
     },
@@ -1974,11 +1974,11 @@
     },
     "trading-pr-140": {
       "summary": "Request changes; do not merge.",
-      "reason": "Uncertain reply retry only after pause masks latch behavior; test no-pause retry and restart, buy boundary. Draft blank pin, combined tests and actual isolated preflight still required.",
-      "reviewed_commit_sha": "b72836ddd7da0a59d5db383dd93cac4d2cdf4e2a",
-      "review_link": "https://github.com/reeahna/ai-trading-team/pull/140#pullrequestreview-6549261437",
-      "evidence": "https://github.com/reeahna/ai-trading-team/pull/140#pullrequestreview-6549261437",
-      "reviewed_at": "2026-12-29T18:10:51.700Z",
+      "reason": "Main merged; no-pause/restart uncertain order latch and buy boundary evidence remain, integrated tests/lab isolation, #138, actual pin/preflight and owner approval. Draft.",
+      "reviewed_commit_sha": "eefc633e5d30072efc49bb730cd35cde24d2bd56",
+      "review_link": "https://github.com/reeahna/ai-trading-team/pull/140#pullrequestreview-6549313907",
+      "evidence": "https://github.com/reeahna/ai-trading-team/pull/140#pullrequestreview-6549313907",
+      "reviewed_at": "2026-12-29T18:14:27.713Z",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false
     },
