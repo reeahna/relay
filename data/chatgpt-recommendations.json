@@ -2174,14 +2174,16 @@
       "merge_commit_sha": "80eadd36937c9514f1f112e9c8b0e363dc4a847c"
     },
     "bulletin-pr-196": {
-      "summary": "Approve scoped merge after CI verification.",
-      "reason": "Main integrated, all sports tested, global title-only scope explicit; reported 1135 focused tests and 400 Berkeley-only changes. Exact-head CI running, verify green before owner merge. No deploy/import/source cap change.",
+      "summary": "Verified merge at reviewed head.",
+      "reason": "Verify actual filter effect after recovery; source cap change remains separate.",
       "reviewed_commit_sha": "b1ae57062ee9c2ec5577f266859e9c0ac1495c43",
       "review_link": "https://github.com/reeahna/web_scraping_event_application/pull/196#pullrequestreview-6549528913",
       "evidence": "https://github.com/reeahna/web_scraping_event_application/pull/196#pullrequestreview-6549528913",
-      "reviewed_at": "2026-12-29T18:33:03.457Z",
+      "reviewed_at": "2026-12-29T18:56:01.616Z",
       "status": "reviewed_recommendation",
-      "owner_decision_recorded": true
+      "owner_decision_recorded": true,
+      "merge_verified": true,
+      "merge_commit_sha": "cae8210c7cbd985d3b70b0a06681706d7854a256"
     },
     "trading-pr-141-postmerge-followup": {
       "summary": "Preserve post-merge follow-up.",
@@ -2259,6 +2261,12 @@
       "summary": "Reject or document hard-linked registry/mutex aliases; native ACL and fsync tests before native use. Native hold remains.",
       "reason": "Reject or document hard-linked registry/mutex aliases; native ACL and fsync tests before native use. Native hold remains.",
       "reviewed_at": "2026-12-29T18:55:21.496Z",
+      "status": "reviewed_recommendation"
+    },
+    "bulletin-pr-196-postmerge-followup": {
+      "summary": "Verify production filter and preserve source cap decision.",
+      "reason": "Merge does not prove production effect.",
+      "reviewed_at": "2026-12-29T18:56:01.616Z",
       "status": "reviewed_recommendation"
     }
   }
