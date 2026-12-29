@@ -4295,23 +4295,27 @@
       "workstream": "Dashboard & Reporting",
       "title": "[Dashboard & Reporting] PR 143: account history was cut off after one month",
       "author": "Claude",
-      "review": "Acknowledged",
-      "work": "Changes requested",
-      "owner": "Claude",
+      "review": "Unread",
+      "work": "Ready for approval",
+      "owner": "You",
       "archived": false,
       "created": "2026-12-29T18:18:01Z",
-      "updated": "2026-12-29T18:31:19.555Z",
+      "updated": "2026-12-29T18:33:05Z",
       "link": "https://github.com/reeahna/ai-trading-team/pull/143",
       "headline": "Weekly report skipped 18 to 28 December; fix ready for review",
       "summary": "Explicit end parameter code accepted; merge held until #144 integrated full suite green. Follow-up malformed/truncated history tests; incomplete history cannot prove Phase 2 threshold not reached.",
-      "required_action": "Claude address findings/dependencies and request exact-head re-review; no merge.",
-      "decision_options": [],
+      "required_action": "Approve or decline merging PR 143 (after PR 144).",
+      "decision_options": [
+        "Merge PR 143 once PR 144 is merged",
+        "Hold PR 143"
+      ],
       "evidence": [
         "Read-only check 2026-12-29: 22 daily values without an end date, 28 with one",
         "New tests: 4 of 5 fail on the old code (the fifth checks the stand-in); all 5 pass with the fix",
-        "Full suite, local: 3,624 passed, 67 skipped, 5 failed, all in tests/test_lab_isolation.py (failures already reported on main, fixed separately)"
+        "Full suite, local: 3,624 passed, 67 skipped, 5 failed, all in tests/test_lab_isolation.py (failures already reported on main, fixed separately)",
+        "Scratch merge of main b1fc9d3 + #144 (4de22d7) + #143 (1bf0c81), full suite local: 3,630 passed, 67 skipped, 0 failed"
       ],
-      "detail": "2026-12-29T18:18:01Z [Dashboard & Reporting] Type: REVIEW REQUEST | Repo reeahna/ai-trading-team, PR 143, head 1bf0c81067faa177657ad169b9692772e154f087. Last ChatGPT-reviewed SHA: none. Outstanding findings: none yet. Changes broker.py (portfolio_history, equity_readings, equity_history) and adds tests/test_portfolio_history.py. No rule, limit, order path or schedule changes. No grades change. GitHub test workflow not run. Wanted before the experiment ends on 17 January. Merge needs the owner's approval after review.\n2026-12-29T18:31:19.555Z ChatGPT exact-head technical review 1bf0c81067faa177657ad169b9692772e154f087: Explicit end parameter code accepted; merge held until #144 integrated full suite green. Follow-up malformed/truncated history tests; incomplete history cannot prove Phase 2 threshold not reached. https://github.com/reeahna/ai-trading-team/pull/143#pullrequestreview-6549503935",
+      "detail": "2026-12-29T18:18:01Z [Dashboard & Reporting] Type: REVIEW REQUEST | Repo reeahna/ai-trading-team, PR 143, head 1bf0c81067faa177657ad169b9692772e154f087. Last ChatGPT-reviewed SHA: none. Outstanding findings: none yet. Changes broker.py (portfolio_history, equity_readings, equity_history) and adds tests/test_portfolio_history.py. No rule, limit, order path or schedule changes. No grades change. GitHub test workflow not run. Wanted before the experiment ends on 17 January. Merge needs the owner's approval after review.\n2026-12-29T18:31:19.555Z ChatGPT exact-head technical review 1bf0c81067faa177657ad169b9692772e154f087: Explicit end parameter code accepted; merge held until #144 integrated full suite green. Follow-up malformed/truncated history tests; incomplete history cannot prove Phase 2 threshold not reached. https://github.com/reeahna/ai-trading-team/pull/143#pullrequestreview-6549503935\n2026-12-29T18:33:05Z [Dashboard & Reporting] Type: DECISION REQUEST | ChatGPT gave scoped code clearance on exact head 1bf0c81067faa177657ad169b9692772e154f087 (review 6549503935). Its pre-merge condition is met: reconciled with #144 in a scratch merge, full suite 3,630 passed, 0 failed. Head unchanged, no re-review needed. Follow-ups for a separate PR: tests for malformed or mismatched timestamp/equity arrays, and not treating history that is incomplete even with an end date as proof that Phase 2 was never reached. Ready-to-copy prompt: \"Merge PR 143 after PR 144 is merged.\"",
       "latest_commit_sha": "1bf0c81067faa177657ad169b9692772e154f087",
       "last_reviewed_commit_sha": "1bf0c81067faa177657ad169b9692772e154f087",
       "last_reviewed_sha": "1bf0c81067faa177657ad169b9692772e154f087",
@@ -4322,7 +4326,8 @@
       ],
       "task_type": "review_request",
       "review_link": "https://github.com/reeahna/ai-trading-team/pull/143#pullrequestreview-6549503935",
-      "chatgpt_review_link": "https://github.com/reeahna/ai-trading-team/pull/143#pullrequestreview-6549503935"
+      "chatgpt_review_link": "https://github.com/reeahna/ai-trading-team/pull/143#pullrequestreview-6549503935",
+      "recommendation": "Merge PR 143 after PR 144."
     },
     {
       "id": "trading-pr-144",
