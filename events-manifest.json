@@ -1,0 +1,16 @@
+---
+layout: null
+permalink: /events-manifest.json
+---
+{
+  "version": 1,
+  "paths": [
+{%- assign separator = '' -%}
+{%- for file in site.static_files -%}
+  {%- if file.path contains '/data/events/' and file.extname == '.json' -%}
+    {{- separator -}}{{- file.path | remove_first: '/' | jsonify -}}
+    {%- assign separator = ',' -%}
+  {%- endif -%}
+{%- endfor -%}
+  ]
+}

@@ -1,0 +1,12 @@
+const assert=require('node:assert/strict');
+const {fold,discover}=require('../src/relay-events.js');
+const a='a'.repeat(40),b='b'.repeat(40);
+const event=(project_id,record_id,event_type,commit_sha=a)=>({schema_version:1,event_id:project_id+record_id+event_type,project_id,record_id,event_type,commit_sha,source:'ChatGPT',created_at:'2026-12-20T00:00:00Z',payload:{summary:'claimed'}});
+const initial=[{id:'same',project_id:'trading',latest_commit_sha:a,owner:'You',review_outcome:'cleared'},{id:'same',project_id:'bulletin',latest_commit_sha:a,owner:'You'}];
+const out=fold(initial,[event('bulletin','same','review_request',b),event('trading','same','decision_recommendation')]);
+assert.equal(out.tasks[0].owner,'You');
+assert.equal(out.tasks[1].owner,'You');
+assert.equal(out.tasks[1].head_verification_pending,true);
+assert.equal(out.tasks[0].recommendation_pending_verification,true);
+assert.equal(out.tasks[0].review_outcome,'cleared');
+(async()=>{const manifest={version:1,paths:['data/events/trading/a.json']};const result=await discover('./',async url=>({ok:true,json:async()=>url.endsWith('events-manifest.json')?manifest:event('bulletin','same','progress')}));assert.equal(result.healthy,false);assert.equal(result.events.length,0);console.log('event isolation tests passed')})().catch(e=>{console.error(e);process.exitCode=1});
