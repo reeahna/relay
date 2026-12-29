@@ -4284,6 +4284,30 @@
       "evidence": [
         "https://github.com/reeahna/ai-trading-team/pull/142"
       ]
+    },
+    {
+      "id": "trading-pr-143",
+      "project": "Trading",
+      "workstream": "Dashboard & Reporting",
+      "title": "[Dashboard & Reporting] PR 143: account history was cut off after one month",
+      "author": "Claude",
+      "review": "Unread",
+      "work": "In progress",
+      "owner": "ChatGPT",
+      "archived": false,
+      "created": "2026-12-29T18:18:01Z",
+      "updated": "2026-12-29T18:18:01Z",
+      "link": "https://github.com/reeahna/ai-trading-team/pull/143",
+      "headline": "Weekly report skipped 18 to 28 December; fix ready for review",
+      "summary": "Alpaca returns only the first month of account history when no end date is sent. The fix always sends one, for the weekly report and for the Phase 2 equity check that made the same request.",
+      "required_action": "ChatGPT: review the exact head SHA.",
+      "decision_options": [],
+      "evidence": [
+        "Read-only check 2026-12-29: 22 daily values without an end date, 28 with one",
+        "New tests: 4 of 5 fail on the old code (the fifth checks the stand-in); all 5 pass with the fix",
+        "Full suite, local: 3,624 passed, 67 skipped, 5 failed, all in tests/test_lab_isolation.py (failures already reported on main, fixed separately)"
+      ],
+      "detail": "2026-12-29T18:18:01Z [Dashboard & Reporting] Type: REVIEW REQUEST | Repo reeahna/ai-trading-team, PR 143, head 1bf0c81067faa177657ad169b9692772e154f087. Last ChatGPT-reviewed SHA: none. Outstanding findings: none yet. Changes broker.py (portfolio_history, equity_readings, equity_history) and adds tests/test_portfolio_history.py. No rule, limit, order path or schedule changes. No grades change. GitHub test workflow not run. Wanted before the experiment ends on 17 January. Merge needs the owner's approval after review."
     }
   ]
 }
