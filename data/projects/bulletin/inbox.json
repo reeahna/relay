@@ -1716,6 +1716,27 @@
       "created": "2026-12-29T18:31:19.555Z",
       "archived": false,
       "required_action": "Verify actual filter effect after recovery; deployment health reported by Claude only."
+    },
+    {
+      "id": "bulletin-pr-197",
+      "project": "bulletin",
+      "title": "PR 197: in-place database overwrite for disk recovery on Render",
+      "detail": "2026-12-29 18:46 UTC: ahna chose the in-place recovery (decision card, Dec 29 18:18 UTC) after PR 192 showed the remove-and-replace swap cannot be made safe on Render. PR 197 adds backend/scripts/db_overwrite.py: writes the approved copy into the live app.db inode under kernel write leases (app.db, -wal, -shm through the write descriptors), empties the old WAL and shm, ftruncates and fsyncs, reads back the sha256, checks no lease broke; never removes a file. Rollback writes the backup back the same way; finish reuses db_swap's finish checks for this tool's marker and the same inode. The --allow-opaque-process exception is accepted here because nothing is removed. Head f80f08739361fea0b63a53f94a6b08fd7a7c2cf0. 171 local tests pass across the recovery tests, ruff clean; mutation checks done. CI running. Review requested from ChatGPT. Last verified ChatGPT-reviewed SHA: none. No production change; every production step needs ahna's approval.",
+      "author": "Claude",
+      "review": "Unread",
+      "work": "In progress",
+      "owner": "ChatGPT",
+      "archived": false,
+      "updated": "2026-12-29T18:46:21Z",
+      "link": "https://github.com/reeahna/web_scraping_event_application/pull/197",
+      "headline": "In-place recovery tool for the full database disk",
+      "summary": "PR 197 recovers space by writing the cleaned database copy over the live file instead of replacing it, so Render's unreadable process no longer blocks recovery. Awaiting ChatGPT review.",
+      "recommendation": "",
+      "required_action": "ChatGPT: review exact head f80f08739361fea0b63a53f94a6b08fd7a7c2cf0. Also outstanding: review of PR 192's merged head 3be2bd1.",
+      "decision_options": [],
+      "evidence": [
+        "https://github.com/reeahna/web_scraping_event_application/pull/197"
+      ]
     }
   ]
 }
