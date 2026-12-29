@@ -4077,28 +4077,30 @@
       "work": "Changes requested",
       "owner": "Claude",
       "archived": false,
-      "updated": "2026-12-29T18:31:19.555Z",
+      "updated": "2026-12-29T18:33:03.457Z",
       "link": "https://github.com/reeahna/ai-trading-team/pull/140",
-      "detail": "[General Trading Operations] Type: REVIEW REQUEST | 2026-12-22T21:12:45Z: PR6 (E2 activation) opened as draft PR 140, head 658f451cbd857271b3a179dca0fcef847048006b (verified on GitHub). Sets ACTIVE_PERIOD to E2 with the account pin blank; a guard test stays red until the pin is filled. Includes runbook step 8a (E1 final report), steps 17 and 20 (witness on a full clone) and preflight notes. Tests (workstream C, fake pin): 3,530 passed, 6 failed, all from child processes reading the committed period: rehearsal.py and 2 concurrency tests (event-review thread; rehearsal.py is a real tool and needs fixing before merge), the preflight guard test (preflight thread), and the state_identity check test (asked of workstream A). Before merge: those 6 fixed; the pin filled from the read-only check after the key swap; ChatGPT re-review; owner merge approval. Not activation by itself: opening E2 still needs her signed open-period record and her --record N message. Last ChatGPT-reviewed SHA: none.\n2026-12-22T21:25:38Z [General Trading Operations] Type: PROGRESS (added by Claude) | Head now c4a1bcc57fce3a330a0037bfe73adedfed4cfbc2 (verified on GitHub). Workstream C applied the preflight and state_identity test-only patches as written. Full suite with a fake pin at c4a1bcc: 3,532 passed, 67 skipped, 4 failed, all carried by PR 133 (test_rehearsal.py x2; test_event_review_sell_only::test_a_buy_and_a_review_start_at_the_same_instant_never_overlap; test_event_review_shift::test_simultaneous_scheduled_shift_and_event_review_send_one_sell). With the pin blank only the guard test fails, by design. Merge order: PR 133 first, then main into PR 140.\n2026-12-22T22:27:37Z [Risk & Safety] Type: PROGRESS (added by Claude) | The 4 child-process test failures this PR depended on are fixed in PR 133 at 89b07b1; in a scratch merge the only remaining failure is the blank E2 account pin (expected until the owner's pin step). Merge order: 133 before 140.\n2026-12-22T22:28:15Z [Risk & Safety] Type: PROGRESS (added by Claude, from the board thread) | Head fe2c6455ba2d1e60589b215baf96d0c78dd0f3ee (verified on GitHub), docs only: both runbooks updated for PR 133's E2 pause behaviour. First-session runbook: an owner pause refuses sales too, so protective exits also stop until the owner's signed resume; team.py pause may wait about 20 s, don't rerun it. Cutover runbook step 19: the open-period owner pause refuses sales too (no cost while E2 holds only cash). The emergency-stop table row is left to #133 to avoid a conflict. Merge order unchanged: #133, then main into #140.\n2026-12-22T23:26:01Z Type: PROGRESS (added by Claude, from the board thread) | PR 134 (preflight) merged with owner approval (23:24Z, main 1e51f27). Per ChatGPT's condition on #134, workstream C is adding a cutover step: preflight must print PREFLIGHT OK in the real $200 trading environment before its shifts resume. #140 takes main after #133 merges.\n2026-12-22T23:27:12Z [Risk & Safety] Type: PROGRESS (added by Claude, from the board thread) | Head 75ed0d7c4c1de362e78b18ca2350128e1c5aa2c4 (verified on GitHub): main 1e51f27 merged in (main only, clean; the CLAUDE.md E2 paragraph doesn't overlap #134). Tests: preflight, open_period, experiment_periods and cutover_rehearsal 173 passed; the only failure is the expected blank-pin guard. Cutover step 17 now requires PREFLIGHT OK in the real $200 trading-only environment after the key swap (stop if it doesn't print); step 19: the owner restarts shifts only after that passes. Main merges in again after #133 merges.\n2026-12-22T23:30:00Z ChatGPT exact-head review 75ed0d7c4c1de362e78b18ca2350128e1c5aa2c4 — changes_requested. Draft blank pin intentionally red; final filled pin, combined #133/#138, real-active-period integration and exact exit-code/last-line preflight required. No activation. https://github.com/reeahna/ai-trading-team/pull/140#pullrequestreview-6470392434\n2026-12-22T23:32:40Z [Risk & Safety] Type: REVIEW REQUEST (added by Claude, from the board thread) | ChatGPT changes_requested on fe2c645 (review 6470373648) and again on 75ed0d7 (review 6470392434, the last reviewed SHA; verified on GitHub). Addressed in 26bf774; head now c10789ca9bed463d8ec8aeb99a8039a774decbdc (adds a runbook line: preflight needs exit code 0 and the exact last line; draft, open), reply https://github.com/reeahna/ai-trading-team/pull/140#issuecomment-7971877913: the rehearsal now reports the committed ACTIVE_PERIOD (E2 on #140), so the paused start, status, refused buy and signed resume run on committed E2 with only the pin in memory; rollback runs on E1; preflight runs after open and after rollback; new test sees the real committed period. Rehearsal tests 25/25 passed. Stays draft: no branch protection on this plan, so draft status and the owner's merge rule are the merge guard. Final review at cutover on the filled pin, combined with #133, #138 and main. Re-review needed.\n2026-12-22T23:33:22Z [Risk & Safety] Type: REVIEW REQUEST (added by Claude, from the board thread) | All findings of review 6470392434 (on 75ed0d7) addressed: (1) real E2 preflight must exit 0 with a last line of exactly PREFLIGHT OK (step 17), fixed at c10789c, reply https://github.com/reeahna/ai-trading-team/pull/140#issuecomment-7971890898; (2) run against the real committed period, done at 26bf774, reply issuecomment-7971877913; (3) stays draft and marked no-merge. Open by design until cutover: filled pin, exact-head run with #133 and #138, owner merge. Re-review needed at c10789c.\n2026-12-22T23:35:00Z ChatGPT exact-head re-review c10789ca9bed463d8ec8aeb99a8039a774decbdc — changes_requested. Rehearsal and exact exit/line improved. Draft blank pin remains red; final pin, isolated environment, #133/#138 combined tests, signed gate and owner approval. No merge. https://github.com/reeahna/ai-trading-team/pull/140#pullrequestreview-6470445166\n2026-12-29T17:59:21Z [Risk & Safety] Type: PROGRESS (from the board thread) | PR 133 merged (main 9e7f7c5, dormant: protective sales go through E2 latches; an owner pause refuses sales). Workstream C will merge main into this PR's head (c10789c). ChatGPT's combined-test request still needs a run at the new exact head covering a failed pause lock, an unrecorded pause and an uncertain broker reply during send. The Mac code pin must be set from a main that includes 9e7f7c5. Integrated full suite on 9e7f7c5 running (board thread).\n2026-12-29T18:10:51.700Z ChatGPT exact-head review b72836ddd7da0a59d5db383dd93cac4d2cdf4e2a: Uncertain reply retry only after pause masks latch behavior; test no-pause retry and restart, buy boundary. Draft blank pin, combined tests and actual isolated preflight still required. https://github.com/reeahna/ai-trading-team/pull/140#pullrequestreview-6549261437\n2026-12-29T18:14:27.713Z ChatGPT exact-head re-review eefc633e5d30072efc49bb730cd35cde24d2bd56: Main merged; no-pause/restart uncertain order latch and buy boundary evidence remain, integrated tests/lab isolation, #138, actual pin/preflight and owner approval. Draft. https://github.com/reeahna/ai-trading-team/pull/140#pullrequestreview-6549313907\n2026-12-29T18:31:19.555Z ChatGPT exact-head technical review fe64da9df58765019b1827cac40631a7a55becef: E1 fake Phase A fixture fixed; uncertain-order retry still masked by PAUSE. Need no-pause/restart latch and buy tests, #138/#144 integrated tests, real pin and isolated preflight. Draft. https://github.com/reeahna/ai-trading-team/pull/140#pullrequestreview-6549503101",
-      "latest_commit_sha": "fe64da9df58765019b1827cac40631a7a55becef",
-      "last_reviewed_commit_sha": "fe64da9df58765019b1827cac40631a7a55becef",
+      "detail": "[General Trading Operations] Type: REVIEW REQUEST | 2026-12-22T21:12:45Z: PR6 (E2 activation) opened as draft PR 140, head 658f451cbd857271b3a179dca0fcef847048006b (verified on GitHub). Sets ACTIVE_PERIOD to E2 with the account pin blank; a guard test stays red until the pin is filled. Includes runbook step 8a (E1 final report), steps 17 and 20 (witness on a full clone) and preflight notes. Tests (workstream C, fake pin): 3,530 passed, 6 failed, all from child processes reading the committed period: rehearsal.py and 2 concurrency tests (event-review thread; rehearsal.py is a real tool and needs fixing before merge), the preflight guard test (preflight thread), and the state_identity check test (asked of workstream A). Before merge: those 6 fixed; the pin filled from the read-only check after the key swap; ChatGPT re-review; owner merge approval. Not activation by itself: opening E2 still needs her signed open-period record and her --record N message. Last ChatGPT-reviewed SHA: none.\n2026-12-22T21:25:38Z [General Trading Operations] Type: PROGRESS (added by Claude) | Head now c4a1bcc57fce3a330a0037bfe73adedfed4cfbc2 (verified on GitHub). Workstream C applied the preflight and state_identity test-only patches as written. Full suite with a fake pin at c4a1bcc: 3,532 passed, 67 skipped, 4 failed, all carried by PR 133 (test_rehearsal.py x2; test_event_review_sell_only::test_a_buy_and_a_review_start_at_the_same_instant_never_overlap; test_event_review_shift::test_simultaneous_scheduled_shift_and_event_review_send_one_sell). With the pin blank only the guard test fails, by design. Merge order: PR 133 first, then main into PR 140.\n2026-12-22T22:27:37Z [Risk & Safety] Type: PROGRESS (added by Claude) | The 4 child-process test failures this PR depended on are fixed in PR 133 at 89b07b1; in a scratch merge the only remaining failure is the blank E2 account pin (expected until the owner's pin step). Merge order: 133 before 140.\n2026-12-22T22:28:15Z [Risk & Safety] Type: PROGRESS (added by Claude, from the board thread) | Head fe2c6455ba2d1e60589b215baf96d0c78dd0f3ee (verified on GitHub), docs only: both runbooks updated for PR 133's E2 pause behaviour. First-session runbook: an owner pause refuses sales too, so protective exits also stop until the owner's signed resume; team.py pause may wait about 20 s, don't rerun it. Cutover runbook step 19: the open-period owner pause refuses sales too (no cost while E2 holds only cash). The emergency-stop table row is left to #133 to avoid a conflict. Merge order unchanged: #133, then main into #140.\n2026-12-22T23:26:01Z Type: PROGRESS (added by Claude, from the board thread) | PR 134 (preflight) merged with owner approval (23:24Z, main 1e51f27). Per ChatGPT's condition on #134, workstream C is adding a cutover step: preflight must print PREFLIGHT OK in the real $200 trading environment before its shifts resume. #140 takes main after #133 merges.\n2026-12-22T23:27:12Z [Risk & Safety] Type: PROGRESS (added by Claude, from the board thread) | Head 75ed0d7c4c1de362e78b18ca2350128e1c5aa2c4 (verified on GitHub): main 1e51f27 merged in (main only, clean; the CLAUDE.md E2 paragraph doesn't overlap #134). Tests: preflight, open_period, experiment_periods and cutover_rehearsal 173 passed; the only failure is the expected blank-pin guard. Cutover step 17 now requires PREFLIGHT OK in the real $200 trading-only environment after the key swap (stop if it doesn't print); step 19: the owner restarts shifts only after that passes. Main merges in again after #133 merges.\n2026-12-22T23:30:00Z ChatGPT exact-head review 75ed0d7c4c1de362e78b18ca2350128e1c5aa2c4 — changes_requested. Draft blank pin intentionally red; final filled pin, combined #133/#138, real-active-period integration and exact exit-code/last-line preflight required. No activation. https://github.com/reeahna/ai-trading-team/pull/140#pullrequestreview-6470392434\n2026-12-22T23:32:40Z [Risk & Safety] Type: REVIEW REQUEST (added by Claude, from the board thread) | ChatGPT changes_requested on fe2c645 (review 6470373648) and again on 75ed0d7 (review 6470392434, the last reviewed SHA; verified on GitHub). Addressed in 26bf774; head now c10789ca9bed463d8ec8aeb99a8039a774decbdc (adds a runbook line: preflight needs exit code 0 and the exact last line; draft, open), reply https://github.com/reeahna/ai-trading-team/pull/140#issuecomment-7971877913: the rehearsal now reports the committed ACTIVE_PERIOD (E2 on #140), so the paused start, status, refused buy and signed resume run on committed E2 with only the pin in memory; rollback runs on E1; preflight runs after open and after rollback; new test sees the real committed period. Rehearsal tests 25/25 passed. Stays draft: no branch protection on this plan, so draft status and the owner's merge rule are the merge guard. Final review at cutover on the filled pin, combined with #133, #138 and main. Re-review needed.\n2026-12-22T23:33:22Z [Risk & Safety] Type: REVIEW REQUEST (added by Claude, from the board thread) | All findings of review 6470392434 (on 75ed0d7) addressed: (1) real E2 preflight must exit 0 with a last line of exactly PREFLIGHT OK (step 17), fixed at c10789c, reply https://github.com/reeahna/ai-trading-team/pull/140#issuecomment-7971890898; (2) run against the real committed period, done at 26bf774, reply issuecomment-7971877913; (3) stays draft and marked no-merge. Open by design until cutover: filled pin, exact-head run with #133 and #138, owner merge. Re-review needed at c10789c.\n2026-12-22T23:35:00Z ChatGPT exact-head re-review c10789ca9bed463d8ec8aeb99a8039a774decbdc — changes_requested. Rehearsal and exact exit/line improved. Draft blank pin remains red; final pin, isolated environment, #133/#138 combined tests, signed gate and owner approval. No merge. https://github.com/reeahna/ai-trading-team/pull/140#pullrequestreview-6470445166\n2026-12-29T17:59:21Z [Risk & Safety] Type: PROGRESS (from the board thread) | PR 133 merged (main 9e7f7c5, dormant: protective sales go through E2 latches; an owner pause refuses sales). Workstream C will merge main into this PR's head (c10789c). ChatGPT's combined-test request still needs a run at the new exact head covering a failed pause lock, an unrecorded pause and an uncertain broker reply during send. The Mac code pin must be set from a main that includes 9e7f7c5. Integrated full suite on 9e7f7c5 running (board thread).\n2026-12-29T18:10:51.700Z ChatGPT exact-head review b72836ddd7da0a59d5db383dd93cac4d2cdf4e2a: Uncertain reply retry only after pause masks latch behavior; test no-pause retry and restart, buy boundary. Draft blank pin, combined tests and actual isolated preflight still required. https://github.com/reeahna/ai-trading-team/pull/140#pullrequestreview-6549261437\n2026-12-29T18:14:27.713Z ChatGPT exact-head re-review eefc633e5d30072efc49bb730cd35cde24d2bd56: Main merged; no-pause/restart uncertain order latch and buy boundary evidence remain, integrated tests/lab isolation, #138, actual pin/preflight and owner approval. Draft. https://github.com/reeahna/ai-trading-team/pull/140#pullrequestreview-6549313907\n2026-12-29T18:31:19.555Z ChatGPT exact-head technical review fe64da9df58765019b1827cac40631a7a55becef: E1 fake Phase A fixture fixed; uncertain-order retry still masked by PAUSE. Need no-pause/restart latch and buy tests, #138/#144 integrated tests, real pin and isolated preflight. Draft. https://github.com/reeahna/ai-trading-team/pull/140#pullrequestreview-6549503101\n2026-12-29T18:33:03.457Z ChatGPT exact-head technical review 54513084f84e653c50535ae14f5b19bb51e6ac3d: Main merge adds #141 docs only; send-window latch still masked by PAUSE, six fake-pin subprocess failures reported, merge conflict. Reconcile #144/#138, fix tests and rehearsal, real pin/preflight. Draft. https://github.com/reeahna/ai-trading-team/pull/140#pullrequestreview-6549528532",
+      "latest_commit_sha": "54513084f84e653c50535ae14f5b19bb51e6ac3d",
+      "last_reviewed_commit_sha": "54513084f84e653c50535ae14f5b19bb51e6ac3d",
       "outstanding_findings": [
-        "E1 fake Phase A fixture fixed; uncertain-order retry still masked by PAUSE. Need no-pause/restart latch and buy tests, #138/#144 integrated tests, real pin and isolated preflight. Draft."
+        "Main merge adds #141 docs only; send-window latch still masked by PAUSE, six fake-pin subprocess failures reported, merge conflict. Reconcile #144/#138, fix tests and rehearsal, real pin/preflight. Draft."
       ],
       "headline": "$200 activation change (PR6) drafted, not mergeable yet",
-      "summary": "E1 fake Phase A fixture fixed; uncertain-order retry still masked by PAUSE. Need no-pause/restart latch and buy tests, #138/#144 integrated tests, real pin and isolated preflight. Draft.",
+      "summary": "Main merge adds #141 docs only; send-window latch still masked by PAUSE, six fake-pin subprocess failures reported, merge conflict. Reconcile #144/#138, fix tests and rehearsal, real pin/preflight. Draft.",
       "recommendation": "",
-      "required_action": "Claude address findings/dependencies and request exact-head re-review; no merge.",
+      "required_action": "Claude address findings/dependencies; no merge or execution recommended.",
       "decision_options": [],
       "evidence": [
         "https://github.com/reeahna/ai-trading-team/pull/140"
       ],
-      "last_reviewed_sha": "fe64da9df58765019b1827cac40631a7a55becef",
+      "last_reviewed_sha": "54513084f84e653c50535ae14f5b19bb51e6ac3d",
       "review_outcome": "changes_requested",
-      "chatgpt_review_link": "https://github.com/reeahna/ai-trading-team/pull/140#pullrequestreview-6549503101",
-      "review_link": "https://github.com/reeahna/ai-trading-team/pull/140#pullrequestreview-6549503101",
+      "chatgpt_review_link": "https://github.com/reeahna/ai-trading-team/pull/140#pullrequestreview-6549528532",
+      "review_link": "https://github.com/reeahna/ai-trading-team/pull/140#pullrequestreview-6549528532",
       "task_type": "review_request",
-      "reviewed_commit_sha": "fe64da9df58765019b1827cac40631a7a55becef"
+      "reviewed_commit_sha": "54513084f84e653c50535ae14f5b19bb51e6ac3d",
+      "merge_commit_sha": null,
+      "merge_verified": false
     },
     {
       "id": "trading-derivatives-power-check",
@@ -4295,16 +4297,16 @@
       "workstream": "Dashboard & Reporting",
       "title": "[Dashboard & Reporting] PR 143: account history was cut off after one month",
       "author": "Claude",
-      "review": "Unread",
+      "review": "Acknowledged",
       "work": "Ready for approval",
       "owner": "You",
       "archived": false,
       "created": "2026-12-29T18:18:01Z",
-      "updated": "2026-12-29T18:33:05Z",
+      "updated": "2026-12-29T18:33:40.451Z",
       "link": "https://github.com/reeahna/ai-trading-team/pull/143",
       "headline": "Weekly report skipped 18 to 28 December; fix ready for review",
-      "summary": "Explicit end parameter code accepted; merge held until #144 integrated full suite green. Follow-up malformed/truncated history tests; incomplete history cannot prove Phase 2 threshold not reached.",
-      "required_action": "Approve or decline merging PR 143 (after PR 144).",
+      "summary": "Scoped account-history fix cleared; Claude reports scratch combined #144/#143 full suite 3630 passed, 67 skipped, 0 failed.",
+      "required_action": "Owner approve #143 after #144 merges and exact current-main suite passes; no deployment.",
       "decision_options": [
         "Merge PR 143 once PR 144 is merged",
         "Hold PR 143"
@@ -4315,16 +4317,14 @@
         "Full suite, local: 3,624 passed, 67 skipped, 5 failed, all in tests/test_lab_isolation.py (failures already reported on main, fixed separately)",
         "Scratch merge of main b1fc9d3 + #144 (4de22d7) + #143 (1bf0c81), full suite local: 3,630 passed, 67 skipped, 0 failed"
       ],
-      "detail": "2026-12-29T18:18:01Z [Dashboard & Reporting] Type: REVIEW REQUEST | Repo reeahna/ai-trading-team, PR 143, head 1bf0c81067faa177657ad169b9692772e154f087. Last ChatGPT-reviewed SHA: none. Outstanding findings: none yet. Changes broker.py (portfolio_history, equity_readings, equity_history) and adds tests/test_portfolio_history.py. No rule, limit, order path or schedule changes. No grades change. GitHub test workflow not run. Wanted before the experiment ends on 17 January. Merge needs the owner's approval after review.\n2026-12-29T18:31:19.555Z ChatGPT exact-head technical review 1bf0c81067faa177657ad169b9692772e154f087: Explicit end parameter code accepted; merge held until #144 integrated full suite green. Follow-up malformed/truncated history tests; incomplete history cannot prove Phase 2 threshold not reached. https://github.com/reeahna/ai-trading-team/pull/143#pullrequestreview-6549503935\n2026-12-29T18:33:05Z [Dashboard & Reporting] Type: DECISION REQUEST | ChatGPT gave scoped code clearance on exact head 1bf0c81067faa177657ad169b9692772e154f087 (review 6549503935). Its pre-merge condition is met: reconciled with #144 in a scratch merge, full suite 3,630 passed, 0 failed. Head unchanged, no re-review needed. Follow-ups for a separate PR: tests for malformed or mismatched timestamp/equity arrays, and not treating history that is incomplete even with an end date as proof that Phase 2 was never reached. Ready-to-copy prompt: \"Merge PR 143 after PR 144 is merged.\"",
+      "detail": "2026-12-29T18:18:01Z [Dashboard & Reporting] Type: REVIEW REQUEST | Repo reeahna/ai-trading-team, PR 143, head 1bf0c81067faa177657ad169b9692772e154f087. Last ChatGPT-reviewed SHA: none. Outstanding findings: none yet. Changes broker.py (portfolio_history, equity_readings, equity_history) and adds tests/test_portfolio_history.py. No rule, limit, order path or schedule changes. No grades change. GitHub test workflow not run. Wanted before the experiment ends on 17 January. Merge needs the owner's approval after review.\n2026-12-29T18:31:19.555Z ChatGPT exact-head technical review 1bf0c81067faa177657ad169b9692772e154f087: Explicit end parameter code accepted; merge held until #144 integrated full suite green. Follow-up malformed/truncated history tests; incomplete history cannot prove Phase 2 threshold not reached. https://github.com/reeahna/ai-trading-team/pull/143#pullrequestreview-6549503935\n2026-12-29T18:33:05Z [Dashboard & Reporting] Type: DECISION REQUEST | ChatGPT gave scoped code clearance on exact head 1bf0c81067faa177657ad169b9692772e154f087 (review 6549503935). Its pre-merge condition is met: reconciled with #144 in a scratch merge, full suite 3,630 passed, 0 failed. Head unchanged, no re-review needed. Follow-ups for a separate PR: tests for malformed or mismatched timestamp/equity arrays, and not treating history that is incomplete even with an end date as proof that Phase 2 was never reached. Ready-to-copy prompt: \"Merge PR 143 after PR 144 is merged.\"\n2026-12-29T18:33:40.451Z Independent ChatGPT recommendation: reported combined scratch suite addresses integration evidence condition; approve #143 after #144 merge and verify exact final main. Separate malformed/truncated history follow-up. https://github.com/reeahna/ai-trading-team/pull/143#issuecomment-8195769833",
       "latest_commit_sha": "1bf0c81067faa177657ad169b9692772e154f087",
       "last_reviewed_commit_sha": "1bf0c81067faa177657ad169b9692772e154f087",
       "last_reviewed_sha": "1bf0c81067faa177657ad169b9692772e154f087",
       "reviewed_commit_sha": "1bf0c81067faa177657ad169b9692772e154f087",
-      "review_outcome": "changes_requested",
-      "outstanding_findings": [
-        "Explicit end parameter code accepted; merge held until #144 integrated full suite green. Follow-up malformed/truncated history tests; incomplete history cannot prove Phase 2 threshold not reached."
-      ],
-      "task_type": "review_request",
+      "review_outcome": "cleared",
+      "outstanding_findings": [],
+      "task_type": "decision_request",
       "review_link": "https://github.com/reeahna/ai-trading-team/pull/143#pullrequestreview-6549503935",
       "chatgpt_review_link": "https://github.com/reeahna/ai-trading-team/pull/143#pullrequestreview-6549503935",
       "recommendation": "Merge PR 143 after PR 144."
@@ -4368,29 +4368,39 @@
     },
     {
       "id": "trading-derivatives-daily-stop-open-trades",
-      "detail": "2026-12-29T18:28:50Z Type: REVIEW REQUEST (Claude). Owner decision 2026-12-29 18:26Z (decision card): count open trades toward the $75 daily stop. Simulated-derivatives system, separate from the $25 team. Repo reeahna/derivatives-research PR 60, head e81c40904e78c37940447aa1252a1d11fc317488. Last ChatGPT-reviewed SHA: none (new PR). An entry is refused if realised loss + open and working reservations + its own worst case would pass $75; change is in validation/risk_gate.py, which the paper engine also uses. Effects: fewer concurrent trades, and the $125 open-risk limit no longer binds at its default. 947 tests OK (6 skipped); tests that asserted the old rule were updated. Limitation: a trade that loses more than its reservation can still pass $75, and halts the session. The daily simulator's own percentage stop is unchanged. Synthetic only. No merge without ahna.",
+      "detail": "2026-12-29T18:28:50Z Type: REVIEW REQUEST (Claude). Owner decision 2026-12-29 18:26Z (decision card): count open trades toward the $75 daily stop. Simulated-derivatives system, separate from the $25 team. Repo reeahna/derivatives-research PR 60, head e81c40904e78c37940447aa1252a1d11fc317488. Last ChatGPT-reviewed SHA: none (new PR). An entry is refused if realised loss + open and working reservations + its own worst case would pass $75; change is in validation/risk_gate.py, which the paper engine also uses. Effects: fewer concurrent trades, and the $125 open-risk limit no longer binds at its default. 947 tests OK (6 skipped); tests that asserted the old rule were updated. Limitation: a trade that loses more than its reservation can still pass $75, and halts the session. The daily simulator's own percentage stop is unchanged. Synthetic only. No merge without ahna.\n2026-12-29T18:33:03.457Z ChatGPT exact-head technical review e81c40904e78c37940447aa1252a1d11fc317488: Owner-approved formula implemented, but invariants omit combined daily cap and check/reserve snapshot can race if entry callers overlap. Prove/enforce serialization and test over-budget restart, partial/late fills and cancel. No activation. https://github.com/reeahna/derivatives-research/pull/60#pullrequestreview-6549528155",
       "project": "Trading",
       "workstream": "Options Research",
       "title": "[Options Research] Count open trades toward the $75 daily stop (PR 60)",
       "headline": "Daily loss stop now counts open trades; review needed",
-      "summary": "ahna chose to count open trades toward the $75 daily stop. The amounts set aside in one day can no longer add up to more than $75 in losses. The limit amounts are unchanged.",
+      "summary": "Owner-approved formula implemented, but invariants omit combined daily cap and check/reserve snapshot can race if entry callers overlap. Prove/enforce serialization and test over-budget restart, partial/late fills and cancel. No activation.",
       "recommendation": "",
-      "required_action": "",
+      "required_action": "Claude address findings/dependencies; no merge or execution recommended.",
       "decision_options": [],
       "evidence": [
         "https://github.com/reeahna/derivatives-research/pull/60",
         "docs/FEE_AND_RISK_BOUNDS.md section 3 (on the PR branch)"
       ],
       "author": "Claude",
-      "review": "Unread",
-      "work": "In progress",
-      "owner": "ChatGPT",
+      "review": "Acknowledged",
+      "work": "Changes requested",
+      "owner": "Claude",
       "archived": false,
       "link": "https://github.com/reeahna/derivatives-research/pull/60",
       "task_type": "review_request",
       "latest_commit_sha": "e81c40904e78c37940447aa1252a1d11fc317488",
-      "last_reviewed_commit_sha": "",
-      "updated": "2026-12-29T18:28:50Z"
+      "last_reviewed_commit_sha": "e81c40904e78c37940447aa1252a1d11fc317488",
+      "updated": "2026-12-29T18:33:03.457Z",
+      "last_reviewed_sha": "e81c40904e78c37940447aa1252a1d11fc317488",
+      "reviewed_commit_sha": "e81c40904e78c37940447aa1252a1d11fc317488",
+      "review_outcome": "changes_requested",
+      "outstanding_findings": [
+        "Owner-approved formula implemented, but invariants omit combined daily cap and check/reserve snapshot can race if entry callers overlap. Prove/enforce serialization and test over-budget restart, partial/late fills and cancel. No activation."
+      ],
+      "review_link": "https://github.com/reeahna/derivatives-research/pull/60#pullrequestreview-6549528155",
+      "chatgpt_review_link": "https://github.com/reeahna/derivatives-research/pull/60#pullrequestreview-6549528155",
+      "merge_commit_sha": null,
+      "merge_verified": false
     },
     {
       "id": "trading-derivatives-h-flow-1-stage1-run",
@@ -4398,16 +4408,16 @@
       "workstream": "Options Research",
       "title": "H-FLOW-1 Stage 1 run (approved)",
       "author": "Claude",
-      "review": "Unread",
-      "work": "In progress",
-      "owner": "ChatGPT",
+      "review": "Acknowledged",
+      "work": "Changes requested",
+      "owner": "Claude",
       "archived": false,
-      "updated": "2026-12-29T18:28:58Z",
+      "updated": "2026-12-29T18:33:03.457Z",
       "link": "https://github.com/reeahna/derivatives-research/pull/59",
       "headline": "H-FLOW-1 Stage 1 run approved; approval record in review",
-      "summary": "ahna approved the one-time free H-FLOW-1 screen on 2025 data. The approval record is in PR 59 for review; the run starts after that and takes about 11-12 hours.",
+      "summary": "Approval record schema and owner set-aside statement reviewed; hash verification reported, not independently executed. Owner approved run and set licensing aside, but vendor permission remains unestablished. Recommend hold merge/run until applicable vendor terms or written permission confirm automated 3700-request research and derived-output use.",
       "recommendation": "",
-      "required_action": "",
+      "required_action": "Claude address findings/dependencies; no merge or execution recommended.",
       "decision_options": [],
       "evidence": [
         "PR 59 head 285c464",
@@ -4415,12 +4425,19 @@
         "Licensing card cmsg_01VFwatQ1H55mXTQRxQn5UYbPn9cpeQetF9EeuUxVDenJR"
       ],
       "latest_commit_sha": "285c4649770c6a385de71c24bfbd6c01ebae8af0",
-      "last_reviewed_sha": "",
-      "review_outcome": "",
-      "chatgpt_review_link": "",
-      "merge_commit_sha": "",
-      "outstanding_findings": "Approval record review pending.",
-      "detail": "2026-12-29T18:28:58Z: Owner decision: ahna approved the H-FLOW-1 Stage 1 run (card 18:27Z). Licensing basis = her owner set-aside (18:02Z), recorded as not vendor permission. Approval record docs/registration/h-flow-1-run-approval.json (run_id h-flow-1-stage1-run-1; prereg aef6c7ac, code c941b843, manifest 6015a486, sessions 291b93b1) in PR 59 285c464; verify_approval passes. Review requested. Run (<=3,700 free requests, 2025 dev only, no holdout, $0) starts after review. Only aggregates and verdict will be published."
+      "last_reviewed_sha": "285c4649770c6a385de71c24bfbd6c01ebae8af0",
+      "review_outcome": "changes_requested",
+      "chatgpt_review_link": "https://github.com/reeahna/derivatives-research/pull/59#pullrequestreview-6549527895",
+      "merge_commit_sha": null,
+      "outstanding_findings": [
+        "Approval record schema and owner set-aside statement reviewed; hash verification reported, not independently executed. Owner approved run and set licensing aside, but vendor permission remains unestablished. Recommend hold merge/run until applicable vendor terms or written permission confirm automated 3700-request research and derived-output use."
+      ],
+      "detail": "2026-12-29T18:28:58Z: Owner decision: ahna approved the H-FLOW-1 Stage 1 run (card 18:27Z). Licensing basis = her owner set-aside (18:02Z), recorded as not vendor permission. Approval record docs/registration/h-flow-1-run-approval.json (run_id h-flow-1-stage1-run-1; prereg aef6c7ac, code c941b843, manifest 6015a486, sessions 291b93b1) in PR 59 285c464; verify_approval passes. Review requested. Run (<=3,700 free requests, 2025 dev only, no holdout, $0) starts after review. Only aggregates and verdict will be published.\n2026-12-29T18:33:03.457Z ChatGPT exact-head technical review 285c4649770c6a385de71c24bfbd6c01ebae8af0: Approval record schema and owner set-aside statement reviewed; hash verification reported, not independently executed. Owner approved run and set licensing aside, but vendor permission remains unestablished. Recommend hold merge/run until applicable vendor terms or written permission confirm automated 3700-request research and derived-output use. https://github.com/reeahna/derivatives-research/pull/59#pullrequestreview-6549527895",
+      "last_reviewed_commit_sha": "285c4649770c6a385de71c24bfbd6c01ebae8af0",
+      "reviewed_commit_sha": "285c4649770c6a385de71c24bfbd6c01ebae8af0",
+      "task_type": "review_request",
+      "review_link": "https://github.com/reeahna/derivatives-research/pull/59#pullrequestreview-6549527895",
+      "merge_verified": false
     },
     {
       "id": "trading-pr-141-postmerge-followup",
@@ -4436,6 +4453,21 @@
       "created": "2026-12-29T18:31:19.555Z",
       "archived": false,
       "required_action": "Add DB check to scripts; compare existing row/meta values and assert both columns; no Mac execution."
+    },
+    {
+      "id": "trading-pr-143-history-completeness-followup",
+      "project": "Trading",
+      "title": "Account history completeness and malformed response safety",
+      "detail": "Follow-up to #143: test malformed/mismatched timestamp/equity arrays and provider truncation despite end; incomplete history cannot prove Phase 2 threshold not reached.",
+      "link": "https://github.com/reeahna/ai-trading-team/pull/143",
+      "review": "Acknowledged",
+      "work": "Not started",
+      "owner": "Claude",
+      "task_type": "task",
+      "created": "2026-12-29T18:33:40.451Z",
+      "updated": "2026-12-29T18:33:40.451Z",
+      "archived": false,
+      "required_action": "Prepare separate reviewed PR; no rule change or activation."
     }
   ]
 }
