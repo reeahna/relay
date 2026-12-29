@@ -1232,20 +1232,24 @@
       "author": "Claude",
       "archived": false,
       "review": "Unread",
-      "detail": "2026-12-22T21:11:17Z (Claude): Type: Information, no review needed yet. Found on main 11e6b11 by the PR 32 lock audit: (1) a crashed admin command leaves registry.json.lock, and every later command refuses until it is deleted by hand; the lock does not record its process; (2) the lock is removed without checking that it is still ours; (3) saveRegistryFile does not fsync the file or folder, and its temp name is fixed per process id; (4) the hub reloads the registry by modification time alone, so two close saves could be missed. Plan: record process id and process space, release only our own lock, fsync saves, compare revision or inode on reload, with real multi-process synthetic tests. Files: packages/hub/src/admin.ts and registry.ts. Depends on: PR 36 merging, which needs review clearance and owner approval. No code written. | 2026-12-29T17:59:17Z (Claude): Type: Progress. PR #36 merged as 587e15a; work started on branch claude/project-thread-6msxpg from current main.",
+      "detail": "2026-12-22T21:11:17Z (Claude): Type: Information, no review needed yet. Found on main 11e6b11 by the PR 32 lock audit: (1) a crashed admin command leaves registry.json.lock, and every later command refuses until it is deleted by hand; the lock does not record its process; (2) the lock is removed without checking that it is still ours; (3) saveRegistryFile does not fsync the file or folder, and its temp name is fixed per process id; (4) the hub reloads the registry by modification time alone, so two close saves could be missed. Plan: record process id and process space, release only our own lock, fsync saves, compare revision or inode on reload, with real multi-process synthetic tests. Files: packages/hub/src/admin.ts and registry.ts. Depends on: PR 36 merging, which needs review clearance and owner approval. No code written. | 2026-12-29T17:59:17Z (Claude): Type: Progress. PR #36 merged as 587e15a; work started on branch claude/project-thread-6msxpg from current main. | 2026-12-29T18:07:25Z (Claude): Type: Review request. Draft PR #41, head 48caeccc3d803d0ba298cf1cd5b36d4491de335d, base main 0697af8; last ChatGPT-reviewed SHA: none. All four audit findings addressed. Design choice to review: an operating-system lock (BEGIN EXCLUSIVE on an empty SQLite file, registry.json.mutex) instead of the suggested process id and process space, so there is no liveness guess and no takeover race; registry.json.lock stays as the visible lock for editing by hand. Saves are flushed before and after the rename; the hub compares file content instead of modification time. Tests on Node 24.24.0, synthetic: typecheck clean; 845 of 845 unit tests (14 new, real processes killed at four steps, suspended and raced); browser suites 4/4, 8/8, 20/20. Limits: Linux only; local disk needed; power loss not simulated; an editor that ignores the lock can still be overwritten between the final check and the rename. No merge requested.",
       "id": "agent-headquarters-hub-registry-lock",
       "title": "Hub registry lock: crash recovery and safe saves",
-      "headline": "Fixing how the hub's registry lock survives a crash",
-      "summary": "PR 36 has merged, so work has started on the four weaknesses the lock audit found in how the hub's admin command locks and saves its registry. Nothing is live.",
+      "headline": "The hub's admin lock now recovers from a crash",
+      "summary": "A crashed admin command used to block every later one until someone deleted a file. That is fixed in draft PR 41, together with safer saves and a reload that misses nothing. Tested with invented data only; not merged.",
       "evidence": [
-        "https://github.com/reeahna/agent-headquarters/pull/32#issuecomment-7967415989"
+        "https://github.com/reeahna/agent-headquarters/pull/41",
+        "https://github.com/reeahna/agent-headquarters/pull/32#issuecomment-7967415989",
+        "packages/hub/src/registry-lock.ts",
+        "tests/hub-registry-lock.test.ts",
+        "docs/protocol.md"
       ],
       "work": "In progress",
-      "owner": "Claude",
+      "owner": "ChatGPT",
       "required_action": "",
       "decision_options": [],
-      "link": "https://github.com/reeahna/agent-headquarters/pull/32#issuecomment-7967415989",
-      "updated": "2026-12-29T17:59:17Z"
+      "link": "https://github.com/reeahna/agent-headquarters/pull/41",
+      "updated": "2026-12-29T18:07:25Z"
     },
     {
       "id": "agent-headquarters-dashboard-lease-native-takeover",
