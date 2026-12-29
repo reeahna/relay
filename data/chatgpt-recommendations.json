@@ -421,14 +421,14 @@
       "owner_decision_recorded": true
     },
     "trading-derivatives-exit-shadow-followup": {
-      "summary": "Hold merge; address findings/dependencies.",
-      "reason": "Deferral wording correct and owner decision recorded. Existing FINAL or rename failure leaves LATEST apparently current; preserve both under unique non-current names, explicit archive-failed status, test rename/status failure and repeated deferral.",
-      "evidence": "https://github.com/reeahna/derivatives-research/pull/61#pullrequestreview-6549579207",
+      "summary": "Approve scoped merge after stated verification.",
+      "reason": "Unique archive names and archive-failed/retry address preservation; status failures logged. 29 wrapper tests reported; rerun exact full suite/current main before merge. Deferred not rejected; no collector change.",
+      "evidence": "https://github.com/reeahna/derivatives-research/pull/61#pullrequestreview-6549789139",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": true,
-      "reviewed_commit_sha": "26ead1eed51604aea34a88fca65cb366611d6092",
-      "review_link": "https://github.com/reeahna/derivatives-research/pull/61#pullrequestreview-6549579207",
-      "reviewed_at": "2026-12-29T18:37:19.576Z"
+      "reviewed_commit_sha": "79db803eeea35d334d1d0f7c97cfc71e432b51f9",
+      "review_link": "https://github.com/reeahna/derivatives-research/pull/61#pullrequestreview-6549789139",
+      "reviewed_at": "2026-12-29T18:55:21.496Z"
     },
     "trading-derivatives-intraday-feasibility": {
       "summary": "Design cleared; access gate still blocked",
@@ -1223,17 +1223,17 @@
       "merge_verified_at": "2026-12-19T16:57:00Z"
     },
     "bulletin-incident-disk-full-2026-12-18": {
-      "summary": "Keep imports paused; review in-place recovery as proposal only.",
-      "reason": "#192 merged at reviewed head; Claude reports health 200 but disk full. Owner chose in-place recovery design; require proof of crash recovery, capacity, consistent off-server restore, offline isolation and separate production approvals. No production action.",
-      "reviewed_at": "2026-12-29T18:31:19.555Z",
+      "summary": "Hold production recovery; fix #197 exclusion and recovery guarantees.",
+      "reason": "In-place approach approved for development only; kernel leases can be forcibly broken. Require proven isolation, verified backup/restore, bound rollback and durable markers; no production write or imports.",
+      "reviewed_at": "2026-12-29T18:55:21.496Z",
       "status": "reviewed_recommendation",
       "review_link": "https://github.com/reeahna/web_scraping_event_application/pull/192#pullrequestreview-6467885161",
       "owner_decision_recorded": false
     },
     "bulletin-retention-disk-recovery-plan": {
-      "summary": "Supersede remove-and-replace plan for observed Render conditions.",
-      "reason": "#192 refuses opaque operations; owner selected in-place design. Review exact method, backup/restore, interruption/rollback and resource bounds before any execution.",
-      "reviewed_at": "2026-12-29T18:31:19.555Z",
+      "summary": "Revise in-place recovery plan to address #197 review.",
+      "reason": "No production execution; demonstrate process quiescence or supported alternative and rollback capacity.",
+      "reviewed_at": "2026-12-29T18:55:21.496Z",
       "status": "reviewed_recommendation",
       "review_link": "https://github.com/reeahna/web_scraping_event_application/pull/192#pullrequestreview-6467885161",
       "owner_decision_recorded": false
@@ -1550,9 +1550,9 @@
       "owner_decision": "Owner merge instruction recorded in Relay; merge verified on GitHub. No deployment or activation inferred."
     },
     "trading-e2-task-mac-redeploy": {
-      "summary": "Hold Mac test/deploy until coordinated procedure and owner confirmation.",
-      "reason": "Owner approved test/deploy conditional for 63e8d52 only, then hold reported. Use #141 DB check before any deploy, compare existing row/meta values and both columns for #137 candidates. Healthchecks failure remains through Dec 29; no deploy tonight. No key/pin changes.",
-      "reviewed_at": "2026-12-29T18:12:26.753Z",
+      "summary": "#137 code cleared; deployment still gated.",
+      "reason": "#141/#144/#143 merged; #137 synthetic check passed. Actual DB copy check and coordinated owner approval, healthy alerts and exact candidate required.",
+      "reviewed_at": "2026-12-29T18:55:21.496Z",
       "status": "reviewed_recommendation"
     },
     "trading-derivatives-massive-licensing-terms": {
@@ -1764,9 +1764,9 @@
       "merge_commit_sha": "b2b4ba9f66311059103256015303b1e00ed6d8a5"
     },
     "relay-automatic-review-delivery": {
-      "summary": "Keep broken automation paused; repair and verify end-to-end delivery.",
-      "reason": "All three relevant schedules independently checked disabled. No successful automatic review/writeback evidence.",
-      "reviewed_at": "2026-12-29T18:33:03.457Z",
+      "summary": "Keep paused; repair and verify end-to-end.",
+      "reason": "All three schedules independently checked disabled; no automatic execution established.",
+      "reviewed_at": "2026-12-29T18:55:21.496Z",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false,
       "evidence": "https://github.com/reeahna/derivatives-research/pull/52#issuecomment-7966190331"
@@ -1916,12 +1916,12 @@
       "merge_commit_sha": "2dc0f7bdfcd8669c0926265a2772b29dd73dbed9"
     },
     "trading-pr-137": {
-      "summary": "Hold merge; address findings/dependencies.",
-      "reason": "Read transaction and quiesced copy preflight accepted; 327 monitor tests reported. Current merge conflict and #144 integrated full suite pending; no Mac deploy.",
-      "reviewed_commit_sha": "636179dc274b26730c01f8e340f795c3c3309758",
-      "review_link": "https://github.com/reeahna/ai-trading-team/pull/137#pullrequestreview-6549580171",
-      "evidence": "https://github.com/reeahna/ai-trading-team/pull/137#pullrequestreview-6549580171",
-      "reviewed_at": "2026-12-29T18:37:19.576Z",
+      "summary": "Approve scoped merge after stated verification.",
+      "reason": "Prior rollback findings resolved; main changes only #141/#144/#143. Reported 3685 pass/67 skip, synthetic rollback both old versions. Merge only; real DB copy, row/meta values, both columns and deploy approval separate.",
+      "reviewed_commit_sha": "84aeb9c8c0578c4e90a5a03e26c63d4cae3a1878",
+      "review_link": "https://github.com/reeahna/ai-trading-team/pull/137#pullrequestreview-6549787127",
+      "evidence": "https://github.com/reeahna/ai-trading-team/pull/137#pullrequestreview-6549787127",
+      "reviewed_at": "2026-12-29T18:55:21.496Z",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false
     },
@@ -1951,21 +1951,21 @@
     },
     "trading-pr-135": {
       "summary": "Hold merge; address findings/dependencies.",
-      "reason": "Main merge leaves transport code unchanged; #138 actual witness fetch unresolved, current merge conflict and five lab failures. Reconcile #141/#144/current main and rerun full suite; gate 4 unverified.",
-      "reviewed_commit_sha": "890f6d3180253283b590416e5907c577f8d2a207",
-      "review_link": "https://github.com/reeahna/ai-trading-team/pull/135#pullrequestreview-6549552477",
-      "evidence": "https://github.com/reeahna/ai-trading-team/pull/135#pullrequestreview-6549552477",
-      "reviewed_at": "2026-12-29T18:34:47.937Z",
+      "reason": "Main merge docs only; integrate #144/#143, rerun exact suite; shared helper must refuse URL-scoped redirects and test effective config. Gate 4 unverified.",
+      "reviewed_commit_sha": "46a7a427df09d2c50b476150e05b8477f85d79fb",
+      "review_link": "https://github.com/reeahna/ai-trading-team/pull/135#pullrequestreview-6549786836",
+      "evidence": "https://github.com/reeahna/ai-trading-team/pull/135#pullrequestreview-6549786836",
+      "reviewed_at": "2026-12-29T18:55:21.496Z",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false
     },
     "trading-pr-138": {
       "summary": "Hold merge; address findings/dependencies.",
-      "reason": "Shared HTTPS and unshallow fetch fixed, actual owner_auth.published_witness fetch still lacks hardened options; redirects can be followed. Apply transport policy to actual fetch, test full-clone path; separate repin review if digest changes.",
-      "reviewed_commit_sha": "c1af2feb6ce7f729bcb0d79487b95a37053c738c",
-      "review_link": "https://github.com/reeahna/ai-trading-team/pull/138#pullrequestreview-6549502663",
-      "evidence": "https://github.com/reeahna/ai-trading-team/pull/138#pullrequestreview-6549502663",
-      "reviewed_at": "2026-12-29T18:31:19.555Z",
+      "reason": "Witness fetch inherits policy; URL-specific followRedirects can override generic config. Refuse unsafe scoped redirects, test effective URL config, bound malformed count; integrate latest main.",
+      "reviewed_commit_sha": "966e5276d04df613f9865ff123f9b6da32d8cc79",
+      "review_link": "https://github.com/reeahna/ai-trading-team/pull/138#pullrequestreview-6549787464",
+      "evidence": "https://github.com/reeahna/ai-trading-team/pull/138#pullrequestreview-6549787464",
+      "reviewed_at": "2026-12-29T18:55:21.496Z",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false
     },
@@ -1982,12 +1982,12 @@
       "merge_commit_sha": "39ad3b027d1b328ab96a7ac31a5ca12098c83487"
     },
     "trading-pr-140": {
-      "summary": "Hold merge; address outstanding findings.",
-      "reason": "Main merge adds #141 docs only; send-window latch still masked by PAUSE, six fake-pin subprocess failures reported, merge conflict. Reconcile #144/#138, fix tests and rehearsal, real pin/preflight. Draft.",
-      "reviewed_commit_sha": "54513084f84e653c50535ae14f5b19bb51e6ac3d",
-      "review_link": "https://github.com/reeahna/ai-trading-team/pull/140#pullrequestreview-6549528532",
-      "evidence": "https://github.com/reeahna/ai-trading-team/pull/140#pullrequestreview-6549528532",
-      "reviewed_at": "2026-12-29T18:33:03.457Z",
+      "summary": "Hold merge; address findings/dependencies.",
+      "reason": "Main #143/#144 integrated; no-pause/restart uncertain-order latch, buy boundary, fake-pin subprocess/rehearsal, #138 and actual pin/preflight remain. Draft.",
+      "reviewed_commit_sha": "5ca1d17d2884e35dd9cff0025b93b0ef0a8b34df",
+      "review_link": "https://github.com/reeahna/ai-trading-team/pull/140#pullrequestreview-6549788058",
+      "evidence": "https://github.com/reeahna/ai-trading-team/pull/140#pullrequestreview-6549788058",
+      "reviewed_at": "2026-12-29T18:55:21.496Z",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false
     },
@@ -2096,10 +2096,10 @@
       "owner_decision_recorded": false
     },
     "trading-derivatives-power-check-postmerge-followup": {
-      "summary": "Keep separate post-merge follow-up.",
-      "reason": "Optional: say whether new test plans must state their smallest detectable effect. Until then it stays optional.",
+      "summary": "Recommend requiring smallest detectable effect in new confirmatory plans.",
+      "reason": "Record effect size and power assumptions before runs; exploratory screens labeled separately. Owner decision remains pending.",
       "status": "reviewed_recommendation",
-      "reviewed_at": "2026-12-29T18:10:51.700Z",
+      "reviewed_at": "2026-12-29T18:55:21.496Z",
       "owner_decision_recorded": false
     },
     "bulletin-pr-190-postmerge-followup": {
@@ -2122,14 +2122,16 @@
       "merge_commit_sha": "fe30d9600df8792753bba0d23d166f2964db9549"
     },
     "agent-headquarters-hub-registry-lock": {
-      "summary": "Approve scoped cloud/Linux merge.",
-      "reason": "Canonical path used for all operations; directory/mutex identity and trusted ancestors checked; real-process retarget/swap regressions. Reported 925/925 and browser suites 4/8/20. Scoped cloud/Linux clearance; hardlink alias and native ACL/fsync follow-up; no native/live.",
+      "summary": "Verified merge at reviewed head.",
+      "reason": "Canonical path used for all operations; directory/mutex identity and trusted ancestors checked; real-process retarget/swap regressions. Reported 925/925 and browser suites 4/8/20. Scoped cloud/Linux clearance; hardlink alias and native ACL/fsync follow-up; no native/live. Merge independently verified; preserve follow-ups.",
       "reviewed_commit_sha": "303a00c249d7424a81d1316864639aa72ac683bc",
       "review_link": "https://github.com/reeahna/agent-headquarters/pull/41#pullrequestreview-6549567303",
       "evidence": "https://github.com/reeahna/agent-headquarters/pull/41#pullrequestreview-6549567303",
-      "reviewed_at": "2026-12-29T18:35:59.041Z",
+      "reviewed_at": "2026-12-29T18:55:21.496Z",
       "status": "reviewed_recommendation",
-      "owner_decision_recorded": false
+      "owner_decision_recorded": false,
+      "merge_verified": true,
+      "merge_commit_sha": "e6ff7b17cb1b3e5bb5605343526ae792a2129607"
     },
     "bulletin-pr-193-postmerge-followup": {
       "summary": "Verify deployment and post-import duplicate counts.",
@@ -2138,34 +2140,38 @@
       "reviewed_at": "2026-12-29T18:12:26.753Z"
     },
     "trading-pr-142": {
-      "summary": "Hold merge; address findings/dependencies.",
-      "reason": "Bond lock and bounded requests improved; other dataset builders do not share lock, manifest check-to-replace race remains. Common lock or enforced isolated single writer, directory fsync, actual gap exclusion/sensitivity before lab. Combined 3646 pass reported.",
-      "reviewed_commit_sha": "e8797b0c5e853f41e760397e616c59c18e7ca73c",
-      "review_link": "https://github.com/reeahna/ai-trading-team/pull/142#pullrequestreview-6549579765",
-      "evidence": "https://github.com/reeahna/ai-trading-team/pull/142#pullrequestreview-6549579765",
-      "reviewed_at": "2026-12-29T18:37:19.576Z",
+      "summary": "Approve scoped merge after stated verification.",
+      "reason": "Common lock, folder sync, missing return excluded by start date. Reported 3653 pass/67 skip. Before actual dataset write require canonical path, single writer and verify manifest; shared drive durability unproven. No lab/holdout/trading.",
+      "reviewed_commit_sha": "bc26afdc767828eda7473be986e323c190e365c6",
+      "review_link": "https://github.com/reeahna/ai-trading-team/pull/142#pullrequestreview-6549788427",
+      "evidence": "https://github.com/reeahna/ai-trading-team/pull/142#pullrequestreview-6549788427",
+      "reviewed_at": "2026-12-29T18:55:21.496Z",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": true
     },
     "trading-pr-143": {
-      "summary": "Approve #143 after #144, with final integrated verification.",
-      "reason": "Scoped code clearance at unchanged exact head; reported combined scratch suite 3630 passed/67 skipped/0 failed. Verify final main; separate malformed/truncated history follow-up.",
+      "summary": "Verified merge at reviewed head.",
+      "reason": "Scoped code clearance at unchanged exact head; reported combined scratch suite 3630 passed/67 skipped/0 failed. Verify final main; separate malformed/truncated history follow-up. Merge independently verified; preserve follow-ups.",
       "reviewed_commit_sha": "1bf0c81067faa177657ad169b9692772e154f087",
       "review_link": "https://github.com/reeahna/ai-trading-team/pull/143#pullrequestreview-6549503935",
       "evidence": "https://github.com/reeahna/ai-trading-team/pull/143#pullrequestreview-6549503935",
-      "reviewed_at": "2026-12-29T18:33:40.451Z",
+      "reviewed_at": "2026-12-29T18:55:21.496Z",
       "status": "reviewed_recommendation",
-      "owner_decision_recorded": false
+      "owner_decision_recorded": false,
+      "merge_verified": true,
+      "merge_commit_sha": "ff839f31a48ebef2a2b765eaf85f75289b000885"
     },
     "trading-pr-144": {
-      "summary": "Prioritize scoped merge approval after current-main verification.",
-      "reason": "Rename release.env to release.conf; old/new blob identical, consumers updated and regression matches sandbox rule. Reported 3624 pass/68 skip and 54 focused pass. Prioritize owner merge approval after current-main full suite; no lab run/deploy.",
+      "summary": "Verified merge at reviewed head.",
+      "reason": "Rename release.env to release.conf; old/new blob identical, consumers updated and regression matches sandbox rule. Reported 3624 pass/68 skip and 54 focused pass. Prioritize owner merge approval after current-main full suite; no lab run/deploy. Merge independently verified; preserve follow-ups.",
       "reviewed_commit_sha": "4de22d736dda1250a6ff693738d96c831d918210",
       "review_link": "https://github.com/reeahna/ai-trading-team/pull/144#pullrequestreview-6549504331",
       "evidence": "https://github.com/reeahna/ai-trading-team/pull/144#pullrequestreview-6549504331",
-      "reviewed_at": "2026-12-29T18:31:19.555Z",
+      "reviewed_at": "2026-12-29T18:55:21.496Z",
       "status": "reviewed_recommendation",
-      "owner_decision_recorded": false
+      "owner_decision_recorded": false,
+      "merge_verified": true,
+      "merge_commit_sha": "80eadd36937c9514f1f112e9c8b0e363dc4a847c"
     },
     "bulletin-pr-196": {
       "summary": "Approve scoped merge after CI verification.",
@@ -2208,22 +2214,22 @@
       "reviewed_at": "2026-12-29T18:31:19.555Z"
     },
     "trading-derivatives-h-flow-1-stage1-run": {
-      "summary": "Hold merge; address outstanding findings.",
-      "reason": "Approval record schema and owner set-aside statement reviewed; hash verification reported, not independently executed. Owner approved run and set licensing aside, but vendor permission remains unestablished. Recommend hold merge/run until applicable vendor terms or written permission confirm automated 3700-request research and derived-output use.",
+      "summary": "Approve scoped merge after stated verification.",
+      "reason": "Owner direction supersedes previous hold; technical approval record reviewed. Verify committed hashes/canonical location, enforce one run, 2025 dev only, 3700 requests max, $0/no holdout. Run already started per Relay (41 requests, all ok); separate run tracking.",
       "reviewed_commit_sha": "285c4649770c6a385de71c24bfbd6c01ebae8af0",
-      "review_link": "https://github.com/reeahna/derivatives-research/pull/59#pullrequestreview-6549527895",
-      "evidence": "https://github.com/reeahna/derivatives-research/pull/59#pullrequestreview-6549527895",
-      "reviewed_at": "2026-12-29T18:33:03.457Z",
+      "review_link": "https://github.com/reeahna/derivatives-research/pull/59#pullrequestreview-6549790913",
+      "evidence": "https://github.com/reeahna/derivatives-research/pull/59#pullrequestreview-6549790913",
+      "reviewed_at": "2026-12-29T18:55:21.496Z",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": true
     },
     "trading-derivatives-daily-stop-open-trades": {
-      "summary": "Hold merge; address outstanding findings.",
-      "reason": "Owner-approved formula implemented, but invariants omit combined daily cap and check/reserve snapshot can race if entry callers overlap. Prove/enforce serialization and test over-budget restart, partial/late fills and cancel. No activation.",
-      "reviewed_commit_sha": "e81c40904e78c37940447aa1252a1d11fc317488",
-      "review_link": "https://github.com/reeahna/derivatives-research/pull/60#pullrequestreview-6549528155",
-      "evidence": "https://github.com/reeahna/derivatives-research/pull/60#pullrequestreview-6549528155",
-      "reviewed_at": "2026-12-29T18:33:03.457Z",
+      "summary": "Hold merge; address findings/dependencies.",
+      "reason": "Atomic reservation and restart invariant fixed. Lock wait can make pre-lock clock/session stale; re-read clock under lock, reject rollover and enforce freshness/cutoff before delayed send. Add fake-clock tests. No activation.",
+      "reviewed_commit_sha": "c79602f21b81e4d4a42825c3478604083c78affa",
+      "review_link": "https://github.com/reeahna/derivatives-research/pull/60#pullrequestreview-6549788781",
+      "evidence": "https://github.com/reeahna/derivatives-research/pull/60#pullrequestreview-6549788781",
+      "reviewed_at": "2026-12-29T18:55:21.496Z",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": true
     },
@@ -2231,6 +2237,28 @@
       "summary": "Add fail-closed account-history completeness checks.",
       "reason": "Preserve #143 review follow-up.",
       "reviewed_at": "2026-12-29T18:33:40.451Z",
+      "status": "reviewed_recommendation"
+    },
+    "bulletin-pr-197": {
+      "summary": "Hold merge; address findings/dependencies.",
+      "reason": "Breakable Linux leases can expire during stalled write; SIGIO ignored and checked only after writes. Require proven quiescence/exclusion, forced-expiry tests, bind rollback to original backup/inode, finish checks under lock, durable marker recovery and rollback capacity. Separate nonmutating Render probe. No production execution.",
+      "reviewed_commit_sha": "f80f08739361fea0b63a53f94a6b08fd7a7c2cf0",
+      "review_link": "https://github.com/reeahna/web_scraping_event_application/pull/197#pullrequestreview-6549789480",
+      "evidence": "https://github.com/reeahna/web_scraping_event_application/pull/197#pullrequestreview-6549789480",
+      "reviewed_at": "2026-12-29T18:55:21.496Z",
+      "status": "reviewed_recommendation",
+      "owner_decision_recorded": true
+    },
+    "trading-derivatives-h-flow-1-stage1-run-execution": {
+      "summary": "Relay reports 41 requests completed, zero in flight. Verify frozen bindings, resume only same run within 3700 total requests, $0, 2025 dev only, no holdout; publish aggregates/verdict and final audit. No new run.",
+      "reason": "Relay reports 41 requests completed, zero in flight. Verify frozen bindings, resume only same run within 3700 total requests, $0, 2025 dev only, no holdout; publish aggregates/verdict and final audit. No new run.",
+      "reviewed_at": "2026-12-29T18:55:21.496Z",
+      "status": "reviewed_recommendation"
+    },
+    "agent-headquarters-hub-registry-lock-postmerge-followup": {
+      "summary": "Reject or document hard-linked registry/mutex aliases; native ACL and fsync tests before native use. Native hold remains.",
+      "reason": "Reject or document hard-linked registry/mutex aliases; native ACL and fsync tests before native use. Native hold remains.",
+      "reviewed_at": "2026-12-29T18:55:21.496Z",
       "status": "reviewed_recommendation"
     }
   }
