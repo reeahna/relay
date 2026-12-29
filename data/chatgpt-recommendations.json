@@ -678,9 +678,9 @@
       "review_link": "https://github.com/reeahna/derivatives-research/pull/20#pullrequestreview-6379758099"
     },
     "trading-e2-readiness-audit": {
-      "summary": "Do not activate E2 or treat elapsed target dates as approval.",
-      "reason": "Dec 24 target missed, Dec 28 fallback elapsed; main owner_authorizations.json has 0 public keys and 0 authorizations. #140 draft, #138 trusted-origin issue, #135 gate evidence and Mac steps outstanding. Latest published Dec 25 monitor: $24.54 E1 cash; no Dec 28/29 journal found. Require fresh operational evidence before rescheduling.",
-      "reviewed_at": "2026-12-29T17:46:05Z",
+      "summary": "Keep E2 inactive; finish signing key preparation and remaining gates.",
+      "reason": "Verified #133/#136/#139 merged, #138 still blocked, #140 draft. Gate 4 reset; do not treat target dates as authority. No trading activation.",
+      "reviewed_at": "2026-12-29T18:12:26.753Z",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false
     },
@@ -1220,9 +1220,9 @@
       "merge_verified_at": "2026-12-19T16:57:00Z"
     },
     "bulletin-incident-disk-full-2026-12-18": {
-      "summary": "Hold production swap; continue safe preparation.",
-      "reason": "Owner declines Render contact; kernel lease approach is promising but #192 still has identity/lease lifetime and interrupted recovery gaps. No production exception until safe proof, backup/restore and owner approvals.",
-      "reviewed_at": "2026-12-22T20:56:00Z",
+      "summary": "Keep imports stopped; seek supported non-replacement recovery.",
+      "reason": "#192 now refuses opaque swap/rollback but finish remains unsafe with opaque released record. Require supported in-place or verified full-visibility alternative, backup/restore and separate approvals. No production action.",
+      "reviewed_at": "2026-12-29T18:12:26.753Z",
       "status": "reviewed_recommendation",
       "review_link": "https://github.com/reeahna/web_scraping_event_application/pull/192#pullrequestreview-6467885161",
       "owner_decision_recorded": false
@@ -1248,9 +1248,9 @@
       "reviewed_at": "2026-12-19T16:27:00Z"
     },
     "trading-e2-task-shadow-200": {
-      "summary": "Keep gate 4 unverified; approve material-version restart rule separately.",
-      "reason": "Dec 24 published journal reports 3/10 clean sessions, not verified gate; no later evidence found. #135 needs trusted origin; reset streak for material rules/cost change, explicit compatibility only for nonsemantic changes.",
-      "reviewed_at": "2026-12-29T17:46:05Z",
+      "summary": "Keep gate 4 unverified; restart count after material rules/cost change.",
+      "reason": "Reported count reset to 0 due missed Dec 24 session; earliest tenth Jan 11, recorded Jan 12 if all runs clean. #135/#138 remain blocked. Approve nonsemantic version compatibility only explicitly; no gate signing or buy release.",
+      "reviewed_at": "2026-12-29T18:12:26.753Z",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": true,
       "owner_decision": "Claude reports owner approved shadow-only start and ten-session rule.",
@@ -1547,9 +1547,9 @@
       "owner_decision": "Owner merge instruction recorded in Relay; merge verified on GitHub. No deployment or activation inferred."
     },
     "trading-e2-task-mac-redeploy": {
-      "summary": "Keep A1-A3 separate; hold #137 deployment and B3a.",
-      "reason": "Prior #139 script-only clearance unchanged for exact 63e8d52 candidate; #137 rollback alert loss and #141 procedure issues block later candidate. No Mac execution, key swap or pin authorized.",
-      "reviewed_at": "2026-12-29T17:46:05Z",
+      "summary": "Hold Mac test/deploy until coordinated procedure and owner confirmation.",
+      "reason": "Owner approved test/deploy conditional for 63e8d52 only, then hold reported. Use #141 DB check before any deploy, compare existing row/meta values and both columns for #137 candidates. Healthchecks failure remains through Dec 29; no deploy tonight. No key/pin changes.",
+      "reviewed_at": "2026-12-29T18:12:26.753Z",
       "status": "reviewed_recommendation"
     },
     "trading-derivatives-massive-licensing-terms": {
@@ -1767,14 +1767,16 @@
       "evidence": "https://github.com/reeahna/derivatives-research/pull/52#issuecomment-7966190331"
     },
     "bulletin-pr-193": {
-      "summary": "Approve scoped merge after stated verification.",
-      "reason": "Scoped apostrophe fix; old non-apostrophe keys preserved, mixed reimport tested, CI green. Verify duplicate/stale flags after recovery; no deploy.",
+      "summary": "Verified merge at previously reviewed head.",
+      "reason": "Exact cleared head merged; deployment health and post-import duplicate/stale-flag checks remain separate.",
       "reviewed_commit_sha": "b44d83a99171271b1e085df8615c46029e4f02ce",
       "review_link": "https://github.com/reeahna/web_scraping_event_application/pull/193#pullrequestreview-6470384039",
       "evidence": "https://github.com/reeahna/web_scraping_event_application/pull/193#pullrequestreview-6470384039",
-      "reviewed_at": "2026-12-22T23:30:00Z",
+      "reviewed_at": "2026-12-29T18:12:26.753Z",
       "status": "reviewed_recommendation",
-      "owner_decision_recorded": false
+      "owner_decision_recorded": false,
+      "merge_verified": true,
+      "merge_commit_sha": "0ea819242f7d59057be61bc5d7777233c183604f"
     },
     "trading-preflight-wiring": {
       "summary": "Verified owner-approved merge at cleared head.",
@@ -1847,9 +1849,9 @@
       "merge_commit_sha": "316d871698b6951e81b9e9a171c98db782859c32"
     },
     "bulletin-post-recovery-plan": {
-      "summary": "Keep imports stopped; do not use opaque swap yet.",
-      "reason": "#192 still blocked by independently reproduced path-only inode reference; seek supported recovery or verified isolation. Prefer staged canary/guarded drain after recovery, with fresh disk/scheduler evidence and separate approvals.",
-      "reviewed_at": "2026-12-29T17:46:05Z",
+      "summary": "Approve staged canary and guarded drain in principle only after recovery.",
+      "reason": "Prefer existing scheduler with continuous/automatic stop and one leader; #192 opaque finish remains blocked. Rework rollback for actual recovery method. No production action.",
+      "reviewed_at": "2026-12-29T18:12:26.753Z",
       "status": "reviewed_recommendation"
     },
     "trading-event-review-task": {
@@ -2049,15 +2051,15 @@
       "status": "reviewed_recommendation"
     },
     "trading-derivatives-options-backlog-review-1222": {
-      "summary": "Defer H-EXIT-1; prioritize data usability and provenance.",
-      "reason": "Latest Relay collector report Dec 25: 10/20 delivery sessions, not usable coverage. Contract continuity and Greeks still unresolved; no collector expansion or holdout. #58 synthetic power tool cleared; rule adoption separate.",
-      "reviewed_at": "2026-12-29T17:46:05Z",
+      "summary": "Label H-EXIT-1 untestable on current data; defer.",
+      "reason": "Gate C reported 10 complete plus one partial; delivery not usability. Contract continuity and Greeks gaps; no collector expansion or holdout. Prioritize read-only usability/provenance and power statements.",
+      "reviewed_at": "2026-12-29T18:12:26.753Z",
       "status": "reviewed_recommendation"
     },
     "bulletin-disk-warning-retention-dry-run": {
-      "summary": "Approve dormant implementation only if owner chooses.",
-      "reason": "Read-only warning and retention report; no scheduling, deletion, deploy or spend. Recovery remains first.",
-      "reviewed_at": "2026-12-29T17:46:05Z",
+      "summary": "Build disk warning only now, if owner approves.",
+      "reason": "Low-risk read-only metric; defer nightly planner until disk recovery and resource measurement. No scheduling, deletion, deploy or spend.",
+      "reviewed_at": "2026-12-29T18:12:26.753Z",
       "status": "reviewed_recommendation"
     },
     "trading-pr-141": {
@@ -2090,6 +2092,32 @@
       "status": "reviewed_recommendation",
       "reviewed_at": "2026-12-29T18:10:51.700Z",
       "owner_decision_recorded": false
+    },
+    "agent-headquarters-dashboard-lease-native-takeover": {
+      "summary": "Approve scoped merge after stated verification.",
+      "reason": "Incomplete identity refuses automatic takeover and cleanup; synthetic clearance only. Manual recovery must stop launchers/check all hosts and preserve session files; native permissions/fsync remain gated.",
+      "reviewed_commit_sha": "c64dd893748f6acf5b732ba274f8d26c1a7d79d6",
+      "review_link": "https://github.com/reeahna/agent-headquarters/pull/40#pullrequestreview-6549287157",
+      "evidence": "https://github.com/reeahna/agent-headquarters/pull/40#pullrequestreview-6549287157",
+      "reviewed_at": "2026-12-29T18:12:26.753Z",
+      "status": "reviewed_recommendation",
+      "owner_decision_recorded": false
+    },
+    "agent-headquarters-hub-registry-lock": {
+      "summary": "Request changes; do not merge.",
+      "reason": "Validate owner-only directory before lock/cleanup, validate existing mutex regular owner-only non-symlink and canonical path; test unsafe directory/replaced mutex/alias. Local disk only, no mixed admin versions.",
+      "reviewed_commit_sha": "48caeccc3d803d0ba298cf1cd5b36d4491de335d",
+      "review_link": "https://github.com/reeahna/agent-headquarters/pull/41#pullrequestreview-6549287451",
+      "evidence": "https://github.com/reeahna/agent-headquarters/pull/41#pullrequestreview-6549287451",
+      "reviewed_at": "2026-12-29T18:12:26.753Z",
+      "status": "reviewed_recommendation",
+      "owner_decision_recorded": false
+    },
+    "bulletin-pr-193-postmerge-followup": {
+      "summary": "Verify deployment and post-import duplicate counts.",
+      "reason": "Merge does not establish production health or reimport convergence.",
+      "status": "reviewed_recommendation",
+      "reviewed_at": "2026-12-29T18:12:26.753Z"
     }
   }
 }
