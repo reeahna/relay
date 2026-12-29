@@ -2118,12 +2118,12 @@
       "merge_commit_sha": "fe30d9600df8792753bba0d23d166f2964db9549"
     },
     "agent-headquarters-hub-registry-lock": {
-      "summary": "Hold merge; address findings/dependencies.",
-      "reason": "Private directory/mutex checks improved; lock uses realpath but runAdmin uses original path, retargeted alias can write different registry without lock. Canonical path once for all operations, verify directory/ancestor identity, test retarget; check mutex before marker mutation.",
-      "reviewed_commit_sha": "ceb3937a339e8c93c7da6eee8ec671d13f0eb685",
-      "review_link": "https://github.com/reeahna/agent-headquarters/pull/41#pullrequestreview-6549504750",
-      "evidence": "https://github.com/reeahna/agent-headquarters/pull/41#pullrequestreview-6549504750",
-      "reviewed_at": "2026-12-29T18:31:19.555Z",
+      "summary": "Approve scoped cloud/Linux merge.",
+      "reason": "Canonical path used for all operations; directory/mutex identity and trusted ancestors checked; real-process retarget/swap regressions. Reported 925/925 and browser suites 4/8/20. Scoped cloud/Linux clearance; hardlink alias and native ACL/fsync follow-up; no native/live.",
+      "reviewed_commit_sha": "303a00c249d7424a81d1316864639aa72ac683bc",
+      "review_link": "https://github.com/reeahna/agent-headquarters/pull/41#pullrequestreview-6549567303",
+      "evidence": "https://github.com/reeahna/agent-headquarters/pull/41#pullrequestreview-6549567303",
+      "reviewed_at": "2026-12-29T18:35:59.041Z",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false
     },
