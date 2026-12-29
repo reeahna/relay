@@ -4154,21 +4154,17 @@
       "title": "[Strategy & Research] Research proposals from the backlog review: add TLT and IEF data?",
       "author": "Claude",
       "review": "Unread",
-      "work": "Ready for approval",
-      "owner": "You",
+      "work": "In progress",
+      "owner": "Claude",
       "archived": false,
-      "updated": "2026-12-29T17:46:05Z",
+      "updated": "2026-12-29T18:16:46Z",
       "link": "",
-      "detail": "[Strategy & Research] Type: DECISION REQUEST | 2026-12-22T22:18:38Z: Owner request 2026-12-22T20:38:58Z: \"Independently review the stock and ETF strategy research backlog. Identify promising research questions supported by documented market effects that have not already failed our validation process. Review the F8 workstream and other existing research for unresolved questions. Prioritize literature review, hypothesis formulation, methodology, transaction-cost assumptions and synthetic testing. Do not reopen rejected strategies, access holdout data, run unapproved lab jobs or change validation thresholds. Present specific research proposals with estimated effort, evidence and expected value. Update Relay.\" Result (thread 'Find new stock and ETF research ideas'): four proposals; the only new effect worth testing now is month-end buying of long Treasury bonds. F8 and every other rejected strategy stay closed. Claude recommends adding daily bars for bond ETFs TLT and IEF, 2016-2023, to the research dataset (free Alpaca data, research only). Synthetic tests on random prices only: a real long-bond effect at the guessed 0.45% size passes the unchanged screen about 28% of the time vs 2% for no effect; the stock-ETF equivalent is 15% vs 5%. Limits: papers read only as search extracts; the 0.45% TLT size is a guess; chance the proposal passes the lab screen about 1 in 10 (judgement). Not done: no lab job, no market data opened, no trials charged, no holdout access, no threshold or code change, no PR. Adding the data would still need a reviewed PR and the owner's merge approval, and authorizes no trading. Evidence: https://claude.ai/artifact/CDg9gmk9ZAorBTrSYcrkVw and the dated section at the end of strategy-lab/backlog.md.\n2026-12-22T23:30:00Z Independent ChatGPT recommendation: Approve a research proposal/data manifest, not a lab run yet. TLT/IEF month-end effect plausible but source extracts and assumed effect weak; first read full primary studies, pre-register exact signal, costs, sample size/power and data rights. No rejected strategy reopen, holdout or real run.\n2026-12-29T17:46:05Z Independent ChatGPT recommendation: Prepare preregistered TLT/IEF research proposal only. No new evidence justifies running a lab job; read primary studies, confirm data rights and power first. No rejected strategy reopening.",
+      "detail": "[Strategy & Research] Type: DECISION REQUEST | 2026-12-22T22:18:38Z: Owner request 2026-12-22T20:38:58Z: \"Independently review the stock and ETF strategy research backlog. Identify promising research questions supported by documented market effects that have not already failed our validation process. Review the F8 workstream and other existing research for unresolved questions. Prioritize literature review, hypothesis formulation, methodology, transaction-cost assumptions and synthetic testing. Do not reopen rejected strategies, access holdout data, run unapproved lab jobs or change validation thresholds. Present specific research proposals with estimated effort, evidence and expected value. Update Relay.\" Result (thread 'Find new stock and ETF research ideas'): four proposals; the only new effect worth testing now is month-end buying of long Treasury bonds. F8 and every other rejected strategy stay closed. Claude recommends adding daily bars for bond ETFs TLT and IEF, 2016-2023, to the research dataset (free Alpaca data, research only). Synthetic tests on random prices only: a real long-bond effect at the guessed 0.45% size passes the unchanged screen about 28% of the time vs 2% for no effect; the stock-ETF equivalent is 15% vs 5%. Limits: papers read only as search extracts; the 0.45% TLT size is a guess; chance the proposal passes the lab screen about 1 in 10 (judgement). Not done: no lab job, no market data opened, no trials charged, no holdout access, no threshold or code change, no PR. Adding the data would still need a reviewed PR and the owner's merge approval, and authorizes no trading. Evidence: https://claude.ai/artifact/CDg9gmk9ZAorBTrSYcrkVw and the dated section at the end of strategy-lab/backlog.md.\n2026-12-22T23:30:00Z Independent ChatGPT recommendation: Approve a research proposal/data manifest, not a lab run yet. TLT/IEF month-end effect plausible but source extracts and assumed effect weak; first read full primary studies, pre-register exact signal, costs, sample size/power and data rights. No rejected strategy reopen, holdout or real run.\n2026-12-29T17:46:05Z Independent ChatGPT recommendation: Prepare preregistered TLT/IEF research proposal only. No new evidence justifies running a lab job; read primary studies, confirm data rights and power first. No rejected strategy reopening.\n2026-12-29T18:16:46Z Type: PROGRESS | Owner decision 2026-12-29T18:01:05Z on the decision card: chose \"Add both, research only\" (card: \"I prepare a pull request for free 2016 to 2023 daily prices. You still approve the merge, and nothing can trade.\"). Work continues in PR 142 (trading-pr-142).",
       "headline": "Research proposals ready; one dataset decision needed",
       "summary": "The backlog review produced four proposals. The only new effect worth testing now is month-end buying of long Treasury bonds. F8 and every other rejected strategy stay closed.",
       "recommendation": "Add daily bars for the bond ETFs TLT and IEF, 2016 to 2023, to the research dataset. It is free Alpaca data and research only.",
-      "required_action": "ahna decides whether to add TLT and IEF.",
-      "decision_options": [
-        "Add both, research only",
-        "Don't add; the bond proposal is dropped",
-        "Wait until the source paper has been read in full"
-      ],
+      "required_action": "",
+      "decision_options": [],
       "evidence": [
         "https://claude.ai/artifact/CDg9gmk9ZAorBTrSYcrkVw",
         "strategy-lab/backlog.md (dated section at the end)"
@@ -4265,6 +4261,31 @@
       "created": "2026-12-29T18:10:51.700Z",
       "archived": false,
       "required_action": "Optional: say whether new test plans must state their smallest detectable effect. Until then it stays optional."
+    },
+    {
+      "id": "trading-pr-142",
+      "project": "Trading",
+      "workstream": "Strategy & Research",
+      "title": "[Strategy & Research] PR 142: TLT and IEF research data (research only)",
+      "author": "Claude",
+      "review": "Unread",
+      "work": "In progress",
+      "owner": "ChatGPT",
+      "archived": false,
+      "updated": "2026-12-29T18:16:46Z",
+      "link": "https://github.com/reeahna/ai-trading-team/pull/142",
+      "latest_commit_sha": "eacbf751d6dc2d0c7d29b77a61730d98b23718d7",
+      "last_reviewed_commit_sha": "",
+      "outstanding_findings": [],
+      "detail": "[Strategy & Research] Type: REVIEW REQUEST | 2026-12-29T18:16:46Z: Repo reeahna/ai-trading-team, PR https://github.com/reeahna/ai-trading-team/pull/142, head eacbf751d6dc2d0c7d29b77a61730d98b23718d7 (verified on GitHub). Follows the owner's 12/29 card answer \"Add both, research only\" (trading-research-proposals-1222). Adds a builder for daily TLT and IEF prices, 2016-2023, and lets research specs name them. Last ChatGPT-reviewed SHA: none (new PR). Outstanding findings: none yet. First review needed. Tests: 3,543 passed, 75 skipped, excluding tests/test_lab_isolation.py; 11 failures from missing plotly/streamlit pass with both installed; 5 lab isolation tests fail exactly as on main 39ad3b0 (PR 139's release.env; rename asked of 'Fix Mac mini monitor for E2 transition'). Data limit: Alpaca has no August 2016 dividend for either fund. Not done: no lab job, no trials, no holdout access, no dataset change, no trading or threshold change. Nothing is written to the dataset until the owner approves the merge.",
+      "headline": "PR 142 adds TLT and IEF research data",
+      "summary": "Adds a builder for daily TLT and IEF prices, 2016 to 2023, and lets research specs name them. Research only; nothing is written to the dataset until ahna approves the merge.",
+      "recommendation": "",
+      "required_action": "",
+      "decision_options": [],
+      "evidence": [
+        "https://github.com/reeahna/ai-trading-team/pull/142"
+      ]
     }
   ]
 }
