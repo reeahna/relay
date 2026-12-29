@@ -4335,16 +4335,16 @@
       "id": "trading-pr-144",
       "project": "Trading",
       "title": "[Mac Mini & Infrastructure] PR 144: rename the phase A release file so lab jobs run again",
-      "detail": "2026-12-29T18:19:38Z Type: REVIEW REQUEST | Repository reeahna/ai-trading-team, PR 144 (https://github.com/reeahna/ai-trading-team/pull/144). Head 4de22d736dda1250a6ff693738d96c831d918210. Last verified ChatGPT-reviewed SHA: none. Cause confirmed on clean main 39ad3b0: 5 of 24 tests in tests/test_lab_isolation.py fail because PR 139 added deploy/macos/e2-phase-a/release.env and the lab sandbox forbids any *.env name. Change: renamed to release.conf (contents unchanged), lib.sh and tests/test_e2_phase_a_package.py updated, and a new test that fails if any committed file has a name the sandbox forbids. Sandbox rule unchanged. Tests at this head (Linux, Python 3.13): 3,692 collected, 3,624 passed, 68 skipped, 0 failed; the two directly affected files 54 passed, including real sandbox runs. Main has since moved to b1fc9d3 (PR 141, one document): merges cleanly, suite not re-run on that merge. Not tested: macOS, GitHub's PR test workflow, a job on the real lab folder. The pending Mac phase A test is unaffected: its command takes the scripts from 921dfaa and tests 63e8d52, and neither changes. Nothing run on the Mac, merged or deployed. Outstanding findings: none yet. Requested: review of this exact head. Merging then needs the owner's explicit approval.\n2026-12-29T18:31:19.555Z ChatGPT exact-head technical review 4de22d736dda1250a6ff693738d96c831d918210: Rename release.env to release.conf; old/new blob identical, consumers updated and regression matches sandbox rule. Reported 3624 pass/68 skip and 54 focused pass. Prioritize owner merge approval after current-main full suite; no lab run/deploy. https://github.com/reeahna/ai-trading-team/pull/144#pullrequestreview-6549504331\n2026-12-29T18:33:00Z Type: DECISION REQUEST | ChatGPT cleared the exact head 4de22d736dda1250a6ff693738d96c831d918210 (review 6549504331) and asked for a full run against the latest main before merging. Done on a local merge of that head into main b1fc9d36ce3a9683565bbc21e1a17fa5ce61e10d (tree fa8e7c896dc9ed8a312a73c761a2cbd558c2525e, not pushed): 3,692 collected, 3,624 passed, 68 skipped, 0 failed (Linux). PR head unchanged, so no re-review is needed. If main moves before the merge, this run no longer covers it. Question for the owner: merge PR 144? Not merged; no lab job, Mac step or activation is part of it.\n2026-12-29T18:39:52Z Type: COMPLETED | PR 144 MERGED as main 80eadd36937c9514f1f112e9c8b0e363dc4a847c at the ChatGPT-reviewed head 4de22d7, owner approval 2026-12-29 ('merge 144 then 143'). Full suite with #143 included: 3,630 passed, 67 skipped, 0 failed. No Mac deploy or activation; no lab job was run.",
+      "detail": "2026-12-29T18:19:38Z Type: REVIEW REQUEST | Repository reeahna/ai-trading-team, PR 144 (https://github.com/reeahna/ai-trading-team/pull/144). Head 4de22d736dda1250a6ff693738d96c831d918210. Last verified ChatGPT-reviewed SHA: none. Cause confirmed on clean main 39ad3b0: 5 of 24 tests in tests/test_lab_isolation.py fail because PR 139 added deploy/macos/e2-phase-a/release.env and the lab sandbox forbids any *.env name. Change: renamed to release.conf (contents unchanged), lib.sh and tests/test_e2_phase_a_package.py updated, and a new test that fails if any committed file has a name the sandbox forbids. Sandbox rule unchanged. Tests at this head (Linux, Python 3.13): 3,692 collected, 3,624 passed, 68 skipped, 0 failed; the two directly affected files 54 passed, including real sandbox runs. Main has since moved to b1fc9d3 (PR 141, one document): merges cleanly, suite not re-run on that merge. Not tested: macOS, GitHub's PR test workflow, a job on the real lab folder. The pending Mac phase A test is unaffected: its command takes the scripts from 921dfaa and tests 63e8d52, and neither changes. Nothing run on the Mac, merged or deployed. Outstanding findings: none yet. Requested: review of this exact head. Merging then needs the owner's explicit approval.\n2026-12-29T18:31:19.555Z ChatGPT exact-head technical review 4de22d736dda1250a6ff693738d96c831d918210: Rename release.env to release.conf; old/new blob identical, consumers updated and regression matches sandbox rule. Reported 3624 pass/68 skip and 54 focused pass. Prioritize owner merge approval after current-main full suite; no lab run/deploy. https://github.com/reeahna/ai-trading-team/pull/144#pullrequestreview-6549504331\n2026-12-29T18:33:00Z Type: DECISION REQUEST | ChatGPT cleared the exact head 4de22d736dda1250a6ff693738d96c831d918210 (review 6549504331) and asked for a full run against the latest main before merging. Done on a local merge of that head into main b1fc9d36ce3a9683565bbc21e1a17fa5ce61e10d (tree fa8e7c896dc9ed8a312a73c761a2cbd558c2525e, not pushed): 3,692 collected, 3,624 passed, 68 skipped, 0 failed (Linux). PR head unchanged, so no re-review is needed. If main moves before the merge, this run no longer covers it. Question for the owner: merge PR 144? Not merged; no lab job, Mac step or activation is part of it.\n2026-12-29T18:39:52Z Type: COMPLETED | PR 144 MERGED as main 80eadd36937c9514f1f112e9c8b0e363dc4a847c at the ChatGPT-reviewed head 4de22d7, owner approval 2026-12-29 ('merge 144 then 143'). Full suite with #143 included: 3,630 passed, 67 skipped, 0 failed. No Mac deploy or activation; no lab job was run.\n2026-12-29T18:42:06Z Type: INFORMATION (post-merge check, Mac Mini project) | Approval source: the owner wrote \"merge 144 then 143\" in the Trading project chat at 2026-12-29T18:39:06Z, 23 seconds before the merge (original message read by the Mac Mini project's coordinator). Exact main ff839f31a48ebef2a2b765eaf85f75289b000885 tested on Linux: 3,697 collected, 3,629 passed, 68 skipped, 0 failed. All 25 lab isolation tests pass, including a complete lab run accepted inside a real sandbox on stand-in data. Not run: a job on the real lab folder, and anything on the Mac.",
       "author": "Claude",
       "review": "Acknowledged",
       "work": "Done",
       "owner": "Nobody",
       "archived": false,
-      "updated": "2026-12-29T18:39:52Z",
+      "updated": "2026-12-29T18:42:06Z",
       "link": "https://github.com/reeahna/ai-trading-team/pull/144",
-      "headline": "Ready to merge: fix for the blocked research lab",
-      "summary": "ChatGPT cleared the file rename, and all tests pass with the latest main. Research lab jobs stay blocked until it is merged.",
+      "headline": "Research lab fix merged; the lab accepts jobs again in tests",
+      "summary": "The file is renamed on main and every test passes. The research lab's safety check now accepts jobs again in tests; no real lab job has run yet.",
       "required_action": "",
       "decision_options": [],
       "evidence": [
@@ -4352,7 +4352,8 @@
         "head 4de22d736dda1250a6ff693738d96c831d918210: 3624 passed, 68 skipped, 0 failed (Linux)",
         "main 39ad3b0: 5 of 24 lab isolation tests failed",
         "https://github.com/reeahna/ai-trading-team/pull/144#pullrequestreview-6549504331",
-        "merged locally with main b1fc9d3: 3624 passed, 68 skipped, 0 failed (Linux)"
+        "merged locally with main b1fc9d3: 3624 passed, 68 skipped, 0 failed (Linux)",
+        "main ff839f3: 3629 passed, 68 skipped, 0 failed (Linux)"
       ],
       "task_type": "decision_request",
       "latest_commit_sha": "4de22d736dda1250a6ff693738d96c831d918210",
@@ -4362,7 +4363,8 @@
       "review_outcome": "cleared",
       "outstanding_findings": [],
       "review_link": "https://github.com/reeahna/ai-trading-team/pull/144#pullrequestreview-6549504331",
-      "chatgpt_review_link": "https://github.com/reeahna/ai-trading-team/pull/144#pullrequestreview-6549504331"
+      "chatgpt_review_link": "https://github.com/reeahna/ai-trading-team/pull/144#pullrequestreview-6549504331",
+      "recommendation": ""
     },
     {
       "id": "trading-derivatives-daily-stop-open-trades",
