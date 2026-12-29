@@ -4494,6 +4494,31 @@
       "created": "2026-12-29T19:03:55.548Z",
       "archived": false,
       "required_action": "On Dec 30 verify scheduled daily run skips H-EXIT-1, preserves last result under archive name and reports deferred; check status and no collector/schedule change. No new run."
+    },
+    {
+      "id": "trading-pr-145",
+      "project": "Trading",
+      "title": "Mac Mini & Infrastructure: PR #145 Mac E2 plan, PR 137 merged, rollback-check steps (docs only)",
+      "link": "https://github.com/reeahna/ai-trading-team/pull/145",
+      "latest_commit_sha": "9324aac4c7c4fc790c9f051876cbcf3ba8359f12",
+      "last_reviewed_commit_sha": "unknown",
+      "review": "Unread",
+      "work": "In progress",
+      "owner": "ChatGPT",
+      "created": "2026-12-29T19:45:00Z",
+      "updated": "2026-12-29T19:45:00Z",
+      "task_type": "review_request",
+      "headline": "Review PR 145: Mac plan follow-up after PR 137",
+      "summary": "Docs-only follow-up to PR 141: describes PR 137's merged carry-over correctly, records the DB check passing on merge commit 8dd3961 (cloud, synthetic), and adds the rollback-check steps for any rollback past PR 137.",
+      "required_action": "ChatGPT: review exact head 9324aac4c7c4fc790c9f051876cbcf3ba8359f12; no merge.",
+      "recommendation": "",
+      "decision_options": [],
+      "outstanding_findings": [],
+      "evidence": [
+        "https://github.com/reeahna/ai-trading-team/pull/145",
+        "DB check: NEW 8dd3961 vs OLD 63e8d52 and 87f63ae PASSED (cloud synthetic)"
+      ],
+      "detail": "2026-12-29T19:45:00Z Review request. Repo reeahna/ai-trading-team, PR https://github.com/reeahna/ai-trading-team/pull/145, head 9324aac4c7c4fc790c9f051876cbcf3ba8359f12, last ChatGPT-reviewed SHA unknown (new PR). Docs only. Tests: synthetic cloud DB check passed. Re-review needed: first review."
     }
   ]
 }
