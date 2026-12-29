@@ -1953,12 +1953,12 @@
       "merge_commit_sha": "36607dedb5b2d8af620cc45b2c37b594c45dc788"
     },
     "trading-pr-135": {
-      "summary": "Hold merge; address findings/dependencies.",
-      "reason": "Main merge docs only; integrate #144/#143, rerun exact suite; shared helper must refuse URL-scoped redirects and test effective config. Gate 4 unverified.",
-      "reviewed_commit_sha": "46a7a427df09d2c50b476150e05b8477f85d79fb",
-      "review_link": "https://github.com/reeahna/ai-trading-team/pull/135#pullrequestreview-6549786836",
-      "evidence": "https://github.com/reeahna/ai-trading-team/pull/135#pullrequestreview-6549786836",
-      "reviewed_at": "2026-12-29T18:55:21.496Z",
+      "summary": "Approve scoped gate-evidence code after shared-helper integration.",
+      "reason": "Effective URL-scoped redirect/TLS checks with FETCH_OPTIONS address prior finding; reviewed host/repo/wildcard/rewrite/credentialed URL tests. Reported 3734 pass/67 skip. GitHub initially mergeable=false then true at unchanged head. Coordinate shared helper with #138 and exact current-main integrated suite before merge; material version decision and gate 4 separate.",
+      "reviewed_commit_sha": "d9f219595fa3ec2979aa5f11000b454dd89b232a",
+      "review_link": "https://github.com/reeahna/ai-trading-team/pull/135#pullrequestreview-6549930076",
+      "evidence": "https://github.com/reeahna/ai-trading-team/pull/135#pullrequestreview-6549930076",
+      "reviewed_at": "2026-12-29T19:06:06.537Z",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false
     },
