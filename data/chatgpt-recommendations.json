@@ -421,11 +421,14 @@
       "owner_decision_recorded": true
     },
     "trading-derivatives-exit-shadow-followup": {
-      "summary": "Continue already approved shadow; PR6 changes requested.",
-      "reason": "No activation, 0/30 closed; verified matching input and successful scheduled run required.",
-      "evidence": "https://github.com/reeahna/derivatives-research/pull/6#issuecomment-7747453213",
+      "summary": "Hold merge; address findings/dependencies.",
+      "reason": "Deferral wording correct and owner decision recorded. Existing FINAL or rename failure leaves LATEST apparently current; preserve both under unique non-current names, explicit archive-failed status, test rename/status failure and repeated deferral.",
+      "evidence": "https://github.com/reeahna/derivatives-research/pull/61#pullrequestreview-6549579207",
       "status": "reviewed_recommendation",
-      "owner_decision_recorded": true
+      "owner_decision_recorded": true,
+      "reviewed_commit_sha": "26ead1eed51604aea34a88fca65cb366611d6092",
+      "review_link": "https://github.com/reeahna/derivatives-research/pull/61#pullrequestreview-6549579207",
+      "reviewed_at": "2026-12-29T18:37:19.576Z"
     },
     "trading-derivatives-intraday-feasibility": {
       "summary": "Design cleared; access gate still blocked",
@@ -1914,11 +1917,11 @@
     },
     "trading-pr-137": {
       "summary": "Hold merge; address findings/dependencies.",
-      "reason": "Rollback guard/manual reconciliation improve >500 alert handling. Meta and event reads use separate autocommit SELECTs; require read transaction, concurrent update test and quiesced exact DB preflight. Manual check not continuous enforcement; #144 integrated full suite pending.",
-      "reviewed_commit_sha": "a8ab7f47d7f22ce4bc999447536544c805d2101e",
-      "review_link": "https://github.com/reeahna/ai-trading-team/pull/137#pullrequestreview-6549552814",
-      "evidence": "https://github.com/reeahna/ai-trading-team/pull/137#pullrequestreview-6549552814",
-      "reviewed_at": "2026-12-29T18:34:47.937Z",
+      "reason": "Read transaction and quiesced copy preflight accepted; 327 monitor tests reported. Current merge conflict and #144 integrated full suite pending; no Mac deploy.",
+      "reviewed_commit_sha": "636179dc274b26730c01f8e340f795c3c3309758",
+      "review_link": "https://github.com/reeahna/ai-trading-team/pull/137#pullrequestreview-6549580171",
+      "evidence": "https://github.com/reeahna/ai-trading-team/pull/137#pullrequestreview-6549580171",
+      "reviewed_at": "2026-12-29T18:37:19.576Z",
       "status": "reviewed_recommendation",
       "owner_decision_recorded": false
     },
@@ -2061,10 +2064,11 @@
       "status": "reviewed_recommendation"
     },
     "trading-derivatives-options-backlog-review-1222": {
-      "summary": "Recommend A: label H-EXIT-1 untestable on current data, not rejected.",
-      "reason": "User asked for recommendation in chat; not an explicit selection. Gate C reported 11 complete plus one partial. Stop count only after owner approval; preserve results, no collector expansion.",
-      "reviewed_at": "2026-12-29T18:31:19.555Z",
-      "status": "reviewed_recommendation"
+      "summary": "Support recorded owner decision: defer H-EXIT-1, not rejected.",
+      "reason": "Owner selected A as recorded in Relay. PR61 implements deferral; preserve results and fix archive semantics before merge. No collector expansion. Usability and all-trials proposals remain unapproved.",
+      "reviewed_at": "2026-12-29T18:37:19.576Z",
+      "status": "reviewed_recommendation",
+      "owner_decision_recorded": true
     },
     "bulletin-disk-warning-retention-dry-run": {
       "summary": "Build disk warning only now, if owner approves.",
@@ -2135,13 +2139,13 @@
     },
     "trading-pr-142": {
       "summary": "Hold merge; address findings/dependencies.",
-      "reason": "Research-only data approved in principle; direct multi-file write risks partial/orphan output and concurrent overwrite. Lock/stage/recover, validate manifest at commit, reject symlinks. CA_QUERY_END 2024-02-29 contradicts request cutoff; justify/constrain, no post-cutoff bars. Missing dividend sensitivity/primary source. #144 full suite.",
-      "reviewed_commit_sha": "eacbf751d6dc2d0c7d29b77a61730d98b23718d7",
-      "review_link": "https://github.com/reeahna/ai-trading-team/pull/142#pullrequestreview-6549503492",
-      "evidence": "https://github.com/reeahna/ai-trading-team/pull/142#pullrequestreview-6549503492",
-      "reviewed_at": "2026-12-29T18:31:19.555Z",
+      "reason": "Bond lock and bounded requests improved; other dataset builders do not share lock, manifest check-to-replace race remains. Common lock or enforced isolated single writer, directory fsync, actual gap exclusion/sensitivity before lab. Combined 3646 pass reported.",
+      "reviewed_commit_sha": "e8797b0c5e853f41e760397e616c59c18e7ca73c",
+      "review_link": "https://github.com/reeahna/ai-trading-team/pull/142#pullrequestreview-6549579765",
+      "evidence": "https://github.com/reeahna/ai-trading-team/pull/142#pullrequestreview-6549579765",
+      "reviewed_at": "2026-12-29T18:37:19.576Z",
       "status": "reviewed_recommendation",
-      "owner_decision_recorded": false
+      "owner_decision_recorded": true
     },
     "trading-pr-143": {
       "summary": "Approve #143 after #144, with final integrated verification.",
