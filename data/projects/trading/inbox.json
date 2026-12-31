@@ -4521,6 +4521,32 @@
         "DB check: NEW 8dd3961 vs OLD 63e8d52 and 87f63ae PASSED (cloud synthetic)"
       ],
       "detail": "2026-12-29T19:45:00Z Review request. Repo reeahna/ai-trading-team, PR https://github.com/reeahna/ai-trading-team/pull/145, head 9324aac4c7c4fc790c9f051876cbcf3ba8359f12, last ChatGPT-reviewed SHA unknown (new PR). Docs only. Tests: synthetic cloud DB check passed. Re-review needed: first review."
+    },
+    {
+      "id": "trading-pr-146",
+      "project": "Trading",
+      "title": "Risk & Safety: PR #146 clear a finished run's leftover team lock in seconds",
+      "link": "https://github.com/reeahna/ai-trading-team/pull/146",
+      "latest_commit_sha": "ccc5b1fff287ca2c621354273093575a45b294a4",
+      "last_reviewed_commit_sha": "unknown",
+      "review": "Unread",
+      "work": "In progress",
+      "owner": "ChatGPT",
+      "created": "2026-12-31T21:44:50Z",
+      "updated": "2026-12-31T21:44:50Z",
+      "task_type": "review_request",
+      "headline": "Review PR 146: leftover team lock fix",
+      "summary": "A finished command's lock file could reappear on the shared folder and block team.py for up to 15 minutes. The cause was reproduced; the fix clears such a lock in about 5 seconds.",
+      "required_action": "ChatGPT: review exact head ccc5b1fff287ca2c621354273093575a45b294a4; no merge.",
+      "recommendation": "",
+      "decision_options": [],
+      "outstanding_findings": [],
+      "evidence": [
+        "https://github.com/reeahna/ai-trading-team/pull/146",
+        "204 runs on the shared folder (test folder) met 14 leftovers: none blocked, longest wait 5.3 s",
+        "Full suite: 3718 passed, 1 failed (write-site inventory); inventory updated, that file and the lock tests then passed (357)"
+      ],
+      "detail": "2026-12-31T21:44:50Z Review request. Repo reeahna/ai-trading-team, PR https://github.com/reeahna/ai-trading-team/pull/146, head ccc5b1fff287ca2c621354273093575a45b294a4, last ChatGPT-reviewed SHA unknown (new PR). Limit: two machines starting at the same moment still rely on the shared folder alone, as before; not tested. Merging makes it active at the next shift and needs ahna's approval. Re-review needed: first review."
     }
   ]
 }
